@@ -142,6 +142,7 @@ jobs:
           run_py pipeline/stocks.py
           run_py pipeline/breakout.py
           run_py pipeline/momentum.py
+          python pipeline/mismatch_learning.py --season "$SEASON"
       - name: Rebuild backup quarterback overrides
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
         continue-on-error: true

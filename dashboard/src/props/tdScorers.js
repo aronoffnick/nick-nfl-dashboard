@@ -10,6 +10,7 @@
 import { americanImplied } from '../matchupValue.js'
 import { isOutPlayer } from './availability.js'
 import { historyFor, sides, valid, weighted } from './model.js'
+import { resolveThresholds } from './mismatchThresholds.js'
 import { findRb, findWr, roleDecision, tdWeight } from './roleEligibility.js'
 import { normName } from './parlayBoard.js'
 import { scatterAbbrev } from './scatterCheck.js'
@@ -110,7 +111,8 @@ export function collectTdPrices(tdData, parlayData) {
   return chosen
 }
 
-export function bookGap(probability, price, oppositePrice) {
+export function bookGap(probability, price, oppositePrice, thresholds) {
+  const limits = resolveThresholds(thresholds)
   const model = Number(probability)
   const quoted = Number(price)
   if (!Number.isFinite(model) || !Number.isFinite(quoted) || quoted === 0) return null
@@ -131,13 +133,14 @@ export function bookGap(probability, price, oppositePrice) {
     bookProb,
     vigRemoved,
     likely: model + 1e-9 >= HIGH_CONFIDENCE_MIN,
-    big: edge + 1e-9 >= MISMATCH_BIG_EDGE,
+    big: edge + 1e-9 >= limits.bigEdge,
   }
 }
 
-export function classifyMismatch(probability, price, oppositePrice) {
-  const gap = bookGap(probability, price, oppositePrice)
-  if (!gap || gap.edge + 1e-9 < MISMATCH_MIN_EDGE || gap.ratio + 1e-9 < MISMATCH_MIN_RATIO) return null
+export function classifyMismatch(probability, price, oppositePrice, thresholds) {
+  const limits = resolveThresholds(thresholds)
+  const gap = bookGap(probability, price, oppositePrice, limits)
+  if (!gap || gap.edge + 1e-9 < limits.minEdge || gap.ratio + 1e-9 < limits.minRatio) return null
   return gap
 }
 
