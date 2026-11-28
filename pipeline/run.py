@@ -26,6 +26,7 @@ from nflboard.logic import build_week, score_week, select_weeks  # noqa: E402
 from nflboard.store import (  # noqa: E402
     data_dir,
     load_adjustments,
+    load_picks,
     read_json,
     week_has_priced_board,
     write_bundle,
@@ -61,10 +62,13 @@ def score_existing(root: Path, stats, schedule, season: int, week: int):
         print(f"no scatter-wk{week}.json, so week {week} was not scored")
         return None
     prior_rollup = None
+    prior_pick_rollup = None
     for path in sorted(folder.glob("calibration-wk*.json")):
         digits = "".join(ch for ch in path.stem if ch.isdigit())
         if digits and int(digits) < week:
-            prior_rollup = (read_json(path) or {}).get("rollup")
+            earlier = read_json(path) or {}
+            prior_rollup = earlier.get("rollup")
+            prior_pick_rollup = earlier.get("pickRollup")
     payload = score_week(
         scatter,
         read_json(folder / f"td-riskscale-wk{week}.json") or {},
@@ -76,6 +80,8 @@ def score_existing(root: Path, stats, schedule, season: int, week: int):
         season,
         week,
         prior_rollup=prior_rollup,
+        picks=load_picks(root, season),
+        prior_pick_rollup=prior_pick_rollup,
     )
     if not payload["gamesScored"]:
         print(f"week {week} has no final games to score")
