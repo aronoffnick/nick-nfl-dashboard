@@ -1,5 +1,5 @@
 import { fileForWeek, weeksOnDisk } from './weekFiles.js'
-import { accuracyLines } from './accuracyLines.js'
+import { accuracyLines, pickFeedbackLine } from './accuracyLines.js'
 
 export function latestCalibration() {
   const weeks = weeksOnDisk('calibration')
@@ -13,4 +13,4 @@ export function calibrationBefore(week) {
   return fileForWeek('calibration', weeks[weeks.length - 1]).data
 }
 
-export { accuracyLines }
+export { accuracyLines, pickFeedbackLine }

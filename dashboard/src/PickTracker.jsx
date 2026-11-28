@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { remember } from './data/historyFile.js'
+import { schedulePicksSync } from './data/picksSync.js'
 
 const storageKey = 'nfl-moneyline-picks-v1'
 
@@ -60,6 +61,7 @@ export default function PickTracker({ data, matchups, historicalPicks, props, sa
   useEffect(() => {
     if (!remember(storageKey, JSON.stringify(records))) setStorageError(true)
     else setStorageError(false)
+    schedulePicksSync()
   }, [records])
 
   const entries = Object.entries({ ...Object.fromEntries(historicalPicks), ...records })

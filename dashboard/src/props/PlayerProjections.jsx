@@ -133,7 +133,7 @@ export default function PlayerProjections({matchup,saveProp,data,teams,roster,ha
       {validLine&&!selected.unavailable&&valid(selectedStat)&&selectedStat!==Number(line)&&!matchup.started&&<button onClick={()=>{
         if(Date.now()>=Date.parse(matchup.date))return setTrackMessage('Kickoff has passed.')
         const pick=selectedStat>Number(line)?'Over':'Under'
-        try{saveProp(`${matchup.id}:${selected.id}:${lineMetric}`,{week:`${data.year} Week ${data.week}`,date:matchup.date,player:selected.name,position:selected.position,team:selected.team.abbr,teamName:selected.team.name,metric:fieldLabel[lineMetric],line:Number(line),pick,result:'Pending'});setTrackMessage(`Saved ${selected.name} ${pick.toLowerCase()} ${line}.`)}catch{setTrackMessage('This browser could not save the prop.')}
+        try{saveProp(`${matchup.id}:${selected.id}:${lineMetric}`,{week:`${data.year} Week ${data.week}`,weekNumber:data.week,season:data.year,date:matchup.date,player:selected.name,position:selected.position,team:selected.team.abbr,teamName:selected.team.name,metric:fieldLabel[lineMetric],stat:lineMetric,line:Number(line),pick,result:'Pending'});setTrackMessage(`Saved ${selected.name} ${pick.toLowerCase()} ${line}.`)}catch{setTrackMessage('This browser could not save the prop.')}
       }}>Track model pick</button>}
       {trackMessage&&<p role="status">{trackMessage}</p>}
       {validLine&&<p>{valid(selectedStat)?<>Projection <b>{format(selectedStat,lineMetric)}</b> · difference from line <b>{format(selectedStat-Number(line),lineMetric)}</b> · </>:null}Over this line in <b>{over}/{sample.length}</b> {isSeasonWindow(window)?'season':'recent'} appearances{pushes?` (${pushes} pushes)`:''}. Historical frequency is not a probability.</p>}

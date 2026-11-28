@@ -8,12 +8,14 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from nflboard.logic import (  # noqa: E402
+    add_pick_rollups,
     add_rollups,
     bounded_scale,
     build_week,
     display_scale,
     game_has_price,
     poisson_at_least,
+    pooled_scale,
     role_tables,
     score_week,
     select_weeks,
@@ -197,6 +199,123 @@ class LogicTest(unittest.TestCase):
         bravo_w = 30 * skipped_weights[-1]
         self.assertEqual(partial_by["Alpha"], round(alpha_w / (alpha_w + bravo_w), 2))
         self.assertGreater(partial_by["Bravo"], 0)
+
+    def _week_four(self):
+        stats, schedule = frames()
+        bundle = build_week(stats, schedule, None, 2026, 4, {})
+        return stats, schedule, bundle
+
+    def _score(self, picks=None, prior_pick_rollup=None):
+        stats, schedule, bundle = self._week_four()
+        return score_week(
+            bundle["scatter"], bundle["td"], bundle["coverage"], {}, [],
+            stats, schedule, 2026, 4, picks=picks, prior_pick_rollup=prior_pick_rollup,
+        )
+
+    def test_no_picks_leaves_scales_and_lines_unchanged(self):
+        plain = self._score()
+        empty = self._score(picks={"props": [], "board": [], "moneylines": []})
+        self.assertEqual(plain["adjustments"], empty["adjustments"])
+        self.assertEqual(plain["lines"], empty["lines"])
+        self.assertEqual(plain["byStat"], empty["byStat"])
+        self.assertEqual(plain["touchdowns"], empty["touchdowns"])
+        self.assertEqual(plain["rollup"], empty["rollup"])
+        self.assertEqual(plain["note"], empty["note"])
+        self.assertEqual(empty["picks"]["n"], 0)
+        self.assertIsNone(empty["picks"]["line"])
+        self.assertEqual(empty["pickRollup"]["byStat"], {})
+        self.assertFalse(any("Pick feedback" in line for line in empty["lines"]))
+        for value in (0.5, 1, 1.2, 2):
+            self.assertEqual(pooled_scale(value, 1, 12, None, 0, 0, prior=20), bounded_scale(value, 12, prior=20))
+            self.assertEqual(pooled_scale(value, 1, 12, 0, 0, 0, prior=20), bounded_scale(value, 12, prior=20))
+
+    def test_pick_results_blend_into_the_scale_and_stay_capped(self):
+        self.assertEqual(pooled_scale(1, 1, 10, 100, 10, 5000, prior=1), 1.1)
+        self.assertEqual(pooled_scale(1, 1, 10, 1, 10000, 5000, prior=1), 0.9)
+        plain = self._score()
+        # Stored Loss is wrong: Alpha rushed for 110, so Over 50 is a win.
+        graded = self._score(picks={"props": [{
+            "id": "alpha-rush", "week": 4, "player": "Alpha Back", "team": "BUF", "position": "RB",
+            "stat": "rushYds", "line": 50, "side": "Over", "result": "Loss",
+        }]})
+        rush = graded["adjustments"]["projection"]["RB"]["rushYds"]
+        self.assertGreaterEqual(rush, 0.9)
+        self.assertLessEqual(rush, 1.1)
+        self.assertNotEqual(rush, plain["adjustments"]["projection"]["RB"]["rushYds"])
+        key = graded["picks"]["byKey"]["RB:rushYds"]
+        self.assertEqual(key["wins"], 1)
+        self.assertEqual(key["losses"], 0)
+        self.assertEqual(key["hitRate"], 1)
+        self.assertGreater(key["ratio"], 1)
+        self.assertIn("Pick feedback", graded["picks"]["line"])
+        capped = self._score(prior_pick_rollup={
+            "weeks": [3],
+            "byStat": {"RB:rushYds": {"n": 4000, "sumPred": 1000, "sumActual": 20000, "wins": 4000, "losses": 0, "pushes": 0}},
+            "tiers": {},
+            "bands": [],
+        })
+        self.assertEqual(capped["adjustments"]["projection"]["RB"]["rushYds"], 1.1)
+        floored = self._score(prior_pick_rollup={
+            "byStat": {"RB:rushYds": {"n": 4000, "sumPred": 20000, "sumActual": 100, "wins": 0, "losses": 4000, "pushes": 0}},
+            "tiers": {},
+            "bands": [],
+        })
+        self.assertEqual(floored["adjustments"]["projection"]["RB"]["rushYds"], 0.9)
+        self.assertLess(plain["adjustments"]["projection"]["RB"]["rushYds"], 1.1)
+        self.assertGreater(plain["adjustments"]["projection"]["RB"]["rushYds"], 0.9)
+
+    def test_stored_result_is_used_when_the_player_has_no_stat_row(self):
+        plain = self._score()
+        graded = self._score(picks={"props": [{
+            "week": "2026 Week 4", "player": "Ghost Back", "team": "BUF", "position": "FB",
+            "metric": "Rush yards", "line": 10, "pick": "Over", "result": "Win",
+        }]})
+        self.assertEqual(graded["adjustments"], plain["adjustments"])
+        key = graded["picks"]["byKey"]["RB:rushYds"]
+        self.assertEqual(key["wins"], 1)
+        self.assertEqual(key["sample"], 0)
+        self.assertIsNone(key["ratio"])
+
+    def test_winner_picks_are_counted_and_do_not_move_scales(self):
+        plain = self._score()
+        graded = self._score(picks={
+            "board": [{"id": "g4", "week": 4, "away": "MIA", "home": "BUF", "winnerAbbr": "BUF"}],
+            "moneylines": [{"id": "g4-again", "week": 4, "matchup": "MIA @ BUF", "team": "MIA", "result": "Win"}],
+        })
+        self.assertEqual(graded["adjustments"], plain["adjustments"])
+        self.assertEqual(graded["lines"], plain["lines"])
+        self.assertEqual(graded["picks"]["winners"]["wins"], 1)
+        self.assertEqual(graded["picks"]["winners"]["losses"], 0)
+        self.assertEqual(graded["picks"]["n"], 0)
+        self.assertIn("do not move projection scales", graded["picks"]["line"])
+
+    def test_touchdown_picks_feed_lambda_tier_and_band(self):
+        graded = self._score(picks={"props": [{
+            "week": 4, "player": "Alpha Back", "team": "BUF", "position": "RB",
+            "stat": "td", "line": 0.5, "side": "Over", "result": "Pending",
+        }]})
+        key = graded["picks"]["byKey"]["RB:td"]
+        self.assertEqual(key["wins"], 1)
+        self.assertGreater(key["sample"], 0)
+        self.assertTrue(graded["picks"]["tiers"])
+        self.assertTrue(graded["picks"]["bands"])
+        for value in graded["adjustments"]["tdLambda"].values():
+            self.assertGreaterEqual(value, 0.9)
+            self.assertLessEqual(value, 1.1)
+        for band in graded["adjustments"]["bands"]:
+            self.assertGreaterEqual(band["scale"], 0.9)
+            self.assertLessEqual(band["scale"], 1.1)
+
+    def test_pick_rollups_add_and_an_empty_week_keeps_the_prior(self):
+        rolled = add_pick_rollups(
+            {"weeks": [3], "byStat": {"RB:rushYds": {"n": 2, "sumPred": 100, "sumActual": 80, "wins": 1, "losses": 1, "pushes": 0}}, "tiers": {}, "bands": []},
+            {"weeks": [4], "byStat": {"RB:rushYds": {"n": 1, "sumPred": 40, "sumActual": 50, "wins": 1, "losses": 0, "pushes": 0}}, "tiers": {}, "bands": []},
+        )
+        self.assertEqual(rolled["weeks"], [3, 4])
+        self.assertEqual(rolled["byStat"]["RB:rushYds"]["n"], 3)
+        self.assertEqual(rolled["byStat"]["RB:rushYds"]["wins"], 2)
+        kept = add_pick_rollups(rolled, {"weeks": [], "byStat": {}, "tiers": {}, "bands": []})
+        self.assertEqual(kept["byStat"]["RB:rushYds"]["n"], 3)
 
     def test_tuesday_targets_the_open_week_only(self):
         _, schedule = frames()

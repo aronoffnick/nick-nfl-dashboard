@@ -3,6 +3,7 @@ import './App.css'
 import PickTracker from './PickTracker.jsx'
 import WeeklyGames from './WeeklyGames.jsx'
 import { bundledHistory, remember } from './data/historyFile.js'
+import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek } from './data/weekFiles.js'
 import { boardSnapshot, compute, gradePick, preKickoffPick, usableSnapshot } from './boardModel.js'
 import { compareValue, gradeDisplayedPick, gradeValuePick, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
@@ -305,17 +306,21 @@ export default function App() {
     try { saved = JSON.parse(localStorage.getItem(key) || '{}') } catch { saved = {} }
     let changed = false
     for (const game of result.matchups) {
+      const stamp = { season: data.year, week: data.week, away: game.away.abbr, home: game.home.abbr }
       if (!game.started && !game.final) {
         const next = boardSnapshot(game)
         const prior = saved[game.id]
         if (!prior || prior.winnerId !== next.winnerId || prior.margin !== next.margin || prior.tie !== next.tie) {
-          saved[game.id] = next
+          saved[game.id] = { ...next, ...stamp }
+          changed = true
+        } else if (prior.week !== data.week || prior.season !== data.year || prior.away !== game.away.abbr || prior.home !== game.home.abbr) {
+          saved[game.id] = { ...prior, ...stamp }
           changed = true
         }
       } else if (game.final && !usableSnapshot(saved[game.id], game)) {
         const pick = preKickoffPick(data, game)
         if (pick) {
-          saved[game.id] = { ...pick, savedAt: new Date(Date.parse(game.date) - 1000).toISOString() }
+          saved[game.id] = { ...pick, ...stamp, savedAt: new Date(Date.parse(game.date) - 1000).toISOString() }
           changed = true
         }
       }
@@ -335,6 +340,19 @@ export default function App() {
     }
     return { marks, wins, losses }
   }, [result, data, snapshots])
+  useEffect(() => {
+    if (!data) return
+    schedulePicksSync({
+      season: data.year,
+      week: data.week,
+      games: (result?.matchups || []).map(game => ({
+        id: game.id,
+        away: game.away?.abbr,
+        home: game.home?.abbr,
+        result: card.marks[game.id] || null,
+      })),
+    })
+  }, [data, result, snapshots, props, card])
   const historicalPicks = useMemo(() => backtest(data), [data])
   const trackedPicks = useMemo(() => compute(data, 3, 2, 'season')?.matchups, [data])
   const days = [...new Set((data?.matchups || []).map(g => easternDay(g.date)))].sort()

@@ -1040,8 +1040,529 @@ def game_has_price(game: dict) -> bool:
     return False
 
 
-def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedule, season, week, partial_prior=40, prior_rollup=None):
-    """Compare published projections to actuals for final games. Does not invent missing actuals."""
+_STAT_LABELS = {
+    "passyds": "passYds", "pass yards": "passYds", "passing yards": "passYds", "pass yds": "passYds",
+    "rushyds": "rushYds", "rush yards": "rushYds", "rushing yards": "rushYds", "rush yds": "rushYds", "rush yd": "rushYds",
+    "recyds": "recYds", "receiving yards": "recYds", "rec yards": "recYds", "rec yds": "recYds", "rec yd": "recYds",
+    "rec": "rec", "receptions": "rec",
+    "td": "td", "totaltd": "td", "anytime td": "td", "td scored": "td", "touchdowns": "td", "touchdown": "td",
+}
+_PICK_TIERS = ("confident", "relativelySafe", "upside")
+_PICK_BANDS = ((0.0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 1.01))
+_VOLUME_FIELDS = ("n", "sumPred", "sumActual", "wins", "losses", "pushes")
+_HIT_FIELDS = ("n", "hits", "sumPred", "wins", "losses", "pushes")
+
+
+def pooled_scale(numerator, predicted, n, pick_numerator=None, pick_predicted=0, pick_n=0, prior=20) -> float:
+    """Pool a projection ratio with a pick ratio, then shrink and clip.
+
+    Sums are added the way weekly rollups add, and the shrink uses the combined count.
+    With no pick sample this is bounded_scale(numerator / predicted, n).
+    """
+    predicted = predicted or 0
+    n = n or 0
+    pick_predicted = pick_predicted or 0
+    pick_n = pick_n or 0
+    if pick_n <= 0 or pick_predicted <= 0 or pick_numerator is None:
+        ratio = (numerator / predicted) if predicted and numerator is not None else None
+        return bounded_scale(ratio, n, prior=prior)
+    if n <= 0 or predicted <= 0 or numerator is None:
+        return bounded_scale(pick_numerator / pick_predicted, pick_n, prior=prior)
+    return bounded_scale(
+        (numerator + pick_numerator) / (predicted + pick_predicted),
+        n + pick_n,
+        prior=prior,
+    )
+
+
+def _signal_parts(item, kind):
+    if not item:
+        return None, 0, 0
+    numerator = item.get("hits") if kind == "hits" else item.get("sumActual")
+    return numerator, item.get("sumPred") or 0, item.get("n") or 0
+
+
+def _blended(item, pick_item, prior, kind):
+    numerator, predicted, n = _signal_parts(item, kind)
+    pick_numerator, pick_predicted, pick_n = _signal_parts(pick_item, kind)
+    return pooled_scale(numerator, predicted, n, pick_numerator, pick_predicted, pick_n, prior=prior)
+
+
+def empty_pick_rollup():
+    return {"weeks": [], "byStat": {}, "tiers": {}, "bands": []}
+
+
+def _sum_fields(left, right, fields):
+    return {field: (left.get(field) or 0) + (right.get(field) or 0) for field in fields}
+
+
+def add_pick_rollups(prior, fresh):
+    """Add this week's pick sums onto the running pick sample. Empty input is a no-op."""
+    if not prior or not ((prior.get("byStat") or prior.get("tiers") or prior.get("bands"))):
+        return fresh or empty_pick_rollup()
+    if not fresh or not ((fresh.get("byStat") or fresh.get("tiers") or fresh.get("bands"))):
+        return prior
+    by_stat = {}
+    for source in (prior.get("byStat") or {}, fresh.get("byStat") or {}):
+        for key, item in source.items():
+            by_stat[key] = _sum_fields(by_stat.get(key, {}), item, _VOLUME_FIELDS)
+    tiers = {}
+    names = set((prior.get("tiers") or {}) | (fresh.get("tiers") or {}))
+    for name in names:
+        left = (prior.get("tiers") or {}).get(name) or {}
+        right = (fresh.get("tiers") or {}).get(name) or {}
+        tiers[name] = _sum_fields(left, right, _HIT_FIELDS)
+    bands = []
+    for lo, hi in _PICK_BANDS:
+        left = next((band for band in prior.get("bands") or [] if band.get("lo") == lo), {})
+        right = next((band for band in fresh.get("bands") or [] if band.get("lo") == lo), {})
+        if not left and not right:
+            continue
+        merged = _sum_fields(left, right, _HIT_FIELDS)
+        if not (merged["n"] or merged["wins"] or merged["losses"] or merged["pushes"]):
+            continue
+        merged["lo"] = lo
+        merged["hi"] = min(hi, 1)
+        bands.append(merged)
+    weeks = list(prior.get("weeks") or [])
+    for week in fresh.get("weeks") or []:
+        if week not in weeks:
+            weeks.append(week)
+    return {"weeks": weeks, "byStat": by_stat, "tiers": tiers, "bands": bands}
+
+
+def _finite(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(number):
+        return None
+    return number
+
+
+def _text_week(text):
+    parts = str(text or "").replace("-", " ").split()
+    for index, part in enumerate(parts):
+        if part.lower() == "week" and index + 1 < len(parts) and parts[index + 1].isdigit():
+            return int(parts[index + 1])
+    return None
+
+
+def _pick_week(item):
+    if not isinstance(item, dict):
+        return None
+    labeled = _text_week(item.get("week"))
+    if labeled is not None:
+        return labeled
+    for key in ("weekNumber", "week"):
+        number = _finite(item.get(key))
+        if number is not None and float(number).is_integer() and 1 <= int(number) <= 30:
+            return int(number)
+    return None
+
+
+def _pick_season(item):
+    if not isinstance(item, dict) or item.get("season") in (None, ""):
+        text = str(item.get("week") or "") if isinstance(item, dict) else ""
+        parts = text.split()
+        if parts and parts[0].isdigit() and len(parts[0]) == 4:
+            return int(parts[0])
+        return None
+    number = _finite(item.get("season"))
+    if number is not None and float(number).is_integer():
+        return int(number)
+    return None
+
+
+def _pick_stat(item):
+    raw = item.get("stat") or item.get("metric") or ""
+    key = str(raw).strip()
+    if key in {"passYds", "rushYds", "recYds", "rec", "td"}:
+        return key
+    return _STAT_LABELS.get(key.lower())
+
+
+def _pick_pos(item):
+    pos = str(item.get("position") or item.get("pos") or "").strip().upper()
+    if pos == "FB":
+        pos = "RB"
+    return pos if pos in POSITIONS else None
+
+
+def _pick_side(item):
+    raw = str(item.get("side") or item.get("pick") or "").strip().lower()
+    if raw in {"over", "o"}:
+        return "Over"
+    if raw in {"under", "u"}:
+        return "Under"
+    return None
+
+
+def _stored_result(value):
+    text = str(value or "").strip().lower()
+    return {"win": "Win", "w": "Win", "loss": "Loss", "l": "Loss", "push": "Push"}.get(text)
+
+
+def _grade_line(actual, line, side):
+    if actual is None or line is None or side not in {"Over", "Under"}:
+        return None
+    if actual == line:
+        return "Push"
+    landed_over = actual > line
+    if side == "Over":
+        return "Win" if landed_over else "Loss"
+    return "Loss" if landed_over else "Win"
+
+
+def _pseudo_actual(result, side, line, pred):
+    """When the box score is missing, a wrong-side result is pinned at the line."""
+    if result == "Push":
+        return line
+    landed_over = (side == "Over" and result == "Win") or (side == "Under" and result == "Loss")
+    model_over = pred > line
+    if landed_over == model_over:
+        return pred
+    return line
+
+
+def _parse_matchup(text):
+    parts = str(text or "").split("@")
+    if len(parts) != 2:
+        return None, None
+    return norm_team(parts[0]), norm_team(parts[1])
+
+
+def _locate_final(item, final_index, final_rows):
+    away = norm_team(item.get("away"))
+    home = norm_team(item.get("home"))
+    if not away or not home:
+        parsed_away, parsed_home = _parse_matchup(item.get("matchup"))
+        away = away or parsed_away
+        home = home or parsed_home
+    if away and home and (away, home) in final_index:
+        return final_index[(away, home)]
+    team = norm_team(item.get("winnerAbbr") or item.get("team"))
+    hits = [row for row in final_rows if team and team in (row.away_team, row.home_team)]
+    if len(hits) == 1:
+        return hits[0]
+    return None
+
+
+def _projection_index(scatter, final_keys):
+    index = {}
+    for key, game in ((scatter or {}).get("games") or {}).items():
+        if key not in final_keys:
+            continue
+        for player in game.get("players") or []:
+            name = name_key(player.get("n"))
+            team = norm_team(player.get("t"))
+            for stat, triple in (player.get("s") or {}).items():
+                if not triple or len(triple) < 2 or triple[1] is None:
+                    continue
+                index[(name, team, stat)] = float(triple[1])
+    return index
+
+
+def _tier_index(td_board):
+    found = {}
+    games = td_board.get("games") if isinstance(td_board, dict) else None
+    if isinstance(games, dict):
+        game_list = list(games.values())
+    else:
+        game_list = games or []
+    for game in game_list:
+        for side in game.get("sides") or []:
+            for row in side.get("rows") or []:
+                for tier, picks in (
+                    ("confident", [row.get("confident")] if row.get("confident") else []),
+                    ("relativelySafe", [row.get("relativelySafe")] if row.get("relativelySafe") else []),
+                    ("upside", [pick for pick in (row.get("upside") or []) if pick and pick.get("prop") == "Anytime TD"]),
+                ):
+                    for pick in picks:
+                        if not pick or pick.get("prop") not in (None, "Anytime TD"):
+                            continue
+                        key = (name_key(pick.get("player")), norm_team(pick.get("team")))
+                        found.setdefault(key, (tier, float(pick.get("modelProb") or 0)))
+    return found
+
+
+def _actual_stat(act, stat):
+    if act is None:
+        return None
+    if stat == "td":
+        return float(getattr(act, "rushing_tds", 0) or 0) + float(getattr(act, "receiving_tds", 0) or 0)
+    column = {"passYds": "passing_yards", "rushYds": "rushing_yards", "recYds": "receiving_yards", "rec": "receptions"}.get(stat)
+    if column is None:
+        return None
+    return float(getattr(act, column, 0) or 0)
+
+
+def _volume_bucket():
+    return {"n": 0, "sumPred": 0.0, "sumActual": 0.0, "wins": 0, "losses": 0, "pushes": 0}
+
+
+def _hit_bucket():
+    return {"n": 0, "hits": 0, "sumPred": 0.0, "wins": 0, "losses": 0, "pushes": 0}
+
+
+def _mark(bucket, result):
+    if result == "Win":
+        bucket["wins"] += 1
+    elif result == "Loss":
+        bucket["losses"] += 1
+    elif result == "Push":
+        bucket["pushes"] += 1
+
+
+def _add_ratio(bucket, pred, observed):
+    if pred is None or pred <= 0 or observed is None:
+        return
+    bucket["n"] += 1
+    bucket["sumPred"] += float(pred)
+    bucket["sumActual"] += float(observed)
+
+
+def _add_hit(bucket, prob, hit):
+    if prob is None or prob <= 0 or hit is None:
+        return
+    bucket["n"] += 1
+    bucket["hits"] += 1 if hit else 0
+    bucket["sumPred"] += float(prob)
+    bucket["wins" if hit else "losses"] += 1
+
+
+def _band_for(prob):
+    for lo, hi in _PICK_BANDS:
+        if lo <= float(prob) < hi:
+            return lo, min(hi, 1.0)
+    return None
+
+
+def _rate(wins, losses):
+    graded = (wins or 0) + (losses or 0)
+    if not graded:
+        return None
+    return round_num((wins or 0) / graded, 3)
+
+
+def _audit_volume(bucket):
+    wins, losses, pushes = bucket.get("wins") or 0, bucket.get("losses") or 0, bucket.get("pushes") or 0
+    ratio = round_num(bucket["sumActual"] / bucket["sumPred"], 3) if bucket.get("sumPred") else None
+    return {
+        "n": wins + losses + pushes,
+        "wins": wins,
+        "losses": losses,
+        "pushes": pushes,
+        "hitRate": _rate(wins, losses),
+        "ratio": ratio,
+        "sample": bucket.get("n") or 0,
+    }
+
+
+def _audit_hits(bucket):
+    wins, losses = bucket.get("wins") or 0, bucket.get("losses") or 0
+    ratio = round_num((bucket.get("hits") or 0) / bucket["sumPred"], 3) if bucket.get("sumPred") else None
+    return {
+        "n": bucket.get("n") or 0,
+        "hits": bucket.get("hits") or 0,
+        "wins": wins,
+        "losses": losses,
+        "hitRate": _rate(wins, losses),
+        "ratio": ratio,
+    }
+
+
+def empty_pick_audit():
+    return {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "pushes": 0,
+        "hitRate": None,
+        "byKey": {},
+        "tiers": {},
+        "bands": [],
+        "winners": {"n": 0, "wins": 0, "losses": 0, "pushes": 0, "hitRate": None},
+        "line": None,
+    }
+
+
+def pick_feedback(audit, pick_rollup=None):
+    """One sentence for the accuracy note. None when nothing was graded and nothing is carried."""
+    audit = audit or {}
+    wins = audit.get("wins") or 0
+    losses = audit.get("losses") or 0
+    graded = wins + losses
+    winners = audit.get("winners") or {}
+    winner_graded = (winners.get("wins") or 0) + (winners.get("losses") or 0)
+    bits = []
+    for key, item in sorted((audit.get("byKey") or {}).items()):
+        decided = (item.get("wins") or 0) + (item.get("losses") or 0)
+        if decided:
+            bits.append(f"{key} {item.get('wins') or 0}/{decided}")
+    running = sum((item.get("n") or 0) for item in ((pick_rollup or {}).get("byStat") or {}).values())
+    if not graded and not winner_graded:
+        if running:
+            return (
+                f"Pick feedback: no new graded picks this week. "
+                f"The running sample of {running} still adjusts the scales, inside 10%."
+            )
+        return None
+    sentences = []
+    if graded:
+        rate = round(100 * wins / graded)
+        detail = f" ({', '.join(bits)})" if bits else ""
+        sentences.append(
+            f"Pick feedback: {wins} of {graded} graded props hit ({rate}%){detail}. "
+            "That sample is blended into next week's scales and stays inside 10%."
+        )
+    if winner_graded:
+        sentences.append(
+            f"Saved winners went {winners.get('wins') or 0}–{winners.get('losses') or 0}. "
+            "Winner picks are recorded and do not move projection scales."
+        )
+    return " ".join(sentences)
+
+
+def grade_tracked_picks(picks, actual_map, finals, scatter, td_board, season, week):
+    """Grade stored props against nflverse for final games. Winner cards are counted, not scaled."""
+    audit = empty_pick_audit()
+    fresh = empty_pick_rollup()
+    if isinstance(picks, list):
+        picks = {"props": picks}
+    if not isinstance(picks, dict) or not picks:
+        return {"rollup": fresh, "audit": audit}
+    final_rows = list(finals.itertuples(index=False))
+    final_index = {(row.away_team, row.home_team): row for row in final_rows}
+    final_teams = {team for row in final_rows for team in (row.away_team, row.home_team)}
+    final_keys = {f"{row.away_team}-{row.home_team}" for row in final_rows}
+    projections = _projection_index(scatter, final_keys)
+    tiers_of = _tier_index(td_board)
+    by_stat = {}
+    tier_buckets = {}
+    band_buckets = {}
+    for item in picks.get("props") or []:
+        if not isinstance(item, dict):
+            continue
+        item_season = _pick_season(item)
+        if item_season is not None and item_season != season:
+            continue
+        if _pick_week(item) != week:
+            continue
+        pos = _pick_pos(item)
+        stat = _pick_stat(item)
+        side = _pick_side(item)
+        team = norm_team(item.get("team"))
+        line = _finite(item.get("line"))
+        if pos is None or stat is None or side is None or team not in final_teams or line is None:
+            continue
+        name = name_key(item.get("player") or item.get("name"))
+        actual = _actual_stat(actual_map.get((name, team)), stat)
+        result = _grade_line(actual, line, side) or _stored_result(item.get("result"))
+        if result not in {"Win", "Loss", "Push"}:
+            continue
+        bucket = by_stat.setdefault(f"{pos}:{stat}", _volume_bucket())
+        _mark(bucket, result)
+        pred = projections.get((name, team, stat))
+        if item.get("projection") is not None and pred is None:
+            pred = _finite(item.get("projection"))
+        observed = actual
+        if observed is None and pred is not None:
+            observed = _pseudo_actual(result, side, line, pred)
+        _add_ratio(bucket, pred, observed)
+        if stat != "td":
+            continue
+        tier = item.get("tier")
+        prob = _finite(item.get("modelProb"))
+        found = tiers_of.get((name, team))
+        if found:
+            tier = tier or found[0]
+            if prob is None:
+                prob = found[1]
+        hit = None
+        if actual is not None:
+            hit = 1 if actual >= 1 else 0
+        elif result == "Win":
+            hit = 1
+        elif result == "Loss":
+            hit = 0
+        if tier in _PICK_TIERS:
+            _add_hit(tier_buckets.setdefault(tier, _hit_bucket()), prob, hit)
+        band = _band_for(prob) if prob is not None else None
+        if band:
+            lo, hi = band
+            slot = band_buckets.setdefault(lo, {**_hit_bucket(), "lo": lo, "hi": hi})
+            _add_hit(slot, prob, hit)
+    winners = _volume_bucket()
+    seen_games = set()
+    for source in ("board", "moneylines"):
+        for item in picks.get(source) or []:
+            if not isinstance(item, dict):
+                continue
+            item_season = _pick_season(item)
+            if item_season is not None and item_season != season:
+                continue
+            if _pick_week(item) != week:
+                continue
+            game = _locate_final(item, final_index, final_rows)
+            if game is None:
+                continue
+            game_key = f"{game.away_team}-{game.home_team}"
+            if game_key in seen_games:
+                continue
+            if item.get("tie"):
+                _mark(winners, "Push")
+                seen_games.add(game_key)
+                continue
+            picked = norm_team(item.get("winnerAbbr") or item.get("team"))
+            if not picked:
+                continue
+            away_score = float(game.away_score)
+            home_score = float(game.home_score)
+            if away_score == home_score:
+                result = "Push"
+            else:
+                winner = game.away_team if away_score > home_score else game.home_team
+                result = "Win" if winner == picked else "Loss"
+            _mark(winners, result)
+            seen_games.add(game_key)
+    if by_stat or tier_buckets or band_buckets or winners["wins"] or winners["losses"] or winners["pushes"]:
+        fresh = {
+            "weeks": [week],
+            "byStat": by_stat,
+            "tiers": tier_buckets,
+            "bands": [band_buckets[lo] for lo in sorted(band_buckets)],
+        }
+    audit = {
+        "n": sum((item["wins"] + item["losses"] + item["pushes"]) for item in by_stat.values()),
+        "wins": sum(item["wins"] for item in by_stat.values()),
+        "losses": sum(item["losses"] for item in by_stat.values()),
+        "pushes": sum(item["pushes"] for item in by_stat.values()),
+        "hitRate": _rate(sum(item["wins"] for item in by_stat.values()), sum(item["losses"] for item in by_stat.values())),
+        "byKey": {key: _audit_volume(item) for key, item in sorted(by_stat.items())},
+        "tiers": {name: _audit_hits(item) for name, item in sorted(tier_buckets.items())},
+        "bands": [
+            {**_audit_hits(band_buckets[lo]), "lo": band_buckets[lo]["lo"], "hi": band_buckets[lo]["hi"]}
+            for lo in sorted(band_buckets)
+        ],
+        "winners": {
+            "n": winners["wins"] + winners["losses"] + winners["pushes"],
+            "wins": winners["wins"],
+            "losses": winners["losses"],
+            "pushes": winners["pushes"],
+            "hitRate": _rate(winners["wins"], winners["losses"]),
+        },
+        "line": None,
+    }
+    return {"rollup": fresh, "audit": audit}
+
+
+def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedule, season, week, partial_prior=40, prior_rollup=None, picks=None, prior_pick_rollup=None):
+    """Compare published projections to actuals for final games. Does not invent missing actuals.
+
+    Tracked props, when present, are graded against those actuals and pooled into the same scales.
+    """
     stats, schedule, _ = _season_slice(stats, schedule, None, season)
     stats, schedule, _ = prepare(stats, schedule, None)
     finals = schedule[(schedule["week"] == week) & schedule["final"]]
@@ -1090,7 +1611,9 @@ def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedul
     prior = partial_prior if len(final_keys) < _slate_count(schedule, season, week) else 20
     fresh = _fresh_rollup(rows, tiers, poisson, week)
     rollup = add_rollups(prior_rollup, fresh)
-    adjustments = scales_from_rollup(rollup, prior, coverage_block["damp"])
+    graded = grade_tracked_picks(picks, actual_map, finals, scatter, td_board, season, week)
+    pick_rollup = add_pick_rollups(prior_pick_rollup, graded["rollup"])
+    adjustments = scales_from_rollup(rollup, prior, coverage_block["damp"], pick_rollup)
     partial = len(final_keys) < _slate_count(schedule, season, week)
     lines = _lines(week, len(final_keys), _slate_count(schedule, season, week), by_stat, poisson, tiers, slots, coverage_block, adjustments, partial)
     if rollup.get("weeks") and len(rollup["weeks"]) < 3:
@@ -1098,6 +1621,8 @@ def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedul
             "Tier and probability-band scales use a small finished sample so far, including the Week 12 games. "
             "They stay inside 10% and carry forward when the next week is scored."
         )
+    audit = graded["audit"]
+    audit["line"] = pick_feedback(audit, pick_rollup)
     return {
         "season": season,
         "week": week,
@@ -1110,6 +1635,8 @@ def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedul
         "coverage": coverage_block,
         "adjustments": adjustments,
         "rollup": rollup,
+        "picks": audit,
+        "pickRollup": pick_rollup,
         "lines": lines,
         "note": (
             "Scored only where a final score and a player stat row both exist. "
@@ -1185,28 +1712,55 @@ def add_rollups(prior, fresh):
     return {"weeks": weeks, "byStat": by_stat, "tiers": tiers, "bands": bands}
 
 
-def scales_from_rollup(rollup, prior, coverage_damp):
+def scales_from_rollup(rollup, prior, coverage_damp, pick_rollup=None):
+    pick_by = (pick_rollup or {}).get("byStat") or {}
+    pick_tiers = (pick_rollup or {}).get("tiers") or {}
+    pick_bands = (pick_rollup or {}).get("bands") or []
     adjustments = {"projection": {}, "tdLambda": {}, "tiers": {}, "bands": [], "coverageDamp": coverage_damp}
+    seen = set()
     for key, item in (rollup.get("byStat") or {}).items():
+        seen.add(key)
         pos, stat = key.split(":", 1)
+        scale = round_num(_blended(item, pick_by.get(key), prior, "volume"), 3)
         if stat == "td":
-            ratio = item["sumActual"] / item["sumPred"] if item["sumPred"] else None
-            adjustments["tdLambda"][pos] = round_num(bounded_scale(ratio, item["n"], prior=prior), 3)
+            adjustments["tdLambda"][pos] = scale
             continue
-        ratio = item["sumActual"] / item["sumPred"] if item["sumPred"] else None
-        adjustments["projection"].setdefault(pos, {})[stat] = round_num(bounded_scale(ratio, item["n"], prior=prior), 3)
+        adjustments["projection"].setdefault(pos, {})[stat] = scale
+    for key, item in pick_by.items():
+        if key in seen or not (item.get("n") or 0) or not (item.get("sumPred") or 0):
+            continue
+        pos, stat = key.split(":", 1)
+        scale = round_num(_blended(None, item, prior, "volume"), 3)
+        if stat == "td":
+            adjustments["tdLambda"][pos] = scale
+        else:
+            adjustments["projection"].setdefault(pos, {})[stat] = scale
     for pos in POSITIONS:
         adjustments["tdLambda"].setdefault(pos, 1.0)
+    seen_tiers = set()
     for name, item in (rollup.get("tiers") or {}).items():
-        n = item.get("n") or 0
-        ratio = (item.get("hits") or 0) / item["sumPred"] if item.get("sumPred") else None
-        adjustments["tiers"][name] = round_num(bounded_scale(ratio, n, prior=max(prior, 30)), 3)
+        seen_tiers.add(name)
+        adjustments["tiers"][name] = round_num(_blended(item, pick_tiers.get(name), max(prior, 30), "hits"), 3)
+    for name, item in pick_tiers.items():
+        if name in seen_tiers or name not in _PICK_TIERS:
+            continue
+        if not (item.get("n") or 0) or not (item.get("sumPred") or 0):
+            continue
+        adjustments["tiers"][name] = round_num(_blended(None, item, max(prior, 30), "hits"), 3)
+    seen_bands = set()
     for band in rollup.get("bands") or []:
-        n = band.get("n") or 0
-        ratio = (band.get("hits") or 0) / band["sumPred"] if band.get("sumPred") else None
+        seen_bands.add(band.get("lo"))
+        pick_band = next((item for item in pick_bands if item.get("lo") == band.get("lo")), None)
         adjustments["bands"].append({
             "lo": band["lo"], "hi": band["hi"],
-            "scale": round_num(bounded_scale(ratio, n, prior=max(prior, 30)), 3),
+            "scale": round_num(_blended(band, pick_band, max(prior, 30), "hits"), 3),
+        })
+    for band in pick_bands:
+        if band.get("lo") in seen_bands or not (band.get("n") or 0) or not (band.get("sumPred") or 0):
+            continue
+        adjustments["bands"].append({
+            "lo": band["lo"], "hi": band["hi"],
+            "scale": round_num(_blended(None, band, max(prior, 30), "hits"), 3),
         })
     return adjustments
 

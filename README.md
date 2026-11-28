@@ -16,6 +16,8 @@ python pipeline/run.py --auto
 
 `--week` builds that week. A week that already contains saved prices is filled in (missing games only, existing charts kept). A week without saved prices is rewritten from the stats through the previous week. `--auto` uses the schedule and the weekday in Eastern time: Tuesday builds the open week, and Thursday, Friday, and Sunday also refresh the following week when it is scheduled. Finished games are scored into `dashboard/src/data/calibration-wkN.json`. Each file keeps a rollup, so the next week adds to every earlier week. Projection, tier, and probability-band scales shrink toward 1.00 and stay inside 0.90–1.10.
 
+Tracked picks stay in this browser and are copied to `dashboard/src/data/picks-2026.json`. The page posts them to `/api/picks`, which commits that file with the GitHub contents API when `PICKS_GITHUB_TOKEN` is set on the Vercel project. Use a fine-grained token whose only permission is Contents read and write on this repository. Without that token the post does nothing to the repo, local picks still save, and a week with no picks file (or an empty one) scores exactly as before. When the file has graded props for a finished game, the pipeline checks them against nflverse and pools that sample with the projection error. Saved winner cards are counted in the calibration file and do not move the scales.
+
 Upside floors are in `TD_RULES` inside `pipeline/nflboard/logic.py`. Copy that object to `pipeline/td-rules.json` to override it. Relatively safe starts at 22%. A 2+ look is upside only at 12% or higher. From 4% up to that floor, the label is Long shot. The Week 12 check is three finished games, so the floors sit above that sample.
 
 ```bash

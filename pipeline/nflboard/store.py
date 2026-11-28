@@ -207,6 +207,11 @@ def _copy_td_coverage(data: Path, week: int) -> None:
     write_json(target, payload)
 
 
+def load_picks(root: Path, season: int) -> dict:
+    payload = read_json(data_dir(root) / f"picks-{season}.json")
+    return payload or {}
+
+
 def load_adjustments(root: Path, week: int) -> dict:
     data = data_dir(root)
     files = sorted(data.glob("calibration-wk*.json"))
