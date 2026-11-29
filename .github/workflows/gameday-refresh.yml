@@ -11,32 +11,35 @@ on:
         options:
           - gameday
           - weekly
-        default: gameday
+        default: "gameday"
       season:
         description: Season year
+        type: string
         default: "2026"
       week:
-        description: Week number. Leave blank to choose from the schedule.
+        description: Week number, or auto to choose from the schedule.
+        type: string
         required: false
-        default: ""
+        default: "auto"
+  repository_dispatch:
+    types: [gameday-refresh]
   schedule:
-    # Weekly rebuilds. 11:00 UTC is 6:00 AM EST and 7:00 AM EDT.
-    # 15:00 UTC is 10:00 AM EST and 11:00 AM EDT.
-    - cron: "0 11 * * 2"
-    - cron: "0 11 * * 4"
-    - cron: "0 15 * * 5"
-    - cron: "0 11 * * 0"
+    # Weekly rebuilds. 11:08 UTC is 6:08 AM EST and 7:08 AM EDT.
+    # 15:08 UTC is 10:08 AM EST and 11:08 AM EDT.
+    # Minutes are 8 and 38. GitHub drops scheduled runs at :00 and :30.
+    - cron: "8 11 * * 2"
+    - cron: "8 11 * * 4"
+    - cron: "8 15 * * 5"
+    - cron: "8 11 * * 0"
     # Game day, every 30 minutes. Times are the union of EST (UTC-5) and EDT (UTC-4),
     # so the local window is covered in both seasons. In one season the job starts
     # about an hour early; in the other it ends about an hour late.
-    # Sunday 9:00 AM–8:30 PM ET → 13:00 Sunday through 01:30 Monday UTC.
-    - cron: "*/30 13-23 * * 0"
-    - cron: "*/30 0 * * 1"
-    - cron: "0,30 1 * * 1"
-    # Monday and Thursday 6:00–11:30 PM ET → 22:00 that day through 04:30 UTC the next day.
-    - cron: "*/30 22-23 * * 1,4"
-    - cron: "*/30 0-3 * * 2,5"
-    - cron: "0,30 4 * * 2,5"
+    # Sunday 9:00 AM–8:30 PM ET → 13:08 Sunday through 01:38 Monday UTC.
+    - cron: "8,38 13-23 * * 0"
+    - cron: "8,38 0-1 * * 1"
+    # Monday and Thursday 6:00–11:30 PM ET → 22:08 that day through 04:38 UTC the next day.
+    - cron: "8,38 22-23 * * 1,4"
+    - cron: "8,38 0-4 * * 2,5"
 
 permissions:
   contents: write
@@ -60,22 +63,43 @@ jobs:
       - name: Choose the refresh
         id: mode
         run: |
+          raw_mode=""
+          raw_season=""
+          raw_week=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
-            echo "season=${{ inputs.season }}" >> "$GITHUB_OUTPUT"
-            echo "week=${{ inputs.week }}" >> "$GITHUB_OUTPUT"
+            raw_mode="${{ inputs.mode }}"
+            raw_season="${{ inputs.season }}"
+            raw_week="${{ inputs.week }}"
+          elif [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            raw_mode="${{ github.event.client_payload.mode }}"
+            raw_season="${{ github.event.client_payload.season }}"
+            raw_week="${{ github.event.client_payload.week }}"
           else
             case "${{ github.event.schedule }}" in
-              "0 11 * * 2"|"0 11 * * 4"|"0 15 * * 5"|"0 11 * * 0")
-                echo "mode=weekly" >> "$GITHUB_OUTPUT"
+              "8 11 * * 2"|"8 11 * * 4"|"8 15 * * 5"|"8 11 * * 0")
+                raw_mode="weekly"
                 ;;
               *)
-                echo "mode=gameday" >> "$GITHUB_OUTPUT"
+                raw_mode="gameday"
                 ;;
             esac
-            echo "season=2026" >> "$GITHUB_OUTPUT"
-            echo "week=" >> "$GITHUB_OUTPUT"
+            raw_season="2026"
           fi
+          case "$raw_mode" in
+            weekly) mode="weekly" ;;
+            *) mode="gameday" ;;
+          esac
+          case "$raw_season" in
+            [0-9][0-9][0-9][0-9]) season="$raw_season" ;;
+            *) season="2026" ;;
+          esac
+          case "$raw_week" in
+            [0-9]|[0-9][0-9]) week="$raw_week" ;;
+            *) week="" ;;
+          esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "season=$season" >> "$GITHUB_OUTPUT"
+          echo "week=$week" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         if: steps.mode.outputs.mode == 'weekly'
         with:
