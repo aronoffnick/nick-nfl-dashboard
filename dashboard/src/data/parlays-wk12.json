@@ -5573,7 +5573,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "12 legs had no book price"
       ],
       "dropped": [
         {
@@ -6625,7 +6625,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "12 legs had no book price"
       ],
       "dropped": [
         {
@@ -7838,7 +7838,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "13 legs had no book price"
       ],
       "dropped": [
         {
@@ -9041,7 +9041,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "9 legs had no book price"
       ],
       "dropped": [
         {
@@ -10065,7 +10065,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "10 legs had no book price"
       ],
       "dropped": [
         {
@@ -10078,11 +10078,6 @@
           "player": "De'Von Achane",
           "team": "MIA",
           "reason": "Injured Reserve"
-        },
-        {
-          "player": "Malik Washington",
-          "team": "MIA",
-          "reason": "Out"
         },
         {
           "player": "Omar Cooper Jr.",
@@ -10539,6 +10534,34 @@
           "source": "nearest-line"
         },
         {
+          "id": "prop:malik washington:Receptions:Over:3.5",
+          "kind": "prop",
+          "player": "Malik Washington",
+          "team": "MIA",
+          "pos": "WR",
+          "market": "Receptions",
+          "side": "Over",
+          "line": 3.5,
+          "label": "Malik Washington over 3.5 Receptions",
+          "card_label": "Malik Washington \u00b7 over 3.5 Receptions",
+          "p": 0.5,
+          "center": 3.5,
+          "center_kind": "mean",
+          "season": "Over in 5 of 10",
+          "price": 130,
+          "book": "Novig",
+          "price_str": "+130 Novig",
+          "asof": "Nov 29, 12:54 PM ET",
+          "priced": true,
+          "market_p": null,
+          "direction": "over",
+          "rating": 50,
+          "flags": "",
+          "confidence": "",
+          "model_edge_pct": 0.0,
+          "defense": "NYJ"
+        },
+        {
           "id": "prop:garrett wilson:Rec yds:Over:60.5",
           "kind": "prop",
           "player": "Garrett Wilson",
@@ -10871,6 +10894,34 @@
           "source": "nearest-line"
         },
         {
+          "id": "prop:malik washington:Rec yds:Under:35.5",
+          "kind": "prop",
+          "player": "Malik Washington",
+          "team": "MIA",
+          "pos": "WR",
+          "market": "Rec yds",
+          "side": "Under",
+          "line": 35.5,
+          "label": "Malik Washington under 35.5 Rec yds",
+          "card_label": "Malik Washington \u00b7 under 35.5 receiving yards",
+          "p": 0.357,
+          "center": 35.1,
+          "center_kind": "mean",
+          "season": "Under in 3 of 10",
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
+          "market_p": null,
+          "direction": "under",
+          "rating": 36,
+          "flags": "getoddy snapshot line is 27.5",
+          "confidence": "",
+          "model_edge_pct": -1.1,
+          "defense": "NYJ"
+        },
+        {
           "id": "prop:braelon allen:Rec yds:Over:11.5",
           "kind": "prop",
           "player": "Braelon Allen",
@@ -11087,7 +11138,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "7 legs had no book price"
       ],
       "dropped": [
         {
@@ -12153,7 +12204,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "6 legs had no book price"
       ],
       "dropped": [
         {
@@ -13278,7 +13329,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "5 legs had no book price"
       ],
       "dropped": [
         {
@@ -14213,7 +14264,7 @@
       "market": null,
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "7 legs had no book price"
       ],
       "dropped": [
         {
@@ -15317,9 +15368,9 @@
       "home": "CLE",
       "kickoff": "Sun Nov 29, 8:20 PM ET",
       "snapshot": {
-        "props_asof": "Nov 29, 4:04 PM ET",
-        "game_asof": "Nov 29, 4:27 PM ET",
-        "fetched_at": "Nov 29, 4:04 PM ET",
+        "props_asof": "Nov 29, 4:33 PM ET",
+        "game_asof": "Nov 29, 4:57 PM ET",
+        "fetched_at": "Nov 29, 4:33 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -15337,15 +15388,15 @@
             "book": "Draft Kings"
           },
           "CLE": {
-            "price": -251,
+            "price": -250,
             "book": "Draft Kings"
           }
         },
-        "spread": "LV +6 -110 at Draft Kings, CLE -6 -109 at Draft Kings"
+        "spread": "LV +5.5 -106 at Draft Kings, CLE -5.5 -113 at Draft Kings"
       },
       "resolved": [],
       "gaps": [
-        "No sportsbook snapshot. Player and moneyline prices were left blank."
+        "13 legs had no book price"
       ],
       "dropped": [
         {
@@ -15388,10 +15439,10 @@
           "center": 34.6,
           "center_kind": "mean",
           "season": "Over in 9 of 11",
-          "price": -104,
+          "price": -102,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 29.5 (model 34.5, -5)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price_str": "-102 Novig \u00b7 nearest line 29.5 (model 34.5, -5)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -15479,7 +15530,7 @@
           "price": 102,
           "book": "Novig",
           "price_str": "+102 Novig \u00b7 nearest line 60.5 (model 61.5, -1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -15511,7 +15562,7 @@
           "price": -138,
           "book": "Novig",
           "price_str": "-138 Novig",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -15539,7 +15590,7 @@
           "price": -113,
           "book": "Novig",
           "price_str": "-113 Novig",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -15567,7 +15618,7 @@
           "price": -155,
           "book": "DraftKings",
           "price_str": "-155 DraftKings",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -15592,10 +15643,10 @@
           "center": 55.1,
           "center_kind": "mean",
           "season": "Under in 7 of 10",
-          "price": -108,
+          "price": -106,
           "book": "Novig",
-          "price_str": "-108 Novig \u00b7 nearest line 49.5 (model 55.5, -6)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price_str": "-106 Novig \u00b7 nearest line 49.5 (model 55.5, -6)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -15627,7 +15678,7 @@
           "price": -113,
           "book": "betparx",
           "price_str": "-113 betparx \u00b7 nearest line 45.5 (model 49.5, -4)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -15743,7 +15794,7 @@
           "price": 102,
           "book": "betparx",
           "price_str": "+102 betparx \u00b7 nearest line 4.5 (model 5.5, -1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -15775,7 +15826,7 @@
           "price": 163,
           "book": "Novig",
           "price_str": "+163 Novig \u00b7 nearest line 4.5 (model 3.5, +1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -15807,7 +15858,7 @@
           "price": -108,
           "book": "Novig",
           "price_str": "-108 Novig \u00b7 nearest line 21.5 (model 27.5, -6)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -15948,10 +15999,10 @@
           "center": 28.7,
           "center_kind": "mean",
           "season": "Over in 5 of 9",
-          "price": -108,
+          "price": -104,
           "book": "Novig",
-          "price_str": "-108 Novig \u00b7 nearest line 25.5 (model 28.5, -3)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price_str": "-104 Novig \u00b7 nearest line 25.5 (model 28.5, -3)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -15981,9 +16032,9 @@
           "center_kind": "mean",
           "season": "Under in 5 of 9",
           "price": -115,
-          "book": "theScore Bet",
-          "price_str": "-115 theScore Bet",
-          "asof": "Nov 29, 4:04 PM ET",
+          "book": "BetMGM",
+          "price_str": "-115 BetMGM",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -16039,7 +16090,7 @@
           "price": -130,
           "book": "Novig",
           "price_str": "-130 Novig \u00b7 nearest line 1.5 (model 2.5, -1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -16071,7 +16122,7 @@
           "price": -114,
           "book": "betparx",
           "price_str": "-114 betparx \u00b7 nearest line 13.5 (model 15.5, -2)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -16128,10 +16179,10 @@
           "center": 35.1,
           "center_kind": "mean",
           "season": "Under in 6 of 11",
-          "price": -104,
-          "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 31.5 (model 35.5, -4)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price": -112,
+          "book": "betparx",
+          "price_str": "-112 betparx \u00b7 nearest line 28.5 (model 35.5, -7)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -16140,8 +16191,8 @@
           "confidence": "",
           "model_edge_pct": -1.1,
           "defense": "CLE",
-          "bookLine": 31.5,
-          "lineDiff": -4,
+          "bookLine": 28.5,
+          "lineDiff": -7,
           "priceSource": "nearest-line",
           "source": "nearest-line"
         },
@@ -16163,7 +16214,7 @@
           "price": 104,
           "book": "Novig",
           "price_str": "+104 Novig \u00b7 nearest line 29.5 (model 33.5, -4)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -16220,10 +16271,10 @@
           "center": 1.8,
           "center_kind": "mean",
           "season": "Over in 4 of 9",
-          "price": 133,
+          "price": 135,
           "book": "Novig",
-          "price_str": "+133 Novig",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price_str": "+135 Novig",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -16251,7 +16302,7 @@
           "price": 104,
           "book": "Novig",
           "price_str": "+104 Novig \u00b7 nearest line 19.5 (model 20.5, -1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -16338,10 +16389,10 @@
           "center": 3.6,
           "center_kind": "mean",
           "season": "Over in 4 of 11",
-          "price": -136,
-          "book": "betparx",
-          "price_str": "-136 betparx \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price": -133,
+          "book": "Novig",
+          "price_str": "-133 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -16370,10 +16421,10 @@
           "center": 3.3,
           "center_kind": "mean",
           "season": "Under in 4 of 11",
-          "price": -115,
+          "price": -113,
           "book": "Novig",
-          "price_str": "-115 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price_str": "-113 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "under",
@@ -16402,10 +16453,10 @@
           "center": 30.8,
           "center_kind": "mean",
           "season": "Over in 1 of 5",
-          "price": -112,
-          "book": "ProphetX",
-          "price_str": "-112 ProphetX \u00b7 nearest line 26.5 (model 30.5, -4)",
-          "asof": "Nov 29, 4:04 PM ET",
+          "price": 100,
+          "book": "Novig",
+          "price_str": "+100 Novig \u00b7 nearest line 27.5 (model 30.5, -3)",
+          "asof": "Nov 29, 4:33 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -16414,8 +16465,8 @@
           "confidence": "thin sample",
           "model_edge_pct": 1.0,
           "defense": "CLE",
-          "bookLine": 26.5,
-          "lineDiff": -4,
+          "bookLine": 27.5,
+          "lineDiff": -3,
           "priceSource": "nearest-line",
           "source": "nearest-line"
         },
@@ -16437,7 +16488,7 @@
           "price": 207,
           "book": "Draft Kings",
           "price_str": "+207 Draft Kings",
-          "asof": "Nov 29, 4:27 PM ET",
+          "asof": "Nov 29, 4:57 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
@@ -16460,10 +16511,10 @@
           "center": 24.3,
           "center_kind": "implied points",
           "season": "6-4",
-          "price": -251,
+          "price": -250,
           "book": "Draft Kings",
-          "price_str": "-251 Draft Kings",
-          "asof": "Nov 29, 4:27 PM ET",
+          "price_str": "-250 Draft Kings",
+          "asof": "Nov 29, 4:57 PM ET",
           "priced": true,
           "market_p": null,
           "direction": "over",
