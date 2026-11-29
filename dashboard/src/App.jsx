@@ -15,7 +15,7 @@ import MatchupExplorer from './props/MatchupExplorer.jsx'
 import { parsePlayers } from './props/model.js'
 import { getRosters } from './props/data.js'
 import { AvailabilityContext, StatusContext } from './props/statusContext.js'
-import { injuryFeedLabel, isGameDay, STATUS_POLL_MS } from './props/statusFeed.js'
+import { injuryFeedLabel, isGameDay, statusPollMs } from './props/statusFeed.js'
 import { availabilityBook } from './availability.js'
 
 let YEAR
@@ -328,9 +328,16 @@ export default function App() {
     }
     pull()
     if (!gameDay) return () => { stop = true }
-    const timer = setInterval(pull, STATUS_POLL_MS)
-    return () => { stop = true; clearInterval(timer) }
-  }, [gameDay])
+    let timer = 0
+    function arm() {
+      if (stop) return
+      timer = setTimeout(() => {
+        pull().finally(arm)
+      }, statusPollMs(data?.matchups))
+    }
+    arm()
+    return () => { stop = true; clearTimeout(timer) }
+  }, [gameDay, data?.matchups])
 
   const result = useMemo(() => compute(data, halfLife, advantage, mode, feed), [data, halfLife, advantage, mode, feed])
   useEffect(() => {
@@ -525,7 +532,7 @@ export default function App() {
       <summary><span className="pick-chevron" aria-hidden="true" />Weekly favorites, picks, and sources</summary>
       {result&&<WeeklyGames matchups={result.matchups} onOpen={setSelected}/>}
       <PickTracker data={data} matchups={trackedPicks} historicalPicks={historicalPicks} props={props} saveProp={saveProp} />
-      <footer><strong>Sources & validation</strong><p>Schedule, scores and team box scores: <a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noreferrer">ESPN</a>, fetched through its public Site API. Injuries, game-day inactives, and depth-chart starters come from the same API through /api/status, cached about 5 minutes. Passing = net passing yards, including sack losses. Defense = the opponent's yards. Rankings cover all 32 teams, with equal values sharing a rank.</p>
+      <footer><strong>Sources & validation</strong><p>Schedule, scores and team box scores: <a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noreferrer">ESPN</a>, fetched through its public Site API. Injuries, game-day inactives, and depth-chart starters come from the same API through /api/status, cached about 1 minute on game days and about 5 minutes otherwise. On a game day the page checks every 2 minutes when a kickoff is inside 2 hours or a game is in progress, and every 5 minutes the rest of the day. Passing = net passing yards, including sack losses. Defense = the opponent's yards. Rankings cover all 32 teams, with equal values sharing a rank.</p>
         <p>Only completed {data?.year || 'current-season'} regular-season games from earlier weeks, before the first kickoff of Week {data?.week || '—'}, enter the model. All required box scores and 32-team coverage must pass validation before results display.</p>
         <p>Last fetched: {data ? kickoff(data.updated) + ' ET' : 'Not yet loaded'} · Schedule and rankings refresh on opening and every 30 minutes while open. Completed box scores are cached for 24 hours. After every current-week game is final, the dashboard advances to ESPN's next valid schedule; this is a pregame model and excludes the displayed week's results.</p>
       </footer>
