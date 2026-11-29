@@ -1,3 +1,5 @@
+import { labeledPrice, nearestLineNote } from './lineLabel.js'
+
 export function pct1(value) {
   return value == null || Number.isNaN(Number(value)) ? '—' : `${(Math.round(Number(value) * 1000) / 10).toFixed(1)}%`
 }
@@ -32,7 +34,8 @@ export function fileLegView(leg, teams = {}) {
     market: leg.market === 'TD' ? 'anytime TD' : leg.market,
     side: String(leg.side || '').toLowerCase(),
     line: leg.line,
-    quote: leg.price_str || [leg.price, leg.book].filter(Boolean).join(' '),
+    quote: labeledPrice(leg),
+    lineNote: nearestLineNote(leg),
     model,
     lean: leanOf(leg),
     hit: leg.p,

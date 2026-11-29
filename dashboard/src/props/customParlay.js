@@ -8,6 +8,7 @@ import { favoriteWinEstimate } from './diversifiedParlays.js'
 import { valid, weightedShare } from './model.js'
 import { boardGame, filePropCandidates, legHit, normName } from './parlayBoard.js'
 import { scatterAbbrev, scatterGameKey } from './scatterCheck.js'
+import { nearestLineNote } from './lineLabel.js'
 import { classifyMismatch, mismatchRank } from './tdScorers.js'
 
 const TYPE_ORDER = { outcome: 0, td: 1, prop: 2 }
@@ -321,6 +322,7 @@ export function propCandidates(parlayData, matchups) {
         book: leg.book || '',
         kelly: null,
         edge,
+        lineNote: nearestLineNote(leg),
       })
     }
   }

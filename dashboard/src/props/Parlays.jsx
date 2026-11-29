@@ -5,6 +5,7 @@ import {breakoutRating} from './breakout.js'
 import {buildFlyerThemes,rateAtLine} from './Flyers.jsx'
 import {fileForWeek} from '../data/weekFiles.js'
 import {decideScatterLine,scatterAbbrev,scatterProjection} from './scatterCheck.js'
+import {labeledPrice} from './lineLabel.js'
 import {boardGame,filePropCandidates,legHit,uniqueProps} from './parlayBoard.js'
 import {applyOutToGame,availabilityTag,isOutPlayer,removedLabel} from './availability.js'
 import {useAvailability} from './statusContext.js'
@@ -79,7 +80,7 @@ function PropRow({leg,matchup,gameLabel,scope}){
       <strong>{name}<AvailTag tag={tag==='Q'?'Q':''}/></strong>
       <span className="parlay-leg-prop">{prop} · {lineLabel(leg)}</span>
       <span className="parlay-leg-game">{gameLabel}</span>
-      {file?<small className="scatter-mark">{[leg.season,leg.price_str,leg.flags].filter(Boolean).join(' · ')}</small>:<>
+      {file?<small className="scatter-mark">{[leg.season,labeledPrice(leg),leg.flags].filter(Boolean).join(' · ')}</small>:<>
         <small className="scatter-mark">Safe defense {leg.theme.hits}/{leg.theme.n} ({Math.round(leg.theme.rate*100)}%) · {scope} {leg.playerHits}/{leg.playerN} ({Math.round(leg.playerRate*100)}% weighted) · projection {fmt(leg.projection,leg.theme.spec.key)}</small>
         {leg.scatterFlag?<em className="scatter-flag">{leg.scatterFlag}</em>:null}
       </>}

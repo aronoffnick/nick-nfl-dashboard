@@ -1,6 +1,7 @@
 // Game-script adjustments on top of the existing player projection.
 // The baseline is already the recency-weighted season rate times the defense
 // factor. A script multiplies that number. It does not rebuild the model.
+import { exactSnapshotPrice } from './lineLabel.js'
 import { clamp, valid, weighted } from './model.js'
 
 const MIN_MOVE = 0.04
@@ -308,7 +309,8 @@ function lineFor(lines, player, key) {
     if (leg.kind && leg.kind !== 'prop') continue
     const market = MARKET_KEY[String(leg.market || '').toLowerCase()]
     if (market !== key || normName(leg.player) !== name || !valid(Number(leg.line))) continue
-    const row = { line: Number(leg.line), priced: Boolean(leg.priced), source: leg.priced ? 'snapshot' : 'model' }
+    const snapshot = exactSnapshotPrice(leg)
+    const row = { line: Number(leg.line), priced: snapshot, source: snapshot ? 'snapshot' : 'model' }
     if (!found || (row.priced && !found.priced)) found = row
   }
   return found

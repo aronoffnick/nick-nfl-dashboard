@@ -4,9 +4,12 @@
 The dashboard never calls this. A weekly run writes prices that are still
 blank and leaves a saved price alone. `--refresh` and `--game-day` overwrite
 saved prop prices from a new static snapshot and update priceSnapshot.asOf
-and props_asof. A missing page, or a line that is not in the snapshot, is
-not invented. Moneyline and spread prices come from the saved team-odds file,
-not from this snapshot. There is no live sportsbook feed.
+and props_asof. A parlay prop with no exact line uses the nearest quoted
+line only when the gap is within the line_match tolerance, and that price
+is marked nearest-line. A wider gap, or a player with no quote, stays blank.
+A nearest-line price is refreshed with the snapshot rather than kept stale.
+Moneyline and spread prices come from the saved team-odds file, not from
+this snapshot. There is no live sportsbook feed.
 """
 from __future__ import annotations
 
@@ -21,6 +24,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+from line_match import clear_nearest_line, is_nearest_line, stamp_nearest_line  # noqa: E402
 from nflboard.logic import TEAM_NAMES, name_key  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
@@ -158,14 +162,34 @@ def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
             continue
         market = MARKET.get(leg.get("market"))
         if not market or leg.get("line") is None:
+            if refresh and clear_nearest_line(leg):
+                filled += 1
             continue
         found = quote_for(markets, market, leg.get("player"), leg.get("side"), leg.get("line"))
         if not found:
+            if refresh and clear_nearest_line(leg):
+                filled += 1
             continue
         if found.get("mismatch") is not None:
-            if not leg.get("flags"):
+            nearest_leg = is_nearest_line(leg)
+            if refresh and leg.get("price") not in (None, "") and not nearest_leg:
+                if not leg.get("flags"):
+                    leg["flags"] = f"getoddy snapshot line is {found['mismatch']}"
+                continue
+            rows = (markets or {}).get(market) or []
+            result = stamp_nearest_line(
+                leg, rows, name_key=name_key, books=BOOKS, asof=when,
+                market=leg.get("market"), refresh=refresh or nearest_leg,
+            )
+            if result == "wrote":
+                filled += 1
+            elif result == "rejected" and refresh and clear_nearest_line(leg, mismatch=found.get("mismatch")):
+                filled += 1
+            elif result == "rejected" and not leg.get("flags"):
                 leg["flags"] = f"getoddy snapshot line is {found['mismatch']}"
             continue
+        if is_nearest_line(leg):
+            clear_nearest_line(leg)
         price = found["price"]
         book = found["book"]
         if leg.get("price") == price and leg.get("book") == book and leg.get("asof") == when:
