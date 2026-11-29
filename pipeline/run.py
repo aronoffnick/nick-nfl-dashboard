@@ -7,7 +7,7 @@ Examples:
   python pipeline/run.py --auto
 
 A week that already has saved prices keeps those games. Other prices stay blank.
-`--mode game-day` rebuilds only today's games and drops players ESPN lists as Out or Inactive.
+`--mode game-day` rebuilds only today's games, drops players ESPN lists as Out or Inactive, and drops quarterbacks who are not the starter in qb-starters.json.
 """
 from __future__ import annotations
 
@@ -108,7 +108,7 @@ def main():
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--week", type=int, help="Week to build. Omit with --auto.")
     parser.add_argument("--auto", action="store_true", help="Pick the week from the schedule and the weekday")
-    parser.add_argument("--mode", choices=["fill", "full", "game-day"], help="fill keeps priced games; full rewrites the week; game-day rebuilds today's games and drops players ESPN lists as Out or Inactive")
+    parser.add_argument("--mode", choices=["fill", "full", "game-day"], help="fill keeps priced games; full rewrites the week; game-day rebuilds today's games, drops players ESPN lists as Out or Inactive, and drops quarterbacks who are not starting")
     parser.add_argument("--cache", type=Path, help="Directory for downloaded nflverse files")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()

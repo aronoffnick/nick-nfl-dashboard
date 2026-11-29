@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "overrides" / "qb_starters.json"
+DASHBOARD_FILE = ROOT.parent / "dashboard" / "src" / "data" / "qb-starters.json"
 
 
 def load_starters(path: Path | None = None) -> dict:
@@ -41,6 +42,35 @@ def starter_for(season: int, week: int, team: str, path: Path | None = None) -> 
             continue
         chosen = spec
         chosen_week = number
+    return chosen
+
+
+def _pass_attempts(player: dict) -> float:
+    avg = player.get("avg") or {}
+    return float(avg.get("attempts") or 0) * int(player.get("games") or 0)
+
+
+def starting_quarterbacks(players, season: int, week: int, path: Path | None = None) -> dict[str, str]:
+    """Team -> quarterback who stays on a game-day board.
+
+    A qb-starters.json entry names the starter and beats season volume.
+    With no entry, the quarterback with the most pass attempts stays and
+    the other quarterbacks on that team are backups.
+    """
+    by_team: dict[str, list] = {}
+    for player in players:
+        if player.get("pos") == "QB" and player.get("team"):
+            by_team.setdefault(player["team"], []).append(player)
+    chosen: dict[str, str] = {}
+    for team, quarterbacks in by_team.items():
+        spec = starter_for(season, week, team, path)
+        if spec and spec.get("qb"):
+            chosen[team] = spec["qb"]
+            continue
+        if len(quarterbacks) < 2:
+            continue
+        starter = max(quarterbacks, key=lambda qb: (_pass_attempts(qb), int(qb.get("games") or 0), qb.get("name") or ""))
+        chosen[team] = starter["name"]
     return chosen
 
 
