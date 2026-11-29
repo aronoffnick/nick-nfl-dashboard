@@ -23,6 +23,7 @@ on:
         default: "auto"
   repository_dispatch:
     types: [gameday-refresh]
+  # Schedule re-registered 2026-11-29 after Actions budget fix.
   schedule:
     # Weekly rebuilds. 11:08 UTC is 6:08 AM EST and 7:08 AM EDT.
     # 15:08 UTC is 10:08 AM EST and 11:08 AM EDT.
