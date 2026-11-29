@@ -1,5 +1,6 @@
 // Client schedule for /api/status. The page always fetches once. On a game day
-// it fetches again every 5 minutes. ESPN's own post time is the remaining lag.
+// it fetches again every 5 minutes, or every 2 minutes when a kickoff is inside
+// 2 hours or a game is in progress. ESPN's own post time is the remaining lag.
 
 export function easternDay(value) {
   const date = value instanceof Date ? value : new Date(value)
@@ -35,3 +36,21 @@ export function injuryFeedLabel(payload) {
 }
 
 export const STATUS_POLL_MS = 5 * 60 * 1000
+export const STATUS_POLL_LIVE_MS = 2 * 60 * 1000
+export const KICKOFF_WINDOW_MS = 2 * 60 * 60 * 1000
+
+export function needsLivePoll(game, now = new Date()) {
+  if (!game || game.final) return false
+  if (game.started) return true
+  const kick = Date.parse(game?.date)
+  if (!Number.isFinite(kick)) return false
+  const delta = kick - now.getTime()
+  return delta >= 0 && delta <= KICKOFF_WINDOW_MS
+}
+
+export function statusPollMs(matchups, now = new Date()) {
+  const stamp = now instanceof Date ? now : new Date(now)
+  return (matchups || []).some(game => needsLivePoll(game, stamp))
+    ? STATUS_POLL_LIVE_MS
+    : STATUS_POLL_MS
+}

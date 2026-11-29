@@ -2,16 +2,22 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   CACHE_CONTROL,
+  ERROR_CACHE_CONTROL,
+  GAME_DAY_CACHE_CONTROL,
   assembleStatus,
+  cacheControlFor,
+  cacheHeaderFor,
   chooseStarter,
   emptyStatus,
   eventsForInactives,
   failSoft,
+  isScoreboardGameDay,
+  orderSummaryEvents,
   parseInjuryReport,
   ruledOut,
 } from '../api/statusCore.js'
-import { createHandler } from '../api/status.js'
-import { injuryFeedLabel, isGameDay } from '../src/props/statusFeed.js'
+import { createHandler, loadEspn } from '../api/status.js'
+import { injuryFeedLabel, isGameDay, STATUS_POLL_LIVE_MS, STATUS_POLL_MS, statusPollMs } from '../src/props/statusFeed.js'
 
 const injuries = {
   season: { year: 2026 },
@@ -199,7 +205,7 @@ test('the route answers 200 with a cache header and keeps the last good payload'
     load: async () => {
       if (mode === 'boom') throw new Error('espn down')
       if (mode === 'empty') return emptyStatus('espn down')
-      return good
+      return { ...good, gameDay: false }
     },
     store,
   })
@@ -224,6 +230,8 @@ test('the route answers 200 with a cache header and keeps the last good payload'
   const second = response()
   await handler({ method: 'GET' }, second)
   assert.equal(second.statusCode, 200)
+  assert.equal(second.statusCode, 200)
+  assert.equal(second.headers['Cache-Control'], CACHE_CONTROL)
   assert.equal(second.body.stale, true)
   assert.equal(second.body.teams.CIN.out.some(row => row.name === 'Tee Higgins'), true)
   mode = 'empty'
@@ -233,6 +241,153 @@ test('the route answers 200 with a cache header and keeps the last good payload'
   assert.equal(third.statusCode, 200)
   assert.equal(third.body.empty, true)
   assert.equal(third.body.ok, false)
+  assert.equal(third.headers['Cache-Control'], ERROR_CACHE_CONTROL)
+})
+
+test('game-day cache follows the scoreboard, with Thu/Sun/Mon as the fallback', () => {
+  const sunday = new Date('2026-11-29T18:00:00.000Z')
+  const tuesday = new Date('2026-11-24T18:00:00.000Z')
+  const monday = new Date('2026-11-30T15:00:00.000Z')
+  const today = {
+    events: [{ id: '1', date: '2026-11-29T18:00:00.000Z' }],
+  }
+  const anotherDay = {
+    events: [{ id: '9', date: '2026-11-30T18:00:00.000Z' }],
+  }
+  assert.equal(isScoreboardGameDay(today, sunday), true)
+  assert.equal(cacheControlFor(today, sunday), GAME_DAY_CACHE_CONTROL)
+  assert.match(GAME_DAY_CACHE_CONTROL, /max-age=30/)
+  assert.match(GAME_DAY_CACHE_CONTROL, /s-maxage=60/)
+  assert.match(GAME_DAY_CACHE_CONTROL, /stale-while-revalidate=60/)
+  assert.equal(isScoreboardGameDay(anotherDay, sunday), false)
+  assert.equal(cacheControlFor(anotherDay, sunday), CACHE_CONTROL)
+  assert.equal(isScoreboardGameDay({ events: [] }, sunday), false)
+  assert.equal(isScoreboardGameDay(null, sunday), true)
+  assert.equal(isScoreboardGameDay(null, new Date('2026-11-26T18:00:00.000Z')), true)
+  assert.equal(isScoreboardGameDay(null, monday), true)
+  assert.equal(cacheControlFor(null, tuesday), CACHE_CONTROL)
+  assert.equal(cacheHeaderFor({ gameDay: true }, tuesday), GAME_DAY_CACHE_CONTROL)
+  assert.equal(cacheHeaderFor({ gameDay: false }, sunday), CACHE_CONTROL)
+  assert.equal(cacheHeaderFor({}, sunday), GAME_DAY_CACHE_CONTROL)
+  assert.equal(cacheHeaderFor({}, tuesday), CACHE_CONTROL)
+})
+
+test('the route sends the short cache header when the payload is a game day', async () => {
+  const good = { ...assembleStatus({ injuries, fetchedAt: '2026-11-29T18:05:00.000Z' }), gameDay: true }
+  const handler = createHandler({
+    load: async () => good,
+    store: { current: null },
+    now: () => new Date('2026-11-24T18:00:00.000Z'),
+  })
+  const res = {
+    statusCode: 0,
+    headers: {},
+    setHeader(name, value) { this.headers[name] = value },
+    status(code) { this.statusCode = code; return this },
+    json(body) { this.body = body },
+  }
+  await handler({ method: 'GET' }, res)
+  assert.equal(res.statusCode, 200)
+  assert.equal(res.headers['Cache-Control'], GAME_DAY_CACHE_CONTROL)
+  assert.equal(res.body.gameDay, true)
+})
+
+test('the status poll is 2 minutes near kickoff or in progress, otherwise 5', () => {
+  const now = new Date('2026-11-29T18:00:00.000Z')
+  const at = minutes => new Date(now.getTime() + minutes * 60 * 1000).toISOString()
+  assert.equal(STATUS_POLL_MS, 5 * 60 * 1000)
+  assert.equal(STATUS_POLL_LIVE_MS, 2 * 60 * 1000)
+  assert.equal(statusPollMs([{ date: at(90), started: false, final: null }], now), STATUS_POLL_LIVE_MS)
+  assert.equal(statusPollMs([{ date: at(120), started: false, final: null }], now), STATUS_POLL_LIVE_MS)
+  assert.equal(statusPollMs([{ date: at(120 + 1 / 60), started: false, final: null }], now), STATUS_POLL_MS)
+  assert.equal(statusPollMs([{ date: at(180), started: false, final: null }], now), STATUS_POLL_MS)
+  assert.equal(statusPollMs([{ date: at(-30), started: true, final: null }], now), STATUS_POLL_LIVE_MS)
+  assert.equal(statusPollMs([{ date: at(-30), started: true, final: { away: { points: 7 }, home: { points: 3 } } }], now), STATUS_POLL_MS)
+  assert.equal(statusPollMs([
+    { date: at(240), started: false, final: null },
+    { date: at(30), started: false, final: null },
+  ], now), STATUS_POLL_LIVE_MS)
+  assert.equal(statusPollMs([], now), STATUS_POLL_MS)
+})
+
+test('unstarted summaries are ordered before live games, earliest kickoff first', () => {
+  const now = new Date('2026-11-29T18:00:00.000Z')
+  const ordered = orderSummaryEvents([
+    { id: 'live', date: '2026-11-29T17:00:00.000Z', state: 'in' },
+    { id: 'later', date: '2026-11-29T21:00:00.000Z', state: 'pre' },
+    { id: 'final', date: '2026-11-29T16:00:00.000Z', state: 'post' },
+    { id: 'early', date: '2026-11-29T18:30:00.000Z', state: 'pre' },
+  ], now)
+  assert.deepEqual(ordered.map(event => event.id), ['early', 'later', 'final', 'live'])
+})
+
+test('summary fetches start before roster calls and keep their own budget', { timeout: 2000 }, async () => {
+  const now = new Date('2026-11-29T18:00:00.000Z')
+  const calls = []
+  const original = globalThis.fetch
+  globalThis.fetch = async (url, opts) => {
+    const target = String(url)
+    calls.push(target)
+    if (target.includes('/roster') || target.includes('/depthcharts')) {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('roster fetch was not aborted')), 1000)
+        const fail = () => {
+          clearTimeout(timer)
+          reject(new DOMException('The operation was aborted', 'AbortError'))
+        }
+        if (opts?.signal?.aborted) { fail(); return }
+        opts?.signal?.addEventListener('abort', fail, { once: true })
+      })
+    }
+    if (target.includes('summary?event=early')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          injuries: [{
+            team: { abbreviation: 'CIN' },
+            injuries: [{
+              status: 'Active',
+              date: '2026-11-29T18:10:00.000Z',
+              details: { fantasyStatus: { description: 'Inactive' } },
+              athlete: { id: '99', displayName: 'Early Inactive', position: { abbreviation: 'WR' }, team: { abbreviation: 'CIN' } },
+            }],
+          }],
+        }),
+      }
+    }
+    if (target.includes('/injuries')) {
+      return { ok: true, status: 200, json: async () => ({ injuries: [{ id: '4', injuries: [] }] }) }
+    }
+    if (target.includes('/scoreboard')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          season: { year: 2026 },
+          week: { number: 12 },
+          events: [
+            { id: 'later', date: '2026-11-29T21:00:00.000Z', competitions: [{ status: { type: { state: 'pre' } }, competitors: [] }] },
+            { id: 'early', date: '2026-11-29T18:30:00.000Z', competitions: [{ status: { type: { state: 'pre' } }, competitors: [{ team: { id: '17' } }] }] },
+            { id: 'live', date: '2026-11-29T17:00:00.000Z', competitions: [{ status: { type: { state: 'in' } }, competitors: [] }] },
+          ],
+        }),
+      }
+    }
+    return { ok: true, status: 200, json: async () => ({}) }
+  }
+  try {
+    const payload = await loadEspn(now, { totalBudgetMs: 300, summaryBudgetMs: 250, fetchTimeoutMs: 5000 })
+    const summaryIds = calls.filter(url => url.includes('/summary')).map(url => url.split('event=')[1])
+    const summaryAt = calls.findIndex(url => url.includes('/summary'))
+    const rosterAt = calls.findIndex(url => url.includes('/roster') || url.includes('/depthcharts'))
+    assert.deepEqual(summaryIds, ['early', 'later', 'live'])
+    assert.ok(summaryAt !== -1 && rosterAt !== -1 && summaryAt < rosterAt)
+    assert.equal(payload.gameDay, true)
+    assert.equal(payload.teams.CIN.out.some(row => row.name === 'Early Inactive'), true)
+  } finally {
+    globalThis.fetch = original
+  }
 })
 
 test('the indicator uses Eastern time and game day follows the slate', () => {

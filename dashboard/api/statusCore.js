@@ -4,7 +4,10 @@
 const ALIAS = { WSH: 'WAS', WAS: 'WSH', LA: 'LAR', LAR: 'LA', JAC: 'JAX', JAX: 'JAC' }
 
 export const CACHE_CONTROL = 'public, max-age=60, s-maxage=300, stale-while-revalidate=600'
+export const GAME_DAY_CACHE_CONTROL = 'public, max-age=30, s-maxage=60, stale-while-revalidate=60'
 export const ERROR_CACHE_CONTROL = 'public, max-age=0, s-maxage=30, stale-while-revalidate=60'
+
+const GAME_DAY_WEEKDAYS = new Set(['Thu', 'Sun', 'Mon'])
 
 export function abbrKeys(abbr) {
   const key = String(abbr || '').trim().toUpperCase()
@@ -196,6 +199,38 @@ export function easternDay(value) {
   return `${get('year')}-${get('month')}-${get('day')}`
 }
 
+export function easternWeekday(value) {
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    weekday: 'short',
+  }).formatToParts(date)
+  return parts.find(part => part.type === 'weekday')?.value || ''
+}
+
+// A scoreboard with an events array is the authority: any kickoff dated today
+// in Eastern time is a game day. Thu/Sun/Mon is only the fallback when that
+// scoreboard is missing, so an off-week Sunday does not shorten the cache.
+export function isScoreboardGameDay(scoreboard, now = new Date()) {
+  if (scoreboard && Array.isArray(scoreboard.events)) {
+    const today = easternDay(now)
+    return Boolean(today) && scoreboard.events.some(event => easternDay(event?.date) === today)
+  }
+  return GAME_DAY_WEEKDAYS.has(easternWeekday(now))
+}
+
+export function cacheControlFor(scoreboard, now = new Date()) {
+  return isScoreboardGameDay(scoreboard, now) ? GAME_DAY_CACHE_CONTROL : CACHE_CONTROL
+}
+
+export function cacheHeaderFor(payload, now = new Date()) {
+  if (payload && typeof payload.gameDay === 'boolean') {
+    return payload.gameDay ? GAME_DAY_CACHE_CONTROL : CACHE_CONTROL
+  }
+  return cacheControlFor(null, now)
+}
+
 export function eventsForInactives(scoreboard, now = new Date()) {
   const today = easternDay(now)
   return (scoreboard?.events || []).flatMap(event => {
@@ -204,6 +239,34 @@ export function eventsForInactives(scoreboard, now = new Date()) {
     if (!event?.id) return []
     return [{ id: String(event.id), date: event.date || '', state }]
   })
+}
+
+function kickoffTime(event) {
+  const kick = Date.parse(event?.date || '')
+  return Number.isFinite(kick) ? kick : Number.POSITIVE_INFINITY
+}
+
+function hasKickedOff(event, nowMs) {
+  if (event?.state === 'pre') return false
+  if (event?.state === 'in' || event?.state === 'post') return true
+  return kickoffTime(event) <= nowMs
+}
+
+// Inactives are posted before kickoff. Fetch those summaries first, earliest
+// kickoff first, then games that have already started.
+export function orderSummaryEvents(events, now = new Date()) {
+  const parsed = now instanceof Date ? now.getTime() : Date.parse(now)
+  const nowMs = Number.isFinite(parsed) ? parsed : Date.now()
+  const waiting = []
+  const kicked = []
+  for (const event of events || []) {
+    if (hasKickedOff(event, nowMs)) kicked.push(event)
+    else waiting.push(event)
+  }
+  const byKick = (a, b) => kickoffTime(a) - kickoffTime(b) || String(a?.id || '').localeCompare(String(b?.id || ''))
+  waiting.sort(byKick)
+  kicked.sort(byKick)
+  return [...waiting, ...kicked]
 }
 
 function listedOut(qb, players) {
