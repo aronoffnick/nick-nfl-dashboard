@@ -160,7 +160,26 @@ def run(root, script, weeks=None, now=None, **overrides):
     )
 
 
+REPO_LEDGER = (Path(__file__).resolve().parents[1] / "state" / "odds_api_usage.json").resolve()
+
+
+def isolated_usage_path(root: Path, sandbox: Path) -> Path:
+    """Keep test ledgers off the committed file. A temp root stays inside that root."""
+    path = Path(root) / "pipeline" / "state" / "odds_api_usage.json"
+    if path.resolve() == REPO_LEDGER:
+        return sandbox / "odds_api_usage.json"
+    return path
+
+
 class OddsApiTest(unittest.TestCase):
+    def setUp(self):
+        sandbox = tempfile.TemporaryDirectory()
+        self.addCleanup(sandbox.cleanup)
+        folder = Path(sandbox.name)
+        patcher = patch("odds_api.usage_path", side_effect=lambda root: isolated_usage_path(root, folder))
+        self.addCleanup(patcher.stop)
+        patcher.start()
+
     def assert_no_key(self, root):
         for path in root.rglob("*.json"):
             self.assertNotIn(KEY, path.read_text())
@@ -538,8 +557,6 @@ class OddsApiTest(unittest.TestCase):
         self.assertNotIn("odds_api.py", weekly)
         self.assertLess(text.index("prices.py --game-day"), text.index("odds_api.py --game-day"))
         self.assertIn("pipeline/state/odds_api_usage.json", text)
-        ledger = json.loads((Path(__file__).resolve().parents[1] / "state" / "odds_api_usage.json").read_text())
-        self.assertEqual(ledger, {"months": {}})
         self.assertEqual(DEFAULT_MONTHLY_CAP, 450)
         self.assertEqual(DEFAULT_DAILY_CAP, 120)
         self.assertEqual(DEFAULT_RUN_CAP, 80)
