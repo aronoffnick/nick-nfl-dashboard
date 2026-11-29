@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-29T20:42:42.441Z",
+  "updatedAt": "2026-11-29T21:24:49.293Z",
   "note": "Pick tracker sync. The weekly pipeline reads this file. The browser keeps its own copy.",
   "props": [],
   "board": [
@@ -73,6 +73,7 @@
       "home": "MIN",
       "winnerAbbr": "MIN",
       "winnerId": "16",
+      "result": "W",
       "margin": 5.5
     },
     {
@@ -84,6 +85,7 @@
       "home": "HOU",
       "winnerAbbr": "HOU",
       "winnerId": "34",
+      "result": "W",
       "margin": 9
     },
     {
@@ -106,6 +108,7 @@
       "home": "CIN",
       "winnerAbbr": "CIN",
       "winnerId": "4",
+      "result": "W",
       "margin": 8
     },
     {
@@ -117,6 +120,7 @@
       "home": "IND",
       "winnerAbbr": "NYG",
       "winnerId": "19",
+      "result": "W",
       "margin": 3.5
     },
     {
@@ -128,7 +132,8 @@
       "home": "MIA",
       "winnerAbbr": "MIA",
       "winnerId": "15",
-      "margin": 1
+      "result": "L",
+      "margin": 1.5
     },
     {
       "id": "401873090",
@@ -139,16 +144,19 @@
       "home": "JAX",
       "winnerAbbr": "JAX",
       "winnerId": "30",
+      "result": "W",
       "margin": 12.5
     },
     {
       "id": "401873091",
       "season": 2026,
       "week": 12,
-      "tie": true,
+      "tie": false,
       "away": "SEA",
       "home": "SF",
-      "margin": 0
+      "winnerAbbr": "SF",
+      "winnerId": "25",
+      "margin": 5
     },
     {
       "id": "401873092",
@@ -170,7 +178,7 @@
       "home": "LAC",
       "winnerAbbr": "LAC",
       "winnerId": "24",
-      "margin": 3.5
+      "margin": 1.5
     },
     {
       "id": "401873094",
@@ -533,7 +541,7 @@
       "team": "MIN",
       "away": "ATL",
       "home": "MIN",
-      "result": "Pending",
+      "result": "Win",
       "margin": 5.5,
       "matchup": "ATL @ MIN"
     },
@@ -544,7 +552,7 @@
       "team": "HOU",
       "away": "BAL",
       "home": "HOU",
-      "result": "Pending",
+      "result": "Win",
       "margin": 9,
       "matchup": "BAL @ HOU"
     },
@@ -566,7 +574,7 @@
       "team": "CIN",
       "away": "NO",
       "home": "CIN",
-      "result": "Pending",
+      "result": "Win",
       "margin": 8,
       "matchup": "NO @ CIN"
     },
@@ -577,7 +585,7 @@
       "team": "NYG",
       "away": "NYG",
       "home": "IND",
-      "result": "Pending",
+      "result": "Win",
       "margin": 3.5,
       "matchup": "NYG @ IND"
     },
@@ -588,7 +596,7 @@
       "team": "MIA",
       "away": "NYJ",
       "home": "MIA",
-      "result": "Pending",
+      "result": "Loss",
       "margin": 1.5,
       "matchup": "NYJ @ MIA"
     },
@@ -599,7 +607,7 @@
       "team": "JAX",
       "away": "TEN",
       "home": "JAX",
-      "result": "Pending",
+      "result": "Win",
       "margin": 12.5,
       "matchup": "TEN @ JAX"
     },
