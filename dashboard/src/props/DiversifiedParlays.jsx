@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { applyOutToGame, isOutPlayer, removedLabel } from './availability.js'
 import { buildDiversifiedParlays } from './diversifiedParlays.js'
 import { cardsFromParlayFile, parlayIntro, pct1 } from './parlayFile.js'
-import { useStatus } from './statusContext.js'
+import { useAvailability } from './statusContext.js'
 import { fileForWeek } from '../data/weekFiles.js'
 import { scatterAbbrev } from './scatterCheck.js'
 
@@ -86,7 +86,7 @@ function teamBook(matchup) {
 }
 
 export default function DiversifiedParlays({ matchup, players, window, week, roster, halfLife = 3 }) {
-  const status = useStatus()
+  const status = useAvailability()
   const file = fileForWeek('parlays', week)
   const key = `${scatterAbbrev(matchup.away.abbr)}-${scatterAbbrev(matchup.home.abbr)}`
   const saved = file.matched ? file.data?.games?.[key] : null

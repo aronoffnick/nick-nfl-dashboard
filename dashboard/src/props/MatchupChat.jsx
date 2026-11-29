@@ -9,6 +9,7 @@ const possessive = name => name.endsWith('s') ? `${name}'` : `${name}'s`
 const mentions = (text, term) => ` ${text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `.includes(` ${term.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `)
 
 function answerFor(question, { matchup, players, halfLife, lookback, inDepth }) {
+  const projected = (player, key) => player?.availabilityState === 'out' ? 0 : player?.unavailable ? null : statFor(player, key, halfLife, lookback).projection
   const q = question.trim().toLowerCase()
   const sides = [matchup.away, matchup.home]
   const names = players.map(p => p.name).sort((a, b) => b.length - a.length)
@@ -18,11 +19,11 @@ function answerFor(question, { matchup, players, halfLife, lookback, inDepth }) 
 
   if (player && !(mentioned.length > 1 || /compare|versus|\bvs\b|better/.test(q))) {
     const rows = relevantMetrics(player).map(([key, label]) => ({
-      key, label, projection: player.unavailable ? null : statFor(player, key, halfLife, lookback).projection,
+      key, label, projection: projected(player, key),
       support: performance(player, key, halfLife, lookback),
     })).filter(row => row.projection != null || row.support.n > 0)
     const lines = rows.map(row => `${row.label}: ${fmt(row.projection, row.key)} projected; ${row.support.label} at ${row.support.threshold}+ (${row.support.n} valid recent appearances${row.support.weightedRate == null ? '' : `, ${Math.round(row.support.weightedRate * 100)}% recent weighted frequency`}).`).slice(0, inDepth ? 6 : 3)
-    const availability = player.unavailable ? `The projection is withheld because the roster marks ${player.name} unavailable.` : `${player.name} is listed ${player.injury || player.status}; roster status can lag.`
+    const availability = player.availabilityState === 'out' ? `${player.name} is OUT. The projection is 0. removed: player out` : player.availabilityTag === 'Q' ? `${player.name} is Q (questionable) and stays in the projection.` : player.unavailable ? `The projection is withheld because the roster marks ${player.name} unavailable.` : `${player.name} is listed ${player.injury || player.status}; roster status can lag.`
     return [
       `${player.name} (${player.team.abbr}, ${player.position}): ${availability}`,
       ...(lines.length ? lines : ['There is not enough usable recent data for a projection.']),
@@ -34,7 +35,7 @@ function answerFor(question, { matchup, players, halfLife, lookback, inDepth }) 
     const compared = mentioned.length ? mentioned.slice(0, 2).map(name => players.find(p => p.name === name)) : []
     if (compared.length === 2) {
       return compared.map(p => {
-        const rows = relevantMetrics(p).map(([key, label]) => ({ key, label, projection: p.unavailable ? null : statFor(p, key, halfLife, lookback).projection, support: performance(p, key, halfLife, lookback) }))
+        const rows = relevantMetrics(p).map(([key, label]) => ({ key, label, projection: projected(p, key), support: performance(p, key, halfLife, lookback) }))
         const top = rows.filter(r => valid(r.projection)).sort((a, b) => b.projection - a.projection).slice(0, inDepth ? 4 : 2)
         return `${p.name} (${p.team.abbr}): ${top.map(r => `${r.label} ${fmt(r.projection, r.key)} projected; ${r.support.label}`).join('; ') || 'No usable projections'}.`
       }).concat('These are different statistics and roles, so compare each player within the same market. Historical support is not a forecast probability.')
@@ -45,7 +46,7 @@ function answerFor(question, { matchup, players, halfLife, lookback, inDepth }) 
     const pool = players.filter(p => !chosenTeam || p.team.id === chosenTeam.id)
     const signals = pool.flatMap(p => relevantMetrics(p).map(([key, label]) => {
       const result = performance(p, key, halfLife, lookback)
-      return { player: p, key, label, result, projection: p.unavailable ? null : statFor(p, key, halfLife, lookback).projection }
+      return { player: p, key, label, result, projection: projected(p, key) }
     })).filter(s => s.result.level === 'high' && valid(s.projection))
       .sort((a, b) => b.result.weightedRate - a.result.weightedRate || b.result.n - a.result.n)
     if (!signals.length) return [`I don't see a qualifying higher-support signal${chosenTeam ? ` for ${chosenTeam.name}` : ''} in the current matchup data.`, 'Higher support means at least two-thirds recent weighted frequency at the dashboard benchmark, with enough valid appearances and no availability flag. It is historical support, not a forecast probability.']
@@ -83,10 +84,10 @@ function answerFor(question, { matchup, players, halfLife, lookback, inDepth }) 
     { label: 'Rushing offense vs. opponent rush defense', rank: target.ranks.rushO, defenseRank: opponent.ranks.rushD, yards: target.recent.rushO },
     { label: 'Passing offense vs. opponent pass defense', rank: target.ranks.passO, defenseRank: opponent.ranks.passD, yards: target.recent.passO },
   ].sort((a, b) => (b.defenseRank - b.rank) - (a.defenseRank - a.rank))
-  const threats = players.filter(p => p.team.id === opponent.id).flatMap(p => relevantMetrics(p).map(([key, label]) => ({ p, key, label, value: p.unavailable ? null : statFor(p, key, halfLife, lookback).projection, support: performance(p, key, halfLife, lookback) })))
+  const threats = players.filter(p => p.team.id === opponent.id).flatMap(p => relevantMetrics(p).map(([key, label]) => ({ p, key, label, value: projected(p, key), support: performance(p, key, halfLife, lookback) })))
     .filter(x => valid(x.value) && ['passYds', 'rushYds', 'recYds'].includes(x.key))
     .sort((a, b) => b.value - a.value).slice(0, inDepth ? 4 : 2)
-  const own = players.filter(p => p.team.id === target.id).flatMap(p => relevantMetrics(p).map(([key, label]) => ({ p, key, label, value: p.unavailable ? null : statFor(p, key, halfLife, lookback).projection, support: performance(p, key, halfLife, lookback) })))
+  const own = players.filter(p => p.team.id === target.id).flatMap(p => relevantMetrics(p).map(([key, label]) => ({ p, key, label, value: projected(p, key), support: performance(p, key, halfLife, lookback) })))
     .filter(x => valid(x.value) && ['passYds', 'rushYds', 'recYds', 'rec', 'totalTD'].includes(x.key))
     .sort((a, b) => (b.support.weightedRate ?? -1) - (a.support.weightedRate ?? -1) || b.value - a.value).slice(0, inDepth ? 5 : 3)
 

@@ -3,8 +3,9 @@ import { calibrationBefore } from '../data/accuracy.js'
 import { fileForWeek } from '../data/weekFiles.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { applyCoverage, DEFAULT_TOUCHDOWN_VIEW, mergeTouchdownSides } from './tdCoverage.js'
-import { removedLabel, stripTouchdownGame } from './availability.js'
-import { useStatus } from './statusContext.js'
+import { removedLabel, stripTouchdownGame, tagTouchdownGame } from './availability.js'
+import { useAvailability } from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 import { allowedText, chanceText, findTdGame, flavorLabel, picksOf, priceText, rulesText, sideCaption, snapshotText } from './tdRiskBoard.js'
 import './touchdowns.css'
 
@@ -56,7 +57,8 @@ function PickCard({ pick, ids, showTeam }) {
       <span>{[showTeam ? pick.team : null, pick.prop, pick.role, flavor, priceText(pick)].filter(Boolean).join(' · ')}</span>
       {(pick.estimate || pick.status) && <span className="td-flags">
         {pick.estimate ? <i className="td-flag">Estimate</i> : null}
-        {pick.status ? <i className="td-status">{pick.status}</i> : null}
+        {/questionable/i.test(pick.status || '') ? <AvailTag tag="Q" /> : null}
+        {pick.status && !/^questionable$/i.test(pick.status) ? <i className="td-status">{pick.status}</i> : null}
       </span>}
       {pick.reason && <em>{pick.reason}</em>}
     </div>
@@ -85,14 +87,16 @@ function RiskRow({ row, ids, showTeam }) {
 }
 
 export default function Touchdowns({ away, home, week, roster }) {
-  const status = useStatus()
+  const book = useAvailability()
   const file = fileForWeek('tdRisk', week)
   const coverage = fileForWeek('coverage', week)
   const tdCoverage = fileForWeek('tdCoverage', week)
   const prior = calibrationBefore(week)
-  const covered = applyCoverage(findTdGame(file.data, away?.abbr, home?.abbr), coverage.matched ? coverage.data : null, tdCoverage.matched ? tdCoverage.data : null, file.data?.rules, { coverageDamp: prior?.adjustments?.coverageDamp ?? 1 })
-  const stripped = stripTouchdownGame(covered, status)
-  const game = stripped.game
+  const found = findTdGame(file.data, away?.abbr, home?.abbr)
+  const stripped = stripTouchdownGame(found, book)
+  const tagged = tagTouchdownGame(stripped.game, book)
+  const covered = applyCoverage(tagged, coverage.matched ? coverage.data : null, tdCoverage.matched ? tdCoverage.data : null, file.data?.rules, { coverageDamp: prior?.adjustments?.coverageDamp ?? 1 })
+  const game = covered
   const removedNote = removedLabel(stripped.removed)
   const ids = idsByName(roster)
   const matchKey = game?.key || `${away?.abbr}@${home?.abbr}`

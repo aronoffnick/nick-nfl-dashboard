@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { fileForWeek } from '../data/weekFiles.js'
-import { dropOutPlayers, removedLabel } from './availability.js'
-import { useStatus } from './statusContext.js'
+import { availabilityTag, dropOutPlayers, removedLabel } from './availability.js'
+import { useAvailability } from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 import { statMetricPlayers } from './statMetrics.js'
 import './ScatterTab.css'
 
@@ -37,7 +38,7 @@ const number = (value, key) => {
 const joinKey = player => `${player.team}|${player.name}`
 
 export default function Stocks({ week, away, home }) {
-  const status = useStatus()
+  const book = useAvailability()
   const file = fileForWeek('stocks', week)
   const data = file.data
   const momentum = fileForWeek('momentum', week).data
@@ -58,7 +59,7 @@ export default function Stocks({ week, away, home }) {
       merged.set(key, { ...prior, ...player, sharpe: prior.sharpe, meanExcess: prior.meanExcess, volatility: prior.volatility, upsideCapture: prior.upsideCapture, downsideCapture: prior.downsideCapture, beta: prior.beta, skew: prior.skew, tailRate: prior.tailRate, qbCorrelation: prior.qbCorrelation, games: prior.games || player.games, breakoutScore: scores.get(key) })
     }
     for (const [key, player] of merged) if (player.breakoutScore == null) player.breakoutScore = scores.get(key)
-    const dropped = dropOutPlayers([...merged.values()], status)
+    const dropped = dropOutPlayers([...merged.values()], book)
     const source = statMetricPlayers(dropped.players, { away, home, position })
     const sorted = source.sort((a, b) => {
       const av = a[sortKey], bv = b[sortKey]
@@ -67,7 +68,7 @@ export default function Stocks({ week, away, home }) {
       return (av - bv) * (ascending ? 1 : -1) || a.name.localeCompare(b.name)
     })
     return { rows: sorted, removed: dropped.removed }
-  }, [data, momentum, breakout, position, sortKey, ascending, away, home, status])
+  }, [data, momentum, breakout, position, sortKey, ascending, away, home, book])
   function header(key, label, tip = data?.tooltips?.[key] || '') {
     return <button className="sort" title={tip} onClick={() => { if (sortKey === key) setAscending(value => !value); else { setSortKey(key); setAscending(false) } }}>{label} {sortKey === key ? (ascending ? '↑' : '↓') : '↕'}</button>
   }
@@ -89,7 +90,7 @@ export default function Stocks({ week, away, home }) {
     {!list.length ? <p className="prop-warning">No player in this view has four scored games.</p> : <div className="table-wrap"><table>
       <thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>Games</th><th title="Validated running-back breakout score. Blank for other positions.">Breakout</th>{METRICS.map(([key, label]) => <th key={key}>{header(key, label)}</th>)}{NUDGES.map(([key, label, tip]) => <th key={key}>{header(key, label, tip)}</th>)}</tr></thead>
       <tbody>{list.map(row => <tr key={`${row.team}-${row.name}`} onClick={() => setPicked(row.name)}>{[
-        <td key="name"><b>{row.name}</b></td>,
+        <td key="name"><b>{row.name}<AvailTag tag={availabilityTag(row, book) === 'Q' ? 'Q' : ''} /></b></td>,
         <td key="pos">{row.position}</td>,
         <td key="team">{row.team}</td>,
         <td key="games">{row.games}</td>,

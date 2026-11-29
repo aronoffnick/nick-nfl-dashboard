@@ -4,6 +4,8 @@ import { useMemo, useState } from 'react'
 import { fileForWeek } from '../data/weekFiles.js'
 import { boardGame } from './parlayBoard.js'
 import { boardFor } from './gameBoard.js'
+import { decorateProjection, removedLabel } from '../availability.js'
+import { useAvailability } from './statusContext.js'
 import { valid } from './model.js'
 import { buildGameScript, emptyScript, scriptActive, toggleScript } from './gameScript.js'
 import './gameScript.css'
@@ -117,11 +119,13 @@ function ParlayCard({ parlay }) {
 }
 
 export default function GameScript({ data, matchup, roster, halfLife, window, embedded = false }) {
+  const book = useAvailability()
   const [selection, setSelection] = useState(emptyScript)
   const players = useMemo(() => {
     if (!roster) return []
-    return boardFor(data, matchup, roster, halfLife, window).players
-  }, [data, matchup, roster, halfLife, window])
+    return boardFor(data, matchup, roster, halfLife, window).players.map(player => decorateProjection(player, book))
+  }, [data, matchup, roster, halfLife, window, book])
+  const removedNote = removedLabel(players.filter(player => player.availabilityState === 'out').map(player => ({ name: player.name })))
   const lines = useMemo(() => {
     const file = fileForWeek('parlays', data?.week)
     return boardGame(file, matchup.away.abbr, matchup.home.abbr)?.legs || []
@@ -143,6 +147,7 @@ export default function GameScript({ data, matchup, roster, halfLife, window, em
       <h3>Game script</h3>
       <span>{result.active ? result.summary : 'Pick the game you expect'}</span>
     </div>
+    {removedNote && <p className="removed-out">{removedNote}</p>}
     <p className="script-note">{result.note} The numbers start from the season projection (recent games count more, then the defense factor) and move only for the script you select.</p>
     <div className="script-teams">
       {[matchup.away, matchup.home].map(team => (

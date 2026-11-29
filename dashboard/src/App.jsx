@@ -13,8 +13,10 @@ import PositionRankings from './PositionRankings.jsx'
 import AccuracyNote from './props/AccuracyNote.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import { parsePlayers } from './props/model.js'
-import { StatusContext } from './props/statusContext.js'
+import { getRosters } from './props/data.js'
+import { AvailabilityContext, StatusContext } from './props/statusContext.js'
 import { injuryFeedLabel, isGameDay, STATUS_POLL_MS } from './props/statusFeed.js'
+import { availabilityBook } from './availability.js'
 
 let YEAR
 let WEEK
@@ -264,6 +266,7 @@ export default function App() {
     catch { return {} }
   })
   const [feed, setFeed] = useState(null)
+  const [rosterPack, setRosterPack] = useState(null)
   function saveProp(key, record) {
     const next = { ...props, [key]: record }
     remember('nfl-tracked-props-v1', JSON.stringify(next))
@@ -290,6 +293,26 @@ export default function App() {
     return () => clearInterval(timer)
   }, [])
   const gameDay = useMemo(() => isGameDay(data?.matchups), [data?.matchups])
+  useEffect(() => {
+    if (!data) return
+    let stop = false
+    getRosters(data, () => {}).then(pack => { if (!stop) setRosterPack(pack) }).catch(() => {})
+    return () => { stop = true }
+  }, [data])
+  const availability = useMemo(() => {
+    const week = data?.week
+    const rb = week == null ? null : fileForWeek('rb', week)
+    const usage = week == null ? null : fileForWeek('usage', week)
+    return availabilityBook({
+      status: feed,
+      roster: rosterPack?.roster,
+      teams: data?.teams,
+      sheets: {
+        rb: rb?.matched ? rb.data : [],
+        usage: usage?.matched ? usage.data : [],
+      },
+    })
+  }, [feed, rosterPack, data])
   useEffect(() => {
     let stop = false
     async function pull() {
@@ -420,7 +443,7 @@ export default function App() {
   }
   const detail = result?.matchups.find(g => g.id === selected)
 
-  return <StatusContext.Provider value={feed}><main>
+  return <StatusContext.Provider value={feed}><AvailabilityContext.Provider value={availability}><main>
     <header className="masthead"><div className="brand">NA<span> / NFL LAB</span></div><span className="edition">{data ? `${data.year} · WEEK ${String(data.week).padStart(2, '0')}` : 'CURRENT NFL WEEK'}</span></header>
     {busy && <p role="status" className="notice">{message} First load may take a few minutes.</p>}
     {error && <div role="alert" className="error"><strong>Data could not be validated.</strong><p>{error}</p><button onClick={refresh}>Retry data load</button></div>}
@@ -508,5 +531,5 @@ export default function App() {
       </footer>
     </details>
     {detail && <MatchupExplorer key={detail.id} data={data} matchup={detail} saveProp={saveProp} halfLife={halfLife} advantage={advantage} onClose={() => setSelected(null)} />}
-  </main></StatusContext.Provider>
+  </main></AvailabilityContext.Provider></StatusContext.Provider>
 }

@@ -126,7 +126,9 @@ export function parseRosterOut(payload) {
         id: item.id != null ? String(item.id) : '',
         position: item.position?.abbreviation || '',
         status,
-        asOf: payload.timestamp || null,
+        // The group has no injury date. A fetch timestamp would look newer than
+        // the dated injury report and replace "Injured Reserve" with "Out".
+        asOf: forced ? null : (payload.timestamp || null),
       })
     }
   }

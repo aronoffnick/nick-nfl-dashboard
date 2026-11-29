@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { fileForWeek } from './data/weekFiles.js'
-import { dropOutPlayers, removedLabel } from './props/availability.js'
-import { useStatus } from './props/statusContext.js'
+import { availabilityTag, dropOutPlayers, removedLabel } from './props/availability.js'
+import { useAvailability } from './props/statusContext.js'
+import AvailTag from './AvailTag.jsx'
 import { basisSentence, rankingsFromFile, statName } from './positionRankings.js'
 import './PositionRankings.css'
 
@@ -43,14 +44,14 @@ function Rank({ value }) {
 }
 
 export default function PositionRankings({ week, query }) {
-  const status = useStatus()
+  const book = useAvailability()
   const [position, setPosition] = useState('All')
   const [sort, setSort] = useState({ key: 'adjusted', ascending: false })
   if (week == null) {
     return <p className="notice" role="status">Position rankings use this week’s file. They appear after the current week loads.</p>
   }
   const momentum = fileForWeek('momentum', week)
-  const dropped = dropOutPlayers(momentum.data?.players, status)
+  const dropped = dropOutPlayers(momentum.data?.players, book)
   const board = rankingsFromFile(momentum.data ? { ...momentum, data: { ...momentum.data, players: dropped.players } } : momentum, { query })
   const removedNote = removedLabel(dropped.removed)
   const choices = board.status === 'ready'
@@ -106,7 +107,7 @@ export default function PositionRankings({ week, query }) {
           </tr></thead>
           <tbody>{rows.map(row => <tr key={`${row.team}-${row.position}-${row.name}`}>
             <td><Rank value={row.rank} /></td>
-            <td><b>{row.name}</b></td>
+            <td><b>{row.name}<AvailTag tag={availabilityTag(row, book) === 'Q' ? 'Q' : ''} /></b></td>
             <td>{row.team}</td>
             <td>{row.opponent || '—'}</td>
             <td>{Number.isFinite(row.games) ? row.games : '—'}</td>

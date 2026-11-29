@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import { applyOutToGame, removedLabel } from './availability.js'
 import { boardGame, pctText } from './parlayBoard.js'
 import { generateBets, POSITIONS } from './betGenerator.js'
-import { useStatus } from './statusContext.js'
+import { useAvailability } from './statusContext.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { fileForWeek } from '../data/weekFiles.js'
 import './betGenerator.css'
@@ -23,9 +23,9 @@ function LegRow({ leg }) {
 }
 
 export default function BetGenerator({ matchup, week }) {
-  const status = useStatus()
+  const book = useAvailability()
   const away = scatterAbbrev(matchup.away.abbr), home = scatterAbbrev(matchup.home.abbr)
-  const filtered = useMemo(() => applyOutToGame(boardGame(fileForWeek('parlays', week), matchup.away.abbr, matchup.home.abbr), status), [week, matchup.away.abbr, matchup.home.abbr, status])
+  const filtered = useMemo(() => applyOutToGame(boardGame(fileForWeek('parlays', week), matchup.away.abbr, matchup.home.abbr), book), [week, matchup.away.abbr, matchup.home.abbr, book])
   const game = filtered.game
   const removedNote = removedLabel(filtered.removed)
   const [legs, setLegs] = useState(2)
@@ -41,7 +41,7 @@ export default function BetGenerator({ matchup, week }) {
     <div className="prop-section-title"><h3>Bet generator</h3><span>Model picks + saved odds snapshot</span></div>
     <p className="prop-warning">No saved odds snapshot for this game yet. The game-day refresh adds it; the generator never invents prices.</p>
   </section>
-  const run = () => setOutput({ opts: { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds }, ...generateBets(game, { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds, unavailable: status }) })
+  const run = () => setOutput({ opts: { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds }, ...generateBets(game, { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds, unavailable: book }) })
   return <section className="bet-generator" aria-label="Bet generator">
     <div className="prop-section-title"><h3>Bet generator</h3><span>Model picks + getoddy snapshot {game.snapshot?.props_asof || ''}</span></div>
     <form className="bet-generator-form" onSubmit={event => { event.preventDefault(); run() }}>

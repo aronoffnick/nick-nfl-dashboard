@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getRosters } from './data.js'
 import { weeklySGPFavorites } from './sgp.js'
+import { useAvailability } from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 import './sgp.css'
 const kickoff=d=>new Date(d).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})
 export function SGPCard({pair,matchup,rank,onOpen}){
   return <article className="sgp-card"><header><div><small>{rank?`WEEKLY FAVORITE ${rank}`:'MATCHUP FAVORITE'}</small><h3>{matchup.away.abbr} at {matchup.home.abbr}</h3></div><span>{kickoff(matchup.date)} ET</span></header>
-    <ol>{pair.legs.map(leg=><li key={leg.id}><strong>{leg.text}</strong><div><span>Model: {leg.projection.toFixed(leg.key==='totalTD'?2:1)}</span><span>Reached in {leg.hits}/{leg.n} season games{leg.rate!=null?` · ${Math.round(leg.rate*100)}% weighted`:''}</span></div>{leg.signals?.length>0&&<small className="sgp-signals">Signals: {leg.signals.join(' · ')}</small>}</li>)}</ol>
+    <ol>{pair.legs.map(leg=><li key={leg.id}><strong>{leg.text}{leg.player?.availabilityTag==='Q'?<AvailTag tag="Q"/>:null}</strong><div><span>Model: {leg.projection.toFixed(leg.key==='totalTD'?2:1)}</span><span>Reached in {leg.hits}/{leg.n} season games{leg.rate!=null?` · ${Math.round(leg.rate*100)}% weighted`:''}</span></div>{leg.signals?.length>0&&<small className="sgp-signals">Signals: {leg.signals.join(' · ')}</small>}</li>)}</ol>
     <p>{pair.dependence} Historical hit counts are per leg; no combined win probability is estimated.</p>
     {onOpen&&<button onClick={()=>onOpen(matchup.id)}>Open matchup analysis</button>}
     <small className="sgp-price">Suggested milestones · sportsbook availability, combined odds and value unverified</small>
@@ -22,7 +24,8 @@ export default function WeeklySGPs({data,matchups,halfLife,onOpen}){
     getRosters(data,setProgress).then(result=>{if(!cancelled)setRosters(result)}).catch(e=>{if(!cancelled)setError(e.message)})
     return()=>{cancelled=true}
   },[data?.updated])
-  const results=useMemo(()=>data&&rosters?weeklySGPFavorites(data,matchups,rosters.roster,halfLife,null,clock):null,[data,matchups,rosters,halfLife,clock])
+  const book=useAvailability()
+  const results=useMemo(()=>data&&rosters?weeklySGPFavorites(data,matchups,rosters.roster,halfLife,null,clock,book):null,[data,matchups,rosters,halfLife,clock,book])
   return <section className="sgp-weekly" aria-label="Weekly 2-leg SGP favorites"><div className="sgp-title"><div><p>WEEKLY BET FAVORITES</p><h2>2-leg SGPs of the week</h2></div><span>{data?`${data.year} · Week ${data.week}`:'Current NFL week'}</span></div>
     <p className="sgp-intro">Two different players, one game. These are the model's favorite milestone pairings from upcoming matchups, ranked by the weaker leg's season-weighted support and projection cushion. Free data only; confirm both selections and the combined price in your sportsbook.</p>
     {!data?<p className="prop-help">Waiting for the weekly schedule and team statistics.</p>:error?<p role="alert" className="prop-warning">SGP favorites could not load: {error}</p>:!results?<p role="status" className="prop-help">{progress}</p>:<>
