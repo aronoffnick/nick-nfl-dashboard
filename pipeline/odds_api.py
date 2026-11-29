@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Fill blank prop prices from The Odds API when a key is configured.
 
-This is a fallback snapshot, run after getoddy (and any nearest-line pass
-that lives in prices.py). The dashboard never calls it. With no
-ODDS_API_KEY the command returns without printing and without writing.
+This is a fallback snapshot, run after getoddy (and the nearest-line pass
+in prices.py). The dashboard never calls it. With no ODDS_API_KEY the
+command returns without printing and without writing. A leg priced only
+by nearest-line stays eligible: an exact Odds API line replaces it, and
+a miss leaves the nearest-line price in place. Those requests use the
+same caps as a blank leg. When the cap is short, soonest-kickoff games
+with a fully blank leg are requested before nearest-line upgrades.
 
 Credit math, one region (us). An event-odds request costs
 markets × regions, so each market on a game costs 1 credit. The events
@@ -23,7 +27,7 @@ and ODDS_API_RUN_CAP override them. Usage comes from the
 x-requests-used, x-requests-remaining, and x-requests-last headers and
 is stored in pipeline/state/odds_api_usage.json. A spent cap, HTTP 401,
 HTTP 429, or any other error is logged and the remaining prices stay
-blank. Nothing is invented, and a price already on the leg is left alone.
+blank. Nothing is invented. An exact saved price is left alone.
 """
 from __future__ import annotations
 
@@ -42,6 +46,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+from line_match import NEAREST_FLAG, is_nearest_line  # noqa: E402
 from nflboard.logic import TEAM_NAMES, name_key  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
@@ -398,7 +403,7 @@ def targets_for(td_game, parlay_game) -> list[dict]:
             })
     if isinstance(parlay_game, dict):
         for leg in parlay_game.get("legs") or []:
-            if not isinstance(leg, dict) or not blank(leg.get("price")):
+            if not isinstance(leg, dict) or not _open_for_odds(leg):
                 continue
             market = PARLAY_MARKETS.get(leg.get("market"))
             side = str(leg.get("side") or "").lower()
@@ -411,13 +416,30 @@ def targets_for(td_game, parlay_game) -> list[dict]:
                 "line": leg.get("line"),
                 "holder": leg,
                 "kind": "parlay",
+                "upgrade": is_nearest_line(leg),
             })
     return found
 
 
+def _open_for_odds(leg: dict) -> bool:
+    """A blank leg, or one whose only price is a nearest-line quote."""
+    if blank(leg.get("price")):
+        return True
+    return is_nearest_line(leg)
+
+
+def _upgrade_only(targets: list[dict], market: str) -> bool:
+    rows = [item for item in targets if item["market"] == market]
+    return bool(rows) and all(item.get("upgrade") for item in rows)
+
+
 def ordered_markets(targets: list[dict]) -> list[str]:
+    """Blank markets first, then nearest-line upgrades, each in core order."""
     needed = {item["market"] for item in targets}
-    return [market for market in CORE_MARKETS if market in needed]
+    markets = [market for market in CORE_MARKETS if market in needed]
+    blanks = [market for market in markets if not _upgrade_only(targets, market)]
+    upgrades = [market for market in markets if _upgrade_only(targets, market)]
+    return blanks + upgrades
 
 
 def take_markets(markets: list[str], room: int) -> list[str]:
@@ -502,9 +524,25 @@ def _better(quote: dict, found: dict) -> bool:
     return quote["book"] < found["book"]
 
 
+def _drop_nearest_mark(holder: dict) -> None:
+    holder.pop("bookLine", None)
+    holder.pop("lineDiff", None)
+    if holder.get("source") == "nearest-line":
+        holder.pop("source", None)
+    flags = holder.get("flags")
+    if not isinstance(flags, str) or NEAREST_FLAG not in flags:
+        return
+    kept = [part.strip() for part in flags.split("·") if part.strip() and part.strip() != NEAREST_FLAG]
+    if kept:
+        holder["flags"] = " · ".join(kept)
+    else:
+        holder.pop("flags", None)
+
+
 def apply_quote(target: dict, quote: dict) -> bool:
     holder = target["holder"]
-    if not blank(holder.get("price")):
+    upgrading = is_nearest_line(holder)
+    if not blank(holder.get("price")) and not upgrading:
         return False
     if target["kind"] == "td":
         holder["price"] = american_text(quote["price"])
@@ -519,6 +557,8 @@ def apply_quote(target: dict, quote: dict) -> bool:
     holder["asof"] = quote["asOf"]
     holder["asOf"] = quote["asOf"]
     holder["priceSource"] = SOURCE
+    holder["source"] = SOURCE
+    _drop_nearest_mark(holder)
     return True
 
 
@@ -642,7 +682,7 @@ def _plans(root: Path, weeks: list[int], only_date, now: datetime):
 
 
 def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now=None, fetch=None) -> int:
-    """Price blank legs from The Odds API. Returns how many legs were filled."""
+    """Price blank legs, and replace a nearest-line price when an exact line comes back."""
     key = (config or {}).get("key")
     if not key:
         return 0
@@ -779,20 +819,32 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
         plan["requested"].extend(markets)
         return True
 
-    for plan in ready:
-        if budget.halted:
-            break
-        needed = list(plan.get("due") or [])
-        chosen = take_markets(needed, budget.room())
-        if not chosen:
-            print("odds-api: credit cap reached. Later games were not requested.")
-            break
-        if len(chosen) < len(needed):
-            left = budget.room()
-            unit = "credit" if left == 1 else "credits"
-            print(f"odds-api: {plan['key']} deferred {len(needed) - len(chosen)} markets. The cap has {left} {unit} left.")
-        if not fetch_markets(plan, chosen, "core"):
-            break
+    def due_for(plan, upgrade_only: bool) -> list[str]:
+        due = list(plan.get("due") or [])
+        return [market for market in due if _upgrade_only(plan["targets"], market) == upgrade_only]
+
+    def request_core(upgrade_only: bool) -> None:
+        label = "nearest-line" if upgrade_only else "blank"
+        for plan in ready:
+            if budget.halted:
+                break
+            needed = due_for(plan, upgrade_only)
+            if not needed:
+                continue
+            chosen = take_markets(needed, budget.room())
+            if not chosen:
+                print(f"odds-api: credit cap reached. Later {label} markets were not requested.")
+                break
+            if len(chosen) < len(needed):
+                left = budget.room()
+                unit = "credit" if left == 1 else "credits"
+                print(f"odds-api: {plan['key']} deferred {len(needed) - len(chosen)} {label} markets. The cap has {left} {unit} left.")
+            if not fetch_markets(plan, chosen, "core"):
+                break
+
+    request_core(False)
+    if not budget.halted:
+        request_core(True)
 
     if not budget.halted:
         for plan in ready:
@@ -855,7 +907,7 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
         persist()
     if saved["done"] or filled:
         print(
-            f"odds-api: filled {filled} blank prices. Existing prices were kept. "
+            f"odds-api: filled {filled} prices. Exact saved prices were kept. "
             f"spent {budget.spent_run} this run, {budget.spent_day} today, {budget.spent_month} this month "
             f"(daily cap {budget.daily_cap}, cap {budget.monthly_cap}, run cap {budget.run_cap})."
         )

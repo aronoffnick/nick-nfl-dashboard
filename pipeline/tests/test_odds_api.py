@@ -16,6 +16,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from nflboard.gameday import carry_parlay_prices, carry_touchdown_prices  # noqa: E402
 from odds_api import (  # noqa: E402
+    COOLDOWN,
+    DEFAULT_DAILY_CAP,
+    DEFAULT_MONTHLY_CAP,
+    DEFAULT_RUN_CAP,
+    FINAL_WINDOW,
     _better,
     config_from_env,
     default_fetch,
@@ -535,6 +540,161 @@ class OddsApiTest(unittest.TestCase):
         self.assertIn("pipeline/state/odds_api_usage.json", text)
         ledger = json.loads((Path(__file__).resolve().parents[1] / "state" / "odds_api_usage.json").read_text())
         self.assertEqual(ledger, {"months": {}})
+        self.assertEqual(DEFAULT_MONTHLY_CAP, 450)
+        self.assertEqual(DEFAULT_DAILY_CAP, 120)
+        self.assertEqual(DEFAULT_RUN_CAP, 80)
+        self.assertEqual(COOLDOWN, timedelta(hours=3))
+        self.assertEqual(FINAL_WINDOW, timedelta(minutes=90))
+
+    def test_an_exact_odds_api_line_replaces_nearest_line_and_a_miss_keeps_it(self):
+        def nearest(player, line, book_line):
+            saved = leg(player, "Rush yds", "Over", line, -110, "FanDuel")
+            saved.update({
+                "priceSource": "nearest-line",
+                "source": "nearest-line",
+                "bookLine": book_line,
+                "lineDiff": book_line - line,
+                "price_str": f"-110 FanDuel · nearest line {book_line}",
+                "flags": "nearest line, not the model line",
+                "asof": "Nov 27, 2:23 PM ET",
+            })
+            return saved
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, [td_game(picks=[])], {"BUF-MIA": {"legs": [nearest("James Cook", 64.5, 70.5)]}})
+
+            def handler(url):
+                if "/odds?" not in url:
+                    return 200, headers(0, 0, 500), [event("buf-mia", "Buffalo Bills", "Miami Dolphins")]
+                found = markets_of(url)
+                if found == ["player_rush_yds"]:
+                    return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("James Cook", 64.5, -125)])])]}
+                raise AssertionError(url)
+
+            self.assertEqual(run(root, Script(handler)), 1)
+            _, parlays = read_week(root)
+            saved = parlays["games"]["BUF-MIA"]["legs"][0]
+            self.assertEqual(saved["price"], -125)
+            self.assertEqual(saved["book"], "DraftKings")
+            self.assertEqual(saved["priceSource"], "odds-api")
+            self.assertEqual(saved["source"], "odds-api")
+            self.assertEqual(saved["price_str"], "-125 DraftKings")
+            self.assertNotIn("bookLine", saved)
+            self.assertNotIn("lineDiff", saved)
+            self.assertNotIn("nearest", saved.get("flags") or "")
+            stored = json.loads((root / "pipeline" / "state" / "odds_api_usage.json").read_text())
+            self.assertEqual(stored["months"]["2026-11"]["spent"], 1)
+            self.assertEqual(stored["months"]["2026-11"]["cap"], 450)
+            self.assertEqual(stored["days"]["2026-11-29"]["spent"], 1)
+            self.assertEqual(stored["days"]["2026-11-29"]["cap"], 120)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, [td_game(picks=[])], {"BUF-MIA": {"legs": [nearest("James Cook", 64.5, 70.5)]}})
+
+            def miss(url):
+                if "/odds?" not in url:
+                    return 200, headers(0, 0, 500), [event("buf-mia", "Buffalo Bills", "Miami Dolphins")]
+                found = markets_of(url)
+                if found == ["player_rush_yds"]:
+                    return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("James Cook", 70.5, -115)])])]}
+                if found == ["player_rush_yds_alternate"]:
+                    return 200, headers(1, 2, 498), {"bookmakers": [book("FanDuel", [market("player_rush_yds_alternate", [over("James Cook", 80.5, -105)])])]}
+                raise AssertionError(url)
+
+            self.assertEqual(run(root, Script(miss)), 0)
+            _, parlays = read_week(root)
+            saved = parlays["games"]["BUF-MIA"]["legs"][0]
+            self.assertEqual(saved["price"], -110)
+            self.assertEqual(saved["book"], "FanDuel")
+            self.assertEqual(saved["priceSource"], "nearest-line")
+            self.assertEqual(saved["bookLine"], 70.5)
+            self.assertEqual(saved["price_str"], "-110 FanDuel · nearest line 70.5")
+            stored = json.loads((root / "pipeline" / "state" / "odds_api_usage.json").read_text())
+            self.assertEqual(stored["months"]["2026-11"]["spent"], 2)
+
+    def test_short_room_prices_blank_legs_before_nearest_line_upgrades(self):
+        def nearest(player):
+            saved = leg(player, "Rush yds", "Over", 64.5, -110, "FanDuel")
+            saved.update({"priceSource": "nearest-line", "source": "nearest-line", "bookLine": 70.5, "lineDiff": 6})
+            return saved
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, [
+                td_game(picks=[]),
+                td_game(key="NYJ@NE", kickoff=LATER, picks=[]),
+            ], {
+                "BUF-MIA": {"legs": [nearest("James Cook")]},
+                "NYJ-NE": {"legs": [leg("Breece Hall", "Rush yds", "Over", 70.5)]},
+            })
+
+            def handler(url):
+                if "/odds?" not in url:
+                    return 200, headers(0, 0, 500), [
+                        event("buf-mia", "Buffalo Bills", "Miami Dolphins"),
+                        event("nyj-ne", "New York Jets", "New England Patriots", LATER),
+                    ]
+                self.assertIn("nyj-ne", url)
+                self.assertEqual(markets_of(url), ["player_rush_yds"])
+                return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("Breece Hall", 70.5, -105)])])]}
+
+            script = Script(handler)
+            self.assertEqual(run(root, script, run_cap=1), 1)
+            _, parlays = read_week(root)
+            self.assertEqual(parlays["games"]["NYJ-NE"]["legs"][0]["price"], -105)
+            self.assertEqual(parlays["games"]["NYJ-NE"]["legs"][0]["priceSource"], "odds-api")
+            self.assertEqual(parlays["games"]["BUF-MIA"]["legs"][0]["priceSource"], "nearest-line")
+            self.assertEqual(parlays["games"]["BUF-MIA"]["legs"][0]["price"], -110)
+            self.assertEqual(len(odds_calls(script)), 1)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rush = nearest("James Cook")
+            save_week(root, [td_game(picks=[])], {"BUF-MIA": {"legs": [
+                leg("Khalil Shakir", "Receptions", "Over", 4.5),
+                rush,
+            ]}})
+
+            def handler(url):
+                if "/odds?" not in url:
+                    return 200, headers(0, 0, 500), [event("buf-mia", "Buffalo Bills", "Miami Dolphins")]
+                self.assertEqual(markets_of(url), ["player_receptions"])
+                return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_receptions", [over("Khalil Shakir", 4.5, -115)])])]}
+
+            self.assertEqual(run(root, Script(handler), run_cap=1), 1)
+            _, parlays = read_week(root)
+            legs = parlays["games"]["BUF-MIA"]["legs"]
+            self.assertEqual(legs[0]["price"], -115)
+            self.assertEqual(legs[0]["priceSource"], "odds-api")
+            self.assertEqual(legs[1]["price"], -110)
+            self.assertEqual(legs[1]["priceSource"], "nearest-line")
+            self.assertEqual(legs[1]["bookLine"], 70.5)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, [
+                td_game(picks=[]),
+                td_game(key="NYJ@NE", kickoff=LATER, picks=[]),
+            ], {
+                "BUF-MIA": {"legs": [nearest("James Cook")]},
+                "NYJ-NE": {"legs": [nearest("Breece Hall")]},
+            })
+
+            def handler(url):
+                if "/odds?" not in url:
+                    return 200, headers(0, 0, 500), [
+                        event("buf-mia", "Buffalo Bills", "Miami Dolphins"),
+                        event("nyj-ne", "New York Jets", "New England Patriots", LATER),
+                    ]
+                self.assertIn("buf-mia", url)
+                return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("James Cook", 64.5, -125)])])]}
+
+            self.assertEqual(run(root, Script(handler), run_cap=1), 1)
+            _, parlays = read_week(root)
+            self.assertEqual(parlays["games"]["BUF-MIA"]["legs"][0]["priceSource"], "odds-api")
+            self.assertEqual(parlays["games"]["NYJ-NE"]["legs"][0]["priceSource"], "nearest-line")
 
     def test_urlopen_http_error_is_a_status(self):
         message = Message()
