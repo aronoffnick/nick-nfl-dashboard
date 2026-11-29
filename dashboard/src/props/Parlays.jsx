@@ -6,6 +6,8 @@ import {buildFlyerThemes,rateAtLine} from './Flyers.jsx'
 import {fileForWeek} from '../data/weekFiles.js'
 import {decideScatterLine,scatterAbbrev,scatterProjection} from './scatterCheck.js'
 import {boardGame,filePropCandidates,legHit,uniqueProps} from './parlayBoard.js'
+import {applyOutToGame,isOutPlayer,removedLabel} from './availability.js'
+import {useStatus} from './statusContext.js'
 import './parlays.css'
 
 const fmt=(value,key)=>valid(value)?value.toFixed(key.toLowerCase().includes('td')?2:1):'—'
@@ -87,22 +89,31 @@ function PropRow({leg,matchup,gameLabel,scope}){
   </li>
 }
 export default function Parlays({data,matchup,roster,halfLife,window}){
-  const game=useMemo(()=>boardGame(fileForWeek('parlays',data.week),matchup.away.abbr,matchup.home.abbr),[data.week,matchup.away.abbr,matchup.home.abbr])
+  const status=useStatus()
+  const rawGame=useMemo(()=>boardGame(fileForWeek('parlays',data.week),matchup.away.abbr,matchup.home.abbr),[data.week,matchup.away.abbr,matchup.home.abbr])
+  const filtered=useMemo(()=>applyOutToGame(rawGame,status),[rawGame,status])
+  const game=filtered.game
   const reviewed=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window)
     .filter(theme=>theme.tier==='Safe')
     .flatMap(theme=>theme.candidates.map(player=>safeOverlapLeg(theme,player,window,fileForWeek('scatter',data.week).data?.games,matchup.away.abbr,matchup.home.abbr,halfLife)).filter(Boolean)),[data,matchup,roster,halfLife,window])
-  const legs=useMemo(()=>reviewed.filter(item=>item.leg).map(item=>item.leg).sort((a,b)=>b.concentration-a.concentration||b.theme.rate-a.theme.rate),[reviewed])
+  const outPerson=item=>{
+    const player=item.leg?.player
+    return {name:player?.name||'', team:player?.team?.abbr||player?.offense?.abbr||item.leg?.theme?.offense?.abbr||'', id:player?.id}
+  }
+  const screened=useMemo(()=>reviewed.filter(item=>!isOutPlayer(outPerson(item),status)),[reviewed,status])
+  const legs=useMemo(()=>screened.filter(item=>item.leg).map(item=>item.leg).sort((a,b)=>b.concentration-a.concentration||b.theme.rate-a.theme.rate),[screened])
   // One row per player + stat + line. The week file's prop pool when this game is in it; otherwise the live Safe-overlap legs.
   const candidates=useMemo(()=>game?filePropCandidates(game):uniqueProps(legs),[game,legs])
+  const removedNote=removedLabel([...(game?filtered.removed:[]), ...reviewed.filter(item=>isOutPlayer(outPerson(item),status)).map(item=>({name:outPerson(item).name}))])
   const gameLabel=`${matchup.away.abbr} at ${matchup.home.abbr}`
   const scope=isSeasonWindow(window)?'season':'recent'
   const scatterGroups={
-    pass:reviewed.filter(item=>item.decision.kind==='pass'),
-    bump:reviewed.filter(item=>item.decision.kind==='bump'),
-    changed:reviewed.filter(item=>item.decision.kind==='changed'),
-    removed:reviewed.filter(item=>item.decision.kind==='removed'),
-    skipped:reviewed.filter(item=>item.decision.kind==='skipped'),
-    'no-data':reviewed.filter(item=>item.decision.kind==='no-data'),
+    pass:screened.filter(item=>item.decision.kind==='pass'),
+    bump:screened.filter(item=>item.decision.kind==='bump'),
+    changed:screened.filter(item=>item.decision.kind==='changed'),
+    removed:screened.filter(item=>item.decision.kind==='removed'),
+    skipped:screened.filter(item=>item.decision.kind==='skipped'),
+    'no-data':screened.filter(item=>item.decision.kind==='no-data'),
   }
   return <><section className="parlays-section" aria-label="Candidate props ranked by hit chance">
     <p className="prop-help">The bet generator is on the <a href="#parlay-generator">home page</a>.</p>
@@ -116,6 +127,7 @@ export default function Parlays({data,matchup,roster,halfLife,window}){
     </details>
     {game&&!!game.dropped?.length&&<details className="scatter-check"><summary className="prop-section-title"><span><h3>Legs left out</h3><span>Same-player conflicts, missing prices and line rules</span></span><span className="scatter-chevron" aria-hidden="true"/></summary><ul>{game.dropped.map(item=><li key={item.label+item.reason}>{item.label} — {item.reason}</li>)}</ul></details>}
     {!game&&<p className="prop-warning">No saved odds snapshot for this game yet, so the list uses the live Safe-overlap legs, ranked by overlap score.</p>}
+    {removedNote&&<p className="removed-out">{removedNote}</p>}
     {candidates.length?<ol className="parlay-leg-list">{candidates.map(leg=><PropRow key={leg.id} leg={leg} matchup={matchup} gameLabel={gameLabel} scope={scope}/>)}</ol>:<p className="prop-warning">{game?'No player props are in the week file for this game.':`No individual legs currently satisfy the Bets signal, FLYERS Safe screen, Player Projection target, and ${scope} hit requirements.`}</p>}
     <small className="parlay-disclaimer">Suggested milestones only · confirm player status, line availability, and odds with your sportsbook</small>
     <details className="prop-method"><summary>Parlay rules and limitations</summary><p>When a week file is saved, this list is every player prop in that file. Each player, stat, and line appears once, ordered by the model hit chance already stored on the leg. That chance is the player’s games on this side of the line, shrunk toward one half. The grouped parlays used the same chance as each leg’s rating. When no file is saved, FLYERS Safe results are only a position, stat, and opponent-history screen. Player projections are read from the same projectTeam output displayed in Player Projections. A candidate needs at least three valid observations in the selected games, one or more personal hits at the Safe target, a projection at or above that target, and a positive Bets signal. The player hit rate in the overlap score is half-life weighted across those games. FLYERS Breakout candidates do not enter this calculation. The model does not fetch live sportsbook prices or estimate expected value.</p></details>

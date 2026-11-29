@@ -4,14 +4,20 @@ import * as R from "react";
 import { fileForWeek, roleBookForWeek } from "../data/weekFiles.js";
 import { defenseVs } from "../data/reference.js";
 import { scatterNoRole } from "./roleEligibility.js";
+import { dropOutPlayers, removedLabel } from "./availability.js";
+import { useStatus } from "./statusContext.js";
 import "./ScatterTab.css";
 
 export default function ScatterTab({ away, home, week }) {
  const h=R.createElement,{useState,useRef,useEffect}=R;
+ const status=useStatus();
  const AB=x=>({WSH:'WAS',LA:'LAR'}[x]||x);
  const key=AB(away.abbr)+'-'+AB(home.abbr);
  const scatterFile=fileForWeek('scatter',week);
  const data=scatterFile.data?.games?.[key];
+ const dropped=dropOutPlayers(data?.players,status,{name:'n',team:'t'});
+ const players=dropped.players;
+ const removedNote=removedLabel(dropped.removed);
  const [team,setTeam]=useState(AB(away.abbr));
  const [pos,setPos]=useState('All');
  const [stat,setStat]=useState('recYds');
@@ -33,9 +39,9 @@ export default function ScatterTab({ away, home, week }) {
    h('div',{className:'projection-window'},h('strong',null,'Role'),h('button',{type:'button','aria-pressed':roleOnly,onClick:()=>{setRoleOnly(v=>!v);setSel(null)}},'Role players only')));
  if(!data) return h('div',{className:'scatter-tab'},controls,h('p',{className:'scatter-empty'},scatterFile.matched?`No Week ${week} scatter data for this matchup.`:`No Week ${week} scatter file. Add scatter-wk${week}.json to plot this week.`));
  const offenseName=teams.find(([abbr])=>abbr===team)?.[1]||'';
- const pts=data.players.filter(p=>p.t===team&&(pos==='All'||p.p===pos)&&p.s[stat]&&p.s[stat][0]!=null&&p.s[stat][1]!=null&&(p.s[stat][0]>0||p.s[stat][1]>0))
+ const pts=players.filter(p=>p.t===team&&(pos==='All'||p.p===pos)&&p.s[stat]&&p.s[stat][0]!=null&&p.s[stat][1]!=null&&(p.s[stat][0]>0||p.s[stat][1]>0))
    .map(p=>{const role=scatterNoRole({name:p.n,position:p.p,team:{name:offenseName}},roleBookForWeek(week));return {...p,x:p.s[stat][0],y:p.s[stat][1],mf:p.s[stat][2],noRole:role.dim,roleMark:role.mark}}).filter(p=>!roleOnly||!p.noRole);
- const nodata=data.players.filter(p=>p.t===team&&(pos==='All'||p.p===pos)&&p.s[stat]&&(p.s[stat][0]==null||p.s[stat][1]==null)).map(p=>p.n);
+ const nodata=players.filter(p=>p.t===team&&(pos==='All'||p.p===pos)&&p.s[stat]&&(p.s[stat][0]==null||p.s[stat][1]==null)).map(p=>p.n);
  const H=Math.round(Math.min(520,Math.max(300,w*0.62))),m={l:52,r:16,t:16,b:44};
  const mx=Math.max(1e-9,...pts.map(p=>Math.max(p.x,p.y)))*1.12;
  const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
@@ -93,5 +99,6 @@ export default function ScatterTab({ away, home, week }) {
      h('div',{ref,className:'scatter-plot'},pts.length?svg:h('p',{className:'scatter-empty'},`No ${pos==='All'?'':pos+' '}${statLbl.toLowerCase()} data for ${team} in this matchup.`)),
      pts.length?legend:null,detail,
      nodata.length?h('small',{className:'scatter-note'},`Not plotted (no 2026 games or projection): ${nodata.join(', ')}`):null,
+     removedNote?h('p',{className:'removed-out'},removedNote):null,
      h('small',{className:'scatter-note'},`Dimmed dots have no Week ${week} sheet role. Scatter file: scatter-wk${week}.json when it is in the app. Touchdowns = rushing + receiving TDs (QB passing TDs not included). Estimates only, entertainment only, not betting advice.`)));
 }

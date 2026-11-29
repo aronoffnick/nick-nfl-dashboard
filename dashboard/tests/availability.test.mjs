@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { applyOutToGame, dropOutLegs, isOutPlayer, removedLabel, stripTouchdownGame } from '../src/props/availability.js'
+import { generatorPool } from '../src/props/betGenerator.js'
+import { buildTdScorers } from '../src/props/tdScorers.js'
+
+const status = {
+  teams: {
+    CIN: {
+      abbr: 'CIN',
+      starter: { name: 'Joe Flacco', id: '11252' },
+      expected: { name: 'Joe Burrow', id: '3915511' },
+      out: [
+        { name: 'Tee Higgins', id: '4241389', position: 'WR', status: 'Out', asOf: '2026-11-29T18:00Z' },
+        { name: 'Mike Gesicki', id: '3121023', position: 'TE', status: 'Doubtful', asOf: '2026-11-29T15:00Z' },
+      ],
+    },
+    WAS: {
+      abbr: 'WAS',
+      out: [{ name: 'Terry McLaurin', id: '3121422', status: 'Inactive', asOf: '2026-11-29T17:00Z' }],
+    },
+  },
+}
+
+test('out and inactive legs drop, questionable and other teams stay', () => {
+  const legs = [
+    { id: 'a', kind: 'prop', player: 'Tee Higgins', team: 'CIN', p: 0.5 },
+    { id: 'b', kind: 'prop', player: "Ja'Marr Chase", team: 'CIN', p: 0.6 },
+    { id: 'c', kind: 'prop', player: 'Mike Gesicki', team: 'CIN', p: 0.4 },
+    { id: 'd', kind: 'prop', player: 'Tee Higgins', team: 'LAR', p: 0.55 },
+    { id: 'e', kind: 'ml', player: 'Bengals moneyline', team: 'CIN', p: 0.7 },
+    { id: 'f', kind: 'prop', player: 'Terry McLaurin', team: 'WSH', p: 0.5 },
+  ]
+  const { legs: kept, removed } = dropOutLegs(legs, status)
+  assert.deepEqual(kept.map(leg => leg.id), ['b', 'd', 'e'])
+  assert.equal(isOutPlayer({ name: "Ja'Marr Chase", team: 'CIN' }, status), false)
+  assert.equal(isOutPlayer({ name: 'Terry McLaurin', team: 'WAS' }, status), true)
+  assert.equal(removedLabel(removed), 'removed: player out · Tee Higgins, Mike Gesicki, Terry McLaurin')
+  assert.match(removedLabel(removed), /removed: player out/)
+})
+
+test('a parlay is repriced when a leg drops and hidden when one leg is left', () => {
+  const game = {
+    legs: [
+      { id: 'a', kind: 'prop', player: 'Tee Higgins', team: 'CIN', p: 0.5, price: -110, priced: true },
+      { id: 'b', kind: 'prop', player: "Ja'Marr Chase", team: 'CIN', p: 0.6, price: -110, priced: true },
+      { id: 'c', kind: 'prop', player: 'Joe Burrow', team: 'CIN', p: 0.4, price: 120, priced: true },
+    ],
+    safe_overlap_cards: [
+      { label: '3-LEG', legs: ['a', 'b', 'c'], combined: 0.12, payout: '+600' },
+      { label: '2-LEG', legs: ['a', 'b'], combined: 0.3, payout: '+300' },
+    ],
+    parlays: {
+      favorite: {
+        legs: [
+          { id: 'a', player: 'Tee Higgins', team: 'CIN', p: 0.5, price: -110 },
+          { id: 'b', player: "Ja'Marr Chase", team: 'CIN', p: 0.6, price: -110 },
+        ],
+        combined: 0.3,
+        payout: '+300',
+      },
+    },
+  }
+  const next = applyOutToGame(game, status)
+  assert.deepEqual(next.game.legs.map(leg => leg.id), ['b', 'c'])
+  assert.equal(next.game.safe_overlap_cards.length, 1)
+  assert.deepEqual(next.game.safe_overlap_cards[0].legs, ['b', 'c'])
+  assert.equal(next.game.safe_overlap_cards[0].combined, 0.24)
+  assert.equal(next.game.safe_overlap_cards[0].payout, '+320')
+  assert.equal(next.game.parlays.favorite.hidden, true)
+  assert.equal(next.game.parlays.favorite.legs.length, 0)
+  assert.match(removedLabel(next.removed), /Tee Higgins/)
+})
+
+test('touchdown picks and the bet generator omit an out player', () => {
+  const board = stripTouchdownGame({
+    sides: [{
+      rows: [{
+        position: 'WR',
+        confident: { player: 'Tee Higgins', team: 'CIN', prop: 'Anytime TD', modelProb: 0.4 },
+        relativelySafe: { player: "Ja'Marr Chase", team: 'CIN', prop: 'Anytime TD', modelProb: 0.3 },
+        upside: [
+          { player: 'Tee Higgins', team: 'CIN', prop: 'Anytime TD', modelProb: 0.2 },
+          { player: 'Andrei Iosivas', team: 'CIN', prop: 'Anytime TD', modelProb: 0.1 },
+        ],
+      }],
+    }],
+  }, status)
+  assert.equal(board.game.sides[0].rows[0].confident, null)
+  assert.equal(board.game.sides[0].rows[0].relativelySafe.player, "Ja'Marr Chase")
+  assert.deepEqual(board.game.sides[0].rows[0].upside.map(pick => pick.player), ['Andrei Iosivas'])
+  const pool = generatorPool({
+    legs: [
+      { id: 'out', kind: 'prop', player: 'Tee Higgins', team: 'CIN', pos: 'WR', p: 0.8, priced: true, price: -120 },
+      { id: 'in', kind: 'prop', player: "Ja'Marr Chase", team: 'CIN', pos: 'WR', p: 0.6, priced: true, price: -110 },
+      { id: 'td', kind: 'td', player: 'Mike Gesicki', team: 'CIN', pos: 'TE', p: 0.3, priced: true, price: 150 },
+    ],
+  }, { teams: ['CIN'], includeTD: true, unavailable: status })
+  assert.deepEqual(pool.legs.map(leg => leg.id), ['in'])
+  assert.equal(pool.excluded.out, 2)
+})
+
+test('the bet generator touchdown pool never returns an out player', () => {
+  const player = (id, name, position, rushTD, recTD, targets, carries) => ({
+    id, name, position, rushTD, recTD, targets, carries, passYds: 0, passTD: 0, passAtt: 0, rushYds: 0, rec: 0, recYds: 0,
+  })
+  const side = (id, abbr, name, players) => ({ id, abbr, name, logo: null, playerBox: { players, available: ['passing', 'rushing', 'receiving'] } })
+  const games = [1, 2, 3, 4].flatMap(n => ([
+    { id: `d${n}`, date: `2026-09-0${n}T17:00:00Z`, away: side('def', 'DEF', 'Defense', []), home: side('opp', 'OPP', 'Opponents', [player(`${n}-te`, 'Some Tight', 'TE', 0, 1, 6, 0)]) },
+    { id: `o${n}`, date: `2026-09-1${n}T17:00:00Z`, away: side('off', 'OFF', 'Offense', [
+      player('star', 'Star Tight', 'TE', 0, 1, 8, 0),
+      player('backup', 'Backup Tight', 'TE', 0, n === 4 ? 1 : 0, 3, 0),
+    ]), home: side('other', 'OTH', 'Other', []) },
+  ]))
+  const matchup = {
+    id: 'live', date: '2026-11-30T18:00:00Z', started: false, final: null,
+    away: { id: 'off', abbr: 'OFF', name: 'Offense' },
+    home: { id: 'def', abbr: 'DEF', name: 'Defense' },
+  }
+  const book = { matched: false, rbByName: new Map(), wrByName: new Map() }
+  const open = buildTdScorers({ data: { games }, matchups: [matchup], halfLife: 3, book, prices: new Map() })
+  assert.equal(open.some(leg => leg.playerName === 'Backup Tight'), true)
+  const closed = buildTdScorers({
+    data: { games }, matchups: [matchup], halfLife: 3, book, prices: new Map(),
+    unavailable: { teams: { OFF: { out: [{ name: 'Backup Tight', id: 'backup', status: 'Out' }] } } },
+  })
+  assert.equal(closed.some(leg => leg.playerName === 'Backup Tight'), false)
+  assert.equal(closed.some(leg => leg.playerName === 'Star Tight'), true)
+  assert.ok(closed.removed.some(row => row.name === 'Backup Tight'))
+})

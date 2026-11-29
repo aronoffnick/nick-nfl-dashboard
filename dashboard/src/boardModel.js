@@ -1,3 +1,4 @@
+import { teamFeed } from './props/availability.js'
 import { applyTeamStarter } from './props/qbStarter.js'
 
 const metrics = [
@@ -7,7 +8,7 @@ const metrics = [
   ['rushD', 'Rush defense', true],
 ]
 
-export function compute(data, halfLife, advantage, mode) {
+export function compute(data, halfLife, advantage, mode, liveStatus = null) {
   if (!data) return null
   const all = Object.values(data.teams).map(team => {
     const history = data.games.filter(g => g.away.id === team.id || g.home.id === team.id)
@@ -53,8 +54,8 @@ export function compute(data, halfLife, advantage, mode) {
   }
   const matchups = data.matchups.map(g => {
     const away = teams[g.away], home = teams[g.home]
-    const awayScored = applyTeamStarter(away, data.week)
-    const homeScored = applyTeamStarter(home, data.week)
+    const awayScored = applyTeamStarter(away, data.week, teamFeed(liveStatus, away?.abbr))
+    const homeScored = applyTeamStarter(home, data.week, teamFeed(liveStatus, home?.abbr))
     const hfa = g.neutral ? 0 : advantage
     const halfPoint = value => Math.round(value * 2) / 2
     const awayPoints = halfPoint(Math.max(0, expected(awayScored, home) - hfa / 2))
