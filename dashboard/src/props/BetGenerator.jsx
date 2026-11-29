@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { applyOutToGame, removedLabel } from './availability.js'
 import { boardGame, pctText } from './parlayBoard.js'
 import { generateBets, POSITIONS } from './betGenerator.js'
+import { labeledPrice } from './lineLabel.js'
 import { useAvailability } from './statusContext.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { fileForWeek } from '../data/weekFiles.js'
@@ -14,7 +15,7 @@ function LegRow({ leg }) {
     <div><span className="parlay-team">{leg.team} · {leg.pos}</span><strong>{leg.card_label}</strong></div>
     <div className="parlay-leg-evidence">
       <span><b>{leg.rating}/100</b> model</span>
-      <span>Best price: {leg.price_str}</span>
+      <span>Best price: {labeledPrice(leg)}</span>
       <span>{leg.kind === 'ml' ? `Record: ${leg.season}` : `Season: ${leg.season}`}</span>
       <span>Market implied: {pctText(leg.market_p)}</span>
       <small className="scatter-mark">{leg.kind === 'prop' ? `Week matchup model line · projection ${leg.center} ${leg.center_kind || ''}` : leg.kind === 'td' ? `Anytime TD · ${leg.center} exp. TDs` : 'Dashboard team margin → win chance'}{leg.asof ? ` · snapshot ${leg.asof}` : ''}</small>
@@ -55,7 +56,7 @@ export default function BetGenerator({ matchup, week }) {
       <button type="submit">Generate</button>
     </form>
     {removedNote && <p className="removed-out">{removedNote}</p>}
-    <p className="prop-help">Legs come from the same pool as the Parlays tab: player props at the Week {week} matchup model’s own lines on the side the model favors, team moneylines (all positions only), and anytime TD scorers only when you tick the box. One leg per player, one moneyline at most, and a player never appears on both sides. Prices are the best price across books in a saved getoddy.com snapshot, not live odds; legs with no snapshot price at the model line are left out. Results are ranked by the model hit chances multiplied together. Odds range filters the combined price.</p>
+    <p className="prop-help">Legs come from the same pool as the Parlays tab: player props at the Week {week} matchup model’s own lines on the side the model favors, team moneylines (all positions only), and anytime TD scorers only when you tick the box. One leg per player, one moneyline at most, and a player never appears on both sides. Prices are a saved getoddy.com snapshot, not live odds. An exact line is the best price at the model line. A nearest line is the closest quoted line within 15% of the model line or the market floor, and the price says so. A wider gap is left out. Results are ranked by the model hit chances multiplied together. Odds range filters the combined price.</p>
     {output && <div className="bet-generator-results">
       {output.error && <p className="prop-warning">{output.error}</p>}
       {!output.error && !output.results.length && <p className="prop-warning">No {output.opts.legs}-leg combination fits these filters ({output.pool} priced legs available).</p>}
@@ -64,7 +65,7 @@ export default function BetGenerator({ matchup, week }) {
         <ol>{result.legs.map(leg => <LegRow key={leg.id} leg={leg} />)}</ol>
         <small className="parlay-disclaimer">Model hit chance {pctText(result.hit)} with legs multiplied as if independent{result.adjusted != null && result.legs.length > 1 ? `, ${pctText(result.adjusted)} with same-team correlation` : ''}. Combined price {result.payout} multiplies the snapshot leg prices (implied {pctText(result.implied)}); a real same-game parlay pays less. Estimates only, entertainment, not advice.</small>
       </article>)}</div>}
-      <p className="bet-generator-excluded">Left out: {output.excluded.unpriced} legs with no snapshot price at the model line{output.opts.includeTD ? '' : `, ${output.excluded.td} TD scorer legs (box unticked)`}{output.excluded.out ? `. removed: player out (${output.excluded.out})` : ''}.</p>
+      <p className="bet-generator-excluded">Left out: {output.excluded.unpriced} legs with no snapshot quote{output.opts.includeTD ? '' : `, ${output.excluded.td} TD scorer legs (box unticked)`}{output.excluded.out ? `. removed: player out (${output.excluded.out})` : ''}.</p>
     </div>}
   </section>
 }

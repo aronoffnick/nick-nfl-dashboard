@@ -25,7 +25,7 @@ import { bookShort, buildTdScorers, collectTdPrices, filterTdAxis } from './tdSc
 import './customParlay.css'
 
 const EMPTY_TYPES = { outcome: true, td: true, prop: true }
-const SNAPSHOT_NOTE = 'Unstarted games only. Prices are a static snapshot, not live odds. A getoddy moneyline is kept when one was already saved. Otherwise the price is the ESPN scoreboard odds snapshot.'
+const SNAPSHOT_NOTE = 'Unstarted games only. Prices are a static snapshot, not live odds. A getoddy moneyline is kept when one was already saved. Otherwise the price is the ESPN scoreboard odds snapshot. A nearest-line prop price is labeled with the book line and is not the model line.'
 
 function formatBook(price) {
   const n = Number(price)
@@ -38,9 +38,10 @@ function valueDetail(leg) {
   const target = leg.targetOdds == null || leg.targetFallback
     ? ''
     : ` · Target ${formatBook(leg.targetOdds)}${leg.targetMet ? ' ✓' : ''}`
+  const nearest = leg.lineNote ? ` · ${leg.lineNote}` : ''
   if (!leg.hasLine) return `No line yet${target} · Fair ${formatBook(leg.fairLine)}`
   const tag = leg.valueTag === 'undervalued' ? 'Undervalued ↑' : leg.valueTag === 'overvalued' ? 'Overvalued ↓' : 'Fair'
-  return `Book ${formatBook(leg.bookLine)}${bookName}${target} · Fair ${formatBook(leg.fairLine)} · ${tag}`
+  return `Book ${formatBook(leg.bookLine)}${bookName}${nearest}${target} · Fair ${formatBook(leg.fairLine)} · ${tag}`
 }
 
 function mismatchCopy(leg) {

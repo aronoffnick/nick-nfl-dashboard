@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from datetime import date, datetime
 
+from line_match import is_nearest_line
 from nflboard.availability import fetch_availability
 from nflboard.logic import ET, prepare
 
@@ -88,8 +89,9 @@ def carry_parlay_prices(old: dict | None, new: dict) -> dict:
     updated = json.loads(json.dumps(new))
     saved = {}
     for leg in old.get("legs") or []:
-        if not _blank(leg.get("price")):
-            saved[(leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))] = leg
+        if _blank(leg.get("price")) or is_nearest_line(leg):
+            continue
+        saved[(leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))] = leg
     for leg in updated.get("legs") or []:
         key = (leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))
         _copy_price(leg, saved.get(key), ("price", "book", "price_str", "asof", "asOf", "priced", "source", "priceSource"))
