@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { authorizeCron, refreshPlan, runRefresh } from '../api/refreshCron.js'
+import { authorizeCron, refreshPlan, refreshSlot, runRefresh } from '../api/refreshCron.js'
 
 const SECRET = 'test-cron-secret'
 const TOKEN = 'test-dispatch-token'
@@ -28,6 +28,44 @@ test('monday and thursday night stay on eastern time', () => {
   assert.equal(refreshPlan(new Date('2026-11-28T18:00:00Z')), null)
 })
 
+function jsonResponse(status, body) {
+  return { ok: status >= 200 && status < 300, status, json: async () => body }
+}
+
+function githubFetch({ queued = [], running = [], recent = [], dispatchStatus = 204, recentStatus = 200 } = {}) {
+  const calls = []
+  const fetchImpl = async (url, options) => {
+    const href = String(url)
+    calls.push({ url: href, options })
+    if (href.includes('status=queued')) return jsonResponse(200, { workflow_runs: queued })
+    if (href.includes('status=in_progress')) return jsonResponse(200, { workflow_runs: running })
+    if (href.includes('/runs')) {
+      if (recentStatus !== 200) return jsonResponse(recentStatus, {})
+      return jsonResponse(200, { workflow_runs: recent })
+    }
+    if (dispatchStatus !== 204) return jsonResponse(dispatchStatus, {})
+    return { ok: true, status: 204, json: async () => ({}) }
+  }
+  return { calls, fetchImpl }
+}
+
+const env = { CRON_SECRET: SECRET, PICKS_GITHUB_TOKEN: TOKEN }
+const INSIDE = new Date('2026-11-29T18:23:00Z')
+
+test('a vercel tick rounds to one utc half-hour slot', () => {
+  assert.equal(refreshSlot(new Date('2026-11-29T18:23:00.000Z')), '2026-11-29T18:30:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:23:01.000Z')), '2026-11-29T18:30:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:23:03.000Z')), '2026-11-29T18:30:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:38:00.000Z')), '2026-11-29T18:30:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:53:00.000Z')), '2026-11-29T19:00:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T19:08:00.000Z')), '2026-11-29T19:00:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:14:59.999Z')), '2026-11-29T18:00:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:15:00.000Z')), '2026-11-29T18:30:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T18:45:00.000Z')), '2026-11-29T19:00:00.000Z')
+  assert.equal(refreshSlot(new Date('2026-11-29T23:53:00.000Z')), '2026-11-30T00:00:00.000Z')
+  assert.equal(refreshSlot(new Date('invalid')), '')
+})
+
 test('the route dispatches only inside the window and skips a run that already started', async () => {
   const calls = []
   const fetchImpl = async (url, options) => {
@@ -37,7 +75,6 @@ test('the route dispatches only inside the window and skips a run that already s
     }
     return { ok: true, status: 204, json: async () => ({}) }
   }
-  const env = { CRON_SECRET: SECRET, PICKS_GITHUB_TOKEN: TOKEN }
   const skipped = await runRefresh({
     now: new Date('2026-11-29T12:00:00Z'),
     env,
@@ -56,17 +93,27 @@ test('the route dispatches only inside the window and skips a run that already s
   assert.equal(sent.status, 200)
   assert.equal(sent.body.dispatched, true)
   assert.equal(sent.body.mode, 'gameday')
+  assert.equal(sent.body.slot, '2026-11-29T18:30:00.000Z')
   const dispatch = calls.find(call => String(call.url).endsWith('/dispatches'))
-  assert.equal(JSON.parse(dispatch.options.body).event_type, 'gameday-refresh')
+  const dispatched = JSON.parse(dispatch.options.body)
+  assert.equal(dispatched.event_type, 'gameday-refresh')
+  assert.equal(dispatched.client_payload.slot, '2026-11-29T18:30:00.000Z')
+  assert.equal(dispatched.client_payload.mode, 'gameday')
   assert.equal(dispatch.options.headers.Authorization, `Bearer ${TOKEN}`)
+  assert.ok(calls.some(call => call.url.includes('status=queued')))
+  assert.ok(calls.some(call => call.url.includes('status=in_progress')))
 
   calls.length = 0
   const fetchRecent = async (url) => {
-    if (String(url).includes('/runs')) {
+    const href = String(url)
+    if (href.includes('status=queued') || href.includes('status=in_progress')) {
+      return { ok: true, status: 200, json: async () => ({ workflow_runs: [] }) }
+    }
+    if (href.includes('/runs')) {
       return {
         ok: true,
         status: 200,
-        json: async () => ({ workflow_runs: [{ created_at: '2026-11-29T18:10:00Z' }] }),
+        json: async () => ({ workflow_runs: [{ status: 'completed', created_at: '2026-11-29T18:10:00Z' }] }),
       }
     }
     throw new Error('should not dispatch')
@@ -78,6 +125,70 @@ test('the route dispatches only inside the window and skips a run that already s
     authorization: `Bearer ${SECRET}`,
   })
   assert.equal(recent.body.reason, 'A refresh already started.')
+  assert.equal(recent.body.dispatched, false)
+})
+
+test('a queued or in-progress run skips before the twenty-minute rule', async () => {
+  const queued = githubFetch({
+    queued: [{ status: 'queued', created_at: '2026-11-29T17:40:00Z' }],
+  })
+  const waiting = await runRefresh({ now: INSIDE, env, fetch: queued.fetchImpl, authorization: `Bearer ${SECRET}` })
+  assert.equal(waiting.status, 200)
+  assert.equal(waiting.body.dispatched, false)
+  assert.equal(waiting.body.reason, 'A refresh is queued or in progress.')
+  assert.equal(waiting.body.slot, '2026-11-29T18:30:00.000Z')
+  assert.equal(queued.calls.some(call => call.url.endsWith('/dispatches')), false)
+
+  const running = githubFetch({
+    running: [{ status: 'in_progress', created_at: '2026-11-29T17:40:00Z' }],
+  })
+  const active = await runRefresh({ now: INSIDE, env, fetch: running.fetchImpl, authorization: `Bearer ${SECRET}` })
+  assert.equal(active.body.reason, 'A refresh is queued or in progress.')
+  assert.equal(running.calls.some(call => call.url.endsWith('/dispatches')), false)
+
+  const listed = githubFetch({
+    recent: [{ status: 'in_progress', created_at: '2026-11-29T17:40:00Z' }],
+    recentStatus: 200,
+  })
+  const listedFetch = async (url, options) => {
+    const href = String(url)
+    if (href.includes('status=queued') || href.includes('status=in_progress')) {
+      return jsonResponse(500, {})
+    }
+    return listed.fetchImpl(url, options)
+  }
+  const fromList = await runRefresh({ now: INSIDE, env, fetch: listedFetch, authorization: `Bearer ${SECRET}` })
+  assert.equal(fromList.body.reason, 'A refresh is queued or in progress.')
+  assert.equal(fromList.body.dispatched, false)
+
+  const idle = githubFetch({
+    recent: [{ status: 'completed', created_at: '2026-11-29T17:40:00Z' }],
+  })
+  const sent = await runRefresh({ now: INSIDE, env, fetch: idle.fetchImpl, authorization: `Bearer ${SECRET}` })
+  assert.equal(sent.body.dispatched, true)
+  assert.equal(JSON.parse(idle.calls.find(call => call.url.endsWith('/dispatches')).options.body).client_payload.slot, '2026-11-29T18:30:00.000Z')
+
+  const later = githubFetch()
+  const second = await runRefresh({
+    now: new Date('2026-11-29T18:23:02Z'),
+    env,
+    fetch: later.fetchImpl,
+    authorization: `Bearer ${SECRET}`,
+  })
+  assert.equal(second.body.slot, sent.body.slot)
+})
+
+test('a github lookup error still dispatches', async () => {
+  const calls = []
+  const fetchImpl = async (url) => {
+    calls.push(String(url))
+    if (String(url).includes('/runs')) throw new Error('network down')
+    return { ok: true, status: 204, json: async () => ({}) }
+  }
+  const sent = await runRefresh({ now: INSIDE, env, fetch: fetchImpl, authorization: `Bearer ${SECRET}` })
+  assert.equal(sent.body.dispatched, true)
+  assert.equal(sent.body.slot, '2026-11-29T18:30:00.000Z')
+  assert.ok(calls.some(url => url.endsWith('/dispatches')))
 })
 
 test('a missing or wrong cron secret never calls github', async () => {
@@ -107,4 +218,9 @@ test('github crons stay off the top and bottom of the hour and the ui default is
   assert.match(yml, /types: \[gameday-refresh\]/)
   assert.equal(yml.includes('default: ""'), false)
   assert.match(yml, /default: "auto"/)
+  assert.match(yml, /python pipeline\/refresh_slot\.py/)
+  assert.match(yml, /pipeline\/state\/last_refresh_slot\.json/)
+  assert.match(yml, /github\.event\.client_payload\.slot/)
+  assert.match(yml, /steps\.slot\.outputs\.skip != 'true'/)
+  assert.match(yml, /cancel-in-progress: false/)
 })

@@ -50,6 +50,26 @@ export function refreshPlan(now) {
   return null
 }
 
+// Vercel fires at :23 and :53. Round to the nearest UTC half hour so two ticks
+// a couple of seconds apart, and a late tick inside the 15-minute schedule
+// jitter, share one slot. :23 lands on :30 and :53 lands on the next :00.
+// An exact 15-minute mark rounds up.
+export function refreshSlot(now) {
+  const date = now instanceof Date ? now : new Date(now)
+  const time = date.getTime()
+  if (Number.isNaN(time)) return ''
+  const rounded = new Date(time)
+  const intoHour = rounded.getUTCMinutes() * 60 * 1000
+    + rounded.getUTCSeconds() * 1000
+    + rounded.getUTCMilliseconds()
+  const half = 30 * 60 * 1000
+  const halfIndex = intoHour < half ? 0 : 1
+  const intoHalf = intoHour - halfIndex * half
+  const slotMinute = (halfIndex + (intoHalf >= 15 * 60 * 1000 ? 1 : 0)) * 30
+  rounded.setUTCMinutes(slotMinute, 0, 0)
+  return rounded.toISOString()
+}
+
 export function authorizeCron(authorization, secret) {
   if (!secret || typeof authorization !== 'string' || !authorization) return false
   const expected = Buffer.from(`Bearer ${secret}`)
@@ -58,26 +78,54 @@ export function authorizeCron(authorization, secret) {
   return timingSafeEqual(expected, actual)
 }
 
-async function recentRun(fetchImpl, owner, repo, token, now) {
-  try {
-    const response = await fetchImpl(
-      `https://api.github.com/repos/${owner}/${repo}/actions/workflows/gameday-refresh.yml/runs?per_page=5`,
-      {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          Authorization: `Bearer ${token}`,
-          'User-Agent': 'nick-nfl-dashboard',
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-      },
-    )
-    if (!response.ok) return false
-    const payload = await response.json()
-    const cutoff = now.getTime() - RECENT_RUN_MS
-    return (payload.workflow_runs || []).some(run => Date.parse(run.created_at) >= cutoff)
-  } catch {
-    return false
+const ACTIVE_RUN_REASON = 'A refresh is queued or in progress.'
+const RECENT_RUN_REASON = 'A refresh already started.'
+
+function githubHeaders(token, { json = false } = {}) {
+  return {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${token}`,
+    'User-Agent': 'nick-nfl-dashboard',
+    'X-GitHub-Api-Version': '2022-11-28',
+    ...(json ? { 'Content-Type': 'application/json' } : {}),
   }
+}
+
+function runsUrl(owner, repo, query) {
+  return `https://api.github.com/repos/${owner}/${repo}/actions/workflows/gameday-refresh.yml/runs?${query}`
+}
+
+async function workflowRuns(fetchImpl, owner, repo, token, query) {
+  try {
+    const response = await fetchImpl(runsUrl(owner, repo, query), { headers: githubHeaders(token) })
+    if (!response?.ok) return []
+    const payload = await response.json()
+    return Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : []
+  } catch {
+    return []
+  }
+}
+
+function isActive(run) {
+  return run?.status === 'queued' || run?.status === 'in_progress'
+}
+
+// Ask GitHub for queued and in-progress runs, and also scan the recent list.
+// Either one is enough to skip. A run that started in the last 20 minutes
+// still skips after that, including when it has already finished.
+export async function refreshSkipReason(fetchImpl, owner, repo, token, now) {
+  const [queued, running, recent] = await Promise.all([
+    workflowRuns(fetchImpl, owner, repo, token, 'status=queued&per_page=1'),
+    workflowRuns(fetchImpl, owner, repo, token, 'status=in_progress&per_page=1'),
+    workflowRuns(fetchImpl, owner, repo, token, 'per_page=5'),
+  ])
+  if (queued.length > 0 || running.length > 0 || recent.some(isActive)) return ACTIVE_RUN_REASON
+  const cutoff = now.getTime() - RECENT_RUN_MS
+  const started = recent.some(run => {
+    const created = Date.parse(run?.created_at)
+    return Number.isFinite(created) && created >= cutoff
+  })
+  return started ? RECENT_RUN_REASON : ''
 }
 
 export async function runRefresh({
@@ -108,25 +156,21 @@ export async function runRefresh({
   }
   const owner = env.PICKS_GITHUB_OWNER || 'aronoffnick'
   const repo = env.PICKS_GITHUB_REPO || 'nick-nfl-dashboard'
-  if (await recentRun(fetchImpl, owner, repo, token, date)) {
-    return { status: 200, body: { ok: true, dispatched: false, mode: next.mode, reason: 'A refresh already started.' } }
+  const payload = { ...next, slot: refreshSlot(date) }
+  const reason = await refreshSkipReason(fetchImpl, owner, repo, token, date)
+  if (reason) {
+    return { status: 200, body: { ok: true, dispatched: false, mode: next.mode, slot: payload.slot, reason } }
   }
   const response = await fetchImpl(`https://api.github.com/repos/${owner}/${repo}/dispatches`, {
     method: 'POST',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'nick-nfl-dashboard',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
-    body: JSON.stringify({ event_type: DISPATCH_EVENT, client_payload: next }),
+    headers: githubHeaders(token, { json: true }),
+    body: JSON.stringify({ event_type: DISPATCH_EVENT, client_payload: payload }),
   })
   if (response.status !== 204) {
     return {
       status: 502,
-      body: { ok: false, dispatched: false, mode: next.mode, reason: `GitHub dispatch responded ${response.status}.` },
+      body: { ok: false, dispatched: false, mode: next.mode, slot: payload.slot, reason: `GitHub dispatch responded ${response.status}.` },
     }
   }
-  return { status: 200, body: { ok: true, dispatched: true, mode: next.mode } }
+  return { status: 200, body: { ok: true, dispatched: true, mode: next.mode, slot: payload.slot } }
 }
