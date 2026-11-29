@@ -4008,35 +4008,20 @@
                 "WR1": 2
               },
               "confident": {
-                "player": "Jahan Dotson",
+                "player": "Drake London",
                 "team": "ATL",
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.171,
-                "price": null,
-                "book": null,
+                "modelProb": 0.095,
+                "price": "+230",
+                "book": "FanDuel",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.19 expected this week). MIN allowed 10 WR TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 10 games (0.10 expected this week). MIN allowed 10 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
-              "upside": [
-                {
-                  "player": "Drake London",
-                  "team": "ATL",
-                  "position": "WR",
-                  "role": "WR2",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.095,
-                  "price": "+230",
-                  "book": "FanDuel",
-                  "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.10 expected this week). MIN allowed 10 WR TDs in 10 games.",
-                  "status": null,
-                  "flavor": "backup_1td"
-                }
-              ]
+              "upside": []
             },
             {
               "position": "TE",
@@ -4069,9 +4054,9 @@
                   "price": "+3500",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Nick Muse",
@@ -4190,19 +4175,7 @@
                 "reason": "4 rushing plus receiving TDs in 9 games (0.59 expected this week). ATL allowed 6 WR TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Jordan Addison",
-                "team": "MIN",
-                "position": "WR",
-                "role": "WR2",
-                "prop": "Anytime TD",
-                "modelProb": 0.171,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 7 games (0.19 expected this week). ATL allowed 6 WR TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Justin Jefferson",
@@ -4214,15 +4187,15 @@
                   "price": "+685",
                   "book": "Polymarket",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Myles Price",
                   "team": "MIN",
                   "position": "WR",
-                  "role": "WR3",
+                  "role": "WR2",
                   "prop": "Anytime TD",
                   "modelProb": 0.128,
                   "price": "+850",
@@ -4254,19 +4227,7 @@
                 "reason": "3 rushing plus receiving TDs in 9 games (0.38 expected this week). ATL allowed 3 TE TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Gavin Bartholomew",
-                "team": "MIN",
-                "position": "TE",
-                "role": "TE2",
-                "prop": "Anytime TD",
-                "modelProb": 0.201,
-                "price": "+1300",
-                "book": "FanDuel",
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 5 games (0.22 expected this week). ATL allowed 3 TE TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "T.J. Hockenson",
@@ -4278,13 +4239,54 @@
                   "price": "+1400",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
+                },
+                {
+                  "player": "Gavin Bartholomew",
+                  "team": "MIN",
+                  "position": "TE",
+                  "role": "TE2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.201,
+                  "price": "+1300",
+                  "book": "FanDuel",
+                  "estimate": false,
+                  "reason": "1 rushing plus receiving TDs in 5 games (0.22 expected this week). ATL allowed 3 TE TDs in 10 games.",
+                  "status": null,
+                  "flavor": "backup_1td"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Carson Wentz",
+          "team": "MIN",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Jahan Dotson",
+          "team": "ATL",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Jordan Addison",
+          "team": "MIN",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Zachariah Branch",
+          "team": "ATL",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Jack Strand",
+          "team": "ATL",
+          "reason": "Inactive"
         }
       ]
     },
@@ -4336,19 +4338,7 @@
                 "reason": "12 rushing plus receiving TDs in 11 games (1.16 expected this week). HOU allowed 12 RB TDs in 11 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Justice Hill",
-                "team": "BAL",
-                "position": "RB",
-                "role": "RB2",
-                "prop": "Anytime TD",
-                "modelProb": 0.175,
-                "price": "+351",
-                "book": "Polymarket",
-                "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 11 games (0.19 expected this week). HOU allowed 12 RB TDs in 11 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Derrick Henry",
@@ -4377,6 +4367,20 @@
                   "reason": "Same expected touchdowns, Poisson chance of three or more.",
                   "status": null,
                   "flavor": "safer_3plus"
+                },
+                {
+                  "player": "Justice Hill",
+                  "team": "BAL",
+                  "position": "RB",
+                  "role": "RB2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.175,
+                  "price": "+351",
+                  "book": "Polymarket",
+                  "estimate": false,
+                  "reason": "2 rushing plus receiving TDs in 11 games (0.19 expected this week). HOU allowed 12 RB TDs in 11 games.",
+                  "status": null,
+                  "flavor": "backup_1td"
                 }
               ]
             },
@@ -4424,9 +4428,9 @@
                   "price": "+1900",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Rashod Bateman",
@@ -4542,22 +4546,7 @@
                 "reason": "1 rushing plus receiving TDs in 5 games (0.29 expected this week). HOU allowed 3 QB TDs in 11 games.",
                 "status": null
               },
-              "upside": [
-                {
-                  "player": "Lamar Jackson",
-                  "team": "BAL",
-                  "position": "QB",
-                  "role": "QB1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.034,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
-                }
-              ]
+              "upside": []
             }
           ]
         },
@@ -4587,11 +4576,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.462,
+                "modelProb": 0.487,
                 "price": "+109",
                 "book": "Polymarket",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 6 games (0.62 expected this week). BAL allowed 9 RB TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 6 games (0.67 expected this week). BAL allowed 9 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -4600,11 +4589,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.242,
+                "modelProb": 0.258,
                 "price": "+218",
                 "book": "Polymarket",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 9 games (0.28 expected this week). BAL allowed 9 RB TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 9 games (0.30 expected this week). BAL allowed 9 RB TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -4614,7 +4603,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.128,
+                  "modelProb": 0.144,
                   "price": "+650",
                   "book": "FanDuel",
                   "estimate": false,
@@ -4637,11 +4626,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.495,
+                "modelProb": 0.521,
                 "price": "+130",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 8 games (0.68 expected this week). BAL allowed 9 WR TDs in 10 games.",
+                "reason": "6 rushing plus receiving TDs in 8 games (0.74 expected this week). BAL allowed 9 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -4650,11 +4639,11 @@
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.258,
+                "modelProb": 0.275,
                 "price": "+340",
                 "book": "DraftKings",
                 "estimate": true,
-                "reason": "1 rushing plus receiving TDs in 3 games (0.30 expected this week). BAL allowed 9 WR TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 3 games (0.32 expected this week). BAL allowed 9 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -4664,7 +4653,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.15,
+                  "modelProb": 0.168,
                   "price": "+900",
                   "book": "DraftKings",
                   "estimate": false,
@@ -4673,30 +4662,30 @@
                   "flavor": "safer_2plus"
                 },
                 {
-                  "player": "Kayshon Boutte",
+                  "player": "Xavier Hutchinson",
                   "team": "HOU",
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.234,
-                  "price": null,
-                  "book": null,
+                  "modelProb": 0.25,
+                  "price": "+250",
+                  "book": "FanDuel",
                   "estimate": false,
-                  "reason": "3 rushing plus receiving TDs in 10 games (0.27 expected this week). BAL allowed 9 WR TDs in 10 games.",
+                  "reason": "3 rushing plus receiving TDs in 10 games (0.29 expected this week). BAL allowed 9 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
                 {
-                  "player": "Xavier Hutchinson",
+                  "player": "Jaylin Noel",
                   "team": "HOU",
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.234,
-                  "price": "+250",
-                  "book": "FanDuel",
+                  "modelProb": 0.241,
+                  "price": null,
+                  "book": null,
                   "estimate": false,
-                  "reason": "3 rushing plus receiving TDs in 10 games (0.27 expected this week). BAL allowed 9 WR TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 7 games (0.28 expected this week). BAL allowed 9 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -4714,11 +4703,11 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.139,
+                "modelProb": 0.149,
                 "price": "+600",
                 "book": "FanDuel",
                 "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 10 games (0.15 expected this week). BAL allowed 4 QB TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 10 games (0.16 expected this week). BAL allowed 4 QB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -4736,11 +4725,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.438,
+                "modelProb": 0.462,
                 "price": "+900",
                 "book": "FanDuel",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 7 games (0.58 expected this week). BAL allowed 1 TE TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 7 games (0.62 expected this week). BAL allowed 1 TE TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -4751,7 +4740,7 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.114,
+                  "modelProb": 0.129,
                   "price": "+15000",
                   "book": "FanDuel",
                   "estimate": false,
@@ -4765,17 +4754,29 @@
                   "position": "TE",
                   "role": "TE2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.13,
+                  "modelProb": 0.139,
                   "price": "+300",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.14 expected this week). BAL allowed 1 TE TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 10 games (0.15 expected this week). BAL allowed 1 TE TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Kayshon Boutte",
+          "team": "HOU",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Brevin Jordan",
+          "team": "HOU",
+          "reason": "Inactive"
         }
       ]
     },
@@ -4790,7 +4791,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/saints-bengals-2026-11-29/props",
         "asOf": "Nov 28, 9:48 AM ET",
-        "playersPriced": 22,
+        "playersPriced": 21,
         "note": "Saved when the weekly job ran. Not a live price."
       },
       "sides": [
@@ -4820,11 +4821,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.48,
+                "modelProb": 0.503,
                 "price": "+500",
                 "book": "BetRivers",
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 9 games (0.65 expected this week). CIN allowed 15 RB TDs in 10 games.",
+                "reason": "6 rushing plus receiving TDs in 9 games (0.70 expected this week). CIN allowed 15 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -4833,11 +4834,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.388,
+                "modelProb": 0.408,
                 "price": "+1100",
                 "book": "BetRivers",
                 "estimate": true,
-                "reason": "1 rushing plus receiving TDs in 2 games (0.49 expected this week). CIN allowed 15 RB TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 2 games (0.53 expected this week). CIN allowed 15 RB TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -4847,7 +4848,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.14,
+                  "modelProb": 0.156,
                   "price": "+6500",
                   "book": "FanDuel",
                   "estimate": false,
@@ -4861,11 +4862,11 @@
                   "position": "RB",
                   "role": "RB3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.279,
+                  "modelProb": 0.295,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 6 games (0.33 expected this week). CIN allowed 15 RB TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 6 games (0.35 expected this week). CIN allowed 15 RB TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -4884,11 +4885,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.296,
+                "modelProb": 0.313,
                 "price": "+475",
                 "book": "BetMGM",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.35 expected this week). CIN allowed 7 WR TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.38 expected this week). CIN allowed 7 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -4897,11 +4898,11 @@
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.208,
+                "modelProb": 0.221,
                 "price": "+215",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.23 expected this week). CIN allowed 7 WR TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 10 games (0.25 expected this week). CIN allowed 7 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -4911,13 +4912,13 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.049,
+                  "modelProb": 0.055,
                   "price": "+5000",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Bryce Lance",
@@ -4925,7 +4926,7 @@
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.11,
+                  "modelProb": 0.118,
                   "price": "+1200",
                   "book": "DraftKings",
                   "estimate": false,
@@ -4943,47 +4944,20 @@
                 "TE1": 4
               },
               "confident": {
-                "player": "Juwan Johnson",
+                "player": "Noah Fant",
                 "team": "NO",
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.296,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 10 games (0.35 expected this week). CIN allowed 6 TE TDs in 10 games.",
-                "status": null
-              },
-              "relativelySafe": {
-                "player": "Noah Fant",
-                "team": "NO",
-                "position": "TE",
-                "role": "TE2",
-                "prop": "Anytime TD",
-                "modelProb": 0.253,
+                "modelProb": 0.268,
                 "price": "+500",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 9 games (0.29 expected this week). CIN allowed 6 TE TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 9 games (0.31 expected this week). CIN allowed 6 TE TDs in 10 games.",
                 "status": null
               },
-              "upside": [
-                {
-                  "player": "Juwan Johnson",
-                  "team": "NO",
-                  "position": "TE",
-                  "role": "TE1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.049,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
-                }
-              ]
+              "relativelySafe": null,
+              "upside": []
             },
             {
               "position": "QB",
@@ -4995,11 +4969,11 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.227,
+                "modelProb": 0.24,
                 "price": "+475",
                 "book": "Fanatics",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.26 expected this week). CIN allowed 0 QB TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 10 games (0.28 expected this week). CIN allowed 0 QB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -5028,71 +5002,57 @@
                 "WR2+": 6
               },
               "confident": {
-                "player": "Tee Higgins",
+                "player": "Ja'Marr Chase",
                 "team": "CIN",
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.41,
-                "price": "+115",
-                "book": "BetMGM",
+                "modelProb": 0.456,
+                "price": "-125",
+                "book": "theScore Bet",
                 "estimate": false,
-                "reason": "7 rushing plus receiving TDs in 10 games (0.53 expected this week). NO allowed 9 WR TDs in 10 games.",
+                "reason": "7 rushing plus receiving TDs in 10 games (0.61 expected this week). NO allowed 9 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
-                "player": "Ja'Marr Chase",
+                "player": "Colbie Young",
                 "team": "CIN",
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.41,
-                "price": "-125",
-                "book": "theScore Bet",
-                "estimate": false,
-                "reason": "7 rushing plus receiving TDs in 10 games (0.53 expected this week). NO allowed 9 WR TDs in 10 games.",
+                "modelProb": 0.254,
+                "price": "+950",
+                "book": "DraftKings",
+                "estimate": true,
+                "reason": "1 rushing plus receiving TDs in 3 games (0.29 expected this week). NO allowed 9 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
                 {
-                  "player": "Tee Higgins",
+                  "player": "Ja'Marr Chase",
                   "team": "CIN",
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.099,
-                  "price": "+800",
-                  "book": "Fanatics",
+                  "modelProb": 0.125,
+                  "price": "+430",
+                  "book": "FanDuel",
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
                 },
                 {
-                  "player": "Colbie Young",
+                  "player": "Dohnte Meyers",
                   "team": "CIN",
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.225,
-                  "price": "+950",
-                  "book": "DraftKings",
-                  "estimate": true,
-                  "reason": "1 rushing plus receiving TDs in 3 games (0.25 expected this week). NO allowed 9 WR TDs in 10 games.",
-                  "status": null,
-                  "flavor": "backup_1td"
-                },
-                {
-                  "player": "Dohnte Meyers",
-                  "team": "CIN",
-                  "position": "WR",
-                  "role": "WR4",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.07,
+                  "modelProb": 0.08,
                   "price": "+511",
                   "book": "Polymarket",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.07 expected this week). NO allowed 9 WR TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 10 games (0.08 expected this week). NO allowed 9 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -5111,11 +5071,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.311,
+                "modelProb": 0.349,
                 "price": "+180",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.37 expected this week). NO allowed 7 RB TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.43 expected this week). NO allowed 7 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -5124,11 +5084,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.311,
+                "modelProb": 0.349,
                 "price": "-110",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.37 expected this week). NO allowed 7 RB TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.43 expected this week). NO allowed 7 RB TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -5138,13 +5098,13 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.054,
+                  "modelProb": 0.07,
                   "price": "+1400",
                   "book": "BetRivers",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -5161,11 +5121,11 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.181,
+                "modelProb": 0.206,
                 "price": "+450",
                 "book": "BetRivers",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.20 expected this week). NO allowed 2 QB TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.23 expected this week). NO allowed 2 QB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -5184,11 +5144,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.517,
+                "modelProb": 0.568,
                 "price": "+190",
                 "book": "BetRivers",
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 9 games (0.73 expected this week). NO allowed 2 TE TDs in 10 games.",
+                "reason": "6 rushing plus receiving TDs in 9 games (0.84 expected this week). NO allowed 2 TE TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -5197,11 +5157,11 @@
                 "position": "TE",
                 "role": "TE2",
                 "prop": "Anytime TD",
-                "modelProb": 0.305,
+                "modelProb": 0.343,
                 "price": "+950",
                 "book": "BetMGM",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 6 games (0.36 expected this week). NO allowed 2 TE TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 6 games (0.42 expected this week). NO allowed 2 TE TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -5211,7 +5171,7 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.165,
+                  "modelProb": 0.205,
                   "price": "+1776",
                   "book": "Polymarket",
                   "estimate": false,
@@ -5220,16 +5180,30 @@
                   "flavor": "safer_2plus"
                 },
                 {
+                  "player": "Mike Gesicki",
+                  "team": "CIN",
+                  "position": "TE",
+                  "role": "TE1",
+                  "prop": "3+ TDs",
+                  "modelProb": 0.053,
+                  "price": null,
+                  "book": null,
+                  "estimate": false,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": null,
+                  "flavor": "long_shot"
+                },
+                {
                   "player": "Tanner Hudson",
                   "team": "CIN",
                   "position": "TE",
                   "role": "TE3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.239,
+                  "modelProb": 0.27,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 4 games (0.27 expected this week). NO allowed 2 TE TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 4 games (0.31 expected this week). NO allowed 2 TE TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
@@ -5239,17 +5213,34 @@
                   "position": "TE",
                   "role": "TE4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.239,
+                  "modelProb": 0.27,
                   "price": "+700",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 4 games (0.27 expected this week). NO allowed 2 TE TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 4 games (0.31 expected this week). NO allowed 2 TE TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Juwan Johnson",
+          "team": "NO",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Tee Higgins",
+          "team": "CIN",
+          "reason": "Inactive"
+        },
+        {
+          "player": "CJ Donaldson",
+          "team": "NO",
+          "reason": "Inactive"
         }
       ]
     },
@@ -5294,11 +5285,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.297,
+                "modelProb": 0.313,
                 "price": "+155",
                 "book": "Polymarket",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.35 expected this week). IND allowed 12 WR TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.38 expected this week). IND allowed 12 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -5309,13 +5300,13 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.049,
+                  "modelProb": 0.055,
                   "price": "+1100",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Malachi Fields",
@@ -5323,7 +5314,7 @@
                   "position": "WR",
                   "role": "WR2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.111,
+                  "modelProb": 0.118,
                   "price": "+430",
                   "book": "FanDuel",
                   "estimate": false,
@@ -5346,11 +5337,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.444,
+                "modelProb": 0.465,
                 "price": "-135",
                 "book": "theScore Bet",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 8 games (0.59 expected this week). IND allowed 7 RB TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 8 games (0.62 expected this week). IND allowed 7 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -5359,11 +5350,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.396,
+                "modelProb": 0.416,
                 "price": null,
                 "book": null,
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 7 games (0.50 expected this week). IND allowed 7 RB TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 7 games (0.54 expected this week). IND allowed 7 RB TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -5373,7 +5364,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.117,
+                  "modelProb": 0.13,
                   "price": "+452",
                   "book": "Polymarket",
                   "estimate": false,
@@ -5387,11 +5378,11 @@
                   "position": "RB",
                   "role": "RB3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.288,
+                  "modelProb": 0.304,
                   "price": "+650",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 7 games (0.34 expected this week). IND allowed 7 RB TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 7 games (0.36 expected this week). IND allowed 7 RB TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -5410,30 +5401,15 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.236,
+                "modelProb": 0.25,
                 "price": "+700",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 9 games (0.27 expected this week). IND allowed 3 QB TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 9 games (0.29 expected this week). IND allowed 3 QB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
-              "upside": [
-                {
-                  "player": "Jameis Winston",
-                  "team": "NYG",
-                  "position": "QB",
-                  "role": "QB1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.03,
-                  "price": "+9000",
-                  "book": "DraftKings",
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
-                }
-              ]
+              "upside": []
             },
             {
               "position": "TE",
@@ -5447,26 +5423,14 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.668,
+                "modelProb": 0.691,
                 "price": "+205",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "7 rushing plus receiving TDs in 10 games (1.10 expected this week). IND allowed 3 TE TDs in 10 games.",
+                "reason": "7 rushing plus receiving TDs in 10 games (1.17 expected this week). IND allowed 3 TE TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Theo Johnson",
-                "team": "NYG",
-                "position": "TE",
-                "role": "TE2",
-                "prop": "Anytime TD",
-                "modelProb": 0.236,
-                "price": "+855",
-                "book": "Polymarket",
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 6 games (0.27 expected this week). IND allowed 3 TE TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Isaiah Likely",
@@ -5474,7 +5438,7 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.302,
+                  "modelProb": 0.328,
                   "price": "+1700",
                   "book": "DraftKings",
                   "estimate": false,
@@ -5488,7 +5452,7 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.1,
+                  "modelProb": 0.115,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -5533,19 +5497,7 @@
                 "reason": "8 rushing plus receiving TDs in 11 games (0.76 expected this week). NYG allowed 10 RB TDs in 11 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Seth McGowan",
-                "team": "IND",
-                "position": "RB",
-                "role": "RB2",
-                "prop": "Anytime TD",
-                "modelProb": 0.171,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 11 games (0.19 expected this week). NYG allowed 10 RB TDs in 11 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Jonathan Taylor",
@@ -5560,6 +5512,20 @@
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
+                },
+                {
+                  "player": "Jonathan Taylor",
+                  "team": "IND",
+                  "position": "RB",
+                  "role": "RB1",
+                  "prop": "3+ TDs",
+                  "modelProb": 0.042,
+                  "price": null,
+                  "book": null,
+                  "estimate": false,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": null,
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -5621,33 +5587,21 @@
                 "reason": "3 rushing plus receiving TDs in 9 games (0.31 expected this week). NYG allowed 8 TE TDs in 11 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Mo Alie-Cox",
-                "team": "IND",
-                "position": "TE",
-                "role": "TE2",
-                "prop": "Anytime TD",
-                "modelProb": 0.211,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 4 games (0.24 expected this week). NYG allowed 8 TE TDs in 11 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
-                  "player": "Tyler Warren",
+                  "player": "Mo Alie-Cox",
                   "team": "IND",
                   "position": "TE",
-                  "role": "TE1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.04,
-                  "price": "+4000",
-                  "book": "Fanatics",
+                  "role": "TE2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.211,
+                  "price": null,
+                  "book": null,
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "1 rushing plus receiving TDs in 4 games (0.24 expected this week). NYG allowed 8 TE TDs in 11 games.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "backup_1td"
                 }
               ]
             },
@@ -5675,6 +5629,23 @@
             }
           ]
         }
+      ],
+      "dropped": [
+        {
+          "player": "Theo Johnson",
+          "team": "NYG",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Seth McGowan",
+          "team": "IND",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Will Mallory",
+          "team": "IND",
+          "reason": "Inactive"
+        }
       ]
     },
     {
@@ -5688,7 +5659,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/jets-dolphins-2026-11-29/props",
         "asOf": "Nov 28, 9:54 AM ET",
-        "playersPriced": 18,
+        "playersPriced": 19,
         "note": "Saved when the weekly job ran. Not a live price."
       },
       "sides": [
@@ -5720,11 +5691,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.339,
+                "modelProb": 0.378,
                 "price": "+120",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 6 games (0.41 expected this week). MIA allowed 12 RB TDs in 11 games.",
+                "reason": "2 rushing plus receiving TDs in 6 games (0.47 expected this week). MIA allowed 12 RB TDs in 11 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -5733,11 +5704,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.286,
+                "modelProb": 0.321,
                 "price": "+215",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 11 games (0.34 expected this week). MIA allowed 12 RB TDs in 11 games.",
+                "reason": "3 rushing plus receiving TDs in 11 games (0.39 expected this week). MIA allowed 12 RB TDs in 11 games.",
                 "status": null
               },
               "upside": [
@@ -5747,13 +5718,13 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.065,
+                  "modelProb": 0.083,
                   "price": "+800",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -5770,24 +5741,24 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.45,
+                "modelProb": 0.497,
                 "price": "+650",
                 "book": "DraftKings",
                 "estimate": true,
-                "reason": "2 rushing plus receiving TDs in 3 games (0.60 expected this week). MIA allowed 12 WR TDs in 11 games.",
+                "reason": "2 rushing plus receiving TDs in 3 games (0.69 expected this week). MIA allowed 12 WR TDs in 11 games.",
                 "status": null
               },
               "relativelySafe": {
-                "player": "Omar Cooper Jr.",
+                "player": "Garrett Wilson",
                 "team": "NYJ",
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.367,
-                "price": null,
-                "book": null,
+                "modelProb": 0.268,
+                "price": "+175",
+                "book": "BetMGM",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 4 games (0.46 expected this week). MIA allowed 12 WR TDs in 11 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.31 expected this week). MIA allowed 12 WR TDs in 11 games.",
                 "status": null
               },
               "upside": [
@@ -5797,7 +5768,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.121,
+                  "modelProb": 0.151,
                   "price": "+8000",
                   "book": "DraftKings",
                   "estimate": true,
@@ -5806,30 +5777,30 @@
                   "flavor": "safer_2plus"
                 },
                 {
-                  "player": "Garrett Wilson",
+                  "player": "Isaiah Williams",
                   "team": "NYJ",
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.238,
-                  "price": "+175",
-                  "book": "BetMGM",
+                  "modelProb": 0.191,
+                  "price": "+1300",
+                  "book": "betparx",
                   "estimate": false,
-                  "reason": "3 rushing plus receiving TDs in 10 games (0.27 expected this week). MIA allowed 12 WR TDs in 11 games.",
+                  "reason": "2 rushing plus receiving TDs in 10 games (0.21 expected this week). MIA allowed 12 WR TDs in 11 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
                 {
-                  "player": "Isaiah Williams",
+                  "player": "Adonai Mitchell",
                   "team": "NYJ",
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.169,
-                  "price": "+1300",
-                  "book": "betparx",
+                  "modelProb": 0.139,
+                  "price": "+252",
+                  "book": "Polymarket",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 10 games (0.18 expected this week). MIA allowed 12 WR TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 7 games (0.15 expected this week). MIA allowed 12 WR TDs in 11 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -5847,11 +5818,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.279,
+                "modelProb": 0.313,
                 "price": "+500",
                 "book": "BetMGM",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 8 games (0.33 expected this week). MIA allowed 4 TE TDs in 11 games.",
+                "reason": "2 rushing plus receiving TDs in 8 games (0.38 expected this week). MIA allowed 4 TE TDs in 11 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -5860,11 +5831,11 @@
                 "position": "TE",
                 "role": "TE2",
                 "prop": "Anytime TD",
-                "modelProb": 0.23,
+                "modelProb": 0.259,
                 "price": "+2900",
                 "book": "betparx",
                 "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 5 games (0.26 expected this week). MIA allowed 4 TE TDs in 11 games.",
+                "reason": "1 rushing plus receiving TDs in 5 games (0.30 expected this week). MIA allowed 4 TE TDs in 11 games.",
                 "status": null
               },
               "upside": [
@@ -5874,13 +5845,13 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.043,
+                  "modelProb": 0.055,
                   "price": "+5000",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Kenyon Sadiq",
@@ -5888,11 +5859,11 @@
                   "position": "TE",
                   "role": "TE3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.213,
+                  "modelProb": 0.24,
                   "price": "+450",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 11 games (0.24 expected this week). MIA allowed 4 TE TDs in 11 games.",
+                  "reason": "2 rushing plus receiving TDs in 11 games (0.28 expected this week). MIA allowed 4 TE TDs in 11 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -5928,11 +5899,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.392,
+                "modelProb": 0.451,
                 "price": "+120",
                 "book": "FanDuel",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 9 games (0.50 expected this week). NYJ allowed 11 RB TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 9 games (0.60 expected this week). NYJ allowed 11 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -5943,7 +5914,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.089,
+                  "modelProb": 0.122,
                   "price": "+850",
                   "book": "FanDuel",
                   "estimate": false,
@@ -5966,11 +5937,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.31,
+                "modelProb": 0.36,
                 "price": null,
                 "book": null,
                 "estimate": true,
-                "reason": "1 rushing plus receiving TDs in 3 games (0.37 expected this week). NYJ allowed 7 WR TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 3 games (0.45 expected this week). NYJ allowed 7 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -5979,11 +5950,11 @@
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.275,
+                "modelProb": 0.321,
                 "price": "+330",
                 "book": "betparx",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 7 games (0.32 expected this week). NYJ allowed 7 WR TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 7 games (0.39 expected this week). NYJ allowed 7 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -5993,13 +5964,13 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.054,
+                  "modelProb": 0.074,
                   "price": null,
                   "book": null,
                   "estimate": true,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Kevin Coleman Jr.",
@@ -6007,11 +5978,11 @@
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.216,
+                  "modelProb": 0.255,
                   "price": "+1350",
                   "book": "BetMGM",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 9 games (0.24 expected this week). NYJ allowed 7 WR TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 9 games (0.29 expected this week). NYJ allowed 7 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
@@ -6021,11 +5992,11 @@
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.201,
+                  "modelProb": 0.237,
                   "price": "+3000",
                   "book": "Hard Rock",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 5 games (0.22 expected this week). NYJ allowed 7 WR TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 5 games (0.27 expected this week). NYJ allowed 7 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -6043,26 +6014,14 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.485,
+                "modelProb": 0.55,
                 "price": "+1000",
                 "book": "betparx",
                 "estimate": true,
-                "reason": "1 rushing plus receiving TDs in 2 games (0.66 expected this week). NYJ allowed 2 QB TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 2 games (0.80 expected this week). NYJ allowed 2 QB TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Malik Willis",
-                "team": "MIA",
-                "position": "QB",
-                "role": "QB2",
-                "prop": "Anytime TD",
-                "modelProb": 0.392,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 8 games (0.50 expected this week). NYJ allowed 2 QB TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Kyle McCord",
@@ -6070,17 +6029,43 @@
                   "position": "QB",
                   "role": "QB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.143,
+                  "modelProb": 0.191,
                   "price": "+17500",
                   "book": "FanDuel",
                   "estimate": true,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
+                },
+                {
+                  "player": "Kyle McCord",
+                  "team": "MIA",
+                  "position": "QB",
+                  "role": "QB1",
+                  "prop": "3+ TDs",
+                  "modelProb": 0.047,
+                  "price": null,
+                  "book": null,
+                  "estimate": true,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": null,
+                  "flavor": "long_shot"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Omar Cooper Jr.",
+          "team": "NYJ",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Jelani Woods",
+          "team": "NYJ",
+          "reason": "Inactive"
         }
       ]
     },
@@ -6095,7 +6080,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/titans-jaguars-2026-11-29/props",
         "asOf": "Nov 28, 9:43 AM ET",
-        "playersPriced": 15,
+        "playersPriced": 16,
         "note": "Saved when the weekly job ran. Not a live price."
       },
       "sides": [
@@ -6132,33 +6117,21 @@
                 "reason": "3 rushing plus receiving TDs in 9 games (0.31 expected this week). JAX allowed 12 WR TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Carnell Tate",
-                "team": "TEN",
-                "position": "WR",
-                "role": "WR2",
-                "prop": "Anytime TD",
-                "modelProb": 0.211,
-                "price": "+285",
-                "book": "Fanatics",
-                "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 8 games (0.24 expected this week). JAX allowed 12 WR TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
-                  "player": "Wan'Dale Robinson",
+                  "player": "Carnell Tate",
                   "team": "TEN",
                   "position": "WR",
-                  "role": "WR1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.04,
-                  "price": null,
-                  "book": null,
+                  "role": "WR2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.211,
+                  "price": "+285",
+                  "book": "Fanatics",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "2 rushing plus receiving TDs in 8 games (0.24 expected this week). JAX allowed 12 WR TDs in 10 games.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "backup_1td"
                 },
                 {
                   "player": "Calvin Ridley",
@@ -6171,20 +6144,6 @@
                   "book": "BetMGM",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 7 games (0.14 expected this week). JAX allowed 12 WR TDs in 10 games.",
-                  "status": null,
-                  "flavor": "backup_1td"
-                },
-                {
-                  "player": "Elic Ayomanor",
-                  "team": "TEN",
-                  "position": "WR",
-                  "role": "WR4",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.095,
-                  "price": "+500",
-                  "book": "BetMGM",
-                  "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.10 expected this week). JAX allowed 12 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -6283,9 +6242,9 @@
                   "price": "+12500",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             }
@@ -6314,59 +6273,33 @@
                 "RB1": 2
               },
               "confident": {
-                "player": "Bhayshul Tuten",
+                "player": "Chris Rodriguez Jr.",
                 "team": "JAX",
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.604,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "8 rushing plus receiving TDs in 10 games (0.93 expected this week). TEN allowed 5 RB TDs in 10 games.",
-                "status": null
-              },
-              "relativelySafe": {
-                "player": "Chris Rodriguez Jr.",
-                "team": "JAX",
-                "position": "RB",
-                "role": "RB2",
-                "prop": "Anytime TD",
-                "modelProb": 0.371,
+                "modelProb": 0.393,
                 "price": "-170",
                 "book": "theScore Bet",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 10 games (0.46 expected this week). TEN allowed 5 RB TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 10 games (0.50 expected this week). TEN allowed 5 RB TDs in 10 games.",
                 "status": null
               },
+              "relativelySafe": null,
               "upside": [
                 {
-                  "player": "Bhayshul Tuten",
+                  "player": "Chris Rodriguez Jr.",
                   "team": "JAX",
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.237,
-                  "price": null,
-                  "book": null,
+                  "modelProb": 0.09,
+                  "price": "+370",
+                  "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
-                },
-                {
-                  "player": "Bhayshul Tuten",
-                  "team": "JAX",
-                  "position": "RB",
-                  "role": "RB1",
-                  "prop": "3+ TDs",
-                  "modelProb": 0.067,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of three or more.",
-                  "status": null,
-                  "flavor": "safer_3plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -6383,11 +6316,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.325,
+                "modelProb": 0.346,
                 "price": "+650",
                 "book": "ballybet",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 8 games (0.39 expected this week). TEN allowed 5 TE TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 8 games (0.43 expected this week). TEN allowed 5 TE TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -6396,11 +6329,11 @@
                 "position": "TE",
                 "role": "TE2",
                 "prop": "Anytime TD",
-                "modelProb": 0.268,
+                "modelProb": 0.286,
                 "price": "+203",
                 "book": "Polymarket",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.31 expected this week). TEN allowed 5 TE TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 10 games (0.34 expected this week). TEN allowed 5 TE TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -6410,13 +6343,13 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.06,
+                  "modelProb": 0.068,
                   "price": "+4500",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -6428,91 +6361,75 @@
                 "WR1": 1
               },
               "confident": {
-                "player": "Parker Washington",
+                "player": "Brian Thomas Jr.",
                 "team": "JAX",
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.57,
-                "price": null,
-                "book": null,
+                "modelProb": 0.401,
+                "price": "+260",
+                "book": "DraftKings",
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 10 games (0.85 expected this week). TEN allowed 5 WR TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 9 games (0.51 expected this week). TEN allowed 5 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
-                "player": "Brian Thomas Jr.",
+                "player": "Josh Cameron",
                 "team": "JAX",
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.378,
+                "modelProb": 0.37,
                 "price": "+260",
-                "book": "DraftKings",
+                "book": "ballybet",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 9 games (0.47 expected this week). TEN allowed 5 WR TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.46 expected this week). TEN allowed 5 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
                 {
-                  "player": "Parker Washington",
+                  "player": "Brian Thomas Jr.",
                   "team": "JAX",
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.208,
-                  "price": null,
-                  "book": null,
+                  "modelProb": 0.094,
+                  "price": "+2200",
+                  "book": "Fanatics",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
-                },
-                {
-                  "player": "Parker Washington",
-                  "team": "JAX",
-                  "position": "WR",
-                  "role": "WR1",
-                  "prop": "3+ TDs",
-                  "modelProb": 0.054,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of three or more.",
-                  "status": null,
-                  "flavor": "safer_3plus"
-                },
-                {
-                  "player": "Josh Cameron",
-                  "team": "JAX",
-                  "position": "WR",
-                  "role": "WR3",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.348,
-                  "price": "+260",
-                  "book": "ballybet",
-                  "estimate": false,
-                  "reason": "3 rushing plus receiving TDs in 10 games (0.43 expected this week). TEN allowed 5 WR TDs in 10 games.",
-                  "status": null,
-                  "flavor": "backup_1td"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Jakobi Meyers",
                   "team": "JAX",
                   "position": "WR",
-                  "role": "WR4",
+                  "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.243,
+                  "modelProb": 0.259,
                   "price": "+120",
                   "book": "theScore Bet",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 10 games (0.28 expected this week). TEN allowed 5 WR TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 10 games (0.30 expected this week). TEN allowed 5 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Parker Washington",
+          "team": "JAX",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Bhayshul Tuten",
+          "team": "JAX",
+          "reason": "Inactive"
         }
       ]
     },
@@ -6527,7 +6444,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/patriots-chargers-2026-11-29/props",
         "asOf": "Nov 28, 10:51 AM ET",
-        "playersPriced": 17,
+        "playersPriced": 20,
         "note": "Saved when the weekly job ran. Not a live price."
       },
       "sides": [
@@ -6542,7 +6459,9 @@
             "WR": 15,
             "TE": 2
           },
-          "positionsSkipped": [],
+          "positionsSkipped": [
+            "QB"
+          ],
           "rows": [
             {
               "position": "WR",
@@ -6552,71 +6471,71 @@
                 "WR2+": 8
               },
               "confident": {
-                "player": "Romeo Doubs",
+                "player": "DeMario Douglas",
                 "team": "NE",
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.463,
-                "price": null,
-                "book": null,
+                "modelProb": 0.49,
+                "price": "+530",
+                "book": "Polymarket",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 6 games (0.62 expected this week). LAC allowed 15 WR TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 10 games (0.67 expected this week). LAC allowed 15 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
-                "player": "DeMario Douglas",
+                "player": "Efton Chism III",
                 "team": "NE",
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.39,
-                "price": "+530",
-                "book": "Polymarket",
+                "modelProb": 0.312,
+                "price": "+700",
+                "book": "DraftKings",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 10 games (0.49 expected this week). LAC allowed 15 WR TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 9 games (0.37 expected this week). LAC allowed 15 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
                 {
-                  "player": "Romeo Doubs",
+                  "player": "DeMario Douglas",
                   "team": "NE",
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.129,
-                  "price": null,
-                  "book": null,
+                  "modelProb": 0.147,
+                  "price": "+5500",
+                  "book": "DraftKings",
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
                 },
                 {
-                  "player": "Efton Chism III",
+                  "player": "Kyle Williams",
                   "team": "NE",
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.24,
-                  "price": "+700",
-                  "book": "DraftKings",
+                  "modelProb": 0.286,
+                  "price": "+1300",
+                  "book": "ballybet",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 9 games (0.27 expected this week). LAC allowed 15 WR TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 10 games (0.34 expected this week). LAC allowed 15 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
                 {
-                  "player": "Kyle Williams",
+                  "player": "Mack Hollins",
                   "team": "NE",
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.219,
-                  "price": "+1300",
-                  "book": "ballybet",
+                  "modelProb": 0.249,
+                  "price": "+426",
+                  "book": "Polymarket",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 10 games (0.25 expected this week). LAC allowed 15 WR TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 6 games (0.29 expected this week). LAC allowed 15 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -6635,11 +6554,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.361,
+                "modelProb": 0.457,
                 "price": "+120",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 10 games (0.45 expected this week). LAC allowed 8 RB TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 10 games (0.61 expected this week). LAC allowed 8 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -6648,11 +6567,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.247,
+                "modelProb": 0.321,
                 "price": "+1776",
                 "book": "Polymarket",
                 "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 4 games (0.28 expected this week). LAC allowed 8 RB TDs in 10 games.",
+                "reason": "1 rushing plus receiving TDs in 4 games (0.39 expected this week). LAC allowed 8 RB TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -6662,7 +6581,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.075,
+                  "modelProb": 0.126,
                   "price": "+800",
                   "book": "DraftKings",
                   "estimate": false,
@@ -6676,11 +6595,11 @@
                   "position": "RB",
                   "role": "RB3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.175,
+                  "modelProb": 0.23,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 6 games (0.19 expected this week). LAC allowed 8 RB TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 6 games (0.26 expected this week). LAC allowed 8 RB TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
@@ -6690,51 +6609,13 @@
                   "position": "RB",
                   "role": "RB4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.104,
+                  "modelProb": 0.139,
                   "price": "+370",
                   "book": "ballybet",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.11 expected this week). LAC allowed 8 RB TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 10 games (0.15 expected this week). LAC allowed 8 RB TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
-                }
-              ]
-            },
-            {
-              "position": "QB",
-              "tdsAllowed": 2,
-              "byRole": {
-                "QB1": 1,
-                "QB2+": 1
-              },
-              "confident": {
-                "player": "Drake Maye",
-                "team": "NE",
-                "position": "QB",
-                "role": "QB1",
-                "prop": "Anytime TD",
-                "modelProb": 0.261,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.30 expected this week). LAC allowed 2 QB TDs in 10 games.",
-                "status": null
-              },
-              "relativelySafe": null,
-              "upside": [
-                {
-                  "player": "Drake Maye",
-                  "team": "NE",
-                  "position": "QB",
-                  "role": "QB1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.037,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
                 }
               ]
             },
@@ -6750,11 +6631,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.144,
+                "modelProb": 0.191,
                 "price": "+600",
                 "book": "Fanatics",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 9 games (0.16 expected this week). LAC allowed 2 TE TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 9 games (0.21 expected this week). LAC allowed 2 TE TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -6765,11 +6646,11 @@
                   "position": "TE",
                   "role": "TE2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.128,
+                  "modelProb": 0.171,
                   "price": "+450",
                   "book": "BetMGM",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 10 games (0.14 expected this week). LAC allowed 2 TE TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 10 games (0.19 expected this week). LAC allowed 2 TE TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -6810,19 +6691,7 @@
                 "reason": "3 rushing plus receiving TDs in 7 games (0.72 expected this week). NE allowed 14 WR TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Quentin Johnston",
-                "team": "LAC",
-                "position": "WR",
-                "role": "WR2",
-                "prop": "Anytime TD",
-                "modelProb": 0.171,
-                "price": "+900",
-                "book": "FanDuel",
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 9 games (0.19 expected this week). NE allowed 14 WR TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Ladd McConkey",
@@ -6837,6 +6706,20 @@
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
+                },
+                {
+                  "player": "Quentin Johnston",
+                  "team": "LAC",
+                  "position": "WR",
+                  "role": "WR2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.171,
+                  "price": "+900",
+                  "book": "FanDuel",
+                  "estimate": false,
+                  "reason": "1 rushing plus receiving TDs in 9 games (0.19 expected this week). NE allowed 14 WR TDs in 10 games.",
+                  "status": null,
+                  "flavor": "backup_1td"
                 },
                 {
                   "player": "Derius Davis",
@@ -6898,23 +6781,9 @@
                   "price": "+1100",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
-                },
-                {
-                  "player": "Keaton Mitchell",
-                  "team": "LAC",
-                  "position": "RB",
-                  "role": "RB3",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.106,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.11 expected this week). NE allowed 12 RB TDs in 10 games.",
-                  "status": null,
-                  "flavor": "backup_1td"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -6925,35 +6794,20 @@
                 "QB1": 2
               },
               "confident": {
-                "player": "Justin Herbert",
+                "player": "DJ Uiagalelei",
                 "team": "LAC",
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.24,
-                "price": null,
-                "book": null,
+                "price": "+500",
+                "book": "BetMGM",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.28 expected this week). NE allowed 2 QB TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 7 games (0.28 expected this week). NE allowed 2 QB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
-              "upside": [
-                {
-                  "player": "Justin Herbert",
-                  "team": "LAC",
-                  "position": "QB",
-                  "role": "QB1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.032,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
-                }
-              ]
+              "upside": []
             },
             {
               "position": "TE",
@@ -6993,6 +6847,23 @@
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "A.J. Brown",
+          "team": "NE",
+          "reason": "Injured Reserve"
+        },
+        {
+          "player": "Romeo Doubs",
+          "team": "NE",
+          "reason": "Injured Reserve"
+        },
+        {
+          "player": "Keaton Mitchell",
+          "team": "LAC",
+          "reason": "Out"
         }
       ]
     },
@@ -7039,11 +6910,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.381,
+                "modelProb": 0.39,
                 "price": "+2250",
                 "book": "Hard Rock",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 7 games (0.48 expected this week). SF allowed 9 RB TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 7 games (0.49 expected this week). SF allowed 9 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -7054,13 +6925,13 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.084,
+                  "modelProb": 0.088,
                   "price": "+25000",
                   "book": "Fanatics",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Jadarian Price",
@@ -7068,25 +6939,11 @@
                   "position": "RB",
                   "role": "RB2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.125,
+                  "modelProb": 0.129,
                   "price": "+303",
                   "book": "Polymarket",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 6 games (0.13 expected this week). SF allowed 9 RB TDs in 10 games.",
-                  "status": null,
-                  "flavor": "backup_1td"
-                },
-                {
-                  "player": "George Holani",
-                  "team": "SEA",
-                  "position": "RB",
-                  "role": "RB3",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.085,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 9 games (0.09 expected this week). SF allowed 9 RB TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 6 games (0.14 expected this week). SF allowed 9 RB TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -7105,11 +6962,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.719,
+                "modelProb": 0.73,
                 "price": "+130",
                 "book": "theScore Bet",
                 "estimate": false,
-                "reason": "10 rushing plus receiving TDs in 10 games (1.27 expected this week). SF allowed 5 WR TDs in 10 games.",
+                "reason": "10 rushing plus receiving TDs in 10 games (1.31 expected this week). SF allowed 5 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -7118,11 +6975,11 @@
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.315,
+                "modelProb": 0.323,
                 "price": "+450",
                 "book": "Fanatics",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.38 expected this week). SF allowed 5 WR TDs in 10 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.39 expected this week). SF allowed 5 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -7132,7 +6989,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.363,
+                  "modelProb": 0.376,
                   "price": "+900",
                   "book": "DraftKings",
                   "estimate": false,
@@ -7146,7 +7003,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.136,
+                  "modelProb": 0.145,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -7160,11 +7017,11 @@
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.191,
+                  "modelProb": 0.196,
                   "price": "+850",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 6 games (0.21 expected this week). SF allowed 5 WR TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 6 games (0.22 expected this week). SF allowed 5 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
@@ -7174,7 +7031,7 @@
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.144,
+                  "modelProb": 0.148,
                   "price": "+425",
                   "book": "DraftKings",
                   "estimate": false,
@@ -7197,7 +7054,7 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.217,
+                "modelProb": 0.223,
                 "price": "+320",
                 "book": "DraftKings",
                 "estimate": false,
@@ -7212,7 +7069,7 @@
                   "position": "TE",
                   "role": "TE2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.095,
+                  "modelProb": 0.098,
                   "price": "+1500",
                   "book": "BetMGM",
                   "estimate": false,
@@ -7235,7 +7092,9 @@
             "WR": 11,
             "TE": 3
           },
-          "positionsSkipped": [],
+          "positionsSkipped": [
+            "QB"
+          ],
           "rows": [
             {
               "position": "WR",
@@ -7250,11 +7109,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.375,
+                "modelProb": 0.396,
                 "price": "+450",
                 "book": "Fanatics",
                 "estimate": false,
-                "reason": "5 rushing plus receiving TDs in 7 games (0.47 expected this week). SEA allowed 11 WR TDs in 10 games.",
+                "reason": "5 rushing plus receiving TDs in 7 games (0.50 expected this week). SEA allowed 11 WR TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -7263,11 +7122,11 @@
                 "position": "WR",
                 "role": "WR2",
                 "prop": "Anytime TD",
-                "modelProb": 0.312,
+                "modelProb": 0.33,
                 "price": "+250",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 7 games (0.37 expected this week). SEA allowed 11 WR TDs in 10 games.",
+                "reason": "4 rushing plus receiving TDs in 7 games (0.40 expected this week). SEA allowed 11 WR TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -7277,13 +7136,13 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.081,
+                  "modelProb": 0.091,
                   "price": "+5000",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Demarcus Robinson",
@@ -7291,11 +7150,11 @@
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.196,
+                  "modelProb": 0.208,
                   "price": "+1050",
                   "book": "BetMGM",
                   "estimate": true,
-                  "reason": "1 rushing plus receiving TDs in 3 games (0.22 expected this week). SEA allowed 11 WR TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 3 games (0.23 expected this week). SEA allowed 11 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 },
@@ -7305,11 +7164,11 @@
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.122,
+                  "modelProb": 0.131,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 5 games (0.13 expected this week). SEA allowed 11 WR TDs in 10 games.",
+                  "reason": "1 rushing plus receiving TDs in 5 games (0.14 expected this week). SEA allowed 11 WR TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -7328,11 +7187,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.702,
+                "modelProb": 0.727,
                 "price": "-125",
                 "book": "BetMGM",
                 "estimate": false,
-                "reason": "14 rushing plus receiving TDs in 10 games (1.21 expected this week). SEA allowed 5 RB TDs in 10 games.",
+                "reason": "14 rushing plus receiving TDs in 10 games (1.30 expected this week). SEA allowed 5 RB TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": {
@@ -7341,11 +7200,11 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.216,
+                "modelProb": 0.23,
                 "price": "+1750",
                 "book": "Hard Rock",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 7 games (0.24 expected this week). SEA allowed 5 RB TDs in 10 games.",
+                "reason": "2 rushing plus receiving TDs in 7 games (0.26 expected this week). SEA allowed 5 RB TDs in 10 games.",
                 "status": null
               },
               "upside": [
@@ -7355,7 +7214,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.341,
+                  "modelProb": 0.372,
                   "price": "+425",
                   "book": "DraftKings",
                   "estimate": false,
@@ -7369,7 +7228,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.123,
+                  "modelProb": 0.142,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -7383,11 +7242,11 @@
                   "position": "RB",
                   "role": "RB3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.16,
+                  "modelProb": 0.17,
                   "price": "+525",
                   "book": "Fanatics",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 10 games (0.17 expected this week). SEA allowed 5 RB TDs in 10 games.",
+                  "reason": "2 rushing plus receiving TDs in 10 games (0.19 expected this week). SEA allowed 5 RB TDs in 10 games.",
                   "status": null,
                   "flavor": "backup_1td"
                 }
@@ -7406,11 +7265,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.364,
+                "modelProb": 0.384,
                 "price": "+250",
                 "book": "BetMGM",
                 "estimate": false,
-                "reason": "7 rushing plus receiving TDs in 10 games (0.45 expected this week). SEA allowed 3 TE TDs in 10 games.",
+                "reason": "7 rushing plus receiving TDs in 10 games (0.49 expected this week). SEA allowed 3 TE TDs in 10 games.",
                 "status": null
               },
               "relativelySafe": null,
@@ -7421,39 +7280,34 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.076,
+                  "modelProb": 0.086,
                   "price": "+2500",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
-            },
-            {
-              "position": "QB",
-              "tdsAllowed": 2,
-              "byRole": {
-                "QB1": 2
-              },
-              "confident": {
-                "player": "Brock Purdy",
-                "team": "SF",
-                "position": "QB",
-                "role": "QB1",
-                "prop": "Anytime TD",
-                "modelProb": 0.122,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.13 expected this week). SEA allowed 2 QB TDs in 10 games.",
-                "status": null
-              },
-              "relativelySafe": null,
-              "upside": []
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Brock Purdy",
+          "team": "SF",
+          "reason": "Out"
+        },
+        {
+          "player": "George Holani",
+          "team": "SEA",
+          "reason": "Injured Reserve"
+        },
+        {
+          "player": "Jordan Watkins",
+          "team": "SF",
+          "reason": "Out"
         }
       ]
     },
@@ -7543,9 +7397,9 @@
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of three or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_3plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Treylon Burks",
@@ -7609,9 +7463,9 @@
                   "price": "+20000",
                   "book": "Fanatics",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -7659,9 +7513,9 @@
                   "price": "+950",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -7696,9 +7550,9 @@
                   "price": "+2700",
                   "book": "FanDuel",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             }
@@ -7742,20 +7596,6 @@
               "relativelySafe": null,
               "upside": [
                 {
-                  "player": "Michael Wilson",
-                  "team": "ARI",
-                  "position": "WR",
-                  "role": "WR1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.037,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
-                },
-                {
                   "player": "Simi Fehoko",
                   "team": "ARI",
                   "position": "WR",
@@ -7791,19 +7631,7 @@
                 "reason": "5 rushing plus receiving TDs in 11 games (0.76 expected this week). WAS allowed 12 TE TDs in 11 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Elijah Higgins",
-                "team": "ARI",
-                "position": "TE",
-                "role": "TE2",
-                "prop": "Anytime TD",
-                "modelProb": 0.171,
-                "price": "+950",
-                "book": "BetMGM",
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 9 games (0.19 expected this week). WAS allowed 12 TE TDs in 11 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Trey McBride",
@@ -7818,6 +7646,34 @@
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
+                },
+                {
+                  "player": "Trey McBride",
+                  "team": "ARI",
+                  "position": "TE",
+                  "role": "TE1",
+                  "prop": "3+ TDs",
+                  "modelProb": 0.042,
+                  "price": null,
+                  "book": null,
+                  "estimate": false,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": null,
+                  "flavor": "long_shot"
+                },
+                {
+                  "player": "Elijah Higgins",
+                  "team": "ARI",
+                  "position": "TE",
+                  "role": "TE2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.171,
+                  "price": "+950",
+                  "book": "BetMGM",
+                  "estimate": false,
+                  "reason": "1 rushing plus receiving TDs in 9 games (0.19 expected this week). WAS allowed 12 TE TDs in 11 games.",
+                  "status": null,
+                  "flavor": "backup_1td"
                 }
               ]
             },
@@ -7829,23 +7685,10 @@
                 "RB1": 4
               },
               "confident": {
-                "player": "Jeremiyah Love",
-                "team": "ARI",
-                "position": "RB",
-                "role": "RB1",
-                "prop": "Anytime TD",
-                "modelProb": 0.321,
-                "price": null,
-                "book": null,
-                "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 6 games (0.39 expected this week). WAS allowed 9 RB TDs in 11 games.",
-                "status": null
-              },
-              "relativelySafe": {
                 "player": "Tyler Allgeier",
                 "team": "ARI",
                 "position": "RB",
-                "role": "RB2",
+                "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.268,
                 "price": "+225",
@@ -7854,24 +7697,27 @@
                 "reason": "3 rushing plus receiving TDs in 11 games (0.31 expected this week). WAS allowed 9 RB TDs in 11 games.",
                 "status": null
               },
-              "upside": [
-                {
-                  "player": "Jeremiyah Love",
-                  "team": "ARI",
-                  "position": "RB",
-                  "role": "RB1",
-                  "prop": "2+ TDs",
-                  "modelProb": 0.058,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
-                  "flavor": "safer_2plus"
-                }
-              ]
+              "relativelySafe": null,
+              "upside": []
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Dyami Brown",
+          "team": "WAS",
+          "reason": "Injured Reserve"
+        },
+        {
+          "player": "Jeremiyah Love",
+          "team": "ARI",
+          "reason": "Injured Reserve"
+        },
+        {
+          "player": "Carson Beck",
+          "team": "ARI",
+          "reason": "Out"
         }
       ]
     },
@@ -7886,7 +7732,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/raiders-browns-2026-11-29/props",
         "asOf": "Nov 28, 9:12 AM ET",
-        "playersPriced": 23,
+        "playersPriced": 25,
         "note": "Saved when the weekly job ran. Not a live price."
       },
       "sides": [
@@ -7935,9 +7781,9 @@
                   "price": "+1465",
                   "book": "Polymarket",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Dylan Laube",
@@ -8013,9 +7859,9 @@
                   "price": "+7000",
                   "book": "Fanatics",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 },
                 {
                   "player": "Cody White",
@@ -8177,8 +8023,8 @@
                 "role": "WR1",
                 "prop": "Anytime TD",
                 "modelProb": 0.362,
-                "price": null,
-                "book": null,
+                "price": "+235",
+                "book": "Fanatics",
                 "estimate": false,
                 "reason": "3 rushing plus receiving TDs in 10 games (0.45 expected this week). LV allowed 9 WR TDs in 10 games.",
                 "status": null
@@ -8204,12 +8050,12 @@
                   "role": "WR1",
                   "prop": "2+ TDs",
                   "modelProb": 0.075,
-                  "price": null,
-                  "book": null,
+                  "price": "+1800",
+                  "book": "Fanatics",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -8283,19 +8129,7 @@
                 "reason": "4 rushing plus receiving TDs in 10 games (0.68 expected this week). LV allowed 7 TE TDs in 10 games.",
                 "status": null
               },
-              "relativelySafe": {
-                "player": "Blake Whiteheart",
-                "team": "CLE",
-                "position": "TE",
-                "role": "TE2",
-                "prop": "Anytime TD",
-                "modelProb": 0.211,
-                "price": "+1150",
-                "book": "BetMGM",
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 7 games (0.24 expected this week). LV allowed 7 TE TDs in 10 games.",
-                "status": null
-              },
+              "relativelySafe": null,
               "upside": [
                 {
                   "player": "Harold Fannin Jr.",
@@ -8310,6 +8144,20 @@
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "flavor": "safer_2plus"
+                },
+                {
+                  "player": "Blake Whiteheart",
+                  "team": "CLE",
+                  "position": "TE",
+                  "role": "TE2",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.211,
+                  "price": "+1150",
+                  "book": "BetMGM",
+                  "estimate": false,
+                  "reason": "1 rushing plus receiving TDs in 7 games (0.24 expected this week). LV allowed 7 TE TDs in 10 games.",
+                  "status": null,
+                  "flavor": "backup_1td"
                 }
               ]
             },
@@ -8342,13 +8190,20 @@
                   "price": "+4000",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "flavor": "safer_2plus"
+                  "flavor": "long_shot"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Michael Burton",
+          "team": "CLE",
+          "reason": "Injured Reserve"
         }
       ]
     },
