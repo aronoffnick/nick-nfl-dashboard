@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from line_match import clear_nearest_line, is_nearest_line, stamp_nearest_line  # noqa: E402
-from nflboard.logic import TEAM_NAMES, name_key  # noqa: E402
+from nflboard.logic import TEAM_NAMES, name_key, recompute_gaps  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 SNAPSHOT_URL = "https://getoddy.com/api/snapshot"
@@ -208,6 +208,7 @@ def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
         snap["note"] = note
     elif filled and not (game.get("snapshot") or {}).get("props_asof"):
         game["snapshot"] = {"props_asof": when, "game_asof": when, "fetched_at": when, "note": note}
+    recompute_gaps(game)
     return filled
 
 

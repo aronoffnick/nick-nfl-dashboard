@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+from nflboard.logic import recompute_gaps  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
@@ -189,6 +190,8 @@ def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
             snap["note"] = "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
         elif not snap.get("note"):
             snap["note"] = "Moneyline filled from an ESPN scoreboard snapshot where getoddy had none."
+    if changed:
+        recompute_gaps(game)
     return changed
 
 
