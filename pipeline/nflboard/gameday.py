@@ -72,7 +72,7 @@ def carry_touchdown_prices(old: dict | None, new: dict) -> dict:
             saved[(pick.get("player"), pick.get("prop"))] = pick
     for pick in _td_picks(updated):
         source = saved.get((pick.get("player"), pick.get("prop")))
-        _copy_price(pick, source, ("price", "book"))
+        _copy_price(pick, source, ("price", "book", "priceSource", "asOf"))
         if source and not pick.get("status") and source.get("status"):
             pick["status"] = source["status"]
     old_snap = old.get("priceSnapshot") or {}
@@ -92,7 +92,7 @@ def carry_parlay_prices(old: dict | None, new: dict) -> dict:
             saved[(leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))] = leg
     for leg in updated.get("legs") or []:
         key = (leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))
-        _copy_price(leg, saved.get(key), ("price", "book", "price_str", "asof", "priced", "source"))
+        _copy_price(leg, saved.get(key), ("price", "book", "price_str", "asof", "asOf", "priced", "source", "priceSource"))
     old_snap = old.get("snapshot") or {}
     new_snap = updated.get("snapshot") or {}
     if (old_snap.get("props_asof") or old_snap.get("game_asof")) and not (new_snap.get("props_asof") or new_snap.get("game_asof")):
