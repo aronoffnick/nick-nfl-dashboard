@@ -177,6 +177,13 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             starters_path=DASHBOARD_FILE,
             parlay_skip=questionable_players(saved_td),
         )
+        from team_odds import apply_saved_team_odds
+
+        odds = read_json(data_dir(root) / f"team-odds-wk{week_number}.json") or {}
+        for key, parlay in (bundle.get("parlays") or {}).get("games", {}).items():
+            book = (odds.get("games") or {}).get(key)
+            if book:
+                apply_saved_team_odds(parlay, book, refresh=True)
         written = write_bundle(root, season, week_number, bundle, "game-day")
         files.extend(written)
         dropped = []

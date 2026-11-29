@@ -100,39 +100,109 @@ def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
     }
 
 
-def fill_parlay_moneylines(root: Path, week: int, snapshot: dict) -> int:
+def _price_str(price: int, book: str) -> str:
+    shown = f"+{price}" if price > 0 else str(price)
+    return f"{shown} {book}"
+
+
+def _is_moneyline(leg: dict) -> bool:
+    return leg.get("kind") == "ml" or leg.get("market") == "ML"
+
+
+def _is_spread(leg: dict) -> bool:
+    kind = str(leg.get("kind") or "")
+    market = str(leg.get("market") or "")
+    return kind in {"spread", "ats"} or market in {"Spread", "ATS"}
+
+
+def _spread_sentence(odds: dict) -> str:
+    spread = odds.get("spread") or {}
+    bits = []
+    for abbr in (odds.get("away"), odds.get("home")):
+        quote = spread.get(abbr) or {}
+        line = quote.get("line")
+        price = quote.get("price")
+        if line is None or price is None:
+            continue
+        number = int(line) if float(line).is_integer() else line
+        shown = f"+{number}" if float(line) > 0 else str(number)
+        book = quote.get("book") or odds.get("book") or "ESPN"
+        shown_price = f"+{int(price)}" if int(price) > 0 else str(int(price))
+        bits.append(f"{abbr} {shown} {shown_price} at {book}")
+    return ", ".join(bits)
+
+
+def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
+    """Write moneyline and spread from a saved team-odds game.
+
+    The weekly fill only writes a blank price. Game-day refresh overwrites a
+    saved price and updates game_asof. Numbers come from `odds`; nothing is invented.
+    """
+    if not game or not odds:
+        return 0
+    when = odds.get("asOf")
+    source = odds.get("source") or "ESPN scoreboard odds"
+    changed = 0
+    for leg in game.get("legs") or []:
+        if _is_moneyline(leg):
+            quote = (odds.get("moneyline") or {}).get(leg.get("team"))
+            line = None
+        elif _is_spread(leg):
+            spread = odds.get("spread") if isinstance(odds.get("spread"), dict) else None
+            quote = (spread or {}).get(leg.get("team"))
+            line = None if not quote else quote.get("line")
+        else:
+            continue
+        if not quote or quote.get("price") is None:
+            continue
+        price = int(quote["price"])
+        book = quote.get("book") or odds.get("book")
+        saved = leg.get("priced") and leg.get("book") not in (None, "", "ESPN")
+        if not refresh and saved:
+            continue
+        same = leg.get("price") == price and leg.get("book") == book and (line is None or leg.get("line") == line)
+        if same and (not refresh or leg.get("asof") == when):
+            continue
+        leg["price"] = price
+        leg["book"] = book
+        leg["source"] = source
+        leg["price_str"] = _price_str(price, book)
+        leg["asof"] = when
+        leg["priced"] = True
+        if line is not None:
+            leg["line"] = line
+        changed += 1
+    if refresh and isinstance(odds.get("moneyline"), dict):
+        market = game.get("market")
+        if not isinstance(market, dict):
+            market = {}
+            game["market"] = market
+        market["moneyline"] = odds["moneyline"]
+        if isinstance(odds.get("spread"), dict):
+            market["spread"] = _spread_sentence(odds)
+        changed += 1
+    if changed and when:
+        snap = game.setdefault("snapshot", {})
+        if refresh or not snap.get("game_asof"):
+            snap["game_asof"] = when
+        if refresh:
+            snap["note"] = "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
+        elif not snap.get("note"):
+            snap["note"] = "Moneyline filled from an ESPN scoreboard snapshot where getoddy had none."
+    return changed
+
+
+def fill_parlay_moneylines(root: Path, week: int, snapshot: dict, refresh: bool = False) -> int:
     path = data_dir(root) / f"parlays-wk{week}.json"
     payload = read_json(path)
     if not payload:
         return 0
     filled = 0
     for key, game in (payload.get("games") or {}).items():
-        book = snapshot["games"].get(key)
+        book = (snapshot.get("games") or {}).get(key)
         if not book:
             continue
-        for leg in game.get("legs") or []:
-            if leg.get("market") != "ML":
-                continue
-            if leg.get("priced") and leg.get("book") not in (None, "", "ESPN"):
-                continue
-            quote = (book.get("moneyline") or {}).get(leg.get("team"))
-            if not quote:
-                continue
-            price = quote["price"]
-            if leg.get("price") == price and leg.get("book") == quote["book"]:
-                continue
-            leg["price"] = price
-            leg["book"] = quote["book"]
-            leg["source"] = book.get("source") or "ESPN scoreboard odds"
-            leg["price_str"] = f"{price:+d} {quote['book']}".replace("+-", "-") if price > 0 else f"{price} {quote['book']}"
-            if price > 0:
-                leg["price_str"] = f"+{price} {quote['book']}"
-            leg["asof"] = book["asOf"]
-            leg["priced"] = True
-            filled += 1
-        if filled and not (game.get("snapshot") or {}).get("game_asof"):
-            game.setdefault("snapshot", {})["game_asof"] = book["asOf"]
-            game["snapshot"]["note"] = "Moneyline filled from an ESPN scoreboard snapshot where getoddy had none."
+        filled += apply_saved_team_odds(game, book, refresh=refresh)
     if filled:
         write_json(path, payload)
     return filled

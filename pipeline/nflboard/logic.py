@@ -923,12 +923,20 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
         dropped = []
         parlay_held = []
         named = {player["name"] for player in players if player["team"] in {away, home}}
+        from nflboard.qb_starters import primary_passer_weeks, scale_projection, starter_for
+        passer_weeks: dict[tuple[str, str], set[int] | None] = {}
+
+        def weeks_for(team: str, spec: dict):
+            key = (team, str(spec.get("out") or ""))
+            if key not in passer_weeks:
+                passer_weeks[key] = primary_passer_weeks(hist, team, spec.get("out"))
+            return passer_weeks[key]
+
         for player in players:
             if player["team"] not in {away, home}:
                 continue
             defense = home if player["team"] == away else away
             stats = project_player(player, defense, factors, adjustments)
-            from nflboard.qb_starters import starter_for, scale_projection
             spec = starter_for(season, week, player["team"], starters_path)
             if spec and player.get("pos") == "QB" and player.get("name") == spec.get("out"):
                 if spec.get("qb") in named:
@@ -939,7 +947,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                 stats["rushYds"] = [0.0, 0.0, None]
                 stats["td"] = [0.0, 0.0, None]
             if spec:
-                stats = scale_projection(player, stats, spec)
+                stats = scale_projection(player, stats, spec, weeks_for(player["team"], spec))
             starter_name = qb_starter.get(player["team"]) if drop_backup_qbs and player.get("pos") == "QB" else None
             if starter_name and player.get("name") != starter_name:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})

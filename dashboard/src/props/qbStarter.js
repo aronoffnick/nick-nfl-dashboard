@@ -79,16 +79,17 @@ export function resolveStarter(abbr, week, liveTeam, table = starters) {
   return starterFor(abbr, week, table)
 }
 
-export function applyTeamStarter(team, week, liveTeam, table = starters) {
-  const spec = resolveStarter(team?.abbr, week, liveTeam, table)
+export function applyTeamStarter(team, week, liveTeam, table = starters, games = null) {
+  const spec = resolveStarter(team?.abbr, week, liveTeam, table || starters)
   if (!spec || !Number.isFinite(Number(spec.efficiency))) return team
+  const scale = scaleFor(spec, passerRows(games, team.abbr))
   const total = (team.recent?.passO || 0) + (team.recent?.rushO || 0)
   const passShare = total > 0 ? team.recent.passO / total : 0
-  const scoringFactor = 1 - passShare * (1 - spec.efficiency)
+  const scoringFactor = 1 - passShare * (1 - scale)
   return {
     ...team,
     pf: team.pf * scoringFactor,
-    recent: { ...team.recent, passO: team.recent.passO * spec.efficiency },
+    recent: { ...team.recent, passO: team.recent.passO * scale },
     qbOverride: spec,
   }
 }
@@ -99,7 +100,71 @@ function scaled(value, ratio, places) {
   return Math.round(value * ratio * factor) / factor
 }
 
-export function applyQbStarter(players, week) {
+/** Latest game weighs 1. A game `halfLife` appearances earlier weighs half. */
+export function gameWeight(index, count, halfLife = 3) {
+  if (count <= 0 || halfLife <= 0) return 0
+  return 2 ** (-(count - 1 - index) / halfLife)
+}
+
+function primaryPasser(side) {
+  let best = null
+  let attempts = -1
+  for (const player of side?.playerBox?.players || []) {
+    const thrown = Number(player.passAtt) || 0
+    if (thrown > attempts) {
+      attempts = thrown
+      best = player.name
+    }
+  }
+  return attempts > 0 ? best : null
+}
+
+function teamSide(game, abbr) {
+  if (game?.away?.abbr === abbr) return game.away
+  if (game?.home?.abbr === abbr) return game.home
+  return null
+}
+
+/** Chronological passer for each played game. A game with no pass attempts is not in the sample. */
+export function passerRows(games, abbr) {
+  const rows = []
+  for (const game of games || []) {
+    const side = teamSide(game, abbr)
+    if (!side) continue
+    const passer = primaryPasser(side)
+    if (!passer) continue
+    rows.push({ id: game.id, date: game.date, passer })
+  }
+  rows.sort((a, b) => new Date(a.date) - new Date(b.date))
+  return rows
+}
+
+/**
+ * Share of the recency weight from games the listed starter played.
+ * Backup starts stay at 1. Null when the log is missing.
+ */
+export function starterWeightShare(rows, starterName) {
+  if (!rows?.length || !starterName) return null
+  const weights = rows.map((_, index) => gameWeight(index, rows.length))
+  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  if (!total) return null
+  const owned = weights.reduce((sum, weight, index) => sum + (sameQb(rows[index].passer, starterName) ? weight : 0), 0)
+  return owned / total
+}
+
+/** Scale only the starter's remaining weight. The raw ratio double-counts backup starts. */
+export function passingScale(efficiency, starterWeight) {
+  const ratio = Number(efficiency)
+  if (!Number.isFinite(ratio) || starterWeight == null || !Number.isFinite(starterWeight)) return ratio
+  const share = Math.min(1, Math.max(0, starterWeight))
+  return 1 - share * (1 - ratio)
+}
+
+function scaleFor(spec, rows) {
+  return passingScale(spec.efficiency, starterWeightShare(rows, spec.out))
+}
+
+export function applyQbStarter(players, week, games = null) {
   const list = players.map(player => ({ ...player, stats: { ...player.stats } }))
   const specs = new Map()
   for (const player of list) {
@@ -110,25 +175,32 @@ export function applyQbStarter(players, week) {
     const abbr = player.team?.abbr || player.offense?.abbr
     const spec = starterFor(abbr, week)
     if (!spec) continue
-    if (player.position === 'QB' && player.name !== spec.qb) {
+    const fromLogs = (player.logs || []).flatMap(log => {
+      const game = (games || []).find(item => String(item.id) === String(log.gameId))
+      const passer = primaryPasser(teamSide(game, abbr))
+      return passer ? [{ passer }] : []
+    })
+    const rows = fromLogs.length ? fromLogs : passerRows(games, abbr)
+    const scale = scaleFor(spec, rows)
+    if (player.position === 'QB' && !sameQb(player.name, spec.qb)) {
       player.unavailable = true
       if (player.stats.passYds) player.stats.passYds = { ...player.stats.passYds, projection: null }
       if (player.stats.passTD) player.stats.passTD = { ...player.stats.passTD, projection: null }
       continue
     }
-    if (player.position === 'QB' && player.name === spec.qb) {
+    if (player.position === 'QB' && sameQb(player.name, spec.qb)) {
       player.stats.passYds = { ...(player.stats.passYds || {}), projection: spec.passYds, baseline: spec.passYdsBeforeDefense, sample: spec.careerAttempts }
       continue
     }
     if (['WR', 'TE', 'RB'].includes(player.position) && !player.stats.recYds?.pipeline && player.stats.recYds) {
-      player.stats.recYds = { ...player.stats.recYds, projection: scaled(player.stats.recYds.projection, spec.efficiency, 1) }
+      player.stats.recYds = { ...player.stats.recYds, projection: scaled(player.stats.recYds.projection, scale, 1) }
     }
     if (['WR', 'TE', 'RB'].includes(player.position) && player.stats.totalTD && !player.stats.totalTD.pipeline) {
-      player.stats.totalTD = { ...player.stats.totalTD, projection: scaled(player.stats.totalTD.projection, spec.efficiency, 2) }
+      player.stats.totalTD = { ...player.stats.totalTD, projection: scaled(player.stats.totalTD.projection, scale, 2) }
     }
   }
   for (const [abbr, { spec, sample }] of specs) {
-    if (list.some(player => (player.team?.abbr || player.offense?.abbr) === abbr && player.name === spec.qb)) continue
+    if (list.some(player => (player.team?.abbr || player.offense?.abbr) === abbr && sameQb(player.name, spec.qb))) continue
     const team = sample.team || sample.offense
     list.push({
       id: `qb-override-${abbr}`,

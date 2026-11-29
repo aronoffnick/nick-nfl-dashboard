@@ -32,7 +32,7 @@ class GameDayTest(unittest.TestCase):
         self.assertEqual(unavailable_reason("Out", "INACTIVE"), "Inactive")
         self.assertEqual(unavailable_reason("Injured Reserve", "IR"), "Injured Reserve")
         self.assertIsNone(unavailable_reason("Questionable", "QUESTIONABLE"))
-        self.assertIsNone(unavailable_reason("Doubtful", "DOUBTFUL"))
+        self.assertEqual(unavailable_reason("Doubtful", "DOUBTFUL"), "Doubtful")
         self.assertIsNone(unavailable_reason("Active", None))
         parsed = parse_injuries({"injuries": [
             {"displayName": "Washington Commanders", "injuries": [

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Save a static getoddy price snapshot into the week files.
 
-The dashboard never calls this. A scheduled run writes the prices it finds
-and the time they were saved. A missing page or a line that is not in the
-snapshot stays blank. Existing prices are not replaced.
+The dashboard never calls this. A weekly run writes prices that are still
+blank and leaves a saved price alone. `--refresh` and `--game-day` overwrite
+saved prop prices from a new static snapshot and update priceSnapshot.asOf
+and props_asof. A missing page, or a line that is not in the snapshot, is
+not invented. Moneyline and spread prices come from the saved team-odds file,
+not from this snapshot. There is no live sportsbook feed.
 """
 from __future__ import annotations
 
@@ -77,13 +80,28 @@ def quote_for(markets, market, player, side, line):
     return None
 
 
-def apply_td_prices(game, markets, when, url):
+def _priced_picks(game) -> int:
+    return sum(
+        1 for side in game.get("sides") or [] for row in side.get("rows") or []
+        for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+        if pick and pick.get("price") not in (None, "")
+    )
+
+
+def _team_market(leg) -> bool:
+    """Moneyline and spread are repriced from the team-odds file, not getoddy."""
+    kind = str(leg.get("kind") or "")
+    market = str(leg.get("market") or "")
+    return kind in {"ml", "spread", "ats"} or market in {"ML", "Spread", "ATS"}
+
+
+def apply_td_prices(game, markets, when, url, refresh=False):
     filled = 0
     for side in game.get("sides") or []:
         for row in side.get("rows") or []:
             picks = [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
             for pick in picks:
-                if not pick or pick.get("price") not in (None, ""):
+                if not pick or (not refresh and pick.get("price") not in (None, "")):
                     continue
                 market, line, side_name = ("td", 0.5, "over") if pick.get("prop") == "Anytime TD" else ("td2", 1.5, "over") if pick.get("prop") == "2+ TDs" else (None, None, None)
                 if market is None:
@@ -91,32 +109,41 @@ def apply_td_prices(game, markets, when, url):
                 found = quote_for(markets, market, pick.get("player"), side_name, line)
                 if not found or found.get("mismatch") is not None or "price" not in found:
                     continue
-                pick["price"] = american_text(found["price"])
-                pick["book"] = found["book"]
+                price = american_text(found["price"])
+                book = found["book"]
+                if pick.get("price") == price and pick.get("book") == book:
+                    continue
+                pick["price"] = price
+                pick["book"] = book
                 filled += 1
-    if filled and not (game.get("priceSnapshot") or {}).get("asOf"):
+    note = "Refreshed from a static getoddy snapshot. Not a live price." if refresh else "Saved when the weekly job ran. Not a live price."
+    if refresh:
+        game["priceSnapshot"] = {
+            "source": "getoddy.com best price across books",
+            "url": url,
+            "asOf": when,
+            "playersPriced": _priced_picks(game),
+            "note": note,
+        }
+    elif filled and not (game.get("priceSnapshot") or {}).get("asOf"):
         game["priceSnapshot"] = {
             "source": "getoddy.com best price across books",
             "url": url,
             "asOf": when,
             "playersPriced": filled,
-            "note": "Saved when the weekly job ran. Not a live price.",
+            "note": note,
         }
     elif filled:
-        game.setdefault("priceSnapshot", {})["playersPriced"] = sum(
-            1 for side in game.get("sides") or [] for row in side.get("rows") or []
-            for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
-            if pick and pick.get("price") not in (None, "")
-        )
+        game.setdefault("priceSnapshot", {})["playersPriced"] = _priced_picks(game)
     return filled
 
 
-def apply_parlay_prices(game, markets, when, moneylines):
+def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
     filled = 0
     for leg in game.get("legs") or []:
-        if leg.get("price") not in (None, ""):
-            continue
-        if leg.get("kind") == "ml":
+        if _team_market(leg):
+            if refresh or leg.get("price") not in (None, ""):
+                continue
             quote = moneylines.get(leg.get("team"))
             if not quote:
                 continue
@@ -126,6 +153,8 @@ def apply_parlay_prices(game, markets, when, moneylines):
             leg["priced"] = True
             leg["asof"] = when
             filled += 1
+            continue
+        if not refresh and leg.get("price") not in (None, ""):
             continue
         market = MARKET.get(leg.get("market"))
         if not market or leg.get("line") is None:
@@ -137,14 +166,24 @@ def apply_parlay_prices(game, markets, when, moneylines):
             if not leg.get("flags"):
                 leg["flags"] = f"getoddy snapshot line is {found['mismatch']}"
             continue
-        leg["price"] = found["price"]
-        leg["book"] = found["book"]
-        leg["price_str"] = f"{american_text(found['price'])} {found['book']}"
+        price = found["price"]
+        book = found["book"]
+        if leg.get("price") == price and leg.get("book") == book and leg.get("asof") == when:
+            continue
+        leg["price"] = price
+        leg["book"] = book
+        leg["price_str"] = f"{american_text(price)} {book}"
         leg["priced"] = True
         leg["asof"] = when
         filled += 1
-    if filled and not (game.get("snapshot") or {}).get("props_asof"):
-        game["snapshot"] = {"props_asof": when, "game_asof": when, "fetched_at": when, "note": "Saved when the weekly job ran. Not a live price."}
+    note = "Refreshed from a static getoddy snapshot. Not a live price." if refresh else "Saved when the weekly job ran. Not a live price."
+    if refresh:
+        snap = game.setdefault("snapshot", {})
+        snap["props_asof"] = when
+        snap["fetched_at"] = when
+        snap["note"] = note
+    elif filled and not (game.get("snapshot") or {}).get("props_asof"):
+        game["snapshot"] = {"props_asof": when, "game_asof": when, "fetched_at": when, "note": note}
     return filled
 
 
@@ -190,7 +229,7 @@ def kickoff_on(game: dict, day) -> bool:
     return stamp.date() == day
 
 
-def price_week(root: Path, season: int, week: int, only_date=None) -> int:
+def price_week(root: Path, season: int, week: int, only_date=None, refresh: bool = False) -> int:
     folder = data_dir(root)
     td_path = folder / f"td-riskscale-wk{week}.json"
     parlay_path = folder / f"parlays-wk{week}.json"
@@ -209,6 +248,7 @@ def price_week(root: Path, season: int, week: int, only_date=None) -> int:
         print(f"getoddy snapshot could not be fetched ({exc}). Prices left blank.")
         return 0
     filled = 0
+    refreshed = False
     for game in td.get("games") or []:
         if only_date is not None and not kickoff_on(game, only_date):
             continue
@@ -226,15 +266,19 @@ def price_week(root: Path, season: int, week: int, only_date=None) -> int:
         day = datetime.fromisoformat(oddy_game["commence"].replace("Z", "+00:00")).astimezone(ET).date().isoformat()
         url = f"https://getoddy.com/nfl/games/{slug(away, home, day)}/props"
         markets = props.get("markets") or {}
-        filled += apply_td_prices(game, markets, when, url)
+        filled += apply_td_prices(game, markets, when, url, refresh=refresh)
         parlay_game = (parlays.get("games") or {}).get(f"{away}-{home}")
         if parlay_game:
-            filled += apply_parlay_prices(parlay_game, markets, when, moneyline_for(oddy_game))
+            filled += apply_parlay_prices(parlay_game, markets, when, moneyline_for(oddy_game), refresh=refresh)
+        refreshed = True
         print(f"{game['key']}: snapshot {when}")
-    if filled:
+    if filled or (refresh and refreshed):
         write_json(td_path, td)
         write_json(parlay_path, parlays)
-    print(f"filled {filled} blank prices. Existing prices were kept.")
+    if refresh:
+        print(f"refreshed {filled} prices from the static snapshot. asOf updated.")
+    else:
+        print(f"filled {filled} blank prices. Existing prices were kept.")
     return filled
 
 
@@ -243,7 +287,8 @@ def main():
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--week", type=int)
     parser.add_argument("--auto", action="store_true")
-    parser.add_argument("--game-day", action="store_true", help="Fill blank prices on games kicking off today, Eastern time")
+    parser.add_argument("--game-day", action="store_true", help="Refresh prices on games kicking off today, Eastern time")
+    parser.add_argument("--refresh", action="store_true", help="Overwrite saved prop prices from a new static snapshot and update asOf")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     root = args.root.resolve()
@@ -259,7 +304,7 @@ def main():
                     weeks.append(int(digits))
         print(f"game-day prices for {today.isoformat()}")
         for week in sorted(set(weeks)):
-            price_week(root, args.season, week, only_date=today)
+            price_week(root, args.season, week, only_date=today, refresh=True)
         return
     weeks = [args.week] if args.week else []
     if args.auto or not weeks:
@@ -269,7 +314,7 @@ def main():
         schedule = pd.read_csv(paths_for(args.season, root)["games"])
         weeks = select_weeks(schedule, args.season)["targets"]
     for week in weeks:
-        price_week(root, args.season, week)
+        price_week(root, args.season, week, refresh=args.refresh)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
-import { applyTeamStarter, DEFAULT_BACKUP_EFFICIENCY, resolveStarter, starterFor } from '../src/props/qbStarter.js'
+import { applyQbStarter, applyTeamStarter, DEFAULT_BACKUP_EFFICIENCY, passingScale, resolveStarter, starterFor, starterWeightShare } from '../src/props/qbStarter.js'
 
 const spec = JSON.parse(fs.readFileSync(new URL('../src/data/qb-starters.json', import.meta.url))).weeks['12'].PIT
 
@@ -81,4 +81,50 @@ test('a named week in qb-starters.json wins, and a live backup uses the file rat
   assert.ok(adjusted.pf < team.pf)
   assert.equal(adjusted.qbOverride.efficiency, 0.9)
   assert.equal(applyTeamStarter(team, 14, { starter: { name: 'Starter', id: '7' }, expected: { name: 'Starter', id: '7' } }, { weeks: {} }), team)
+})
+
+function passerGames(abbr, names) {
+  return names.map((name, index) => ({
+    id: `${abbr}-${index + 1}`,
+    date: `2026-09-${String(index + 1).padStart(2, '0')}T17:00:00Z`,
+    away: { abbr, playerBox: { players: [{ name, passAtt: 30 }] } },
+    home: { abbr: 'OPP', playerBox: { players: [] } },
+  }))
+}
+
+test('the efficiency scale uses only the starter weight, not the backup starts', () => {
+  const balWeeks = ['Lamar Jackson', 'Lamar Jackson', 'Lamar Jackson', 'Lamar Jackson', 'Tyler Huntley', 'Tyler Huntley', 'Tyler Huntley', 'Joe Fagnano', 'Joe Fagnano', 'Jacoby Brissett', 'Jacoby Brissett']
+  const balRows = passerGames('BAL', balWeeks).map(game => ({ passer: game.away.playerBox.players[0].name }))
+  const balShare = starterWeightShare(balRows, 'Lamar Jackson')
+  const balScale = passingScale(0.575, balShare)
+  assert.ok(Math.abs(balShare - 0.1299) < 0.001)
+  assert.ok(Math.abs(balScale - 0.9448) < 0.001)
+  assert.ok(balScale > 0.575)
+  const neNames = Array(9).fill('Drake Maye').concat('Tommy DeVito')
+  const neRows = passerGames('NE', neNames).map(game => ({ passer: game.away.playerBox.players[0].name }))
+  const neScale = passingScale(0.6709, starterWeightShare(neRows, 'Drake Maye'))
+  assert.ok(Math.abs(neScale - 0.7463) < 0.001)
+  assert.ok(Math.abs(neScale - 0.671) > 0.01)
+  const team = { abbr: 'BAL', pf: 24, recent: { passO: 200, rushO: 100 } }
+  const full = applyTeamStarter(team, 12)
+  assert.equal(full.recent.passO, 200 * 0.575)
+  const adjusted = applyTeamStarter(team, 12, null, null, passerGames('BAL', balWeeks))
+  assert.ok(adjusted.recent.passO > 200 * 0.9)
+  assert.ok(adjusted.recent.passO < 200)
+})
+
+test('Anthony Richardson Sr. matches the named starter', () => {
+  const players = applyQbStarter([
+    {
+      name: 'Anthony Richardson Sr.',
+      position: 'QB',
+      team: { abbr: 'IND', id: '11' },
+      offense: { abbr: 'IND', id: '11' },
+      stats: { passYds: { projection: 10 }, passTD: { projection: 1 } },
+    },
+  ], 12)
+  const quarterbacks = players.filter(player => player.position === 'QB')
+  assert.equal(quarterbacks.length, 1)
+  assert.equal(quarterbacks[0].unavailable, undefined)
+  assert.equal(quarterbacks[0].stats.passYds.projection, starterFor('IND', 12).passYds)
 })

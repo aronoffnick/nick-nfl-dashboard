@@ -54,8 +54,8 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null) {
   }
   const matchups = data.matchups.map(g => {
     const away = teams[g.away], home = teams[g.home]
-    const awayScored = applyTeamStarter(away, data.week, teamFeed(liveStatus, away?.abbr))
-    const homeScored = applyTeamStarter(home, data.week, teamFeed(liveStatus, home?.abbr))
+    const awayScored = applyTeamStarter(away, data.week, teamFeed(liveStatus, away?.abbr), undefined, data.games)
+    const homeScored = applyTeamStarter(home, data.week, teamFeed(liveStatus, home?.abbr), undefined, data.games)
     const hfa = g.neutral ? 0 : advantage
     const halfPoint = value => Math.round(value * 2) / 2
     const awayPoints = halfPoint(Math.max(0, expected(awayScored, home) - hfa / 2))
