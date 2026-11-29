@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from line_match import NEAREST_FLAG, is_nearest_line  # noqa: E402
-from nflboard.logic import TEAM_NAMES, name_key  # noqa: E402
+from nflboard.logic import TEAM_NAMES, name_key, recompute_gaps  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
@@ -590,11 +590,13 @@ def note_parlay_snapshot(game: dict, when: str, filled: int) -> None:
         game["snapshot"] = snap
     if not snap.get("props_asof"):
         snap["props_asof"] = when
-        snap.setdefault("fetched_at", when)
+        if not snap.get("fetched_at"):
+            snap["fetched_at"] = when
         extra = "Blank props filled from a saved Odds API snapshot."
         note = snap.get("note") or ""
         if extra not in note:
             snap["note"] = f"{note} {extra}".strip()
+    recompute_gaps(game)
 
 
 def discover_weeks(root: Path) -> list[int]:

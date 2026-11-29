@@ -770,6 +770,57 @@ def _cards(legs):
     return cards
 
 
+NO_SNAPSHOT_GAP = "No sportsbook snapshot. Player and moneyline prices were left blank."
+
+
+def _snapshot_missing(game: dict) -> bool:
+    """A props snapshot is missing when both props_asof and fetched_at are absent."""
+    snap = game.get("snapshot")
+    if not isinstance(snap, dict):
+        return True
+    return snap.get("props_asof") is None and snap.get("fetched_at") is None
+
+
+def _unpriced_gap(count: int) -> str:
+    if count == 1:
+        return "1 leg had no book price"
+    return f"{count} legs had no book price"
+
+
+def _is_price_gap(text) -> bool:
+    if text == NO_SNAPSHOT_GAP or text == "1 leg had no book price":
+        return True
+    if not isinstance(text, str):
+        return False
+    suffix = " legs had no book price"
+    if not text.endswith(suffix):
+        return False
+    number = text[: -len(suffix)]
+    return number.isdigit() and int(number) > 1
+
+
+def recompute_gaps(game: dict) -> None:
+    """Refresh the price note at gaps[0] after a snapshot or market is attached.
+
+    Later gap notes are kept. A note that is not about the snapshot or the
+    unpriced-leg count is left alone. The blank-snapshot sentence stays only
+    when props_asof and fetched_at are both missing.
+    """
+    if not isinstance(game, dict):
+        return
+    current = game.get("gaps")
+    current = list(current) if isinstance(current, list) else []
+    if current and not _is_price_gap(current[0]):
+        return
+    rest = current[1:]
+    if _snapshot_missing(game):
+        game["gaps"] = [NO_SNAPSHOT_GAP, *rest]
+        return
+    legs = game.get("legs") if isinstance(game.get("legs"), list) else []
+    count = sum(1 for leg in legs if isinstance(leg, dict) and leg.get("priced") is False)
+    game["gaps"] = ([_unpriced_gap(count)] if count else []) + rest
+
+
 def parlay_game(away, home, meta, players, scoring):
     legs = []
     for player in players:
@@ -842,7 +893,7 @@ def parlay_game(away, home, meta, players, scoring):
         },
         "market": None,
         "resolved": [],
-        "gaps": ["No sportsbook snapshot. Player and moneyline prices were left blank."],
+        "gaps": [NO_SNAPSHOT_GAP],
         "dropped": [],
         "legs": legs,
         "safe_overlap_cards": _cards(prop_legs),

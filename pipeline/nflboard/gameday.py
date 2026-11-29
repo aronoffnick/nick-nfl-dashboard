@@ -6,7 +6,7 @@ from datetime import date, datetime
 
 from line_match import is_nearest_line
 from nflboard.availability import fetch_availability
-from nflboard.logic import ET, prepare
+from nflboard.logic import ET, prepare, recompute_gaps
 
 
 def schedule_on(schedule, season: int, today: date):
@@ -99,6 +99,7 @@ def carry_parlay_prices(old: dict | None, new: dict) -> dict:
     new_snap = updated.get("snapshot") or {}
     if (old_snap.get("props_asof") or old_snap.get("game_asof")) and not (new_snap.get("props_asof") or new_snap.get("game_asof")):
         updated["snapshot"] = old_snap
+    recompute_gaps(updated)
     return updated
 
 
