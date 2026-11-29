@@ -18,8 +18,9 @@ import {
   slateMismatchSummary,
   validateCustomParlay,
 } from './customParlay.js'
-import { dropOutLegs, removedLabel } from './availability.js'
-import { useStatus } from './statusContext.js'
+import { availabilityTag, dropOutLegs, removedLabel } from './availability.js'
+import { useAvailability } from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 import { bookShort, buildTdScorers, collectTdPrices, filterTdAxis } from './tdScorers.js'
 import './customParlay.css'
 
@@ -68,12 +69,14 @@ function LegBadges({ leg }) {
 }
 
 function LegRow({ leg }) {
+  const book = useAvailability()
+  const tag = availabilityTag({ name: leg.playerName || (typeof leg.player === 'string' ? leg.player : leg.player?.name), team: leg.team, id: leg.espnId || leg.playerId }, book)
   const pct = Math.max(0, Math.min(100, Math.round((leg.confidence || 0) * 100)))
   return <li className="custom-parlay-leg">
     {leg.logo ? <img className="custom-parlay-logo" src={leg.logo} alt="" /> : <span className="custom-parlay-logo custom-parlay-logo-fallback" aria-hidden="true">{leg.team || '•'}</span>}
     <div className="custom-parlay-copy">
       <span className="custom-parlay-kicker">{leg.subtitle}</span>
-      <strong>{leg.title}</strong>
+      <strong>{leg.title}{tag === 'Q' ? <AvailTag tag="Q" /> : null}</strong>
       <LegBadges leg={leg} />
       {leg.detail ? <span className="custom-parlay-detail">{leg.detail}</span> : null}
       {leg.targetFallback ? <span className="custom-parlay-detail">No leg near {formatBook(leg.targetOdds)}; used best available</span> : null}
@@ -135,7 +138,7 @@ function groupLegs(legs) {
 }
 
 export default function CustomParlay({ data, matchups, halfLife }) {
-  const status = useStatus()
+  const availability = useAvailability()
   const slate = useMemo(() => (matchups || []).filter(unstarted), [matchups])
   const [legs, setLegs] = useState('4')
   const [games, setGames] = useState('2')
@@ -185,10 +188,10 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const prices = useMemo(() => collectTdPrices(odds.touchdowns, odds.parlays), [odds])
   const roleBook = useMemo(() => roleBookForWeek(data?.week), [data?.week])
   const pools = useMemo(() => {
-    const props = dropOutLegs(propCandidates(odds.parlays, slate), status)
-    const td = buildTdScorers({ data, matchups: slate, halfLife, book: roleBook, prices, unavailable: status })
+    const props = dropOutLegs(propCandidates(odds.parlays, slate), availability)
+    const td = buildTdScorers({ data, matchups: slate, halfLife, book: roleBook, prices, unavailable: availability })
     return { td, prop: props.legs, removed: [...props.removed, ...(td.removed || [])] }
-  }, [slate, odds, data, halfLife, roleBook, prices, status])
+  }, [slate, odds, data, halfLife, roleBook, prices, availability])
   const slotCount = wholeSlots(legs)
   const targetSlots = useMemo(() => {
     const hints = []

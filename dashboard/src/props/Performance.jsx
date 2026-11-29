@@ -6,7 +6,7 @@ const fmt=(n,key)=>valid(n)?n.toFixed(key.endsWith('TD')?2:1):'—'
 export function PerformanceLegend(){return <div className="performance-legend"><strong>Big-game support</strong><span className="support-low">Amber · lower</span><span className="support-medium">Blue · mixed</span><span className="support-high">Green · higher</span><span>Gray · not rated</span><p>Colors describe the half-life-weighted frequency at the displayed benchmark, using the full season unless Last 4 or Last 6 is selected: below one-third, one-third to under two-thirds, or two-thirds and above. They are not forecast probabilities. The range is the observed weighted 20th–80th percentile, not a floor, ceiling or prediction interval. Numbers below the scale mark range endpoints; labels above dashed markers show big-game benchmarks. TD scored also includes a separate 2+ marker and historical frequency in the expanded details. Missing stats stay missing; recorded zeros count. Expand a support headline for benchmark details and line/odds comparisons where available.</p></div>}
 export default function Performance({player,metric,halfLife,lookback,children,label,breakoutScore=null}){
   const name=label||metricLabel(metric)
-  const r=performance(player,metric,halfLife,lookback),projection=player.unavailable?null:r.stat?.projection
+  const r=performance(player,metric,halfLife,lookback),out=player.availabilityState==='out',projection=out?0:player.unavailable?null:r.stat?.projection
   const twoTD=metric==='totalTD'?performance(player,metric,halfLife,lookback,2):null
   const breakoutLine=anticipatedBreakout(player,metric,halfLife,lookback,breakoutScore)
   const min=Math.min(0,r.low||0,projection||0,breakoutLine||0),max=Math.max(r.high||0,r.threshold,twoTD?2:0,projection||0,breakoutLine||0,1)*1.15
@@ -14,7 +14,7 @@ export default function Performance({player,metric,halfLife,lookback,children,la
   const low=point(r.low),high=point(r.high),close=high-low<20
   const labelStyle=x=>({left:`${x}%`,transform:`translateX(-${x}%)`})
   return <div className={`performance-stat support-${r.level}${breakoutLine!=null?' has-breakout-line':''}`} aria-label={`${name} performance`}>
-    <div className="performance-head"><strong>{name}</strong><span>Projected <b>{player.unavailable?'Withheld':fmt(projection,metric)}</b></span></div>
+    <div className="performance-head"><strong>{name}</strong><span>Projected <b>{out?fmt(0,metric):player.unavailable?'Withheld':fmt(projection,metric)}</b></span></div>
     {r.low!=null?<div className="performance-scale" role="img" aria-label={`Observed middle range ${fmt(r.low,metric)} to ${fmt(r.high,metric)}; projection ${fmt(projection,metric)}; big-game benchmark ${r.threshold} plus${breakoutLine!=null?`; anticipated breakout ${fmt(breakoutLine,metric)}`:''}${twoTD?'; second touchdown benchmark 2 plus':''}`}>
       <span className="performance-band" style={{left:`${low}%`,width:`${Math.max(1,high-low)}%`}}/>
       <span className="performance-benchmark" style={{left:`${point(r.threshold)}%`}}/><span className="benchmark-axis-label" style={labelStyle(point(r.threshold))}>{r.threshold}+</span>
@@ -34,7 +34,8 @@ export default function Performance({player,metric,halfLife,lookback,children,la
 }
 export function StatScale({player,metric,halfLife=3,lookback=null,baseline=null}){
   const r=performance(player,metric,halfLife,lookback)
-  const projection=player.unavailable?null:r.stat?.projection
+  const out=player.availabilityState==='out'
+  const projection=out?0:player.unavailable?null:r.stat?.projection
   const base=valid(baseline)?baseline:r.stat?.baseline
   const hasRange=r.low!=null&&r.high!=null
   const hasProj=valid(projection)

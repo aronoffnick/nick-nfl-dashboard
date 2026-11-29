@@ -7,6 +7,9 @@ import RoleTags from './RoleTags.jsx'
 import {fileForWeek,roleBookForWeek} from '../data/weekFiles.js'
 import {raisedBreakoutLine,scatterProjection} from './scatterCheck.js'
 import {FLYER_MIN_HIT_RATE,MIN_SIMILARITY,flyersEmptyNote,qualifyClosest,selectFlyerRows} from './flyersView.js'
+import {decorateProjection,playerIsOut,removedLabel} from '../availability.js'
+import {useAvailability} from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 import './flyers.css'
 
 export {FLYER_MIN_HIT_RATE,MIN_SIMILARITY}
@@ -122,7 +125,7 @@ function FlyerTheme({theme,index,window,view}){
     <div className="flyer-player-side">
       <div className="flyer-theme-top"><span className="flyer-tier">{theme.tier}</span><span className="flyer-position">{roleName(pos)}</span></div>
       {closest?<>
-        <h4>{closest.name}{view.decision?.flag?<em className="role-flag">{view.decision.flag}</em>:null}{view.decision?.note?<em className="role-note">{view.decision.note}</em>:null}</h4>
+        <h4>{closest.name}{(closest.availabilityTag==='Q'||/^Questionable/i.test(view.decision?.flag||''))?<AvailTag tag="Q"/>:null}{view.decision?.flag?<em className="role-flag">{view.decision.flag}</em>:null}{view.decision?.note?<em className="role-note">{view.decision.note}</em>:null}</h4>
         <span className="flyer-player-meta">{closest.team?.abbr||theme.offense.abbr} · {closest.position}</span>
         <RoleTags player={{name:closest.name,pos:pos==='RB'?'RB':closest.position}} week={theme.week}/>
         <small>Closest role match · {Math.round(closest.similarity*100)}% similarity · {matchEvidence(theme,closest)}</small>
@@ -137,27 +140,36 @@ function FlyerTheme({theme,index,window,view}){
     </div>
   </article>
 }
-export function buildFlyerThemes(data,matchup,roster,halfLife,window){
+export function buildFlyerThemes(data,matchup,roster,halfLife,window,book=null){
   const offenses=[{offense:matchup.away,defense:matchup.home},{offense:matchup.home,defense:matchup.away}]
   const rows=[]
   for(const side of offenses){
     const games=recentDefenseGames(data,side.defense,window,matchup)
-    const currentPlayers=boardFor(data,matchup,roster,halfLife,window).players.filter(player=>player.offense.id===side.offense.id)
+    const currentPlayers=boardFor(data,matchup,roster,halfLife,window).players.filter(player=>player.offense.id===side.offense.id).map(player=>decorateProjection(player,book))
     for(const position of Object.keys(THRESHOLDS))for(const spec of THRESHOLDS[position])for(const tier of ['Safe','Breakout']){
       const threshold=tier==='Safe'?spec.safe:spec.breakout
       const result=rateForTheme(games,side.defense,position,spec,threshold,roster)
       if(result.n<2||result.hits===0)continue
+      const removed=[]
+      const candidates=currentPlayers.filter(p=>{
+        if(!posMatch(p,position,roster)||p.stale)return false
+        if(playerIsOut(p,book)){removed.push({name:p.name,team:p.team?.abbr||p.offense?.abbr||''});return false}
+        if(p.unavailable)return false
+        return roleDecision({...p,team:{name:side.offense.name}},{statKey:spec.key,book:roleBookForWeek(data.week)}).eligible
+      })
       rows.push({...result,position,spec,tier,threshold,defense:side.defense,offense:side.offense,data,
-        week:data.week,candidates:currentPlayers.filter(p=>posMatch(p,position,roster)&&!p.unavailable&&!p.stale&&roleDecision({...p,team:{name:side.offense.name}},{statKey:spec.key,book:roleBookForWeek(data.week)}).eligible)})
+        week:data.week,candidates,removed})
     }
   }
   return rows.sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.hits-a.hits|| (a.tier==='Safe'?-1:1)||a.position.localeCompare(b.position)||a.spec.title.localeCompare(b.spec.title))
 }
 export default function Flyers({data,matchup,roster,halfLife,window}){
+  const book=useAvailability()
   const [teamFilter,setTeamFilter]=useState('all')
   const [positionFilter,setPositionFilter]=useState('all')
   const offenses=[{offense:matchup.away,defense:matchup.home},{offense:matchup.home,defense:matchup.away}]
-  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window),[data,matchup,roster,halfLife,window])
+  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window,book),[data,matchup,roster,halfLife,window,book])
+  const removedNote=removedLabel(themes.flatMap(theme=>theme.removed||[]))
   const teams=[...new Map(offenses.map(side=>[side.offense.id,side.offense])).values()]
   const viewed=useMemo(()=>themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
     .sort((a,b)=>(b.view.rate??-1)-(a.view.rate??-1)||b.view.hits-a.view.hits||a.theme.position.localeCompare(b.theme.position)||a.theme.spec.title.localeCompare(b.theme.spec.title)),[themes,matchup])
@@ -172,6 +184,7 @@ export default function Flyers({data,matchup,roster,halfLife,window}){
       <label>Position<select value={positionFilter} onChange={event=>setPositionFilter(event.target.value)}><option value="all">All positions</option>{Object.keys(THRESHOLDS).map(pos=><option key={pos} value={pos}>{roleName(pos)}</option>)}</select></label>
       <button type="button" onClick={()=>{setTeamFilter('all');setPositionFilter('all')}}>Reset</button>
     </div>
+    {removedNote&&<p className="removed-out">{removedNote}</p>}
     <div className="flyers-legend"><span className="flyer-breakout-swatch">Breakout · green</span><span>Safe thresholds remain as background support for PARLAYS overlap ranges. RB and WR lines use the higher of the sheet threshold and that player’s Week {data.week} scatter projection.</span></div>
     {!items.length?<p className="prop-warning">{emptyNote}</p>:<div className="flyers-board">{items.map(({theme,view},index)=><FlyerTheme key={`${theme.defense.id}:${theme.position}:${theme.spec.key}:${theme.tier}`} theme={theme} view={view} index={index} window={window}/>)}</div>}
     <details className="prop-method"><summary>Threshold rules and data sources</summary>

@@ -6,8 +6,9 @@ import {buildFlyerThemes,rateAtLine} from './Flyers.jsx'
 import {fileForWeek} from '../data/weekFiles.js'
 import {decideScatterLine,scatterAbbrev,scatterProjection} from './scatterCheck.js'
 import {boardGame,filePropCandidates,legHit,uniqueProps} from './parlayBoard.js'
-import {applyOutToGame,isOutPlayer,removedLabel} from './availability.js'
-import {useStatus} from './statusContext.js'
+import {applyOutToGame,availabilityTag,isOutPlayer,removedLabel} from './availability.js'
+import {useAvailability} from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 import './parlays.css'
 
 const fmt=(value,key)=>valid(value)?value.toFixed(key.toLowerCase().includes('td')?2:1):'—'
@@ -60,6 +61,7 @@ function lineLabel(leg){
   return `${leg.line}+`
 }
 function PropRow({leg,matchup,gameLabel,scope}){
+  const book=useAvailability()
   const file=typeof leg.player==='string'
   const name=file?leg.player:leg.player.name
   const pos=file?leg.pos:leg.player.position
@@ -69,11 +71,12 @@ function PropRow({leg,matchup,gameLabel,scope}){
   const hit=legHit(leg)
   const pct=hit==null?null:Math.round(hit*100)
   const note=file?(leg.confidence?`hit chance · ${leg.confidence}`:'hit chance'):'overlap'
+  const tag=availabilityTag({name,team:abbr,id:leg.espnId||leg.player?.id},book)
   return <li className="parlay-leg-card">
     {team.logo?<img className="parlay-leg-logo" src={team.logo} alt=""/>:<span className="parlay-leg-logo parlay-leg-logo-fallback" aria-hidden="true">{abbr}</span>}
     <div className="parlay-leg-copy">
       <span className="parlay-team">{abbr} · {pos}</span>
-      <strong>{name}</strong>
+      <strong>{name}<AvailTag tag={tag==='Q'?'Q':''}/></strong>
       <span className="parlay-leg-prop">{prop} · {lineLabel(leg)}</span>
       <span className="parlay-leg-game">{gameLabel}</span>
       {file?<small className="scatter-mark">{[leg.season,leg.price_str,leg.flags].filter(Boolean).join(' · ')}</small>:<>
@@ -89,22 +92,23 @@ function PropRow({leg,matchup,gameLabel,scope}){
   </li>
 }
 export default function Parlays({data,matchup,roster,halfLife,window}){
-  const status=useStatus()
+  const book=useAvailability()
   const rawGame=useMemo(()=>boardGame(fileForWeek('parlays',data.week),matchup.away.abbr,matchup.home.abbr),[data.week,matchup.away.abbr,matchup.home.abbr])
-  const filtered=useMemo(()=>applyOutToGame(rawGame,status),[rawGame,status])
+  const filtered=useMemo(()=>applyOutToGame(rawGame,book),[rawGame,book])
   const game=filtered.game
-  const reviewed=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window)
+  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window,book),[data,matchup,roster,halfLife,window,book])
+  const reviewed=useMemo(()=>themes
     .filter(theme=>theme.tier==='Safe')
-    .flatMap(theme=>theme.candidates.map(player=>safeOverlapLeg(theme,player,window,fileForWeek('scatter',data.week).data?.games,matchup.away.abbr,matchup.home.abbr,halfLife)).filter(Boolean)),[data,matchup,roster,halfLife,window])
+    .flatMap(theme=>theme.candidates.map(player=>safeOverlapLeg(theme,player,window,fileForWeek('scatter',data.week).data?.games,matchup.away.abbr,matchup.home.abbr,halfLife)).filter(Boolean)),[themes,window,matchup.away.abbr,matchup.home.abbr,halfLife])
   const outPerson=item=>{
     const player=item.leg?.player
     return {name:player?.name||'', team:player?.team?.abbr||player?.offense?.abbr||item.leg?.theme?.offense?.abbr||'', id:player?.id}
   }
-  const screened=useMemo(()=>reviewed.filter(item=>!isOutPlayer(outPerson(item),status)),[reviewed,status])
+  const screened=useMemo(()=>reviewed.filter(item=>!isOutPlayer(outPerson(item),book)),[reviewed,book])
   const legs=useMemo(()=>screened.filter(item=>item.leg).map(item=>item.leg).sort((a,b)=>b.concentration-a.concentration||b.theme.rate-a.theme.rate),[screened])
   // One row per player + stat + line. The week file's prop pool when this game is in it; otherwise the live Safe-overlap legs.
   const candidates=useMemo(()=>game?filePropCandidates(game):uniqueProps(legs),[game,legs])
-  const removedNote=removedLabel([...(game?filtered.removed:[]), ...reviewed.filter(item=>isOutPlayer(outPerson(item),status)).map(item=>({name:outPerson(item).name}))])
+  const removedNote=removedLabel([...(game?filtered.removed:[]), ...themes.flatMap(theme=>theme.removed||[]), ...reviewed.filter(item=>isOutPlayer(outPerson(item),book)).map(item=>({name:outPerson(item).name}))])
   const gameLabel=`${matchup.away.abbr} at ${matchup.home.abbr}`
   const scope=isSeasonWindow(window)?'season':'recent'
   const scatterGroups={

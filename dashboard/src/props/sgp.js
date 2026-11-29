@@ -1,4 +1,5 @@
 import { historyFor, sides, projectTeam, valid, weightedShare } from './model.js'
+import { decorateProjection, isOutPlayer } from '../availability.js'
 import { statFor, valueFor, metricLabel } from './analysis.js'
 const milestones={passYds:[150,175,200,225,250,275],rushYds:[25,50,75,100],recYds:[25,50,75,100],rec:[2,3,4,5,6],totalTD:[1]}
 // These are hypothetical at-least milestones, not sportsbook inventory or odds.
@@ -53,29 +54,31 @@ export function chooseSGPPair(legs){
   }
   return best
 }
-export function quarterbackConcern(data,team,roster){
+export function quarterbackConcern(data,team,roster,book=null){
   const recent=historyFor(data,team.id).slice(-2)
   const primary=g=>sides(g,team.id)[0].playerBox?.players.filter(p=>valid(p.passAtt)&&p.passAtt>0).sort((a,b)=>b.passAtt-a.passAtt)[0]
   const latest=recent.at(-1)&&primary(recent.at(-1))
   if(!latest)return `${team.abbr}: recent quarterback usage unavailable`
   const status=roster[latest.id]
   if(!status)return `${team.abbr}: recent quarterback roster status unresolved`
+  if(book && isOutPlayer({ name: status.name, id: latest.id, team: team.abbr }, book))return `${team.abbr}: recent quarterback availability needs review`
   if(/inactive|injured|reserve|suspended|retired|out|doubtful|questionable|day.to.day/i.test(`${status.status} ${status.injury}`))return `${team.abbr}: recent quarterback availability needs review`
   const earlier=recent.length>1?primary(recent[0]):null
   if(earlier&&latest.id!==earlier.id)return `${team.abbr}: recent quarterback change needs review`
   return null
 }
-export function sameGameFavorite(data,matchup,roster,halfLife=3,lookback=null,now=Date.now(),existingPlayers=null){
+export function sameGameFavorite(data,matchup,roster,halfLife=3,lookback=null,now=Date.now(),existingPlayers=null,book=null){
   if(matchup.started||Date.parse(matchup.date)<=now)return {pair:null,reason:'Game has started or finished.'}
   for(const team of [matchup.away,matchup.home]){
-    const concern=quarterbackConcern(data,team,roster)
+    const concern=quarterbackConcern(data,team,roster,book)
     if(concern)return {pair:null,reason:concern}
   }
-  const players=existingPlayers||[[matchup.away,matchup.home],[matchup.home,matchup.away]].flatMap(([team,opponent])=>projectTeam(data,team,opponent,roster,halfLife,lookback).map(p=>({...p,team,opponent})))
+  const built=existingPlayers||[[matchup.away,matchup.home],[matchup.home,matchup.away]].flatMap(([team,opponent])=>projectTeam(data,team,opponent,roster,halfLife,lookback).map(p=>({...p,team,opponent})))
+  const players=book?built.map(player=>decorateProjection(player,book)):built
   const pair=chooseSGPPair(sgpLegs(players,halfLife))
   return {pair,reason:pair?null:'Fewer than two different players meet the season-weighted history and projection checks.'}
 }
-export function weeklySGPFavorites(data,matchups,roster,halfLife=3,lookback=null,now=Date.now()){
-  const reviewed=(matchups||[]).map(matchup=>({...sameGameFavorite(data,matchup,roster,halfLife,lookback,now),matchup}))
+export function weeklySGPFavorites(data,matchups,roster,halfLife=3,lookback=null,now=Date.now(),book=null){
+  const reviewed=(matchups||[]).map(matchup=>({...sameGameFavorite(data,matchup,roster,halfLife,lookback,now,null,book),matchup}))
   return {favorites:reviewed.filter(r=>r.pair).sort((a,b)=>b.pair.signal-a.pair.signal).slice(0,3),skipped:reviewed.filter(r=>!r.pair)}
 }

@@ -6,6 +6,8 @@ import {StatScale} from '../Performance.jsx'
 import RoleTags from '../RoleTags.jsx'
 import {roleDecision} from '../roleEligibility.js'
 import {buildFlyerThemes} from '../Flyers.jsx'
+import {useAvailability} from '../statusContext.js'
+import AvailTag from '../../AvailTag.jsx'
 import './flyer-favorites.css'
 
 const fmt=n=>Number.isInteger(n)?String(n):Number(n).toFixed(1)
@@ -43,9 +45,10 @@ export function rankBreakoutFavorites(themes,{teamFilter='all',positionFilter='a
   return [...picks.values()].sort((a,b)=>b.score-a.score||b.peakMultiple-a.peakMultiple).slice(0,3)
 }
 export default function FlyerFavorites({data,matchup,roster,halfLife,window}){
+  const book=useAvailability()
   const [teamFilter,setTeamFilter]=useState('all')
   const [positionFilter,setPositionFilter]=useState('all')
-  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window),[data,matchup,roster,halfLife,window])
+  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window,book),[data,matchup,roster,halfLife,window,book])
   const teams=[...new Map([{offense:matchup.away},{offense:matchup.home}].map(side=>[side.offense.id,side.offense])).values()]
   const favorites=useMemo(()=>rankBreakoutFavorites(themes,{teamFilter,positionFilter,halfLife}),[themes,teamFilter,positionFilter,halfLife])
   return <section className="flyer-favorites" aria-label="Top three breakout upside candidates">
@@ -56,7 +59,7 @@ export default function FlyerFavorites({data,matchup,roster,halfLife,window}){
     <div className="flyer-favorites-heading"><div><span>TOP THREE</span><h4>Breakout Upside Favorites</h4></div><small>Highest combined matchup rate, model projection, and prior single-game ceiling</small></div>
     {!favorites.length?<p className="prop-warning">No breakout candidate currently has a reliable projection for these filters.</p>:<ol className="flyer-favorites-list">{favorites.map(({player,theme,baseline,projection,multiple,peakMultiple,recentPeak,flag,note},index)=><li key={`${player.id}:${theme.spec.key}`}>
       <span className="flyer-favorite-rank">0{index+1}</span>
-      <div><b>{player.name}</b>{flag?<em className="role-flag">{flag}</em>:null}{note?<em className="role-note">{note}</em>:null}<RoleTags player={player}/><small>{theme.offense.abbr} · {roleName(theme.position)} · {theme.spec.title}</small></div>
+      <div><b>{player.name}{player.availabilityTag==='Q'||/^Questionable/i.test(flag||'')?<AvailTag tag="Q"/>:null}</b>{flag?<em className="role-flag">{flag}</em>:null}{note?<em className="role-note">{note}</em>:null}<RoleTags player={player}/><small>{theme.offense.abbr} · {roleName(theme.position)} · {theme.spec.title}</small></div>
       <BreakoutScale score={breakoutRating(player)} className="flyer-breakout-scale"/>
       <div><strong>{fmt(projection)} {theme.spec.title.toLowerCase()}</strong><small>Projection · {multiple.toFixed(2)}× weighted baseline</small></div>
       <StatScale player={player} metric={theme.spec.key} halfLife={halfLife} lookback={window} baseline={baseline}/>

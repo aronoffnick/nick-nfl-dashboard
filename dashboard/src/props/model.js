@@ -1,3 +1,5 @@
+import { classifyPlayerFields } from '../availability.js'
+
 export const METRICS = [
   ['passYds', 'Pass yd'], ['passTD', 'Pass TD'], ['rushYds', 'Rush yd'],
   ['rushTD', 'Rush TD'], ['rec', 'Rec'], ['recYds', 'Rec yd'], ['recTD', 'Rec TD'],
@@ -166,7 +168,7 @@ export function projectTeam(data, team, opponent, roster, halfLife, window=null)
       stats[key] = { baseline, projection:valid(rawProjection) ? Math.round(rawProjection * 2) / 2 : null,
         sample, defense, min:values.length ? Math.min(...values):null, max:values.length ? Math.max(...values):null }
     }
-    const unavailable = /inactive|injured|reserve|suspended|retired|out|doubtful/i.test(`${player.status} ${player.injury}`)
+    const unavailable = classifyPlayerFields(player.status, player.injury) === 'out'
     return { ...player, logs, stats, unavailable,
       lastFour:ranged, recentGames:logs.slice(-4), limited:logs.length < 3,
       stale:logs.at(-1)?.gameId !== latestGames.at(-1)?.id,

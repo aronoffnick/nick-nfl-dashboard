@@ -1,11 +1,14 @@
 import { useMemo } from 'react'
 import { betSignalScore, boardFor } from './gameBoard.js'
+import { decorateProjection } from '../availability.js'
+import { useAvailability } from './statusContext.js'
 import {sameGameFavorite} from './sgp.js'
 import {SGPCard} from './WeeklySGPs.jsx'
 
 export { betSignalScore }
 export default function Bets({ data, matchup, roster, halfLife, window }) {
-  const players=useMemo(()=>boardFor(data, matchup, roster, halfLife, window).players,[data,matchup,roster,halfLife,window])
+  const book=useAvailability()
+  const players=useMemo(()=>boardFor(data, matchup, roster, halfLife, window).players.map(player=>decorateProjection(player,book)),[data,matchup,roster,halfLife,window,book])
   const favorite=sameGameFavorite(data,matchup,roster,halfLife,window,Date.now(),players.map(p=>({...p,team:p.offense,opponent:p.opponent})))
   return <section aria-label="Bets">
     <div className="prop-section-title"><h3>Favorite 2-leg parlay</h3><span>Two different players · matchup-specific</span></div>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { applyOutToGame, dropOutLegs, isOutPlayer, removedLabel, stripTouchdownGame } from '../src/props/availability.js'
+import { applyOutToGame, availabilityBook, decorateProjection, dropOutLegs, dropOutPlayers, isOutPlayer, removedLabel, stripTouchdownGame } from '../src/props/availability.js'
 import { generatorPool } from '../src/props/betGenerator.js'
 import { buildTdScorers } from '../src/props/tdScorers.js'
 
@@ -127,4 +127,47 @@ test('the bet generator touchdown pool never returns an out player', () => {
   assert.equal(closed.some(leg => leg.playerName === 'Backup Tight'), false)
   assert.equal(closed.some(leg => leg.playerName === 'Star Tight'), true)
   assert.ok(closed.removed.some(row => row.name === 'Backup Tight'))
+})
+
+test('the shared book merges the live feed, the ESPN roster, and the saved sheet', () => {
+  const book = availabilityBook({
+    status,
+    roster: {
+      chase: { id: '9', name: "Ja'Marr Chase", teamId: 'cin', status: 'Active', injury: 'Questionable (Ankle)' },
+      hubbard: { id: '8', name: 'Sam Hubbard', teamId: 'cin', status: 'Injured Reserve', injury: '' },
+    },
+    teams: { cin: { id: 'cin', abbr: 'CIN', name: 'Cincinnati Bengals' } },
+    sheets: [
+      { name: 'Chase Brown', team: 'CIN', injury: '', out: true },
+      { name: 'Josh Jacobs', team: 'GB', injury: 'Questionable (Finger)', out: false },
+      { name: 'Kaleb Johnson', team: 'GB', injury: 'Doubtful (Knee)', out: false },
+    ],
+  })
+  assert.equal(isOutPlayer({ name: 'Tee Higgins', team: 'CIN' }, book), true)
+  assert.equal(isOutPlayer({ name: 'Mike Gesicki', team: 'CIN' }, book), true)
+  assert.equal(isOutPlayer({ name: 'Sam Hubbard', team: 'CIN' }, book), true)
+  assert.equal(isOutPlayer({ name: 'Chase Brown', team: 'CIN' }, book), true)
+  assert.equal(isOutPlayer({ name: 'Kaleb Johnson', team: 'GB' }, book), true)
+  assert.equal(isOutPlayer({ name: "Ja'Marr Chase", team: 'CIN' }, book), false)
+  assert.equal(isOutPlayer({ name: 'Josh Jacobs', team: 'GB' }, book), false)
+  assert.equal(isOutPlayer({ name: 'Chase Brown', team: 'CIN' }, status), false)
+  const dropped = dropOutPlayers([
+    { name: 'Chase Brown', team: 'CIN' },
+    { name: 'Josh Jacobs', team: 'GB' },
+    { name: "Ja'Marr Chase", team: 'CIN' },
+  ], book)
+  assert.deepEqual(dropped.players.map(player => player.name), ['Josh Jacobs', "Ja'Marr Chase"])
+  assert.equal(removedLabel(dropped.removed), 'removed: player out · Chase Brown')
+  const out = decorateProjection({ name: 'Chase Brown', team: { abbr: 'CIN' }, status: 'Active', stats: { rushYds: { projection: 80 }, recYds: { projection: 20 } } }, book)
+  assert.equal(out.availabilityTag, 'OUT')
+  assert.equal(out.unavailable, true)
+  assert.equal(out.stats.rushYds.projection, 0)
+  assert.equal(out.stats.recYds.projection, 0)
+  const questionable = decorateProjection({ name: "Ja'Marr Chase", team: { abbr: 'CIN' }, id: '9', status: 'Active', stats: { recYds: { projection: 88 } } }, book)
+  assert.equal(questionable.availabilityTag, 'Q')
+  assert.equal(questionable.stats.recYds.projection, 88)
+  assert.notEqual(questionable.unavailable, true)
+  const fromRosterText = decorateProjection({ name: 'Only Roster', status: 'Out', injury: 'Hamstring', stats: { rec: { projection: 4 } } }, null)
+  assert.equal(fromRosterText.availabilityTag, 'OUT')
+  assert.equal(fromRosterText.stats.rec.projection, 0)
 })

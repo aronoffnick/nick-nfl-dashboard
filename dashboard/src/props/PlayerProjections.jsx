@@ -8,6 +8,9 @@ import RoleTags from './RoleTags.jsx'
 import { roleTags } from './roleData.js'
 import { roleDecision } from './roleEligibility.js'
 import { roleBookForWeek } from '../data/weekFiles.js'
+import { decorateProjection } from '../availability.js'
+import { useAvailability } from './statusContext.js'
+import AvailTag from '../AvailTag.jsx'
 
 const format=(n,key='')=>valid(n)?n.toFixed(key.endsWith('TD')?2:1):'—'
 const date=d=>new Date(d).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'})
@@ -73,10 +76,10 @@ function ProjectionCard({player,matchup,slots,chosen,onOpen,halfLife,window}){
   const open=chosen===`${player.team.id}:${player.id}`
   const first=slots.find(Boolean)
   const tags=roleTags(player,player.week)
-  return <article className="projection-outlook-card" aria-label={`${player.name} projections`}>
+  return <article className={`projection-outlook-card${player.availabilityState==='out'?' player-out':''}`} aria-label={`${player.name} projections`}>
     <div className="projection-row" style={{'--stat-count':Math.max(slots.length,1)}}>
       <div className="breakout-player-identity">
-        <h4>{player.name}</h4>
+        <h4>{player.name}<AvailTag tag={player.availabilityTag}/></h4>
         <p>{player.team.abbr} · {player.position} · {player.injury||player.status}</p>
         <small>{player.logs.length} recorded appearances</small>
       </div>
@@ -86,7 +89,7 @@ function ProjectionCard({player,matchup,slots,chosen,onOpen,halfLife,window}){
     <details className="projection-context">
       <summary>Role, recent opportunity, and matchup context<span className="support-chevron" aria-hidden="true"/></summary>
       <div className="projection-role"><h5>Role</h5>{player.gate?.flag?<p className="role-flag">{player.gate.flag}</p>:null}{player.gate?.note?<p className="role-note">{player.gate.note}</p>:null}{tags.length?<RoleTags player={player} week={player.week}/>:<p>—</p>}</div>
-      {player.unavailable&&<p className="projection-withheld">Projection withheld</p>}
+      {player.availabilityState!=='out'&&player.unavailable&&<p className="projection-withheld">Projection withheld</p>}
       <div className="projection-context-body">
         <section className="breakout-usage-cell"><h5>Recent opportunity</h5>
           <strong>{valid(recent)?`${recent.toFixed(1)} ${usageKey==='passAtt'?'pass attempts':usageKey}`:'—'}</strong>
@@ -105,15 +108,17 @@ function ProjectionCard({player,matchup,slots,chosen,onOpen,halfLife,window}){
 }
 const breakoutBuckets=[['all','All'],['low','Low'],['moderate','Moderate'],['high','High']]
 export default function PlayerProjections({matchup,saveProp,data,teams,roster,halfLife,window,positions,categories}){
+  const book=useAvailability()
   const [chosen,setChosen]=useState(''),[line,setLine]=useState(''),[lineMetric,setLineMetric]=useState(''),[trackMessage,setTrackMessage]=useState(''),[sortKey,setSortKey]=useState('recYds'),[ascending,setAscending]=useState(false),[roleOnly,setRoleOnly]=useState(true),[breakoutFilter,setBreakoutFilter]=useState('all')
   const sortableKeys=fields.map(([key])=>key).filter(key=>categoryAllows(key,categories))
   const activeSortKey=sortableKeys.includes(sortKey)?sortKey:sortableKeys[0]||'recYds'
   const players=useMemo(()=>dedupePlayers(boardFor(data,matchup,roster,halfLife,window).players.filter(player=>teams.some(({team})=>team.id===player.team.id)))
     .filter(player=>positions.includes(listedPosition(player))&&slotsFor(player,categories).length)
+    .map(player=>decorateProjection(player,book))
     .map(player=>({...player,week:data.week,gate:roleDecision(player,{book:roleBookForWeek(data.week)}),breakoutScore:breakoutRating(player)}))
-    .sort((a,b)=>{const av=projectedValue(a,activeSortKey),bv=projectedValue(b,activeSortKey);if(!valid(av))return valid(bv)?1:a.name.localeCompare(b.name);if(!valid(bv))return -1;return (av-bv)*(ascending?1:-1)||a.name.localeCompare(b.name)}),[teams,data,matchup,roster,halfLife,window,positions,categories,activeSortKey,ascending])
-  const hiddenCount=players.filter(player=>!player.gate.eligible).length
-  const roleVisible=roleOnly?players.filter(player=>player.gate.eligible):players
+    .sort((a,b)=>{const av=projectedValue(a,activeSortKey),bv=projectedValue(b,activeSortKey);if(!valid(av))return valid(bv)?1:a.name.localeCompare(b.name);if(!valid(bv))return -1;return (av-bv)*(ascending?1:-1)||a.name.localeCompare(b.name)}),[teams,data,matchup,roster,halfLife,window,positions,categories,activeSortKey,ascending,book])
+  const hiddenCount=players.filter(player=>player.availabilityState!=='out'&&!player.gate.eligible).length
+  const roleVisible=roleOnly?players.filter(player=>player.availabilityState==='out'||player.gate.eligible):players
   const visible=breakoutFilter==='all'?roleVisible:roleVisible.filter(player=>ratingLevel(player.breakoutScore)===breakoutFilter)
   const breakoutHidden=roleVisible.length-visible.length
   const selected=visible.find(player=>`${player.team.id}:${player.id}`===chosen)

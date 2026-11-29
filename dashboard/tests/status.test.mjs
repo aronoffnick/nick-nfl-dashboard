@@ -128,12 +128,40 @@ test('assemble keeps the current starter, the expected starter, and game-day ina
   assert.equal(payload.teams.CIN.expected.name, 'Joe Burrow')
   assert.equal(payload.teams.PIT.out[0].name, 'Tyler Willis')
   assert.equal(payload.teams.PIT.out[0].status, 'Injured Reserve')
+  assert.equal(payload.teams.PIT.out[0].asOf, null)
   const hurt = chooseStarter(
     [{ name: 'Joe Burrow', id: '3915511' }, { name: 'Joe Flacco', id: '11252' }],
     [{ name: 'Joe Burrow', id: '3915511', status: 'Out' }],
   )
   assert.equal(hurt.expected.name, 'Joe Burrow')
   assert.equal(hurt.starter.name, 'Joe Flacco')
+})
+
+test('a dated injury-report row keeps its IR label over a later roster-group fetch', () => {
+  const payload = assembleStatus({
+    rosters: [{
+      team: { abbreviation: 'PIT' },
+      timestamp: '2026-11-29T18:30:00.000Z',
+      athletes: [
+        { position: 'injuredReserveOrOut', items: [{ id: '15818', displayName: 'Tyler Willis', position: { abbreviation: 'QB' }, status: { name: 'Active' } }] },
+      ],
+    }],
+    summaries: [{
+      injuries: [{
+        team: { abbreviation: 'PIT' },
+        injuries: [{
+          status: 'Injured Reserve',
+          date: '2026-11-27T15:00:00.000Z',
+          athlete: { id: '15818', displayName: 'Tyler Willis', position: { abbreviation: 'QB' }, team: { abbreviation: 'PIT' } },
+        }],
+      }],
+    }],
+    fetchedAt: '2026-11-29T18:30:00.000Z',
+  })
+  const row = payload.teams.PIT.out.find(player => player.name === 'Tyler Willis')
+  assert.equal(row.status, 'Injured Reserve')
+  assert.equal(row.asOf, '2026-11-27T15:00:00.000Z')
+  assert.equal(ruledOut(row.status), true)
 })
 
 test('a missing ESPN payload is an empty flagged feed, and the last good copy is reused', () => {
