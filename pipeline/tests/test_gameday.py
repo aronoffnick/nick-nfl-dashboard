@@ -68,6 +68,89 @@ class GameDayTest(unittest.TestCase):
         self.assertEqual(found["BUF"]["alpha back"], "Out")
         self.assertEqual(found["BUF"]["beta wide"], "Inactive")
 
+    def test_roster_ir_is_unavailable_when_the_injury_report_omits_it(self):
+        self.assertEqual(unavailable_reason("Physically Unable to Perform"), "Injured Reserve")
+        self.assertEqual(unavailable_reason("Reserve/NFI"), "Injured Reserve")
+        self.assertEqual(unavailable_reason("Suspended"), "Inactive")
+        self.assertIsNone(unavailable_reason("Questionable"))
+        rosters = {
+            "28": {"team": {"abbreviation": "WSH", "id": "28"}, "athletes": [
+                {"position": "injuredReserveOrOut", "items": [
+                    {"displayName": "Terry McLaurin", "status": {"name": "Injured Reserve"}},
+                ]},
+                {"position": "offense", "items": [
+                    {"displayName": "Jayden Daniels", "status": {"name": "Active"}},
+                ]},
+            ]},
+            "22": {"team": {"abbreviation": "ARI", "id": "22"}, "athletes": [
+                {"position": "injuredReserveOrOut", "items": [
+                    {"displayName": "Michael Wilson", "status": {"name": "Injured Reserve"}},
+                    {"displayName": "Kendrick Bourne", "status": {"name": "Physically Unable to Perform"}},
+                    {"displayName": "Jalen Brooks", "status": {"name": "Reserve/NFI"}},
+                ]},
+                {"position": "offense", "items": [
+                    {"displayName": "Marvin Harrison Jr.", "status": {"name": "Questionable"}},
+                ]},
+            ]},
+            "17": {"team": {"abbreviation": "NE", "id": "17"}, "athletes": [
+                {"position": "injuredReserveOrOut", "items": [
+                    {"displayName": "TreVeyon Henderson", "status": {"name": "Injured Reserve"}},
+                ]},
+            ]},
+            "24": {"team": {"abbreviation": "LAC", "id": "24"}, "athletes": [
+                {"position": "suspended", "items": [
+                    {"displayName": "Suspended Back", "status": {"name": ""}},
+                ]},
+            ]},
+        }
+
+        def get_json(url):
+            if url.endswith("/injuries"):
+                return {"injuries": [{"id": "28", "displayName": "Washington Commanders", "injuries": []}]}
+            if "scoreboard" in url:
+                return {"events": [{"id": "1", "competitions": [{"competitors": [
+                    {"team": {"id": "28"}}, {"team": {"id": "22"}},
+                    {"team": {"id": "17"}}, {"team": {"id": "24"}},
+                ]}]}]}
+            if url.endswith("/roster"):
+                return rosters[url.split("/")[-2]]
+            if url.endswith("/depthcharts"):
+                if url.split("/")[-2] != "22":
+                    return {"team": {"abbreviation": "ARI"}, "depthchart": []}
+                return {"team": {"abbreviation": "ARI"}, "depthchart": [{"positions": {"wr2": {"athletes": [
+                    {"displayName": "Jalen Brooks", "injuries": [{"status": "Injured Reserve", "type": {"description": "Injured Reserve"}}]},
+                ]}}}]}
+            if "summary" in url:
+                return {"injuries": []}
+            raise AssertionError(url)
+
+        found = fetch_availability(date(2026, 11, 29), get_json)
+        self.assertEqual(found["WAS"]["terry mclaurin"], "Injured Reserve")
+        self.assertEqual(found["ARI"]["michael wilson"], "Injured Reserve")
+        self.assertEqual(found["ARI"]["kendrick bourne"], "Injured Reserve")
+        self.assertEqual(found["ARI"]["jalen brooks"], "Injured Reserve")
+        self.assertEqual(found["NE"]["treveyon henderson"], "Injured Reserve")
+        self.assertEqual(found["LAC"]["suspended back"], "Inactive")
+        self.assertNotIn("jayden daniels", found["WAS"])
+        self.assertNotIn("marvin harrison", found["ARI"])
+
+    def test_a_failed_roster_fetch_keeps_the_injury_report(self):
+        def get_json(url):
+            if url.endswith("/injuries"):
+                return {"injuries": [{"id": "2", "displayName": "Buffalo Bills", "injuries": [
+                    {"status": "Out", "athlete": {"displayName": "Alpha Back"}, "details": {"fantasyStatus": {"abbreviation": "OUT"}}},
+                ]}]}
+            if "scoreboard" in url:
+                return {"events": []}
+            if url.endswith("/roster"):
+                raise OSError("403")
+            if "summary" in url:
+                return {"injuries": []}
+            raise AssertionError(url)
+
+        found = fetch_availability(date(2026, 11, 29), get_json)
+        self.assertEqual(found["BUF"]["alpha back"], "Out")
+
     def test_an_out_player_is_dropped_and_the_next_back_replaces_him(self):
         stats, schedule = _echo()
         base = build_week(stats, schedule, None, 2026, 5, {})
