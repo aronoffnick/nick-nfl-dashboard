@@ -148,8 +148,57 @@ def questionable_players(board: dict | None) -> set[tuple[str, str]]:
     return found
 
 
-def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = None, today: date | None = None, availability=None):
-    """Rebuild touchdown and parlay entries for today's games, even when prices are saved."""
+def _labeled_players(game: dict, kind: str) -> set[tuple]:
+    found = set()
+    if kind == "td":
+        for side in game.get("sides") or []:
+            team = side.get("offense") or ""
+            for row in side.get("rows") or []:
+                for slot in ("confident", "relativelySafe"):
+                    pick = row.get(slot) or {}
+                    if pick.get("player"):
+                        found.add((pick.get("team") or team, pick["player"], slot, pick.get("prop")))
+                for pick in row.get("upside") or []:
+                    if pick.get("player"):
+                        found.add((pick.get("team") or team, pick["player"], "upside", pick.get("prop")))
+        return found
+    for leg in game.get("legs") or []:
+        if leg.get("kind") == "ml" or not leg.get("player"):
+            continue
+        found.add((leg.get("team") or "", leg["player"], leg.get("market"), leg.get("side"), leg.get("line")))
+    return found
+
+
+def dry_run_report(root, week: int, bundle: dict) -> dict:
+    """Players today's rebuild would drop. Nothing is written."""
+    from nflboard.store import data_dir, read_json
+
+    folder = data_dir(root)
+    saved_td = {game.get("key"): game for game in (read_json(folder / f"td-riskscale-wk{week}.json") or {}).get("games") or []}
+    saved_parlays = (read_json(folder / f"parlays-wk{week}.json") or {}).get("games") or {}
+    removed = []
+    for game in bundle["td"]["games"]:
+        key = game.get("key")
+        old = _labeled_players(saved_td.get(key) or {}, "td")
+        new = _labeled_players(game, "td")
+        for team, player, slot, prop in sorted(old - new, key=lambda row: tuple(str(part) for part in row)):
+            removed.append({"game": key, "board": "td", "team": team, "player": player, "slot": slot, "prop": prop})
+    for key, game in (bundle.get("parlays") or {}).get("games", {}).items():
+        old = _labeled_players(saved_parlays.get(key) or {}, "parlay")
+        new = _labeled_players(game, "parlay")
+        for team, player, market, side, line in sorted(old - new, key=lambda row: tuple(str(part) for part in row)):
+            removed.append({"game": key, "board": "parlay", "team": team, "player": player, "market": market, "side": side, "line": line})
+    return {"week": week, "removed": removed, "dropped": [
+        row for game in bundle["td"]["games"] for row in (game.get("dropped") or [])
+    ]}
+
+
+def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = None, today: date | None = None, availability=None, dry_run: bool = False):
+    """Rebuild touchdown and parlay entries for today's games, even when prices are saved.
+
+    Availability comes from the ESPN injury report and each team's roster, so a
+    long-term IR player who is missing from the injury report is still dropped.
+    """
     from nflboard.logic import build_week
     from nflboard.qb_starters import DASHBOARD_FILE
     from nflboard.store import data_dir, load_adjustments, read_json, write_bundle
@@ -186,6 +235,13 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             book = (odds.get("games") or {}).get(key)
             if book:
                 apply_saved_team_odds(parlay, book, refresh=True)
+        if dry_run:
+            report = dry_run_report(root, week_number, bundle)
+            files.append(f"dry-run week {week_number}")
+            reports.append({"week": week_number, "games": sorted(keys), "dropped": report["dropped"], "removed": report["removed"], "files": []})
+            print(f"dry-run week {week_number}: {', '.join(sorted(keys))}; would drop {len(report['removed'])} saved legs")
+            print(json.dumps(report["removed"]))
+            continue
         written = write_bundle(root, season, week_number, bundle, "game-day")
         files.extend(written)
         dropped = []
