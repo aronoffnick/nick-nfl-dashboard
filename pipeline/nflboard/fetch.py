@@ -41,10 +41,11 @@ def download(url: str, dest: Path, required: bool) -> Path | None:
     return dest
 
 
-def paths_for(season: int, root: Path, cache: Path | None = None) -> dict[str, Path | None]:
+def paths_for(season: int, root: Path, cache: Path | None = None, names: tuple[str, ...] | None = None) -> dict[str, Path | None]:
     folder = cache or cache_dir(root)
     out = {}
-    for name, pattern in SOURCES.items():
+    for name in names or tuple(SOURCES):
+        pattern = SOURCES[name]
         url = pattern.format(season=season)
         filename = url.rsplit("/", 1)[-1]
         required = name in {"games", "stats"}

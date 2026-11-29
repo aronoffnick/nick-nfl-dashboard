@@ -182,7 +182,15 @@ def moneyline_for(game):
     return found
 
 
-def price_week(root: Path, season: int, week: int) -> int:
+def kickoff_on(game: dict, day) -> bool:
+    raw = (game or {}).get("kickoffUtc")
+    if not raw:
+        return False
+    stamp = datetime.fromisoformat(str(raw).replace("Z", "+00:00")).astimezone(ET)
+    return stamp.date() == day
+
+
+def price_week(root: Path, season: int, week: int, only_date=None) -> int:
     folder = data_dir(root)
     td_path = folder / f"td-riskscale-wk{week}.json"
     parlay_path = folder / f"parlays-wk{week}.json"
@@ -190,6 +198,9 @@ def price_week(root: Path, season: int, week: int) -> int:
     parlays = read_json(parlay_path)
     if not td or not parlays:
         print(f"week {week} files are missing. Nothing was priced.")
+        return 0
+    if only_date is not None and not any(kickoff_on(game, only_date) for game in td.get("games") or []):
+        print(f"week {week} has no games on {only_date.isoformat()}. Prices left as saved.")
         return 0
     try:
         snapshot = fetch_json(SNAPSHOT_URL)
@@ -199,6 +210,8 @@ def price_week(root: Path, season: int, week: int) -> int:
         return 0
     filled = 0
     for game in td.get("games") or []:
+        if only_date is not None and not kickoff_on(game, only_date):
+            continue
         away, home = game["key"].split("@")
         oddy_game = match_game(oddy, away, home)
         if not oddy_game:
@@ -230,9 +243,24 @@ def main():
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--week", type=int)
     parser.add_argument("--auto", action="store_true")
+    parser.add_argument("--game-day", action="store_true", help="Fill blank prices on games kicking off today, Eastern time")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     root = args.root.resolve()
+    if args.game_day:
+        today = datetime.now(ET).date()
+        if args.week:
+            weeks = [args.week]
+        else:
+            weeks = []
+            for path in (data_dir(root)).glob("td-riskscale-wk*.json"):
+                digits = "".join(ch for ch in path.stem if ch.isdigit())
+                if digits:
+                    weeks.append(int(digits))
+        print(f"game-day prices for {today.isoformat()}")
+        for week in sorted(set(weeks)):
+            price_week(root, args.season, week, only_date=today)
+        return
     weeks = [args.week] if args.week else []
     if args.auto or not weeks:
         from nflboard.fetch import paths_for

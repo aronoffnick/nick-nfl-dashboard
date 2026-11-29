@@ -7,6 +7,7 @@ Examples:
   python pipeline/run.py --auto
 
 A week that already has saved prices keeps those games. Other prices stay blank.
+`--mode game-day` rebuilds only today's games and drops players ESPN lists as Out or Inactive.
 """
 from __future__ import annotations
 
@@ -42,8 +43,8 @@ STAT_COLUMNS = [
 PBP_COLUMNS = ["season", "season_type", "week", "posteam", "yardline_100", "rush_attempt", "rusher_player_id"]
 
 
-def load_frames(season: int, root: Path, cache: Path | None):
-    files = paths_for(season, root, cache)
+def load_frames(season: int, root: Path, cache: Path | None, names: tuple[str, ...] | None = None):
+    files = paths_for(season, root, cache, names=names)
     schedule = pd.read_csv(files["games"])
     stats = pd.read_csv(files["stats"], usecols=lambda name: name in STAT_COLUMNS)
     pbp = None
@@ -107,14 +108,19 @@ def main():
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--week", type=int, help="Week to build. Omit with --auto.")
     parser.add_argument("--auto", action="store_true", help="Pick the week from the schedule and the weekday")
-    parser.add_argument("--mode", choices=["fill", "full"], help="fill keeps existing charts and adds missing games; full rewrites the week")
+    parser.add_argument("--mode", choices=["fill", "full", "game-day"], help="fill keeps priced games; full rewrites the week; game-day rebuilds today's games and drops players ESPN lists as Out or Inactive")
     parser.add_argument("--cache", type=Path, help="Directory for downloaded nflverse files")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
-    if not args.week and not args.auto:
+    if args.mode != "game-day" and not args.week and not args.auto:
         parser.error("pass --week or --auto")
     root = args.root.resolve()
-    stats, schedule, pbp = load_frames(args.season, root, args.cache)
+    names = ("games", "stats") if args.mode == "game-day" else None
+    stats, schedule, pbp = load_frames(args.season, root, args.cache, names=names)
+    if args.mode == "game-day":
+        from nflboard.gameday import refresh_today
+        refresh_today(root, stats, schedule, pbp, args.season, args.week)
+        return
     if args.auto:
         plan = select_weeks(schedule, args.season)
         weeks = plan["targets"]

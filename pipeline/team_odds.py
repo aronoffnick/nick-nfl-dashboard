@@ -119,6 +119,8 @@ def fill_parlay_moneylines(root: Path, week: int, snapshot: dict) -> int:
             if not quote:
                 continue
             price = quote["price"]
+            if leg.get("price") == price and leg.get("book") == quote["book"]:
+                continue
             leg["price"] = price
             leg["book"] = quote["book"]
             leg["source"] = book.get("source") or "ESPN scoreboard odds"
@@ -147,12 +149,36 @@ def current_and_next(season: int):
     return [week, week + 1] if week < 18 else [week]
 
 
+def odds_signature(snapshot: dict) -> dict:
+    """Prices and lines, without the fetch timestamp."""
+    games = {}
+    for key, game in (snapshot.get("games") or {}).items():
+        games[key] = {field: value for field, value in game.items() if field != "asOf"}
+    return {
+        "season": snapshot.get("season"),
+        "week": snapshot.get("week"),
+        "source": snapshot.get("source"),
+        "games": games,
+    }
+
+
+def same_odds(left: dict | None, right: dict | None) -> bool:
+    if not left or not right:
+        return False
+    return odds_signature(left) == odds_signature(right)
+
+
 def save_week(root: Path, season: int, week: int, fetched: str) -> dict:
     snapshot = parse_board(fetch_board(season, week), season, week, fetched)
     path = data_dir(root) / f"team-odds-wk{week}.json"
-    write_json(path, snapshot)
+    existing = read_json(path)
+    if same_odds(existing, snapshot):
+        print(f"{path.relative_to(root)} already has these lines. Left the file as saved.")
+    else:
+        write_json(path, snapshot)
+        print(f"wrote {path.relative_to(root)} ({len(snapshot['games'])} unstarted games)")
     filled = fill_parlay_moneylines(root, week, snapshot)
-    print(f"wrote {path.relative_to(root)} ({len(snapshot['games'])} unstarted games, {filled} blank moneylines filled)")
+    print(f"{filled} blank moneylines filled")
     return snapshot
 
 
@@ -162,12 +188,18 @@ def main():
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--week", type=int)
     parser.add_argument("--auto", action="store_true")
+    parser.add_argument("--current", action="store_true", help="Save the live ESPN week only")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
-    if not args.week and not args.auto:
-        parser.error("pass --week or --auto")
+    if not args.week and not args.auto and not args.current:
+        parser.error("pass --week, --auto, or --current")
     fetched = datetime.now(ET).strftime("%b ") + str(datetime.now(ET).day) + datetime.now(ET).strftime(", %-I:%M %p ET")
-    weeks = current_and_next(args.season) if args.auto else [args.week]
+    if args.current:
+        weeks = [current_and_next(args.season)[0]]
+    elif args.auto:
+        weeks = current_and_next(args.season)
+    else:
+        weeks = [args.week]
     for week in weeks:
         save_week(args.root.resolve(), args.season, week, fetched)
 
