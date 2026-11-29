@@ -10,18 +10,20 @@ markets × regions, so each market on a game costs 1 credit. The events
 list costs 0. The five core markets are anytime touchdown, receiving
 yards, receptions, rushing yards, and passing yards. A game that still
 needs all five costs 5. A 14-game Sunday where every game needs all five
-costs 70. Alternate markets are a second request, only for a game whose
-featured line missed, and only while both caps have room. Four alternate
-markets on that same slate would add 56, 126 in all.
+costs 70 on the first look. Alternate markets are a second request, only
+for a game whose featured line missed, and only while the caps have room.
 
-The default caps are 450 credits a UTC month (under the free tier's 500)
-and 80 credits a run (one full core slate, with a little left for
-alternates). ODDS_API_MONTHLY_CAP and ODDS_API_RUN_CAP override them.
-Usage comes from the x-requests-used, x-requests-remaining, and
-x-requests-last headers and is stored in pipeline/state/odds_api_usage.json.
-A spent cap, HTTP 401, HTTP 429, or any other error is logged and the
-remaining prices stay blank. Nothing is invented, and a price already on
-the leg is left alone.
+The game-day job runs every 30 minutes, so a blank slate is not requested
+again for 3 hours. Each game and market may be requested once more inside
+90 minutes of kickoff. A day is also capped at 120 credits Eastern, so
+that Sunday stops at 120 instead of repeating the 70-credit look until
+the month is gone. The other caps are 450 credits a UTC month (under the
+free tier's 500) and 80 a run. ODDS_API_MONTHLY_CAP, ODDS_API_DAILY_CAP,
+and ODDS_API_RUN_CAP override them. Usage comes from the
+x-requests-used, x-requests-remaining, and x-requests-last headers and
+is stored in pipeline/state/odds_api_usage.json. A spent cap, HTTP 401,
+HTTP 429, or any other error is logged and the remaining prices stay
+blank. Nothing is invented, and a price already on the leg is left alone.
 """
 from __future__ import annotations
 
@@ -33,7 +35,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -49,7 +51,10 @@ SPORT = "americanfootball_nfl"
 REGION = "us"
 SOURCE = "odds-api"
 DEFAULT_MONTHLY_CAP = 450
+DEFAULT_DAILY_CAP = 120
 DEFAULT_RUN_CAP = 80
+COOLDOWN = timedelta(hours=3)
+FINAL_WINDOW = timedelta(minutes=90)
 CORE_MARKETS = (
     "player_anytime_td",
     "player_reception_yds",
@@ -147,6 +152,7 @@ def config_from_env() -> dict:
     return {
         "key": key or None,
         "monthly_cap": env_cap("ODDS_API_MONTHLY_CAP", DEFAULT_MONTHLY_CAP, present),
+        "daily_cap": env_cap("ODDS_API_DAILY_CAP", DEFAULT_DAILY_CAP, present),
         "run_cap": env_cap("ODDS_API_RUN_CAP", DEFAULT_RUN_CAP, present),
     }
 
@@ -198,17 +204,23 @@ def odds_url(key: str, event_id: str, markets: list[str]) -> str:
 
 
 class Budget:
-    def __init__(self, monthly_cap: int, run_cap: int, spent_month: int, api_used, api_remaining):
+    def __init__(self, monthly_cap: int, daily_cap: int, run_cap: int, spent_month: int, spent_day: int, api_used, api_remaining):
         self.monthly_cap = monthly_cap
+        self.daily_cap = daily_cap
         self.run_cap = run_cap
         self.spent_month = spent_month
+        self.spent_day = spent_day
         self.spent_run = 0
         self.api_used = api_used
         self.api_remaining = api_remaining
         self.halted = False
 
     def room(self) -> int:
-        limits = [self.monthly_cap - self.spent_month, self.run_cap - self.spent_run]
+        limits = [
+            self.monthly_cap - self.spent_month,
+            self.daily_cap - self.spent_day,
+            self.run_cap - self.spent_run,
+        ]
         if self.api_used is not None:
             limits.append(self.monthly_cap - self.api_used)
         if self.api_remaining is not None:
@@ -224,9 +236,11 @@ class Budget:
         remaining = header_int(headers, "x-requests-remaining")
         if last is not None:
             self.spent_month += last
+            self.spent_day += last
             self.spent_run += last
         elif status == 200:
             self.spent_month += predicted
+            self.spent_day += predicted
             self.spent_run += predicted
         if used is not None:
             self.api_used = used
@@ -245,7 +259,62 @@ def load_ledger(path: Path):
     if not isinstance(data, dict) or not isinstance(data.get("months"), dict):
         print("odds-api: usage ledger was not a month map. Skipping.")
         return None
+    if "days" in data and not isinstance(data["days"], dict):
+        print("odds-api: usage ledger days were not a map. Skipping.")
+        return None
+    if "requests" in data and not isinstance(data["requests"], dict):
+        print("odds-api: usage ledger requests were not a map. Skipping.")
+        return None
+    data.setdefault("days", {})
+    data.setdefault("requests", {})
     return data
+
+
+def day_spent(ledger: dict, day_key: str):
+    row = (ledger.get("days") or {}).get(day_key)
+    if row is None:
+        return 0
+    spent = row.get("spent", 0) if isinstance(row, dict) else row
+    if isinstance(spent, bool) or not isinstance(spent, int) or spent < 0:
+        print("odds-api: usage ledger day spent was not a count. Skipping.")
+        return None
+    return spent
+
+
+def last_request(ledger: dict, game_key: str, market: str):
+    game = (ledger.get("requests") or {}).get(game_key)
+    if not isinstance(game, dict):
+        return None
+    return parse_stamp(game.get(market))
+
+
+def market_is_due(last_at: datetime | None, kickoff: datetime, now: datetime) -> bool:
+    """A game and market waits 3 hours. Inside 90 minutes of kickoff it may go once more."""
+    if kickoff <= now:
+        return False
+    if last_at is None:
+        return True
+    if kickoff - now <= FINAL_WINDOW:
+        return last_at < kickoff - FINAL_WINDOW
+    return now - last_at >= COOLDOWN
+
+
+def remember_request(ledger: dict, game_key: str, markets: list[str], when: datetime) -> None:
+    requests = ledger.setdefault("requests", {})
+    if not isinstance(requests, dict):
+        requests = {}
+        ledger["requests"] = requests
+    game = requests.get(game_key)
+    if not isinstance(game, dict):
+        game = {}
+        requests[game_key] = game
+    stamp = when.isoformat()
+    for market in markets:
+        game[market] = stamp
+
+
+def due_markets(ledger: dict, game_key: str, markets: list[str], kickoff: datetime, now: datetime) -> list[str]:
+    return [market for market in markets if market_is_due(last_request(ledger, game_key, market), kickoff, now)]
 
 
 def month_state(ledger: dict, month: str):
@@ -267,7 +336,7 @@ def month_state(ledger: dict, month: str):
     }
 
 
-def store_ledger(path: Path, ledger: dict, month: str, budget: Budget, events: dict, updated_at: str) -> None:
+def store_ledger(path: Path, ledger: dict, month: str, budget: Budget, events: dict, updated_at: str, day_key: str) -> None:
     row = ledger["months"].get(month)
     if not isinstance(row, dict):
         row = {}
@@ -277,13 +346,28 @@ def store_ledger(path: Path, ledger: dict, month: str, budget: Budget, events: d
         "spent": budget.spent_month,
         "cap": budget.monthly_cap,
         "runCap": budget.run_cap,
+        "dailyCap": budget.daily_cap,
         "requestsUsed": budget.api_used,
         "requestsRemaining": budget.api_remaining,
         "updatedAt": updated_at,
         "events": kept,
     })
     ledger["months"][month] = row
+    days = ledger.get("days") if isinstance(ledger.get("days"), dict) else {}
+    days[day_key] = {"spent": budget.spent_day, "cap": budget.daily_cap}
+    today = datetime.fromisoformat(day_key).date()
+    ledger["days"] = {
+        key: value for key, value in days.items()
+        if _day_age(key, today) is not None and _day_age(key, today) <= 45
+    }
     write_json(path, ledger)
+
+
+def _day_age(key: str, today) -> int | None:
+    try:
+        return (today - datetime.fromisoformat(key).date()).days
+    except ValueError:
+        return None
 
 
 def td_picks(game: dict):
@@ -568,27 +652,37 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
     now = now.astimezone(timezone.utc)
     fetch = fetch or default_fetch
     monthly_cap = int(config.get("monthly_cap", DEFAULT_MONTHLY_CAP))
+    daily_cap = int(config.get("daily_cap", DEFAULT_DAILY_CAP))
     run_cap = int(config.get("run_cap", DEFAULT_RUN_CAP))
     path = usage_path(root)
     ledger = load_ledger(path)
     if ledger is None:
         return 0
     month = now.strftime("%Y-%m")
+    day_key = now.astimezone(ET).date().isoformat()
     state = month_state(ledger, month)
     if state is None:
         return 0
-    budget = Budget(monthly_cap, run_cap, state["spent"], state["requestsUsed"], state["requestsRemaining"])
+    spent_day = day_spent(ledger, day_key)
+    if spent_day is None:
+        return 0
+    budget = Budget(
+        monthly_cap, daily_cap, run_cap, state["spent"], spent_day,
+        state["requestsUsed"], state["requestsRemaining"],
+    )
     events_log = {}
     updated_at = now.isoformat()
     saved = {"done": False}
+    sent = {"ok": False}
 
     def persist():
-        store_ledger(path, ledger, month, budget, events_log, updated_at)
+        store_ledger(path, ledger, month, budget, events_log, updated_at, day_key)
         saved["done"] = True
 
     if budget.room() < 1:
         print(
-            f"odds-api: credit cap reached ({budget.spent_month} of {budget.monthly_cap} this month, "
+            f"odds-api: credit cap reached ({budget.spent_day} of {budget.daily_cap} today, "
+            f"{budget.spent_month} of {budget.monthly_cap} this month, "
             f"{budget.spent_run} this run). Skipping."
         )
         return 0
@@ -608,6 +702,7 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
             budget.halted = True
             print(f"odds-api: request failed ({redact(exc)}). Stopping.")
             return None
+        sent["ok"] = True
         try:
             status = int(status or 0)
         except (TypeError, ValueError):
@@ -625,6 +720,16 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
             print("odds-api: response was not JSON. Stopping.")
             return None
         return payload
+
+    for plan in plans:
+        plan["due"] = due_markets(ledger, plan["key"], ordered_markets(plan["targets"]), plan["kickoff"], now)
+    waiting = [plan for plan in plans if not plan["due"]]
+    plans = [plan for plan in plans if plan["due"]]
+    for plan in waiting:
+        print(f"odds-api: {plan['key']} was requested in the last 3 hours. Skipping.")
+    if not plans:
+        print("odds-api: recent requests cover the unpriced games.")
+        return 0
 
     listing = call(events_url(key), 0)
     if listing is None or budget.halted:
@@ -654,10 +759,14 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
         credit = "credit" if len(markets) == 1 else "credits"
         print(f"odds-api: {plan['key']} {label} {','.join(markets)} ({len(markets)} {credit}).")
         before = budget.spent_run
+        sent["ok"] = False
         payload = call(odds_url(key, plan["event_id"], markets), len(markets))
+        if sent["ok"]:
+            remember_request(ledger, plan["key"], markets, now)
         record = events_log.get(plan["key"]) or {"at": updated_at, "cost": 0, "markets": [], "filled": 0}
         record["markets"] = list(dict.fromkeys([*record["markets"], *markets]))
         record["cost"] = record["cost"] + (budget.spent_run - before)
+        record["requestedAt"] = dict((ledger.get("requests") or {}).get(plan["key"]) or {})
         events_log[plan["key"]] = record
         persist()
         if not isinstance(payload, dict):
@@ -673,7 +782,7 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
     for plan in ready:
         if budget.halted:
             break
-        needed = ordered_markets(plan["targets"])
+        needed = list(plan.get("due") or [])
         chosen = take_markets(needed, budget.room())
         if not chosen:
             print("odds-api: credit cap reached. Later games were not requested.")
@@ -697,6 +806,9 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
             for market in ordered_markets(plan["targets"]):
                 alternate = ALTERNATES.get(market)
                 if not alternate or market not in requested_bases:
+                    continue
+                if not market_is_due(last_request(ledger, plan["key"], alternate), plan["kickoff"], now):
+                    print(f"odds-api: {plan['key']} alternate {alternate} was requested in the last 3 hours. Skipping.")
                     continue
                 if any(item["market"] == market and best_quote(plan["quotes"], item) is None for item in plan["targets"]):
                     missed.append(alternate)
@@ -744,8 +856,8 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
     if saved["done"] or filled:
         print(
             f"odds-api: filled {filled} blank prices. Existing prices were kept. "
-            f"spent {budget.spent_run} this run, {budget.spent_month} this month "
-            f"(cap {budget.monthly_cap}, run cap {budget.run_cap})."
+            f"spent {budget.spent_run} this run, {budget.spent_day} today, {budget.spent_month} this month "
+            f"(daily cap {budget.daily_cap}, cap {budget.monthly_cap}, run cap {budget.run_cap})."
         )
     return filled
 

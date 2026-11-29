@@ -7,7 +7,7 @@ import unittest
 import urllib.error
 import urllib.parse
 from contextlib import redirect_stdout
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.message import Message
 from pathlib import Path
 from unittest.mock import patch
@@ -21,6 +21,7 @@ from odds_api import (  # noqa: E402
     default_fetch,
     fill_odds,
     main,
+    market_is_due,
 )
 
 KEY = "secret-key-should-not-leak"
@@ -143,13 +144,13 @@ def odds_calls(script):
     return [url for url in script.calls if "/odds?" in url]
 
 
-def run(root, script, weeks=None, **overrides):
+def run(root, script, weeks=None, now=None, **overrides):
     return fill_odds(
         root,
         weeks=weeks or [13],
         config=config(**overrides),
         only_date=date(2026, 11, 29),
-        now=NOW,
+        now=now or NOW,
         fetch=script,
     )
 
@@ -512,13 +513,15 @@ class OddsApiTest(unittest.TestCase):
         self.assertEqual(merged["legs"][0]["asOf"], AS_OF)
 
     def test_cap_environment_and_workflow_secret(self):
-        with patch.dict(os.environ, {"ODDS_API_KEY": "k", "ODDS_API_MONTHLY_CAP": "100", "ODDS_API_RUN_CAP": "7"}):
+        with patch.dict(os.environ, {"ODDS_API_KEY": "k", "ODDS_API_MONTHLY_CAP": "100", "ODDS_API_DAILY_CAP": "40", "ODDS_API_RUN_CAP": "7"}):
             loaded = config_from_env()
         self.assertEqual(loaded["monthly_cap"], 100)
+        self.assertEqual(loaded["daily_cap"], 40)
         self.assertEqual(loaded["run_cap"], 7)
-        with patch.dict(os.environ, {"ODDS_API_KEY": "k", "ODDS_API_MONTHLY_CAP": "nope", "ODDS_API_RUN_CAP": "-1"}):
+        with patch.dict(os.environ, {"ODDS_API_KEY": "k", "ODDS_API_MONTHLY_CAP": "nope", "ODDS_API_DAILY_CAP": "-3", "ODDS_API_RUN_CAP": "-1"}):
             loaded = config_from_env()
         self.assertEqual(loaded["monthly_cap"], 450)
+        self.assertEqual(loaded["daily_cap"], 120)
         self.assertEqual(loaded["run_cap"], 80)
 
         workflow = Path(__file__).resolve().parents[2] / ".github" / "workflows" / "gameday-refresh.yml"
@@ -543,6 +546,117 @@ class OddsApiTest(unittest.TestCase):
         self.assertEqual(status, 401)
         self.assertEqual(got["x-requests-used"], "3")
         self.assertEqual(body, b"{}")
+
+    def test_daily_cap_is_part_of_the_room(self):
+        games = [
+            td_game(picks=[]),
+            td_game(key="NYJ@NE", kickoff=LATER, picks=[]),
+        ]
+        parlays = {
+            "BUF-MIA": {"legs": [leg("James Cook", "Rush yds", "Over", 64.5)]},
+            "NYJ-NE": {"legs": [leg("Breece Hall", "Rush yds", "Over", 70.5)]},
+        }
+
+        def handler(url):
+            if "/odds?" not in url:
+                return 200, headers(0, 10, 490), [
+                    event("buf-mia", "Buffalo Bills", "Miami Dolphins"),
+                    event("nyj-ne", "New York Jets", "New England Patriots", LATER),
+                ]
+            if "buf-mia" in url:
+                return 200, headers(1, 11, 489), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("James Cook", 64.5, -110)])])]}
+            raise AssertionError(url)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, games, parlays)
+            state = root / "pipeline" / "state"
+            state.mkdir(parents=True)
+            (state / "odds_api_usage.json").write_text(json.dumps({
+                "months": {"2026-11": {"spent": 10, "requestsUsed": 10, "requestsRemaining": 490, "events": {}}},
+                "days": {"2026-11-29": {"spent": 120, "cap": 120}},
+            }))
+
+            def boom(url):
+                raise AssertionError(url)
+
+            self.assertEqual(run(root, boom), 0)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, games, parlays)
+            state = root / "pipeline" / "state"
+            state.mkdir(parents=True)
+            (state / "odds_api_usage.json").write_text(json.dumps({
+                "months": {"2026-11": {"spent": 10, "requestsUsed": 10, "requestsRemaining": 490, "events": {}}},
+                "days": {"2026-11-29": {"spent": 119, "cap": 120}},
+            }))
+            script = Script(handler)
+            self.assertEqual(run(root, script), 1)
+            self.assertEqual(len(odds_calls(script)), 1)
+            stored = json.loads((root / "pipeline" / "state" / "odds_api_usage.json").read_text())
+            self.assertEqual(stored["days"]["2026-11-29"]["spent"], 120)
+            self.assertEqual(stored["requests"]["BUF@MIA"]["player_rush_yds"], NOW.isoformat())
+            _, parlays_out = read_week(root)
+            self.assertEqual(parlays_out["games"]["BUF-MIA"]["legs"][0]["price"], -110)
+            self.assertIsNone(parlays_out["games"]["NYJ-NE"]["legs"][0]["price"])
+
+    def test_a_market_waits_three_hours_then_one_more_near_kickoff(self):
+        kick = datetime(2026, 11, 29, 23, 0, tzinfo=timezone.utc)
+        first = datetime(2026, 11, 29, 16, 0, tzinfo=timezone.utc)
+        self.assertFalse(market_is_due(first, kick, first + timedelta(hours=2, minutes=59)))
+        self.assertTrue(market_is_due(first, kick, first + timedelta(hours=3)))
+        early = datetime(2026, 11, 29, 18, 0, tzinfo=timezone.utc)
+        window_start = early - timedelta(minutes=90)
+        self.assertTrue(market_is_due(window_start - timedelta(minutes=1), early, window_start))
+        self.assertFalse(market_is_due(window_start, early, window_start + timedelta(minutes=10)))
+        self.assertTrue(market_is_due(None, kick, first))
+        self.assertFalse(market_is_due(first, first, first))
+
+        def miss(url):
+            if "/odds?" not in url:
+                return 200, headers(0, 0, 500), [event("buf-mia", "Buffalo Bills", "Miami Dolphins", "2026-11-29T23:00:00Z")]
+            return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("James Cook", 64.5, -115)])])]}
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, [td_game(picks=[], kickoff="2026-11-29T23:00:00Z")], {
+                "BUF-MIA": {"legs": [leg("James Cook", "Rush yds", "Over", 80.5)]},
+            })
+            self.assertEqual(run(root, Script(miss), run_cap=1), 0)
+            stored = json.loads((root / "pipeline" / "state" / "odds_api_usage.json").read_text())
+            self.assertEqual(stored["requests"]["BUF@MIA"]["player_rush_yds"], NOW.isoformat())
+
+            def boom(url):
+                raise AssertionError(url)
+
+            self.assertEqual(run(root, boom, now=NOW + timedelta(minutes=30), run_cap=1), 0)
+            again = Script(miss)
+            self.assertEqual(run(root, again, now=NOW + timedelta(hours=3), run_cap=1), 0)
+            self.assertEqual(len(odds_calls(again)), 1)
+            _, parlays = read_week(root)
+            self.assertIsNone(parlays["games"]["BUF-MIA"]["legs"][0]["price"])
+
+        def final_handler(url):
+            if "/odds?" not in url:
+                return 200, headers(0, 0, 500), [event("buf-mia", "Buffalo Bills", "Miami Dolphins")]
+            return 200, headers(1, 1, 499), {"bookmakers": [book("DraftKings", [market("player_rush_yds", [over("James Cook", 64.5, -115)])])]}
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            save_week(root, [td_game(picks=[])], {"BUF-MIA": {"legs": [leg("James Cook", "Rush yds", "Over", 80.5)]}})
+            self.assertEqual(run(root, Script(final_handler), run_cap=1), 0)
+            near = NOW + timedelta(minutes=100)
+            final = Script(final_handler)
+            self.assertEqual(run(root, final, now=near, run_cap=1), 0)
+            self.assertEqual(len(odds_calls(final)), 1)
+            stored = json.loads((root / "pipeline" / "state" / "odds_api_usage.json").read_text())
+            self.assertEqual(stored["requests"]["BUF@MIA"]["player_rush_yds"], near.isoformat())
+
+            def boom(url):
+                raise AssertionError(url)
+
+            self.assertEqual(run(root, boom, now=near + timedelta(minutes=20), run_cap=1), 0)
 
 
 if __name__ == "__main__":
