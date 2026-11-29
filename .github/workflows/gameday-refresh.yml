@@ -163,12 +163,25 @@ jobs:
           else
             python pipeline/prices.py --game-day --season "$SEASON"
           fi
+      - name: Fill blank props from The Odds API
+        if: steps.mode.outputs.mode == 'gameday'
+        env:
+          SEASON: ${{ steps.mode.outputs.season }}
+          WEEK: ${{ steps.mode.outputs.week }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -n "$WEEK" ]; then
+            python pipeline/odds_api.py --game-day --season "$SEASON" --week "$WEEK"
+          else
+            python pipeline/odds_api.py --game-day --season "$SEASON"
+          fi
       - name: Commit to main when files changed
         env:
           MODE: ${{ steps.mode.outputs.mode }}
         run: |
           set -euo pipefail
-          git add dashboard/src/data dashboard/src/props pipeline/overrides/qb_starters.json
+          git add dashboard/src/data dashboard/src/props pipeline/overrides/qb_starters.json pipeline/state/odds_api_usage.json
           if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
