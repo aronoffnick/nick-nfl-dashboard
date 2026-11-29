@@ -74,12 +74,84 @@ def starting_quarterbacks(players, season: int, week: int, path: Path | None = N
     return chosen
 
 
-def scale_projection(player: dict, projected: dict, spec: dict) -> dict:
+def passing_scale(efficiency: float, starter_weight: float | None) -> float:
+    """Haircut only the share of the sample the listed starter still owns.
+
+    The efficiency ratio is backup production versus the quarterback who is out.
+    Games the backup already started are already in the weighted sample. Multiplying
+    those games by the ratio again is why a full-sample scale comes out as the raw
+    ratio (Baltimore 0.575, New England 0.671). `starter_weight` is the half-life
+    share of games that quarterback started, from 0 to 1. None means the game log
+    was not available, so the raw ratio is kept.
+    """
+    ratio = float(efficiency)
+    if starter_weight is None:
+        return ratio
+    share = min(1.0, max(0.0, float(starter_weight)))
+    return 1.0 - share * (1.0 - ratio)
+
+
+def starter_weight_share(weeks: list[int], starter_weeks: set[int] | None, half_life: float = 3.0) -> float | None:
+    """Recency weight of `weeks` that the listed starter played, over the whole sample.
+
+    The latest game weighs 1. A game `half_life` appearances earlier weighs half.
+    Same decay as the dashboard `weighted` helper. An unknown starter log is None.
+    """
+    if starter_weeks is None:
+        return None
+    ordered = [int(week) for week in weeks]
+    if not ordered or half_life <= 0:
+        return None
+    weights = [2 ** (-(len(ordered) - 1 - index) / half_life) for index in range(len(ordered))]
+    total = sum(weights)
+    if total <= 0:
+        return None
+    owned = sum(weight for week, weight in zip(ordered, weights) if week in starter_weeks)
+    return owned / total
+
+
+def primary_passer_weeks(stats, team: str, name: str | None) -> set[int] | None:
+    """Weeks `name` was this team's primary passer. None when he has no attempts on the frame.
+
+    None keeps the raw efficiency. An empty set means he is on the frame and never
+    led a game, so the sample is already the backup's.
+    """
+    if stats is None or not name or getattr(stats, "empty", True):
+        return None
+    from nflboard.logic import name_key
+
+    needed = {"team", "week", "attempts", "player_display_name"}
+    if not needed.issubset(set(getattr(stats, "columns", []))):
+        return None
+    block = stats[stats["team"] == team]
+    if "pos" in block.columns:
+        block = block[block["pos"] == "QB"]
+    attempts = block["attempts"].fillna(0) if len(block) else block
+    block = block[attempts > 0] if len(block) else block
+    if block.empty:
+        return None
+    target = name_key(name)
+    names = block["player_display_name"].map(name_key)
+    if not (names == target).any():
+        return None
+    weeks: set[int] = set()
+    keyed = block.assign(_name=names)
+    for week, group in keyed.groupby("week"):
+        totals = group.groupby("_name")["attempts"].sum()
+        if float(totals.max() or 0) <= 0:
+            continue
+        if target in set(totals[totals == totals.max()].index):
+            weeks.add(int(week))
+    return weeks
+
+
+def scale_projection(player: dict, projected: dict, spec: dict, starter_weeks: set[int] | None = None) -> dict:
     """Replace the listed starter's pass yards and scale catchers. Other quarterbacks stay."""
     if not spec or player.get("team") != spec.get("team"):
         return projected
     updated = {key: list(value) if isinstance(value, list) else value for key, value in projected.items()}
-    ratio = float(spec["efficiency"])
+    share = starter_weight_share(player.get("weeks") or [], starter_weeks)
+    ratio = passing_scale(float(spec["efficiency"]), share)
     if player.get("pos") == "QB" and player.get("name") == spec.get("qb"):
         base = float(spec["passYdsBeforeDefense"])
         triple = updated.get("passYds") or [None, None, None]

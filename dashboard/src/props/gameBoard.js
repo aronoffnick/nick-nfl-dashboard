@@ -46,7 +46,7 @@ export function boardFor(data, matchup, roster, halfLife, window) {
   const gameKey = `${scatterAbbrev(matchup.away.abbr)}-${scatterAbbrev(matchup.home.abbr)}`
   const scatterPlayers = file.matched ? file.data?.games?.[gameKey]?.players : null
   const used = scatterPlayers ? applyScatter(players, scatterPlayers) : 0
-  const adjusted = applyQbStarter(players, data?.week)
+  const adjusted = applyQbStarter(players, data?.week, data?.games)
   const result = { players: adjusted, source: used ? 'pipeline' : 'browser', asOf: file.data?.source || null }
   cache.set(key, result)
   return result

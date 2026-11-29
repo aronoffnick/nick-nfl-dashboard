@@ -1,7 +1,6 @@
-"""Players ESPN lists as Out, Inactive, or Injured Reserve.
+"""Players ESPN lists as Out, Inactive, Injured Reserve, or Doubtful.
 
-Questionable and doubtful players stay. A failed injury request does not
-guess who is active.
+Questionable players stay. A failed injury request does not guess who is active.
 """
 from __future__ import annotations
 
@@ -27,13 +26,15 @@ def fetch_json(url: str):
 
 
 def unavailable_reason(status, fantasy=None) -> str | None:
-    """Out, Inactive, and Injured Reserve. Questionable and doubtful are not out."""
+    """Out, Inactive, Injured Reserve, and Doubtful. Questionable is not out."""
     status_l = str(status or "").strip().lower()
     fantasy_l = str(fantasy or "").strip().lower()
     if fantasy_l == "inactive" or status_l == "inactive":
         return "Inactive"
     if status_l in {"injured reserve", "ir", "pup"} or fantasy_l in {"ir", "ir-r", "pup", "pup-r"}:
         return "Injured Reserve"
+    if status_l == "doubtful" or status_l.startswith("doubtful") or fantasy_l == "doubtful":
+        return "Doubtful"
     if status_l == "out" or status_l.startswith("out") or fantasy_l == "out":
         return "Out"
     return None

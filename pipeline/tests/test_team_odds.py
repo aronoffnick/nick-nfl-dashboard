@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from team_odds import close_odds, fill_parlay_moneylines, parse_board, same_odds
+from team_odds import apply_saved_team_odds, close_odds, fill_parlay_moneylines, parse_board, same_odds
 
 
 class TeamOddsTest(unittest.TestCase):
@@ -65,6 +65,27 @@ class TeamOddsTest(unittest.TestCase):
             self.assertEqual(fill_parlay_moneylines(root, 12, snapshot), 0)
             saved = json.loads(path.read_text())
             self.assertEqual(saved["games"]["WAS-ARI"]["legs"][0]["asof"], "old")
+
+    def test_game_day_refresh_overwrites_moneyline_and_spread(self):
+        game = {"market": None, "snapshot": {"game_asof": "Nov 27, 2:23 PM ET"}, "legs": [
+            {"kind": "ml", "market": "ML", "team": "NE", "price": -136, "book": "DraftKings", "priced": True, "asof": "Nov 27, 2:23 PM ET"},
+            {"kind": "spread", "market": "Spread", "team": "NE", "line": -2.5, "price": -110, "book": "DraftKings", "priced": True, "asof": "Nov 27, 2:23 PM ET"},
+            {"kind": "prop", "market": "Rec yds", "team": "NE", "player": "Mack Hollins", "price": -113, "book": "Novig", "priced": True},
+        ]}
+        odds = {
+            "away": "NE", "home": "LAC", "asOf": "Nov 29, 12:45 PM ET", "source": "ESPN scoreboard odds", "book": "DraftKings",
+            "moneyline": {"NE": {"price": -178, "book": "DraftKings"}, "LAC": {"price": 150, "book": "DraftKings"}},
+            "spread": {"homeLine": 3.0, "awayLine": -3.0, "NE": {"line": -3.0, "price": -118, "book": "DraftKings"}},
+        }
+        self.assertGreater(apply_saved_team_odds(game, odds, refresh=True), 0)
+        self.assertEqual(game["legs"][0]["price"], -178)
+        self.assertEqual(game["legs"][0]["asof"], "Nov 29, 12:45 PM ET")
+        self.assertEqual(game["legs"][1]["price"], -118)
+        self.assertEqual(game["legs"][1]["line"], -3.0)
+        self.assertEqual(game["legs"][2]["price"], -113)
+        self.assertEqual(game["snapshot"]["game_asof"], "Nov 29, 12:45 PM ET")
+        self.assertEqual(game["market"]["moneyline"]["NE"]["price"], -178)
+        self.assertIn("NE -3 -118 at DraftKings", game["market"]["spread"])
 
 
 if __name__ == "__main__":

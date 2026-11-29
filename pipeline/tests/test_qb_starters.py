@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from compute_backup_qb_overrides import merge_override_docs, override_paths, save_override_docs  # noqa: E402
-from nflboard.qb_starters import scale_projection, starter_for  # noqa: E402
+from nflboard.qb_starters import passing_scale, primary_passer_weeks, scale_projection, starter_for, starter_weight_share  # noqa: E402
 
 
 class QbStarterTest(unittest.TestCase):
@@ -52,6 +52,40 @@ class QbStarterTest(unittest.TestCase):
         )
         self.assertEqual(catcher["recYds"][1], round(47.5 * 0.9305, 1))
         self.assertEqual(catcher["td"][1], round(0.2 * 0.9305, 2))
+
+    def test_backup_recent_starts_are_not_scaled_again(self):
+        # Eleven games, the listed starter only in the first four. Half-life 3.
+        # The raw Baltimore ratio is 0.575. Recent backup starts already sit in the sample.
+        share = starter_weight_share(list(range(1, 12)), {1, 2, 3, 4})
+        scale = passing_scale(0.575, share)
+        self.assertAlmostEqual(share, 0.1299, places=3)
+        self.assertAlmostEqual(scale, 0.9448, places=3)
+        self.assertGreater(scale, 0.575)
+        # Ten games, the backup only started the last one. Raw New England ratio is 0.6709.
+        share = starter_weight_share(list(range(1, 11)), set(range(1, 10)))
+        scale = passing_scale(0.6709, share)
+        self.assertAlmostEqual(share, 0.7710, places=3)
+        self.assertAlmostEqual(scale, 0.7463, places=3)
+        self.assertNotAlmostEqual(scale, 0.671, places=3)
+        self.assertEqual(passing_scale(0.575, None), 0.575)
+        self.assertEqual(passing_scale(0.575, 0), 1)
+        self.assertEqual(passing_scale(0.575, 1), 0.575)
+        catcher = scale_projection(
+            {"team": "BAL", "pos": "WR", "name": "Zay Flowers", "weeks": list(range(1, 12))},
+            {"recYds": [40.0, 50.0, 1.0], "td": [0.2, 0.2, 1.0]},
+            {"team": "BAL", "qb": "Jacoby Brissett", "efficiency": 0.575},
+            {1, 2, 3, 4},
+        )
+        self.assertEqual(catcher["recYds"][1], round(50.0 * passing_scale(0.575, starter_weight_share(list(range(1, 12)), {1, 2, 3, 4})), 1))
+        self.assertNotEqual(catcher["recYds"][1], round(50.0 * 0.575, 1))
+
+    def test_a_missing_passer_log_keeps_the_raw_ratio(self):
+        import pandas as pd
+        frame = pd.DataFrame([
+            {"team": "BAL", "week": 1, "pos": "QB", "attempts": 30, "player_display_name": "Someone Else"},
+        ])
+        self.assertIsNone(primary_passer_weeks(frame, "BAL", "Lamar Jackson"))
+        self.assertEqual(primary_passer_weeks(frame, "BAL", "Someone Else"), {1})
 
     def test_backup_overrides_merge_into_both_files(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from prices import apply_td_prices, quote_for  # noqa: E402
+from prices import apply_parlay_prices, apply_td_prices, quote_for  # noqa: E402
 
 
 MARKETS = {
@@ -33,6 +33,31 @@ class PriceTest(unittest.TestCase):
         apply_td_prices(game, {"td": MARKETS["td"], "td2": []}, "Nov 27, 11:00 AM ET", "https://getoddy.com/example")
         self.assertEqual(game["sides"][0]["rows"][0]["confident"]["price"], "-125")
         self.assertEqual(game["sides"][0]["rows"][0]["confident"]["book"], "Polymarket")
+
+    def test_refresh_overwrites_a_saved_price_and_updates_as_of(self):
+        game = {"key": "DEN@PIT", "sides": [{"rows": [{
+            "confident": {"player": "Jonah Coleman", "prop": "Anytime TD", "price": "-125", "book": "Polymarket"},
+            "relativelySafe": None,
+            "upside": [],
+        }]}]}
+        when = "Nov 29, 12:45 PM ET"
+        apply_td_prices(game, {"td": MARKETS["td"], "td2": []}, when, "https://getoddy.com/example", refresh=True)
+        pick = game["sides"][0]["rows"][0]["confident"]
+        self.assertEqual(pick["price"], "-130")
+        self.assertEqual(pick["book"], "theScore Bet")
+        self.assertEqual(game["priceSnapshot"]["asOf"], when)
+        self.assertEqual(game["priceSnapshot"]["playersPriced"], 1)
+        parlay = {"legs": [{
+            "kind": "prop", "player": "Jonah Coleman", "market": "Rush yds", "side": "Over", "line": 74.5,
+            "price": -105, "book": "Old Book", "priced": True, "asof": "Nov 27, 2:23 PM ET",
+        }], "snapshot": {"props_asof": "Nov 27, 2:23 PM ET"}}
+        apply_parlay_prices(parlay, MARKETS, when, {}, refresh=True)
+        self.assertEqual(parlay["legs"][0]["price"], -110)
+        self.assertEqual(parlay["legs"][0]["book"], "FanDuel")
+        self.assertEqual(parlay["legs"][0]["asof"], when)
+        self.assertEqual(parlay["snapshot"]["props_asof"], when)
+        apply_parlay_prices(parlay, MARKETS, when, {"DEN": {"price": -178, "book": "DraftKings"}}, refresh=True)
+        self.assertEqual(parlay["legs"][0]["price"], -110)
 
 
 if __name__ == "__main__":
