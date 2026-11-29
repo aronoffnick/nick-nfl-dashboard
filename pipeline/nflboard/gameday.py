@@ -71,7 +71,10 @@ def carry_touchdown_prices(old: dict | None, new: dict) -> dict:
         if not _blank(pick.get("price")):
             saved[(pick.get("player"), pick.get("prop"))] = pick
     for pick in _td_picks(updated):
-        _copy_price(pick, saved.get((pick.get("player"), pick.get("prop"))), ("price", "book"))
+        source = saved.get((pick.get("player"), pick.get("prop")))
+        _copy_price(pick, source, ("price", "book"))
+        if source and not pick.get("status") and source.get("status"):
+            pick["status"] = source["status"]
     old_snap = old.get("priceSnapshot") or {}
     new_snap = updated.get("priceSnapshot") or {}
     if old_snap.get("asOf") and not new_snap.get("asOf"):
@@ -131,10 +134,23 @@ def merge_parlays(existing, generated) -> dict:
     return merged
 
 
+def questionable_players(board: dict | None) -> set[tuple[str, str]]:
+    """Players the saved touchdown board already tags Questionable."""
+    found = set()
+    for game in (board or {}).get("games") or []:
+        for pick in _td_picks(game):
+            if str(pick.get("status") or "").strip().lower() != "questionable":
+                continue
+            if pick.get("team") and pick.get("player"):
+                found.add((pick["team"], pick["player"]))
+    return found
+
+
 def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = None, today: date | None = None, availability=None):
     """Rebuild touchdown and parlay entries for today's games, even when prices are saved."""
     from nflboard.logic import build_week
-    from nflboard.store import load_adjustments, write_bundle
+    from nflboard.qb_starters import DASHBOARD_FILE
+    from nflboard.store import data_dir, load_adjustments, read_json, write_bundle
 
     today = today or datetime.now(ET).date()
     if availability is None:
@@ -151,11 +167,15 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
     for week_number in sorted({int(value) for value in rows["week"].tolist()}):
         group = rows[rows["week"].astype(int) == week_number]
         keys = {f"{away}@{home}" for away, home in zip(group["away_team"], group["home_team"])}
+        saved_td = read_json(data_dir(root) / f"td-riskscale-wk{week_number}.json")
         bundle = build_week(
             stats, schedule, pbp, season, week_number,
             load_adjustments(root, week_number),
             only_keys=keys,
             unavailable=availability,
+            drop_backup_qbs=True,
+            starters_path=DASHBOARD_FILE,
+            parlay_skip=questionable_players(saved_td),
         )
         written = write_bundle(root, season, week_number, bundle, "game-day")
         files.extend(written)

@@ -578,7 +578,7 @@ def _pick(player, team, prop, prob, reason, role):
         "book": None,
         "estimate": player["games"] < 4,
         "reason": reason,
-        "status": None,
+        "status": player.get("status") or None,
     }
 
 
@@ -889,8 +889,9 @@ def _unavailable_reason(unavailable, team: str, name: str) -> str | None:
     return (unavailable.get(team) or {}).get(name_key(name))
 
 
-def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None):
+def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None):
     adjustments = adjustments or {}
+    parlay_skip = {(team, name) for team, name in (parlay_skip or ())}
     stats, schedule, pbp = _season_slice(stats, schedule, pbp, season)
     stats, schedule, pbp = prepare(stats, schedule, pbp)
     slate = schedule[schedule["week"] == week].copy()
@@ -912,10 +913,15 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     td_games = []
     parlay_games = {}
     coverage_games = {}
+    qb_starter = {}
+    if drop_backup_qbs:
+        from nflboard.qb_starters import starting_quarterbacks
+        qb_starter = starting_quarterbacks(players, season, week, starters_path)
     for away, home, meta in games:
         key = f"{away}-{home}"
         roster = []
         dropped = []
+        parlay_held = []
         named = {player["name"] for player in players if player["team"] in {away, home}}
         for player in players:
             if player["team"] not in {away, home}:
@@ -923,20 +929,30 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             defense = home if player["team"] == away else away
             stats = project_player(player, defense, factors, adjustments)
             from nflboard.qb_starters import starter_for, scale_projection
-            spec = starter_for(season, week, player["team"])
+            spec = starter_for(season, week, player["team"], starters_path)
             if spec and player.get("pos") == "QB" and player.get("name") == spec.get("out"):
                 if spec.get("qb") in named:
+                    if drop_backup_qbs:
+                        dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})
                     continue
                 player = {**player, "name": spec["qb"], "games": spec.get("careerAttempts") or player["games"]}
                 stats["rushYds"] = [0.0, 0.0, None]
                 stats["td"] = [0.0, 0.0, None]
             if spec:
                 stats = scale_projection(player, stats, spec)
+            starter_name = qb_starter.get(player["team"]) if drop_backup_qbs and player.get("pos") == "QB" else None
+            if starter_name and player.get("name") != starter_name:
+                dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})
+                continue
             reason = _unavailable_reason(unavailable, player["team"], player.get("name"))
             if reason:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": reason})
                 continue
             row = {**player, "projected": stats}
+            if (player["team"], player.get("name")) in parlay_skip:
+                row["status"] = "Questionable"
+                row["skipParlay"] = True
+                parlay_held.append({"player": player["name"], "team": player["team"], "reason": "Questionable", "label": player["name"]})
             roster.append(row)
             scatter_games.setdefault(key, {"players": []})
             scatter_games[key]["players"].append({
@@ -950,8 +966,10 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                 **({"qbOverride": spec["note"]} if spec and row["pos"] == "QB" and row["name"] == spec.get("qb") else {}),
             })
         touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments)
-        parlay = parlay_game(away, home, meta, roster, scoring)
-        if unavailable is not None and dropped:
+        parlay = parlay_game(away, home, meta, [player for player in roster if not player.get("skipParlay")], scoring)
+        if parlay_held:
+            parlay["dropped"] = list(parlay.get("dropped") or []) + parlay_held
+        if (unavailable is not None or drop_backup_qbs) and dropped:
             touchdown["dropped"] = dropped
             parlay["dropped"] = list(parlay.get("dropped") or []) + dropped
         td_games.append(touchdown)

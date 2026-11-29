@@ -105,7 +105,7 @@ class GameDayTest(unittest.TestCase):
                 "kickoffUtc": "2026-11-29T18:00Z",
                 "priceSnapshot": {"asOf": "Nov 29, 9:00 AM ET", "playersPriced": 1},
                 "sides": [{"rows": [{
-                    "confident": {"player": "Alpha Back", "prop": "Anytime TD", "price": "-120", "book": "DraftKings"},
+                    "confident": {"player": "Alpha Back", "prop": "Anytime TD", "price": "-120", "book": "DraftKings", "status": "Questionable"},
                     "relativelySafe": None,
                     "upside": [],
                 }]}],
@@ -138,6 +138,8 @@ class GameDayTest(unittest.TestCase):
         self.assertEqual(row["confident"]["player"], "Echo Back")
         self.assertIsNone(row["confident"]["price"])
         self.assertEqual(row["relativelySafe"]["price"], "-120")
+        self.assertEqual(row["relativelySafe"]["status"], "Questionable")
+        self.assertIsNone(row["confident"].get("status"))
         self.assertEqual(merged["games"][0]["priceSnapshot"]["asOf"], "Nov 29, 9:00 AM ET")
         self.assertEqual(carry_touchdown_prices(None, generated["games"][0])["sides"][0]["rows"][0]["confident"]["player"], "Echo Back")
 
@@ -193,6 +195,66 @@ class GameDayTest(unittest.TestCase):
         # 01:15 UTC Monday is 8:15 PM Eastern on Sunday.
         self.assertTrue(kickoff_on({"kickoffUtc": "2026-11-30T01:15Z"}, date(2026, 11, 29)))
         self.assertFalse(kickoff_on({"kickoffUtc": "2026-11-30T01:15Z"}, date(2026, 11, 30)))
+
+    def test_game_day_drops_nonstarting_quarterbacks_and_holds_questionable_legs(self):
+        stats, schedule = frames()
+        extra = []
+        for pid, name, team, opp, attempts, yards in (
+            ("darnold", "Sam Darnold", "MIA", "BUF", 40, 280),
+            ("lock", "Drew Lock", "MIA", "BUF", 20, 140),
+            ("winston", "Jameis Winston", "MIA", "BUF", 16, 112),
+            ("jones", "Daniel Jones", "BUF", "MIA", 50, 350),
+            ("richardson", "Anthony Richardson", "BUF", "MIA", 30, 210),
+        ):
+            extra.extend(_row(pid, name, "QB", team, opp, week, attempts=attempts, pass_yds=yards, rush_td=1) for week in (1, 2, 3, 4))
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+        open_legs = [leg["player"] for leg in build_week(stats, schedule, None, 2026, 5, {})["parlays"]["games"]["BUF-MIA"]["legs"]]
+        self.assertIn("Drew Lock", open_legs)
+        self.assertIn("Jameis Winston", open_legs)
+        self.assertIn("Daniel Jones", open_legs)
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"BUF": {
+                "season": 2026, "team": "BUF", "qb": "Anthony Richardson", "out": "Daniel Jones",
+                "note": "Richardson starting", "efficiency": 1.0,
+                "passYdsBeforeDefense": 180.0, "passYds": 180.0,
+            }}}}))
+            built = build_week(
+                stats, schedule, None, 2026, 5, {},
+                drop_backup_qbs=True, starters_path=path, parlay_skip={("BUF", "Beta Wide")},
+            )
+        legs = [leg["player"] for leg in built["parlays"]["games"]["BUF-MIA"]["legs"]]
+        self.assertIn("Sam Darnold", legs)
+        self.assertIn("Anthony Richardson", legs)
+        for name in ("Drew Lock", "Jameis Winston", "Daniel Jones", "Delta Passer", "Beta Wide"):
+            self.assertNotIn(name, legs)
+        reasons = {(row["player"], row["reason"]) for row in built["parlays"]["games"]["BUF-MIA"]["dropped"]}
+        self.assertIn(("Drew Lock", "not the starting quarterback"), reasons)
+        self.assertIn(("Jameis Winston", "not the starting quarterback"), reasons)
+        self.assertIn(("Daniel Jones", "not the starting quarterback"), reasons)
+        self.assertIn(("Beta Wide", "Questionable"), reasons)
+
+        def tagged(team):
+            side = next(item for item in built["td"]["games"][0]["sides"] if item["offense"] == team)
+            found = []
+            for row in side["rows"]:
+                for slot in ("confident", "relativelySafe"):
+                    pick = row.get(slot)
+                    if pick:
+                        found.append((pick["player"], pick.get("status")))
+                for pick in row.get("upside") or []:
+                    found.append((pick["player"], pick.get("status")))
+            return found
+
+        buf = tagged("BUF")
+        mia = tagged("MIA")
+        self.assertIn(("Beta Wide", "Questionable"), buf)
+        self.assertNotIn("Daniel Jones", [name for name, _status in buf])
+        self.assertNotIn("Drew Lock", [name for name, _status in mia])
+        self.assertNotIn("Jameis Winston", [name for name, _status in mia])
+        self.assertTrue(any(name == "Anthony Richardson" for name, _status in buf))
+        self.assertTrue(any(name == "Sam Darnold" for name, _status in mia))
 
 
 if __name__ == "__main__":
