@@ -73,12 +73,18 @@ function scriptNote(parlay) {
 }
 
 function cardFrom(title, parlay, teams) {
-  if (!parlay?.legs?.length) return { title, legs: [], why: 'This category is not in the week file.', joint: null }
+  if (!parlay?.legs?.length) {
+    if (parlay?.removedOut?.length || parlay?.hidden) {
+      return { title, legs: [], why: 'removed: player out', joint: null, withheld: true, removedOut: parlay.removedOut || [] }
+    }
+    return { title, legs: [], why: 'This category is not in the week file.', joint: null }
+  }
   const notes = [
     variantNote('Team-win variant', parlay.team_win_variant),
     variantNote('Shorter variant', parlay.two_leg_variant),
     scriptNote(parlay),
     ...(parlay.alternatives || []).map(altNote),
+    parlay.removedOut?.length ? 'removed: player out' : '',
   ].filter(Boolean)
   return {
     title,
@@ -89,6 +95,7 @@ function cardFrom(title, parlay, teams) {
     payout: parlay.payout,
     why: parlay.rule || '',
     notes,
+    removedOut: parlay.removedOut || [],
   }
 }
 

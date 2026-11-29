@@ -12,6 +12,8 @@ import PlayerProjections, {projectionGroups} from './PlayerProjections.jsx'
 import ScatterTab from './ScatterTab.js'
 import Touchdowns from './Touchdowns.jsx'
 import Stocks from './Stocks.jsx'
+import { injuryFeedLabel } from './statusFeed.js'
+import { useStatus } from './statusContext.js'
 import { BET_VIEWS, formatMatchupHash, parseMatchupHash } from './matchupTabs.js'
 import './props.css'
 const format=(n,key='')=>valid(n)?n.toFixed(key.endsWith('TD')?2:1):'—'
@@ -55,6 +57,7 @@ function ProjectionFilters({title,items,selected,onToggle}){
 }
 
 export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantage,onClose}){
+  const feed=useStatus()
   const [rosters,setRosters]=useState(null)
   const [error,setError]=useState('')
   const [message,setMessage]=useState('Loading player positions…')
@@ -120,6 +123,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     <div className="prop-score"><div><small>TEAM MODEL</small><b>{matchup.margin<.05?'Toss-up':`${matchup.winner.abbr} by ${format(matchup.margin)}`}</b></div><div><small>PROJECTED SCORE</small><b>{matchup.away.abbr} {format(matchup.awayPoints)} · {matchup.home.abbr} {format(matchup.homePoints)}</b></div><div><small>VENUE</small><b>{matchup.neutral?'Neutral · no home boost':`Home advantage +${advantage.toFixed(1)}`}</b></div></div>
     <AccuracyNote compact />
     <p className="prop-help">{(() => { const td = findTdGame(fileForWeek('tdRisk', data.week).data, matchup.away.abbr, matchup.home.abbr); const prices = td?.priceSnapshot?.asOf && td.priceSnapshot.playersPriced ? `Prices ${td.priceSnapshot.asOf}` : 'No price snapshot'; const through = bundledHistory(data.year)?.asOf; return [prices, through ? `Data ${through}` : null].filter(Boolean).join(' · ') })()}</p>
+    <p className="injury-feed">{injuryFeedLabel(feed)}</p>
     {matchup.qbOverride && <p className="prop-help">{matchup.qbOverride.note}</p>}
     <nav className="prop-tabs" aria-label="Matchup analytics">{[['bets','Bets'],['stats','Stats']].map(([id,name])=><button key={id} aria-pressed={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{name}</button>)}</nav>
     {tab==='bets'&&<nav className="prop-tabs prop-subtabs" aria-label="Bets views">{[['parlays','Parlays'],['projections','Player Projections'],['touchdowns','Touchdowns'],['flyers','Flyers']].map(([id,name])=><button key={id} aria-pressed={betsView===id} className={betsView===id?'active':''} onClick={()=>setBetsView(id)}>{name}</button>)}</nav>}

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import test from 'node:test'
-import { applyTeamStarter, starterFor } from '../src/props/qbStarter.js'
+import { applyTeamStarter, DEFAULT_BACKUP_EFFICIENCY, resolveStarter, starterFor } from '../src/props/qbStarter.js'
 
 const spec = JSON.parse(fs.readFileSync(new URL('../src/data/qb-starters.json', import.meta.url))).weeks['12'].PIT
 
@@ -44,4 +44,41 @@ test('backup QB overrides for Miami, New England and the Chargers, and null clea
   assert.equal(starterFor('LAC', 14), null)
   const lac = { abbr: 'LAC', pf: 20, recent: { passO: 200, rushO: 100 } }
   assert.equal(applyTeamStarter(lac, 13), lac)
+})
+
+test('a named week in qb-starters.json wins, and a live backup uses the file rate or 0.90', () => {
+  const table = {
+    weeks: {
+      '12': {
+        PIT: { qb: 'Mason Rudolph', out: 'Aaron Rodgers', efficiency: 0.93, note: 'file rudolph' },
+        DEN: { qb: 'Jarrett Stidham', efficiency: 0.91, note: 'file stidham' },
+      },
+      '13': { PIT: null },
+    },
+  }
+  const rodgers = { starter: { name: 'Aaron Rodgers', id: '1' }, expected: { name: 'Aaron Rodgers', id: '1' } }
+  const manual = resolveStarter('PIT', 12, rodgers, table)
+  assert.equal(manual.qb, 'Mason Rudolph')
+  assert.equal(manual.source, 'manual')
+  assert.equal(manual.efficiency, 0.93)
+  assert.equal(starterFor('PIT', 13, table), null)
+  assert.equal(starterFor('PIT', 14, table), null)
+  const carried = { weeks: { '12': table.weeks['12'] } }
+  assert.equal(resolveStarter('PIT', 14, null, carried).qb, 'Mason Rudolph')
+  const otherBackup = { starter: { name: 'Kyle Allen', id: '9' }, expected: { name: 'Aaron Rodgers', id: '1' } }
+  const fallback = resolveStarter('PIT', 14, otherBackup, carried)
+  assert.equal(fallback.source, 'live-default')
+  assert.equal(fallback.efficiency, DEFAULT_BACKUP_EFFICIENCY)
+  assert.equal(fallback.efficiency, 0.9)
+  assert.match(fallback.note, /0\.9/)
+  const sameName = resolveStarter('PIT', 14, { starter: { name: 'Mason Rudolph', id: '2' }, expected: { name: 'Aaron Rodgers', id: '1' } }, carried)
+  assert.equal(sameName.source, 'file')
+  assert.equal(sameName.efficiency, 0.93)
+  assert.equal(resolveStarter('DEN', 14, { starter: { name: 'Bo Nix', id: '3' }, expected: { name: 'Bo Nix', id: '3' } }, carried), null)
+  const team = { abbr: 'NYJ', pf: 20, recent: { passO: 200, rushO: 100, passD: 180, rushD: 90 } }
+  const adjusted = applyTeamStarter(team, 14, { starter: { name: 'Backup', id: '8' }, expected: { name: 'Starter', id: '7' } }, { weeks: {} })
+  assert.equal(adjusted.recent.passO, 180)
+  assert.ok(adjusted.pf < team.pf)
+  assert.equal(adjusted.qbOverride.efficiency, 0.9)
+  assert.equal(applyTeamStarter(team, 14, { starter: { name: 'Starter', id: '7' }, expected: { name: 'Starter', id: '7' } }, { weeks: {} }), team)
 })

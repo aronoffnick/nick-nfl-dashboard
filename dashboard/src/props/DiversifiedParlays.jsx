@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { applyOutToGame, isOutPlayer, removedLabel } from './availability.js'
 import { buildDiversifiedParlays } from './diversifiedParlays.js'
 import { cardsFromParlayFile, parlayIntro, pct1 } from './parlayFile.js'
+import { useStatus } from './statusContext.js'
 import { fileForWeek } from '../data/weekFiles.js'
 import { scatterAbbrev } from './scatterCheck.js'
 
@@ -84,13 +86,25 @@ function teamBook(matchup) {
 }
 
 export default function DiversifiedParlays({ matchup, players, window, week, roster, halfLife = 3 }) {
+  const status = useStatus()
   const file = fileForWeek('parlays', week)
   const key = `${scatterAbbrev(matchup.away.abbr)}-${scatterAbbrev(matchup.home.abbr)}`
-  const game = file.matched ? file.data?.games?.[key] : null
-  const cards = game ? cardsFromParlayFile(game, teamBook(matchup)) : buildDiversifiedParlays({ matchup, players, window, halfLife })
+  const saved = file.matched ? file.data?.games?.[key] : null
+  const filtered = applyOutToGame(saved, status)
+  const game = filtered.game
+  const liveRemoved = (players || []).filter(player => isOutPlayer({
+    name: player.name,
+    team: player.team?.abbr || player.offense?.abbr,
+    id: player.id,
+  }, status)).map(player => ({ name: player.name }))
+  const usable = (players || []).map(player => liveRemoved.some(row => row.name === player.name) ? { ...player, unavailable: true } : player)
+  const built = game ? cardsFromParlayFile(game, teamBook(matchup)) : buildDiversifiedParlays({ matchup, players: usable, window, halfLife })
+  const cards = built.filter(card => !card.withheld)
+  const removedNote = removedLabel([...(game ? filtered.removed : liveRemoved), ...built.flatMap(card => card.removedOut || [])])
   const gaps = [...(game?.gaps || []), ...(game?.conflicts || [])]
   return <section className="mix-board" aria-label="Diversified parlay estimates">
     <div className="prop-section-title"><h3>Diversified parlays</h3><span>Estimates · entertainment, not advice</span></div>
+    {removedNote && <p className="removed-out">{removedNote}</p>}
     <p className="mix-intro">{game
       ? parlayIntro(file.data, game)
       : 'Four ways to read this game. Lines are model rungs under the projection. This matchup has no sportsbook snapshot yet. Hit chances mix the half-life-weighted season rate at the rung with how far the projection sits past it.'}</p>

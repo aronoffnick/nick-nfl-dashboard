@@ -1,8 +1,10 @@
 // Kept for the priced-leg helpers and tests. The Bets sub-nav no longer mounts this screen.
 // The live generator is the panel at the top of Parlays.
 import { useMemo, useState } from 'react'
+import { applyOutToGame, removedLabel } from './availability.js'
 import { boardGame, pctText } from './parlayBoard.js'
 import { generateBets, POSITIONS } from './betGenerator.js'
+import { useStatus } from './statusContext.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { fileForWeek } from '../data/weekFiles.js'
 import './betGenerator.css'
@@ -21,8 +23,11 @@ function LegRow({ leg }) {
 }
 
 export default function BetGenerator({ matchup, week }) {
+  const status = useStatus()
   const away = scatterAbbrev(matchup.away.abbr), home = scatterAbbrev(matchup.home.abbr)
-  const game = useMemo(() => boardGame(fileForWeek('parlays', week), matchup.away.abbr, matchup.home.abbr), [week, matchup.away.abbr, matchup.home.abbr])
+  const filtered = useMemo(() => applyOutToGame(boardGame(fileForWeek('parlays', week), matchup.away.abbr, matchup.home.abbr), status), [week, matchup.away.abbr, matchup.home.abbr, status])
+  const game = filtered.game
+  const removedNote = removedLabel(filtered.removed)
   const [legs, setLegs] = useState(2)
   const [team, setTeam] = useState(home)
   const [both, setBoth] = useState(true)
@@ -36,7 +41,7 @@ export default function BetGenerator({ matchup, week }) {
     <div className="prop-section-title"><h3>Bet generator</h3><span>Model picks + saved odds snapshot</span></div>
     <p className="prop-warning">No saved odds snapshot for this game yet. The game-day refresh adds it; the generator never invents prices.</p>
   </section>
-  const run = () => setOutput({ opts: { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds }, ...generateBets(game, { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds }) })
+  const run = () => setOutput({ opts: { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds }, ...generateBets(game, { legs, teams: both ? [away, home] : [team], position, includeTD, minOdds, maxOdds, unavailable: status }) })
   return <section className="bet-generator" aria-label="Bet generator">
     <div className="prop-section-title"><h3>Bet generator</h3><span>Model picks + getoddy snapshot {game.snapshot?.props_asof || ''}</span></div>
     <form className="bet-generator-form" onSubmit={event => { event.preventDefault(); run() }}>
@@ -49,6 +54,7 @@ export default function BetGenerator({ matchup, week }) {
       <label className="bet-generator-check"><input type="checkbox" checked={includeTD} onChange={event => setIncludeTD(event.target.checked)} />Include TD scorers</label>
       <button type="submit">Generate</button>
     </form>
+    {removedNote && <p className="removed-out">{removedNote}</p>}
     <p className="prop-help">Legs come from the same pool as the Parlays tab: player props at the Week {week} matchup model’s own lines on the side the model favors, team moneylines (all positions only), and anytime TD scorers only when you tick the box. One leg per player, one moneyline at most, and a player never appears on both sides. Prices are the best price across books in a saved getoddy.com snapshot, not live odds; legs with no snapshot price at the model line are left out. Results are ranked by the model hit chances multiplied together. Odds range filters the combined price.</p>
     {output && <div className="bet-generator-results">
       {output.error && <p className="prop-warning">{output.error}</p>}
@@ -58,7 +64,7 @@ export default function BetGenerator({ matchup, week }) {
         <ol>{result.legs.map(leg => <LegRow key={leg.id} leg={leg} />)}</ol>
         <small className="parlay-disclaimer">Model hit chance {pctText(result.hit)} with legs multiplied as if independent{result.adjusted != null && result.legs.length > 1 ? `, ${pctText(result.adjusted)} with same-team correlation` : ''}. Combined price {result.payout} multiplies the snapshot leg prices (implied {pctText(result.implied)}); a real same-game parlay pays less. Estimates only, entertainment, not advice.</small>
       </article>)}</div>}
-      <p className="bet-generator-excluded">Left out: {output.excluded.unpriced} legs with no snapshot price at the model line{output.opts.includeTD ? '' : `, ${output.excluded.td} TD scorer legs (box unticked)`}.</p>
+      <p className="bet-generator-excluded">Left out: {output.excluded.unpriced} legs with no snapshot price at the model line{output.opts.includeTD ? '' : `, ${output.excluded.td} TD scorer legs (box unticked)`}{output.excluded.out ? `. removed: player out (${output.excluded.out})` : ''}.</p>
     </div>}
   </section>
 }

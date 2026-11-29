@@ -1,5 +1,6 @@
 // Bet generator: builds the top parlays for a chosen leg count, team(s), position and odds range
 // from the game-day leg pool in parlays-wkN.json. Only legs with a saved getoddy snapshot price are used.
+import { isOutPlayer } from './availability.js'
 
 export const POSITIONS = ['All positions', 'QB', 'RB', 'WR', 'TE']
 
@@ -17,10 +18,11 @@ function parseOdds(value) {
 }
 
 // Pool filtering. Returns { legs, excluded } where excluded counts why legs were left out.
-export function generatorPool(game, { teams, position = 'All positions', includeTD = false } = {}) {
-  const excluded = { unpriced: 0, td: 0, team: 0, position: 0 }
+export function generatorPool(game, { teams, position = 'All positions', includeTD = false, unavailable = null } = {}) {
+  const excluded = { unpriced: 0, td: 0, team: 0, position: 0, out: 0 }
   const legs = []
   for (const leg of game?.legs || []) {
+    if (leg.kind !== 'ml' && isOutPlayer({ name: leg.player, team: leg.team, id: leg.espnId }, unavailable)) { excluded.out++; continue }
     if (teams?.length && !teams.includes(leg.team)) { excluded.team++; continue }
     if (leg.kind === 'td' && !includeTD) { excluded.td++; continue }
     if (leg.kind === 'ml' ? position !== 'All positions' : position !== 'All positions' && leg.pos !== position) { excluded.position++; continue }
@@ -35,8 +37,8 @@ function playerKey(leg) {
 }
 
 // Top combinations: one leg per player, at most one moneyline, ranked by the product of model hit chances.
-export function generateBets(game, { legs: size = 2, teams, position, includeTD, minOdds, maxOdds, top = 3, poolLimit = 30 } = {}) {
-  const { legs: pool, excluded } = generatorPool(game, { teams, position, includeTD })
+export function generateBets(game, { legs: size = 2, teams, position, includeTD, minOdds, maxOdds, top = 3, poolLimit = 30, unavailable = null } = {}) {
+  const { legs: pool, excluded } = generatorPool(game, { teams, position, includeTD, unavailable })
   const lo = parseOdds(minOdds), hi = parseOdds(maxOdds)
   if (Number.isNaN(lo) || Number.isNaN(hi)) return { results: [], excluded, pool: pool.length, error: 'Odds must be American odds like +300 or -150.' }
   const loD = lo == null ? null : americanToDecimal(lo), hiD = hi == null ? null : americanToDecimal(hi)

@@ -1,12 +1,23 @@
 import starters from '../data/qb-starters.json' with { type: 'json' }
+import { normName } from './parlayBoard.js'
 import { valid } from './model.js'
 
-export function starterFor(abbr, week) {
+/**
+ * Flat backup rate used when the injury feed's starter is not the depth-chart
+ * starter and qb-starters.json has no efficiency for that quarterback.
+ * 0.90 scales team passing yards, and the pass share of scoring, by 10 percent.
+ * It is not a measured yards-per-attempt rate. A file entry such as Mason Rudolph
+ * (0.9305) is used instead when that entry names the quarterback who is starting.
+ * An entry that names a starter for this exact week wins over the live feed.
+ */
+export const DEFAULT_BACKUP_EFFICIENCY = 0.9
+
+export function starterFor(abbr, week, table = starters) {
   const target = Number(week)
   if (!Number.isFinite(target)) return null
   let chosen = null
   let chosenWeek = -1
-  for (const [key, teams] of Object.entries(starters.weeks || {})) {
+  for (const [key, teams] of Object.entries(table?.weeks || {})) {
     const number = Number(key)
     if (!Number.isFinite(number) || number > target || number < chosenWeek) continue
     if (!teams || !(abbr in teams)) continue
@@ -18,9 +29,59 @@ export function starterFor(abbr, week) {
   return chosen
 }
 
-export function applyTeamStarter(team, week) {
-  const spec = starterFor(team?.abbr, week)
-  if (!spec) return team
+function weekEntry(abbr, week, table) {
+  const bucket = table?.weeks?.[String(week)]
+  if (!bucket || !(abbr in bucket)) return undefined
+  return bucket[abbr]
+}
+
+function sameQb(left, right) {
+  return normName(left) !== '' && normName(left) === normName(right)
+}
+
+function readLive(liveTeam) {
+  const starter = liveTeam?.starter?.name
+  const expected = liveTeam?.expected?.name
+  if (!starter || !expected) return null
+  return {
+    starter,
+    expected,
+    starterId: liveTeam.starter.id || null,
+    same: sameQb(starter, expected),
+  }
+}
+
+function defaultBackup(live) {
+  return {
+    qb: live.starter,
+    id: live.starterId || null,
+    out: live.expected,
+    efficiency: DEFAULT_BACKUP_EFFICIENCY,
+    note: `QB override: ${live.starter} starting (${live.expected} out). Default backup efficiency ${DEFAULT_BACKUP_EFFICIENCY}; qb-starters.json has no rate for this quarterback.`,
+    source: 'live-default',
+  }
+}
+
+export function resolveStarter(abbr, week, liveTeam, table = starters) {
+  const exact = weekEntry(abbr, week, table)
+  if (exact && exact.qb) return { ...exact, source: 'manual' }
+  const cleared = exact === null || (exact != null && !exact.qb)
+  const live = readLive(liveTeam)
+  if (live && !live.same) {
+    if (!cleared) {
+      const named = starterFor(abbr, week, table)
+      if (named?.qb && sameQb(named.qb, live.starter)) return { ...named, source: 'file' }
+    }
+    return defaultBackup(live)
+  }
+  if (live?.same) return null
+  if (cleared) return null
+  return starterFor(abbr, week, table)
+}
+
+export function applyTeamStarter(team, week, liveTeam, table = starters) {
+  const spec = resolveStarter(team?.abbr, week, liveTeam, table)
+  if (!spec || !Number.isFinite(Number(spec.efficiency))) return team
   const total = (team.recent?.passO || 0) + (team.recent?.rushO || 0)
   const passShare = total > 0 ? team.recent.passO / total : 0
   const scoringFactor = 1 - passShare * (1 - spec.efficiency)

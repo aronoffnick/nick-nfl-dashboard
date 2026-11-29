@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { fileForWeek } from '../data/weekFiles.js'
+import { dropOutPlayers, removedLabel } from './availability.js'
+import { useStatus } from './statusContext.js'
 import { statMetricPlayers } from './statMetrics.js'
 import './ScatterTab.css'
 
@@ -35,6 +37,7 @@ const number = (value, key) => {
 const joinKey = player => `${player.team}|${player.name}`
 
 export default function Stocks({ week, away, home }) {
+  const status = useStatus()
   const file = fileForWeek('stocks', week)
   const data = file.data
   const momentum = fileForWeek('momentum', week).data
@@ -55,32 +58,37 @@ export default function Stocks({ week, away, home }) {
       merged.set(key, { ...prior, ...player, sharpe: prior.sharpe, meanExcess: prior.meanExcess, volatility: prior.volatility, upsideCapture: prior.upsideCapture, downsideCapture: prior.downsideCapture, beta: prior.beta, skew: prior.skew, tailRate: prior.tailRate, qbCorrelation: prior.qbCorrelation, games: prior.games || player.games, breakoutScore: scores.get(key) })
     }
     for (const [key, player] of merged) if (player.breakoutScore == null) player.breakoutScore = scores.get(key)
-    const source = statMetricPlayers([...merged.values()], { away, home, position })
-    return source.sort((a, b) => {
+    const dropped = dropOutPlayers([...merged.values()], status)
+    const source = statMetricPlayers(dropped.players, { away, home, position })
+    const sorted = source.sort((a, b) => {
       const av = a[sortKey], bv = b[sortKey]
       if (!Number.isFinite(av)) return 1
       if (!Number.isFinite(bv)) return -1
       return (av - bv) * (ascending ? 1 : -1) || a.name.localeCompare(b.name)
     })
-  }, [data, momentum, breakout, position, sortKey, ascending, away, home])
+    return { rows: sorted, removed: dropped.removed }
+  }, [data, momentum, breakout, position, sortKey, ascending, away, home, status])
   function header(key, label, tip = data?.tooltips?.[key] || '') {
     return <button className="sort" title={tip} onClick={() => { if (sortKey === key) setAscending(value => !value); else { setSortKey(key); setAscending(false) } }}>{label} {sortKey === key ? (ascending ? '↑' : '↓') : '↕'}</button>
   }
   if (!file.matched || !data) {
     return <section aria-label="Stat Metrics"><div className="prop-section-title"><h3>Stat Metrics</h3><span>Model estimates</span></div><p className="prop-warning">No stat metrics file for week {week}.</p></section>
   }
-  const pickedRow = rows.find(row => row.name === picked) || rows[0]
+  const list = rows.rows
+  const pickedRow = list.find(row => row.name === picked) || list[0]
+  const removedNote = removedLabel(rows.removed)
   return <section aria-label="Stat Metrics">
     <div className="prop-section-title"><h3>Stat Metrics</h3><span>Model estimates · through week {data.throughWeek ?? '—'}</span></div>
+    {removedNote && <p className="removed-out">{removedNote}</p>}
     <p className="prop-help">{data.method} {momentum?.method} {momentum?.backtest ? `Weeks 9–12 absolute error, adjusted versus baseline: ${Object.entries(momentum.backtest).map(([pos, row]) => `${pos} ${row.testAdjustedMae} vs ${row.testBaselineMae}${row.helps ? '' : ', no help'}`).join('; ')}.` : ''}</p>
     <div className="projection-filters" aria-label="Stocks filters">
       <div className="projection-window"><strong>Position</strong>{['All', 'QB', 'RB', 'WR', 'TE'].map(value => <button key={value} type="button" aria-pressed={position === value} onClick={() => { setPosition(value); setPicked(null) }}>{value}</button>)}</div>
       <div className="projection-window"><strong>Players</strong><button type="button" aria-pressed={scope === 'game'} onClick={() => setScope('game')}>This game</button><button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')}>All players</button></div>
     </div>
-    <RiskPlot rows={rows} picked={pickedRow} onPick={setPicked} />
-    {!rows.length ? <p className="prop-warning">No player in this view has four scored games.</p> : <div className="table-wrap"><table>
+    <RiskPlot rows={list} picked={pickedRow} onPick={setPicked} />
+    {!list.length ? <p className="prop-warning">No player in this view has four scored games.</p> : <div className="table-wrap"><table>
       <thead><tr><th>Player</th><th>Pos</th><th>Team</th><th>Games</th><th title="Validated running-back breakout score. Blank for other positions.">Breakout</th>{METRICS.map(([key, label]) => <th key={key}>{header(key, label)}</th>)}{NUDGES.map(([key, label, tip]) => <th key={key}>{header(key, label, tip)}</th>)}</tr></thead>
-      <tbody>{rows.map(row => <tr key={`${row.team}-${row.name}`} onClick={() => setPicked(row.name)}>{[
+      <tbody>{list.map(row => <tr key={`${row.team}-${row.name}`} onClick={() => setPicked(row.name)}>{[
         <td key="name"><b>{row.name}</b></td>,
         <td key="pos">{row.position}</td>,
         <td key="team">{row.team}</td>,

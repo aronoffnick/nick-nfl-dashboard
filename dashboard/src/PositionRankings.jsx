@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { fileForWeek } from './data/weekFiles.js'
+import { dropOutPlayers, removedLabel } from './props/availability.js'
+import { useStatus } from './props/statusContext.js'
 import { basisSentence, rankingsFromFile, statName } from './positionRankings.js'
 import './PositionRankings.css'
 
@@ -41,12 +43,16 @@ function Rank({ value }) {
 }
 
 export default function PositionRankings({ week, query }) {
+  const status = useStatus()
   const [position, setPosition] = useState('All')
   const [sort, setSort] = useState({ key: 'adjusted', ascending: false })
   if (week == null) {
     return <p className="notice" role="status">Position rankings use this week’s file. They appear after the current week loads.</p>
   }
-  const board = rankingsFromFile(fileForWeek('momentum', week), { query })
+  const momentum = fileForWeek('momentum', week)
+  const dropped = dropOutPlayers(momentum.data?.players, status)
+  const board = rankingsFromFile(momentum.data ? { ...momentum, data: { ...momentum.data, players: dropped.players } } : momentum, { query })
+  const removedNote = removedLabel(dropped.removed)
   const choices = board.status === 'ready'
     ? ['All', ...board.groups.map(group => group.position)]
     : ['All', 'QB', 'RB', 'WR', 'TE']
@@ -68,6 +74,7 @@ export default function PositionRankings({ week, query }) {
     : selected
   return <section className="position-rankings" aria-label="Position Rankings">
     <p className="position-lead">Week {board.week}{board.throughWeek != null ? ` · stats through week ${board.throughWeek}` : ''}. Each position is ordered by the adjusted projection already stored for that week. This is not a fantasy-point total.</p>
+    {removedNote && <p className="removed-out">{removedNote}</p>}
     <div className="position-filters" role="group" aria-label="Position">
       <strong>Position</strong>
       {choices.map(value => <button key={value} type="button" aria-pressed={position === value} onClick={() => setPosition(value)}>{value}</button>)}

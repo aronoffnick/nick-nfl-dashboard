@@ -13,6 +13,8 @@ import PositionRankings from './PositionRankings.jsx'
 import AccuracyNote from './props/AccuracyNote.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import { parsePlayers } from './props/model.js'
+import { StatusContext } from './props/statusContext.js'
+import { injuryFeedLabel, isGameDay, STATUS_POLL_MS } from './props/statusFeed.js'
 
 let YEAR
 let WEEK
@@ -261,6 +263,7 @@ export default function App() {
     try { return JSON.parse(localStorage.getItem('nfl-tracked-props-v1')) || {} }
     catch { return {} }
   })
+  const [feed, setFeed] = useState(null)
   function saveProp(key, record) {
     const next = { ...props, [key]: record }
     remember('nfl-tracked-props-v1', JSON.stringify(next))
@@ -286,8 +289,27 @@ export default function App() {
     const timer = setInterval(update, 30 * 60 * 1000)
     return () => clearInterval(timer)
   }, [])
+  const gameDay = useMemo(() => isGameDay(data?.matchups), [data?.matchups])
+  useEffect(() => {
+    let stop = false
+    async function pull() {
+      try {
+        const response = await fetch('/api/status', { signal: AbortSignal.timeout(20000) })
+        const json = await response.json()
+        if (!stop) setFeed(json && typeof json === 'object' ? json : { ok: false, empty: true, teams: {}, updatedAt: null })
+      } catch {
+        if (!stop) setFeed(current => (current && !current.empty && current.teams && Object.keys(current.teams).length
+          ? { ...current, stale: true, reason: 'Injury feed refresh failed. Showing the last update.' }
+          : { ok: false, empty: true, stale: false, teams: {}, updatedAt: null, reason: 'Injury feed unavailable.' }))
+      }
+    }
+    pull()
+    if (!gameDay) return () => { stop = true }
+    const timer = setInterval(pull, STATUS_POLL_MS)
+    return () => { stop = true; clearInterval(timer) }
+  }, [gameDay])
 
-  const result = useMemo(() => compute(data, halfLife, advantage, mode), [data, halfLife, advantage, mode])
+  const result = useMemo(() => compute(data, halfLife, advantage, mode, feed), [data, halfLife, advantage, mode, feed])
   useEffect(() => {
     function scrollToGenerator() {
       if (window.location.hash.replace(/^#/, '') !== 'parlay-generator') return
@@ -354,7 +376,7 @@ export default function App() {
     })
   }, [data, result, snapshots, props, card])
   const historicalPicks = useMemo(() => backtest(data), [data])
-  const trackedPicks = useMemo(() => compute(data, 3, 2, 'season')?.matchups, [data])
+  const trackedPicks = useMemo(() => compute(data, 3, 2, 'season', feed)?.matchups, [data, feed])
   const days = [...new Set((data?.matchups || []).map(g => easternDay(g.date)))].sort()
   const values = useMemo(() => {
     const week = data?.week
@@ -398,13 +420,14 @@ export default function App() {
   }
   const detail = result?.matchups.find(g => g.id === selected)
 
-  return <main>
+  return <StatusContext.Provider value={feed}><main>
     <header className="masthead"><div className="brand">NA<span> / NFL LAB</span></div><span className="edition">{data ? `${data.year} · WEEK ${String(data.week).padStart(2, '0')}` : 'CURRENT NFL WEEK'}</span></header>
     {busy && <p role="status" className="notice">{message} First load may take a few minutes.</p>}
     {error && <div role="alert" className="error"><strong>Data could not be validated.</strong><p>{error}</p><button onClick={refresh}>Retry data load</button></div>}
     <section className="hero">
       <div><p className="eyebrow">NICK'S MATCHUP DASHBOARD</p><h1>Find the edge.<br /><span>Know the matchup.</span></h1>
-      <p>{data ? `${data.year} regular season · Week ${data.week}` : 'Finding the current week…'} · All kickoff times Eastern</p></div>
+      <p>{data ? `${data.year} regular season · Week ${data.week}` : 'Finding the current week…'} · All kickoff times Eastern</p>
+      <p className="injury-feed">{injuryFeedLabel(feed)}</p></div>
       <div className="hero-card"><small>INDEPENDENT MODEL</small><strong>Recent form.<br />Both sides of the ball.</strong><p>Exponential weighting + venue adjustment.<br />No sportsbook lines used.</p></div>
     </section>
     <section className="summary">
@@ -472,18 +495,18 @@ export default function App() {
         <p>Each game's weight is 2^(−games ago / half-life), normalized across available games. At a three-game half-life, a game three appearances ago counts half as much as the latest game. Byes do not count as games.</p>
         <p>We remove the configured venue advantage from historical scoring, blend each team's weighted points scored with its opponent's weighted points allowed (80%), and add a yardage-based scoring estimate (20%). The yardage estimate starts at league-average scoring and adds 0.06 points per expected yard above league average. Expected yards average the offense and opposing defense.</p>
         <p>The configured home advantage is split equally between projected scores; neutral games receive zero. Predictions always use weighted data, even when the table displays season averages.</p>
-        <p className="muted">This is a transparent, uncalibrated heuristic, not a backtested betting model. No injury, starting-quarterback, weather, or opponent-strength adjustments. Decimal margins express model output, not certainty.</p>
+        <p className="muted">This is a transparent, uncalibrated heuristic, not a backtested betting model. Weather is not included. A starting quarterback named for this week in qb-starters.json wins. Otherwise, when the injury feed's starter is not the depth-chart starter, passing is scaled by that file's efficiency, or by 0.90 when the file has no rate for that quarterback. Decimal margins express model output, not certainty.</p>
       </div>
     </section>
     <details className="landing-more">
       <summary><span className="pick-chevron" aria-hidden="true" />Weekly favorites, picks, and sources</summary>
       {result&&<WeeklyGames matchups={result.matchups} onOpen={setSelected}/>}
       <PickTracker data={data} matchups={trackedPicks} historicalPicks={historicalPicks} props={props} saveProp={saveProp} />
-      <footer><strong>Sources & validation</strong><p>Schedule, scores and team box scores: <a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noreferrer">ESPN</a>, fetched through its public Site API. Passing = net passing yards, including sack losses. Defense = the opponent's yards. Rankings cover all 32 teams, with equal values sharing a rank.</p>
+      <footer><strong>Sources & validation</strong><p>Schedule, scores and team box scores: <a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noreferrer">ESPN</a>, fetched through its public Site API. Injuries, game-day inactives, and depth-chart starters come from the same API through /api/status, cached about 5 minutes. Passing = net passing yards, including sack losses. Defense = the opponent's yards. Rankings cover all 32 teams, with equal values sharing a rank.</p>
         <p>Only completed {data?.year || 'current-season'} regular-season games from earlier weeks, before the first kickoff of Week {data?.week || '—'}, enter the model. All required box scores and 32-team coverage must pass validation before results display.</p>
         <p>Last fetched: {data ? kickoff(data.updated) + ' ET' : 'Not yet loaded'} · Schedule and rankings refresh on opening and every 30 minutes while open. Completed box scores are cached for 24 hours. After every current-week game is final, the dashboard advances to ESPN's next valid schedule; this is a pregame model and excludes the displayed week's results.</p>
       </footer>
     </details>
     {detail && <MatchupExplorer key={detail.id} data={data} matchup={detail} saveProp={saveProp} halfLife={halfLife} advantage={advantage} onClose={() => setSelected(null)} />}
-  </main>
+  </main></StatusContext.Provider>
 }

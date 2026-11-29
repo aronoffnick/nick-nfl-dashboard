@@ -1,0 +1,303 @@
+// Pure ESPN injury / inactive / depth-chart parsing. The route in status.js fetches.
+// Questionable is not ruled out. Out, inactive, doubtful, and IR are.
+
+const ALIAS = { WSH: 'WAS', WAS: 'WSH', LA: 'LAR', LAR: 'LA', JAC: 'JAX', JAX: 'JAC' }
+
+export const CACHE_CONTROL = 'public, max-age=60, s-maxage=300, stale-while-revalidate=600'
+export const ERROR_CACHE_CONTROL = 'public, max-age=0, s-maxage=30, stale-while-revalidate=60'
+
+export function abbrKeys(abbr) {
+  const key = String(abbr || '').trim().toUpperCase()
+  if (!key) return []
+  const alt = ALIAS[key]
+  return alt ? [key, alt] : [key]
+}
+
+export function ruledOut(status) {
+  const text = String(status || '').trim().toLowerCase()
+  if (!text || text === 'active' || text === 'questionable' || text === 'probable') return false
+  if (text === 'out' || text === 'doubtful' || text === 'inactive' || text === 'ir') return true
+  if (text.includes('injured reserve') || text.includes('pup') || text.includes('suspended')) return true
+  if (text.includes('inactive')) return true
+  return false
+}
+
+export function emptyStatus(reason = 'ESPN injury feed is unavailable.') {
+  return {
+    ok: false,
+    empty: true,
+    stale: false,
+    reason,
+    updatedAt: null,
+    season: null,
+    week: null,
+    teams: {},
+  }
+}
+
+export function failSoft(_error, lastGood) {
+  if (lastGood && lastGood.ok && !lastGood.empty && lastGood.teams && Object.keys(lastGood.teams).length) {
+    return {
+      ...lastGood,
+      ok: true,
+      empty: false,
+      stale: true,
+      reason: 'ESPN error; showing the last good injury feed.',
+    }
+  }
+  return emptyStatus('ESPN injury feed is unavailable.')
+}
+
+function norm(value) {
+  return String(value || '').toLowerCase().replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv|v)\b/g, '').replace(/\s+/g, ' ').trim()
+}
+
+function athleteId(athlete) {
+  if (athlete?.id != null && /^\d+$/.test(String(athlete.id))) return String(athlete.id)
+  for (const link of athlete?.links || []) {
+    const match = String(link?.href || '').match(/\/id\/(\d+)/)
+    if (match) return match[1]
+  }
+  return ''
+}
+
+function playerRow(athlete, team, status, asOf) {
+  const name = athlete?.displayName || athlete?.fullName || ''
+  const abbr = athlete?.team?.abbreviation || team || ''
+  if (!name || !abbr || !status) return null
+  return {
+    team: String(abbr).toUpperCase(),
+    name,
+    id: athleteId(athlete),
+    position: athlete?.position?.abbreviation || '',
+    status,
+    asOf: asOf || null,
+  }
+}
+
+export function parseInjuryReport(payload) {
+  const rows = []
+  for (const team of payload?.injuries || []) {
+    for (const injury of team?.injuries || []) {
+      if (!ruledOut(injury?.status)) continue
+      const row = playerRow(injury.athlete, null, injury.status, injury.date)
+      if (row) rows.push(row)
+    }
+  }
+  return rows
+}
+
+function summaryStatus(injury) {
+  const fantasy = injury?.details?.fantasyStatus?.description || injury?.details?.fantasyStatus?.abbreviation || ''
+  if (/inactive/i.test(String(fantasy))) return 'Inactive'
+  if (ruledOut(injury?.status)) return injury.status
+  return ''
+}
+
+export function parseSummaryOut(payload) {
+  const rows = []
+  for (const group of payload?.injuries || []) {
+    const fallback = group?.team?.abbreviation || ''
+    for (const injury of group?.injuries || []) {
+      const status = summaryStatus(injury)
+      const row = playerRow(injury?.athlete, fallback, status, injury?.date)
+      if (row) rows.push(row)
+    }
+  }
+  return rows
+}
+
+export function parseRosterOut(payload) {
+  const abbr = payload?.team?.abbreviation || ''
+  if (!abbr) return []
+  const rows = []
+  for (const group of payload.athletes || []) {
+    const groupName = typeof group?.position === 'string' ? group.position : group?.position?.abbreviation || ''
+    const forced = groupName === 'injuredReserveOrOut' || groupName === 'suspended'
+    for (const item of group?.items || []) {
+      const named = item?.status?.name || ''
+      let status = ''
+      if (forced) status = ruledOut(named) ? named : (groupName === 'suspended' ? 'Suspended' : 'Out')
+      else if (ruledOut(named)) status = named
+      if (!status || !item?.displayName) continue
+      rows.push({
+        team: String(abbr).toUpperCase(),
+        name: item.displayName,
+        id: item.id != null ? String(item.id) : '',
+        position: item.position?.abbreviation || '',
+        status,
+        asOf: payload.timestamp || null,
+      })
+    }
+  }
+  return rows
+}
+
+export function parseRosterQbs(payload) {
+  const abbr = payload?.team?.abbreviation || ''
+  const qbs = []
+  for (const group of payload?.athletes || []) {
+    const groupName = typeof group?.position === 'string' ? group.position : ''
+    if (groupName === 'practiceSquad' || groupName === 'injuredReserveOrOut') continue
+    for (const item of group?.items || []) {
+      if (item?.position?.abbreviation !== 'QB' || !item.displayName) continue
+      qbs.push({ name: item.displayName, id: item.id != null ? String(item.id) : '' })
+    }
+  }
+  return { abbr: String(abbr).toUpperCase(), qbs }
+}
+
+export function parseDepthQbs(payload) {
+  const abbr = String(payload?.team?.abbreviation || '').toUpperCase()
+  let qbs = []
+  for (const chart of payload?.depthchart || []) {
+    const pos = chart?.positions?.qb || chart?.positions?.QB
+    const athletes = pos?.athletes || []
+    if (!athletes.length) continue
+    qbs = athletes.map(athlete => ({
+      name: athlete.displayName || '',
+      id: athleteId(athlete),
+    })).filter(qb => qb.name)
+    if (qbs.length) break
+  }
+  return { abbr, qbs }
+}
+
+export function parseDepthOut(payload) {
+  const abbr = payload?.team?.abbreviation || ''
+  const rows = []
+  for (const chart of payload?.depthchart || []) {
+    for (const pos of Object.values(chart?.positions || {})) {
+      for (const athlete of pos?.athletes || []) {
+        for (const injury of athlete?.injuries || []) {
+          const status = injury?.status || injury?.type?.description || ''
+          if (!ruledOut(status)) continue
+          const row = playerRow(athlete, abbr, status, injury.date || payload.timestamp)
+          if (row) rows.push(row)
+        }
+      }
+    }
+  }
+  return rows
+}
+
+export function easternDay(value) {
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date)
+  const get = type => parts.find(part => part.type === type)?.value || ''
+  return `${get('year')}-${get('month')}-${get('day')}`
+}
+
+export function eventsForInactives(scoreboard, now = new Date()) {
+  const today = easternDay(now)
+  return (scoreboard?.events || []).flatMap(event => {
+    const state = event?.competitions?.[0]?.status?.type?.state || event?.status?.type?.state || ''
+    if (state !== 'in' && easternDay(event?.date) !== today) return []
+    if (!event?.id) return []
+    return [{ id: String(event.id), date: event.date || '', state }]
+  })
+}
+
+function listedOut(qb, players) {
+  const name = norm(qb?.name)
+  const id = qb?.id ? String(qb.id) : ''
+  return (players || []).some(player => (id && player.id && String(player.id) === id) || (name && norm(player.name) === name))
+}
+
+export function chooseStarter(qbs, outPlayers) {
+  const list = Array.isArray(qbs) ? qbs : []
+  const expected = list[0] || null
+  const starter = list.find(qb => !listedOut(qb, outPlayers)) || null
+  const pack = qb => (qb?.name ? { name: qb.name, id: qb.id ? String(qb.id) : '' } : null)
+  return { expected: pack(expected), starter: pack(starter) }
+}
+
+function prefer(next, prev) {
+  if (!prev) return next
+  const left = Date.parse(next?.asOf || '')
+  const right = Date.parse(prev?.asOf || '')
+  if (Number.isFinite(left) && Number.isFinite(right)) return left >= right ? next : prev
+  if (Number.isFinite(left)) return next
+  if (Number.isFinite(right)) return prev
+  return next
+}
+
+function dedupe(players) {
+  const byName = new Map()
+  for (const player of players) {
+    const key = norm(player.name)
+    if (!key) continue
+    byName.set(key, prefer(player, byName.get(key)))
+  }
+  return [...byName.values()]
+    .map(({ name, id, position, status, asOf }) => ({ name, id: id || '', position: position || '', status, asOf: asOf || null }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
+function remember(map, abbr, qbs) {
+  if (!abbr || !qbs?.length) return
+  for (const key of abbrKeys(abbr)) {
+    if (!map.has(key) || !map.get(key).length) map.set(key, qbs)
+  }
+}
+
+export function assembleStatus(sources = {}) {
+  const input = sources || {}
+  const injuries = input.injuries || null
+  const scoreboard = input.scoreboard || null
+  const depthCharts = input.depthCharts || []
+  const rosters = input.rosters || []
+  const summaries = input.summaries || []
+  const gotSource = Boolean(injuries || scoreboard || depthCharts.length || rosters.length || summaries.length)
+  if (!gotSource) return emptyStatus('ESPN injury feed is unavailable.')
+
+  const buckets = new Map()
+  const add = row => {
+    if (!row?.team || !row.name) return
+    for (const key of abbrKeys(row.team)) {
+      const list = buckets.get(key) || []
+      list.push(row)
+      buckets.set(key, list)
+    }
+  }
+  for (const row of parseInjuryReport(injuries)) add(row)
+  for (const roster of rosters) for (const row of parseRosterOut(roster)) add(row)
+  for (const chart of depthCharts) for (const row of parseDepthOut(chart)) add(row)
+  for (const summary of summaries) for (const row of parseSummaryOut(summary)) add(row)
+
+  const qbs = new Map()
+  for (const chart of depthCharts) {
+    const parsed = parseDepthQbs(chart)
+    remember(qbs, parsed.abbr, parsed.qbs)
+  }
+  for (const roster of rosters) {
+    const parsed = parseRosterQbs(roster)
+    remember(qbs, parsed.abbr, parsed.qbs)
+  }
+
+  const teams = {}
+  for (const abbr of new Set([...buckets.keys(), ...qbs.keys()])) {
+    const out = dedupe(buckets.get(abbr) || [])
+    const choice = chooseStarter(qbs.get(abbr) || [], out)
+    teams[abbr] = { abbr, starter: choice.starter, expected: choice.expected, out }
+  }
+  if (!Object.keys(teams).length) {
+    return { ...emptyStatus('ESPN returned no injury data.'), updatedAt: null }
+  }
+  return {
+    ok: true,
+    empty: false,
+    stale: false,
+    reason: '',
+    updatedAt: input.fetchedAt || null,
+    season: scoreboard?.season?.year ?? injuries?.season?.year ?? null,
+    week: scoreboard?.week?.number ?? null,
+    teams,
+  }
+}

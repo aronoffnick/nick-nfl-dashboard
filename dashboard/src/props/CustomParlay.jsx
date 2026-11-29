@@ -18,6 +18,8 @@ import {
   slateMismatchSummary,
   validateCustomParlay,
 } from './customParlay.js'
+import { dropOutLegs, removedLabel } from './availability.js'
+import { useStatus } from './statusContext.js'
 import { bookShort, buildTdScorers, collectTdPrices, filterTdAxis } from './tdScorers.js'
 import './customParlay.css'
 
@@ -133,6 +135,7 @@ function groupLegs(legs) {
 }
 
 export default function CustomParlay({ data, matchups, halfLife }) {
+  const status = useStatus()
   const slate = useMemo(() => (matchups || []).filter(unstarted), [matchups])
   const [legs, setLegs] = useState('4')
   const [games, setGames] = useState('2')
@@ -182,10 +185,10 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const prices = useMemo(() => collectTdPrices(odds.touchdowns, odds.parlays), [odds])
   const roleBook = useMemo(() => roleBookForWeek(data?.week), [data?.week])
   const pools = useMemo(() => {
-    const prop = propCandidates(odds.parlays, slate)
-    const td = buildTdScorers({ data, matchups: slate, halfLife, book: roleBook, prices })
-    return { td, prop }
-  }, [slate, odds, data, halfLife, roleBook, prices])
+    const props = dropOutLegs(propCandidates(odds.parlays, slate), status)
+    const td = buildTdScorers({ data, matchups: slate, halfLife, book: roleBook, prices, unavailable: status })
+    return { td, prop: props.legs, removed: [...props.removed, ...(td.removed || [])] }
+  }, [slate, odds, data, halfLife, roleBook, prices, status])
   const slotCount = wholeSlots(legs)
   const targetSlots = useMemo(() => {
     const hints = []
@@ -290,6 +293,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
 
   return <section className="custom-parlay" id="parlay-generator" aria-label="Bet generator" data-custom-parlay>
     <div className="custom-parlay-title"><h3>Bet generator</h3><span>Week {data?.week} · {summary}</span></div>
+    {removedLabel(pools.removed) && <p className="removed-out">{removedLabel(pools.removed)}</p>}
     <p className="custom-parlay-mismatches">{slateSummary.count} mismatches found this slate</p>
     {slateSummary.count === 0 ? <p className="custom-parlay-note">{slateSummary.near.length
       ? `No mismatch at +5 pts and 1.25×. Closest: ${slateSummary.near.map(leg => `${leg.playerName || leg.title} +${(leg.edge * 100).toFixed(1)} pts`).join(', ')}.`

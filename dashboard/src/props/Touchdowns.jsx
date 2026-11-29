@@ -3,6 +3,8 @@ import { calibrationBefore } from '../data/accuracy.js'
 import { fileForWeek } from '../data/weekFiles.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { applyCoverage, DEFAULT_TOUCHDOWN_VIEW, mergeTouchdownSides } from './tdCoverage.js'
+import { removedLabel, stripTouchdownGame } from './availability.js'
+import { useStatus } from './statusContext.js'
 import { allowedText, chanceText, findTdGame, flavorLabel, picksOf, priceText, rulesText, sideCaption, snapshotText } from './tdRiskBoard.js'
 import './touchdowns.css'
 
@@ -83,11 +85,15 @@ function RiskRow({ row, ids, showTeam }) {
 }
 
 export default function Touchdowns({ away, home, week, roster }) {
+  const status = useStatus()
   const file = fileForWeek('tdRisk', week)
   const coverage = fileForWeek('coverage', week)
   const tdCoverage = fileForWeek('tdCoverage', week)
   const prior = calibrationBefore(week)
-  const game = applyCoverage(findTdGame(file.data, away?.abbr, home?.abbr), coverage.matched ? coverage.data : null, tdCoverage.matched ? tdCoverage.data : null, file.data?.rules, { coverageDamp: prior?.adjustments?.coverageDamp ?? 1 })
+  const covered = applyCoverage(findTdGame(file.data, away?.abbr, home?.abbr), coverage.matched ? coverage.data : null, tdCoverage.matched ? tdCoverage.data : null, file.data?.rules, { coverageDamp: prior?.adjustments?.coverageDamp ?? 1 })
+  const stripped = stripTouchdownGame(covered, status)
+  const game = stripped.game
+  const removedNote = removedLabel(stripped.removed)
   const ids = idsByName(roster)
   const matchKey = game?.key || `${away?.abbr}@${home?.abbr}`
   const [selection, setSelection] = useState({ key: matchKey, mode: DEFAULT_TOUCHDOWN_VIEW })
@@ -105,6 +111,7 @@ export default function Touchdowns({ away, home, week, roster }) {
     {file.data?.disclaimer && <p className="td-intro">{file.data.disclaimer}</p>}
     {rules && <p className="td-intro">{rules} An Estimate tag is a rough season-usage figure. Injury status is shown when the file has one.{game.coverageApplied ? (game.coverageStale ? ' Chances use the previous week\'s coverage mix, marked stale, capped ±10%.' : ' Chances are coverage-adjusted: 2025 TD rate vs man/zone, weighted by this defense\'s coverage mix, capped ±10%. Estimates.') : ''}</p>}
     {snapshotText(game) && <p className="td-caption">{snapshotText(game)}</p>}
+    {removedNote && <p className="removed-out">{removedNote}</p>}
     <div className="td-switch" role="group" aria-label="Offense">
       <button type="button" aria-pressed={combined} onClick={() => chooseSide('both')}>Both teams</button>
       {(game.sides || []).map((item, index) => {

@@ -8,6 +8,7 @@
 // this defense. Player share mixes that player's weighted touchdowns and
 // carries or targets with the goal-line role weight from the RB sheet.
 import { americanImplied } from '../matchupValue.js'
+import { isOutPlayer } from './availability.js'
 import { historyFor, sides, valid, weighted } from './model.js'
 import { findRb, findWr, roleDecision, tdWeight } from './roleEligibility.js'
 import { normName } from './parlayBoard.js'
@@ -280,8 +281,9 @@ export function filterTdAxis(legs, mode = 'mix') {
  * One anytime-TD leg per recent skill player on each unstarted offense.
  * `mode` is stored on the leg; callers filter with filterTdAxis.
  */
-export function buildTdScorers({ data, matchups, halfLife = 3, book = null, prices = new Map() } = {}) {
+export function buildTdScorers({ data, matchups, halfLife = 3, book = null, prices = new Map(), unavailable = null } = {}) {
   const legs = []
+  const removed = []
   for (const game of matchups || []) {
     if (game?.started || game?.final || !game?.away?.abbr || !game?.home?.abbr) continue
     for (const [offense, defense] of [[game.away, game.home], [game.home, game.away]]) {
@@ -291,6 +293,10 @@ export function buildTdScorers({ data, matchups, halfLife = 3, book = null, pric
       const shares = shareRows(players, halfLife, book, offense.name)
       const computed = []
       for (const row of shares) {
+        if (isOutPlayer({ name: row.player.name, id: row.player.id, team: offense.abbr }, unavailable)) {
+          removed.push({ name: row.player.name, team: offense.abbr })
+          continue
+        }
         const spot = profile[row.player.position] || { lambda: 0, rate: 0, n: 0 }
         const lambda = spot.lambda * row.share
         const prob = lambda > 0 ? 1 - Math.exp(-lambda) : 0
@@ -347,5 +353,6 @@ export function buildTdScorers({ data, matchups, halfLife = 3, book = null, pric
       })
     }
   }
+  legs.removed = removed
   return legs
 }
