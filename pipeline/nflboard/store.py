@@ -154,6 +154,15 @@ def write_bundle(root: Path, season: int, week: int, bundle: dict, mode: str) ->
     data = data_dir(root)
     props = props_dir(root)
     written = []
+    if mode == "game-day":
+        from nflboard.gameday import merge_parlays, merge_touchdowns
+
+        td_path = data / f"td-riskscale-wk{week}.json"
+        parlay_path = data / f"parlays-wk{week}.json"
+        write_json(td_path, merge_touchdowns(read_json(td_path), bundle["td"]))
+        write_json(parlay_path, merge_parlays(read_json(parlay_path), bundle["parlays"]))
+        written.extend([str(td_path.relative_to(root)), str(parlay_path.relative_to(root))])
+        return written
     full = mode == "full"
 
     td_path = data / f"td-riskscale-wk{week}.json"

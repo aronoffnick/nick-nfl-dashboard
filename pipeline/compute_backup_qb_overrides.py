@@ -37,10 +37,56 @@ def ppa(ypa, td, it):
     return 0.04 * ypa + 4 * td - 2 * it
 
 
+def nflverse_file(name: str) -> Path:
+    candidates = [Path("/tmp/nflverse") / name, ROOT / "pipeline" / ".cache" / name]
+    for path in candidates:
+        if path.exists() and path.stat().st_size > 1000:
+            return path
+    raise SystemExit(f"Missing {name}. Looked in /tmp/nflverse and pipeline/.cache.")
+
+
+def override_paths(root: Path) -> tuple[Path, Path]:
+    return (
+        root / "dashboard" / "src" / "data" / "qb-starters.json",
+        root / "pipeline" / "overrides" / "qb_starters.json",
+    )
+
+
+def merge_override_docs(base: dict, overlay: dict) -> dict:
+    """Overlay week/team entries onto base. An explicit null is kept."""
+    merged = json.loads(json.dumps(base or {"weeks": {}}))
+    if overlay.get("source"):
+        merged["source"] = overlay["source"]
+    weeks = merged.setdefault("weeks", {})
+    for week, teams in (overlay.get("weeks") or {}).items():
+        dest = weeks.setdefault(str(week), {})
+        if not isinstance(teams, dict):
+            continue
+        for team, spec in teams.items():
+            dest[team] = spec
+    return merged
+
+
+def save_override_docs(root: Path, doc: dict) -> list[str]:
+    """Write the same merged overrides to the dashboard file and the pipeline copy."""
+    dashboard, pipeline = override_paths(root)
+    pipeline_doc = json.loads(pipeline.read_text()) if pipeline.exists() else {"weeks": {}}
+    merged = merge_override_docs(pipeline_doc, doc)
+    text = json.dumps(merged, indent=2) + "\n"
+    written = []
+    for path in (dashboard, pipeline):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.exists() and path.read_text() == text:
+            continue
+        path.write_text(text)
+        written.append(str(path.relative_to(root)))
+    return written
+
+
 def compute(TEAM, QB, OUT, NOTE, weeks, extra, doc):
-    season = pd.read_parquet("/tmp/nflverse/player_stats_season.parquet",
+    season = pd.read_parquet(nflverse_file("player_stats_season.parquet"),
         columns=["player_display_name", "season", "season_type", "attempts", "passing_yards", "passing_tds", "interceptions"])
-    week = pd.read_csv("/tmp/nflverse/stats_player_week_2026.csv",
+    week = pd.read_csv(nflverse_file("stats_player_week_2026.csv"),
         usecols=["player_display_name", "position", "team", "week", "season_type", "attempts", "passing_yards", "passing_tds", "passing_interceptions"])
     car = season[(season.player_display_name == QB) & (season.season_type == "REG") & (season.attempts.fillna(0) > 0) & (season.season < 2026)]
     q26 = week[(week.player_display_name == QB) & (week.season_type == "REG")]
@@ -105,14 +151,14 @@ def compute(TEAM, QB, OUT, NOTE, weeks, extra, doc):
 
 
 def main():
-    data = ROOT / "dashboard" / "src" / "data"
-    path = data / "qb-starters.json"
-    doc = json.loads(path.read_text())
+    dashboard, _pipeline = override_paths(ROOT)
+    doc = json.loads(dashboard.read_text())
     for item in OVERRIDES:
         compute(*item, doc)
     # LAC: Herbert expected back for week 13, so clear the carry-over explicitly.
     doc["weeks"].setdefault("13", {})["LAC"] = None
-    path.write_text(json.dumps(doc, indent=2) + "\n")
+    written = save_override_docs(ROOT, doc)
+    print("wrote " + (", ".join(written) if written else "nothing; both override files already matched"))
 
 
 if __name__ == "__main__":

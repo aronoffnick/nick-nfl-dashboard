@@ -1,0 +1,169 @@
+"""Rebuild and reprice only the games kicking off today."""
+from __future__ import annotations
+
+import json
+from datetime import date, datetime
+
+from nflboard.availability import fetch_availability
+from nflboard.logic import ET, prepare
+
+
+def schedule_on(schedule, season: int, today: date):
+    rows = schedule[(schedule["season"] == season) & (schedule["game_type"] == "REG")].copy()
+    rows = rows[rows["gameday"].map(_date_text) == today.isoformat()]
+    return rows
+
+
+def _date_text(value) -> str:
+    if value is None:
+        return ""
+    try:
+        if value != value:  # NaN
+            return ""
+    except Exception:  # noqa: BLE001
+        pass
+    if hasattr(value, "strftime"):
+        return value.strftime("%Y-%m-%d")
+    return str(value)[:10]
+
+
+def kickoff_date(game: dict) -> date | None:
+    raw = (game or {}).get("kickoffUtc")
+    if not raw:
+        return None
+    stamp = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=ET)
+    return stamp.astimezone(ET).date()
+
+
+def _blank(value) -> bool:
+    return value in (None, "")
+
+
+def _copy_price(target: dict, source: dict | None, fields: tuple[str, ...]) -> None:
+    if not source or not _blank(target.get("price")) or _blank(source.get("price")):
+        return
+    for field in fields:
+        if field in source:
+            target[field] = source[field]
+
+
+def _td_picks(game: dict):
+    for side in game.get("sides") or []:
+        for row in side.get("rows") or []:
+            for slot in ("confident", "relativelySafe"):
+                pick = row.get(slot)
+                if isinstance(pick, dict):
+                    yield pick
+            for pick in row.get("upside") or []:
+                if isinstance(pick, dict):
+                    yield pick
+
+
+def carry_touchdown_prices(old: dict | None, new: dict) -> dict:
+    """Keep a saved price on the same player and prop. New players stay blank."""
+    if not old:
+        return new
+    updated = json.loads(json.dumps(new))
+    saved = {}
+    for pick in _td_picks(old):
+        if not _blank(pick.get("price")):
+            saved[(pick.get("player"), pick.get("prop"))] = pick
+    for pick in _td_picks(updated):
+        _copy_price(pick, saved.get((pick.get("player"), pick.get("prop"))), ("price", "book"))
+    old_snap = old.get("priceSnapshot") or {}
+    new_snap = updated.get("priceSnapshot") or {}
+    if old_snap.get("asOf") and not new_snap.get("asOf"):
+        updated["priceSnapshot"] = old_snap
+    return updated
+
+
+def carry_parlay_prices(old: dict | None, new: dict) -> dict:
+    if not old:
+        return new
+    updated = json.loads(json.dumps(new))
+    saved = {}
+    for leg in old.get("legs") or []:
+        if not _blank(leg.get("price")):
+            saved[(leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))] = leg
+    for leg in updated.get("legs") or []:
+        key = (leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))
+        _copy_price(leg, saved.get(key), ("price", "book", "price_str", "asof", "priced", "source"))
+    old_snap = old.get("snapshot") or {}
+    new_snap = updated.get("snapshot") or {}
+    if (old_snap.get("props_asof") or old_snap.get("game_asof")) and not (new_snap.get("props_asof") or new_snap.get("game_asof")):
+        updated["snapshot"] = old_snap
+    return updated
+
+
+def merge_touchdowns(existing, generated) -> dict:
+    """Replace today's rebuilt games. Every other game stays as it was saved."""
+    if not existing:
+        return generated
+    incoming = {game.get("key"): game for game in generated.get("games") or []}
+    games = []
+    seen = set()
+    for game in existing.get("games") or []:
+        key = game.get("key")
+        if key in incoming:
+            games.append(carry_touchdown_prices(game, incoming[key]))
+            seen.add(key)
+        else:
+            games.append(game)
+    for key, game in incoming.items():
+        if key not in seen:
+            games.append(game)
+    games.sort(key=lambda game: game.get("kickoffUtc") or game.get("key") or "")
+    merged = dict(existing)
+    merged["games"] = games
+    return merged
+
+
+def merge_parlays(existing, generated) -> dict:
+    if not existing or int(existing.get("version") or 0) < 2:
+        return generated
+    games = dict(existing.get("games") or {})
+    for key, game in (generated.get("games") or {}).items():
+        games[key] = carry_parlay_prices(games.get(key), game)
+    merged = dict(existing)
+    merged["games"] = games
+    return merged
+
+
+def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = None, today: date | None = None, availability=None):
+    """Rebuild touchdown and parlay entries for today's games, even when prices are saved."""
+    from nflboard.logic import build_week
+    from nflboard.store import load_adjustments, write_bundle
+
+    today = today or datetime.now(ET).date()
+    if availability is None:
+        availability = fetch_availability(today)
+    stats, schedule, pbp = prepare(stats, schedule, pbp)
+    rows = schedule_on(schedule, season, today)
+    if week is not None:
+        rows = rows[rows["week"].astype(int) == int(week)]
+    if rows.empty:
+        print(f"No {season} games on {today.isoformat()}. Boards were left as saved.")
+        return {"date": today.isoformat(), "games": [], "files": []}
+    reports = []
+    files = []
+    for week_number in sorted({int(value) for value in rows["week"].tolist()}):
+        group = rows[rows["week"].astype(int) == week_number]
+        keys = {f"{away}@{home}" for away, home in zip(group["away_team"], group["home_team"])}
+        bundle = build_week(
+            stats, schedule, pbp, season, week_number,
+            load_adjustments(root, week_number),
+            only_keys=keys,
+            unavailable=availability,
+        )
+        written = write_bundle(root, season, week_number, bundle, "game-day")
+        files.extend(written)
+        dropped = []
+        for game in bundle["td"]["games"]:
+            dropped.extend(game.get("dropped") or [])
+        reports.append({"week": week_number, "games": sorted(keys), "dropped": dropped, "files": written})
+        print(f"game-day week {week_number}: {', '.join(sorted(keys))}; dropped {len(dropped)}")
+    summary = {"date": today.isoformat(), "games": reports, "files": files}
+    print(json.dumps(summary))
+    return summary

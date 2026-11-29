@@ -883,7 +883,13 @@ def _season_slice(stats, schedule, pbp, season: int):
     return stats, schedule, pbp
 
 
-def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None):
+def _unavailable_reason(unavailable, team: str, name: str) -> str | None:
+    if not unavailable:
+        return None
+    return (unavailable.get(team) or {}).get(name_key(name))
+
+
+def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None):
     adjustments = adjustments or {}
     stats, schedule, pbp = _season_slice(stats, schedule, pbp, season)
     stats, schedule, pbp = prepare(stats, schedule, pbp)
@@ -900,6 +906,8 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None):
         if not away or not home:
             continue
         games.append((away, home, _kickoff(row)))
+    if only_keys is not None:
+        games = [item for item in games if f"{item[0]}@{item[1]}" in only_keys]
     scatter_games = {}
     td_games = []
     parlay_games = {}
@@ -907,6 +915,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None):
     for away, home, meta in games:
         key = f"{away}-{home}"
         roster = []
+        dropped = []
         named = {player["name"] for player in players if player["team"] in {away, home}}
         for player in players:
             if player["team"] not in {away, home}:
@@ -923,6 +932,10 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None):
                 stats["td"] = [0.0, 0.0, None]
             if spec:
                 stats = scale_projection(player, stats, spec)
+            reason = _unavailable_reason(unavailable, player["team"], player.get("name"))
+            if reason:
+                dropped.append({"player": player["name"], "team": player["team"], "reason": reason})
+                continue
             row = {**player, "projected": stats}
             roster.append(row)
             scatter_games.setdefault(key, {"players": []})
@@ -936,8 +949,13 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None):
                 **({"uncertain": True} if row["games"] < 3 else {}),
                 **({"qbOverride": spec["note"]} if spec and row["pos"] == "QB" and row["name"] == spec.get("qb") else {}),
             })
-        td_games.append(touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments))
-        parlay_games[key] = parlay_game(away, home, meta, roster, scoring)
+        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments)
+        parlay = parlay_game(away, home, meta, roster, scoring)
+        if unavailable is not None and dropped:
+            touchdown["dropped"] = dropped
+            parlay["dropped"] = list(parlay.get("dropped") or []) + dropped
+        td_games.append(touchdown)
+        parlay_games[key] = parlay
         coverage_games[key] = {"offenses": {
             away: {"defense": home, "mix": None, "mixNote": "unavailable"},
             home: {"defense": away, "mix": None, "mixNote": "unavailable"},

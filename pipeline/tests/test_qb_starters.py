@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from compute_backup_qb_overrides import merge_override_docs, override_paths, save_override_docs  # noqa: E402
 from nflboard.qb_starters import scale_projection, starter_for  # noqa: E402
 
 
@@ -27,6 +28,15 @@ class QbStarterTest(unittest.TestCase):
             self.assertEqual(starter_for(2026, 16, "PIT", path)["qb"], "Next Passer")
             self.assertIsNone(starter_for(2026, 16, "HOU", path))
 
+    def test_an_explicit_null_clears_the_override(self):
+        payload = {"weeks": {"12": {"LAC": {"season": 2026, "team": "LAC", "qb": "DJ Uiagalelei", "efficiency": 1}}, "13": {"LAC": None}}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb_starters.json"
+            path.write_text(json.dumps(payload))
+            self.assertEqual(starter_for(2026, 12, "LAC", path)["qb"], "DJ Uiagalelei")
+            self.assertIsNone(starter_for(2026, 13, "LAC", path))
+            self.assertIsNone(starter_for(2026, 14, "LAC", path))
+
     def test_pass_yards_use_this_opponents_defense_factor(self):
         spec = {"team": "PIT", "qb": "Mason Rudolph", "passYdsBeforeDefense": 242.9, "passYds": 252.6, "defenseFactor": 1.04, "efficiency": 0.9305}
         updated = scale_projection(
@@ -42,3 +52,34 @@ class QbStarterTest(unittest.TestCase):
         )
         self.assertEqual(catcher["recYds"][1], round(47.5 * 0.9305, 1))
         self.assertEqual(catcher["td"][1], round(0.2 * 0.9305, 2))
+
+    def test_backup_overrides_merge_into_both_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            dashboard, pipeline = override_paths(root)
+            dashboard.parent.mkdir(parents=True)
+            pipeline.parent.mkdir(parents=True)
+            dashboard.write_text(json.dumps({
+                "source": "dash",
+                "weeks": {"12": {"MIA": {"qb": "Kyle McCord"}, "PIT": {"qb": "Mason Rudolph"}}},
+            }))
+            pipeline.write_text(json.dumps({
+                "source": "pipe",
+                "weeks": {"12": {"PIT": {"qb": "Old"}, "GB": {"qb": "Only Here"}}, "13": {"LAC": None}},
+            }))
+            doc = json.loads(dashboard.read_text())
+            doc["weeks"]["13"] = {"LAC": None, "NE": {"qb": "Tommy DeVito"}}
+            written = save_override_docs(root, doc)
+            self.assertEqual(sorted(written), sorted([
+                "dashboard/src/data/qb-starters.json",
+                "pipeline/overrides/qb_starters.json",
+            ]))
+            saved = json.loads(pipeline.read_text())
+            self.assertEqual(saved["weeks"]["12"]["PIT"]["qb"], "Mason Rudolph")
+            self.assertEqual(saved["weeks"]["12"]["GB"]["qb"], "Only Here")
+            self.assertEqual(saved["weeks"]["12"]["MIA"]["qb"], "Kyle McCord")
+            self.assertIsNone(saved["weeks"]["13"]["LAC"])
+            self.assertEqual(saved["weeks"]["13"]["NE"]["qb"], "Tommy DeVito")
+            self.assertEqual(json.loads(dashboard.read_text()), saved)
+            self.assertEqual(merge_override_docs({"weeks": {"12": {"GB": {"qb": "Only Here"}}}}, doc)["weeks"]["12"]["GB"]["qb"], "Only Here")
+            self.assertEqual(save_override_docs(root, doc), [])

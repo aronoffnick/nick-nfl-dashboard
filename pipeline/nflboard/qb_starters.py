@@ -26,8 +26,15 @@ def starter_for(season: int, week: int, team: str, path: Path | None = None) -> 
             continue
         if number > int(week) or number < chosen_week:
             continue
-        spec = (teams or {}).get(team)
-        if not spec or spec.get("season") not in (None, season):
+        if not isinstance(teams, dict) or team not in teams:
+            continue
+        spec = teams.get(team)
+        # An explicit null in a later week clears an earlier override, matching the dashboard.
+        if spec is None:
+            chosen = None
+            chosen_week = number
+            continue
+        if spec.get("season") not in (None, season):
             continue
         chosen = spec
         chosen_week = number

@@ -1,0 +1,199 @@
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from nflboard.availability import fetch_availability, parse_injuries, unavailable_reason  # noqa: E402
+from nflboard.gameday import carry_touchdown_prices, merge_parlays, merge_touchdowns, schedule_on  # noqa: E402
+from nflboard.logic import build_week  # noqa: E402
+from nflboard.store import write_bundle  # noqa: E402
+from prices import kickoff_on  # noqa: E402
+from tests.test_logic import _game, _row, frames  # noqa: E402
+
+
+def _echo():
+    stats, schedule = frames()
+    extra = [
+        _row("p3", "Echo Back", "RB", "BUF", "MIA", week, carries=8, rush_yds=30, rush_td=td, targets=1, rec=1, rec_yds=5)
+        for week, td in ((1, 0), (2, 0), (3, 1), (4, 0))
+    ]
+    return pd.concat([stats, pd.DataFrame(extra)], ignore_index=True), schedule
+
+
+class GameDayTest(unittest.TestCase):
+    def test_out_and_inactive_are_unavailable_and_questionable_is_not(self):
+        self.assertEqual(unavailable_reason("Out", "OUT"), "Out")
+        self.assertEqual(unavailable_reason("Out", "INACTIVE"), "Inactive")
+        self.assertEqual(unavailable_reason("Injured Reserve", "IR"), "Injured Reserve")
+        self.assertIsNone(unavailable_reason("Questionable", "QUESTIONABLE"))
+        self.assertIsNone(unavailable_reason("Doubtful", "DOUBTFUL"))
+        self.assertIsNone(unavailable_reason("Active", None))
+        parsed = parse_injuries({"injuries": [
+            {"displayName": "Washington Commanders", "injuries": [
+                {"status": "Out", "athlete": {"displayName": "Jayden Daniels"}, "details": {"fantasyStatus": {"abbreviation": "OUT"}}},
+                {"status": "Questionable", "athlete": {"displayName": "Terry McLaurin"}, "details": {"fantasyStatus": {"abbreviation": "QUESTIONABLE"}}},
+                {"status": "Injured Reserve", "athlete": {"displayName": "Austin Ekeler"}, "details": {"fantasyStatus": {"abbreviation": "IR"}}},
+            ]},
+            {"team": {"abbreviation": "WSH", "displayName": "Washington Commanders"}, "injuries": [
+                {"status": "Out", "athlete": {"displayName": "Zach Wilson"}, "details": {"fantasyStatus": {"abbreviation": "INACTIVE"}}},
+            ]},
+        ]})
+        self.assertEqual(parsed["WAS"]["jayden daniels"], "Out")
+        self.assertEqual(parsed["WAS"]["austin ekeler"], "Injured Reserve")
+        self.assertEqual(parsed["WAS"]["zach wilson"], "Inactive")
+        self.assertNotIn("terry mclaurin", parsed["WAS"])
+
+    def test_today_game_reports_are_added_to_the_league_list(self):
+        def get_json(url):
+            if url.endswith("/injuries"):
+                return {"injuries": [{"displayName": "Buffalo Bills", "injuries": [
+                    {"status": "Out", "athlete": {"displayName": "Alpha Back"}, "details": {"fantasyStatus": {"abbreviation": "OUT"}}},
+                ]}]}
+            if "scoreboard" in url:
+                self.assertIn("20261129", url)
+                return {"events": [{"id": "99"}]}
+            if "summary" in url:
+                return {"injuries": [{"team": {"abbreviation": "BUF"}, "injuries": [
+                    {"status": "Out", "athlete": {"displayName": "Beta Wide"}, "details": {"fantasyStatus": {"abbreviation": "INACTIVE"}}},
+                ]}]}
+            raise AssertionError(url)
+
+        found = fetch_availability(date(2026, 11, 29), get_json)
+        self.assertEqual(found["BUF"]["alpha back"], "Out")
+        self.assertEqual(found["BUF"]["beta wide"], "Inactive")
+
+    def test_an_out_player_is_dropped_and_the_next_back_replaces_him(self):
+        stats, schedule = _echo()
+        base = build_week(stats, schedule, None, 2026, 5, {})
+        offense = next(side for side in base["td"]["games"][0]["sides"] if side["offense"] == "BUF")
+        self.assertEqual(next(row for row in offense["rows"] if row["position"] == "RB")["confident"]["player"], "Alpha Back")
+
+        built = build_week(stats, schedule, None, 2026, 5, {}, unavailable={"BUF": {"alpha back": "Out"}})
+        game = built["td"]["games"][0]
+        names = [
+            pick["player"]
+            for side in game["sides"]
+            for row in side["rows"]
+            for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+            if pick
+        ]
+        self.assertNotIn("Alpha Back", names)
+        offense = next(side for side in game["sides"] if side["offense"] == "BUF")
+        self.assertEqual(next(row for row in offense["rows"] if row["position"] == "RB")["confident"]["player"], "Echo Back")
+        legs = [leg["player"] for leg in built["parlays"]["games"]["BUF-MIA"]["legs"]]
+        self.assertNotIn("Alpha Back", legs)
+        self.assertIn("Echo Back", legs)
+        self.assertEqual(game["dropped"], [{"player": "Alpha Back", "team": "BUF", "reason": "Out"}])
+        self.assertNotIn("dropped", base["td"]["games"][0])
+
+    def test_only_the_requested_game_is_rebuilt(self):
+        stats, schedule = frames()
+        schedule = pd.concat([schedule, pd.DataFrame([_game(5, "NYJ", "NE", None, None)])], ignore_index=True)
+        bundle = build_week(stats, schedule, None, 2026, 5, {}, only_keys={"BUF@MIA"})
+        self.assertEqual(bundle["slate"], ["BUF@MIA"])
+
+    def test_a_saved_price_follows_the_player_and_the_other_game_stays(self):
+        existing = {"season": 2026, "week": 12, "games": [
+            {
+                "key": "BUF@MIA",
+                "kickoffUtc": "2026-11-29T18:00Z",
+                "priceSnapshot": {"asOf": "Nov 29, 9:00 AM ET", "playersPriced": 1},
+                "sides": [{"rows": [{
+                    "confident": {"player": "Alpha Back", "prop": "Anytime TD", "price": "-120", "book": "DraftKings"},
+                    "relativelySafe": None,
+                    "upside": [],
+                }]}],
+            },
+            {
+                "key": "NYJ@NE",
+                "kickoffUtc": "2026-11-30T01:15Z",
+                "sides": [{"rows": [{
+                    "confident": {"player": "Stay Put", "prop": "Anytime TD", "price": "+150", "book": "FanDuel"},
+                    "relativelySafe": None,
+                    "upside": [],
+                }]}],
+            },
+        ]}
+        generated = {"games": [{
+            "key": "BUF@MIA",
+            "kickoffUtc": "2026-11-29T18:00Z",
+            "priceSnapshot": {"asOf": None, "playersPriced": 0},
+            "dropped": [{"player": "Alpha Back", "team": "BUF", "reason": "Out"}],
+            "sides": [{"rows": [{
+                "confident": {"player": "Echo Back", "prop": "Anytime TD", "price": None, "book": None},
+                "relativelySafe": {"player": "Alpha Back", "prop": "Anytime TD", "price": None, "book": None},
+                "upside": [],
+            }]}],
+        }]}
+        merged = merge_touchdowns(existing, generated)
+        self.assertEqual([game["key"] for game in merged["games"]], ["BUF@MIA", "NYJ@NE"])
+        self.assertEqual(merged["games"][1]["sides"][0]["rows"][0]["confident"]["price"], "+150")
+        row = merged["games"][0]["sides"][0]["rows"][0]
+        self.assertEqual(row["confident"]["player"], "Echo Back")
+        self.assertIsNone(row["confident"]["price"])
+        self.assertEqual(row["relativelySafe"]["price"], "-120")
+        self.assertEqual(merged["games"][0]["priceSnapshot"]["asOf"], "Nov 29, 9:00 AM ET")
+        self.assertEqual(carry_touchdown_prices(None, generated["games"][0])["sides"][0]["rows"][0]["confident"]["player"], "Echo Back")
+
+        parlays = merge_parlays(
+            {"version": 2, "games": {
+                "BUF-MIA": {"legs": [{"player": "Alpha Back", "team": "BUF", "market": "Rush yds", "side": "Over", "line": 70.5, "price": -110, "book": "FanDuel", "priced": True, "price_str": "-110 FanDuel", "asof": "old"}]},
+                "NYJ-NE": {"legs": [{"player": "Stay Put", "team": "NE", "market": "Rec yds", "side": "Over", "line": 40.5, "price": -105, "priced": True}]},
+            }},
+            {"version": 2, "games": {"BUF-MIA": {"legs": [
+                {"player": "Echo Back", "team": "BUF", "market": "Rush yds", "side": "Over", "line": 20.5, "price": None, "priced": False},
+                {"player": "Alpha Back", "team": "BUF", "market": "Rush yds", "side": "Over", "line": 70.5, "price": None, "priced": False},
+            ], "snapshot": {}}}},
+        )
+        self.assertEqual(parlays["games"]["NYJ-NE"]["legs"][0]["price"], -105)
+        kept = {leg["player"]: leg for leg in parlays["games"]["BUF-MIA"]["legs"]}
+        self.assertIsNone(kept["Echo Back"]["price"])
+        self.assertEqual(kept["Alpha Back"]["price"], -110)
+        self.assertTrue(kept["Alpha Back"]["priced"])
+
+    def test_game_day_write_leaves_the_other_game_and_skips_scatter(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "dashboard" / "src" / "data"
+            data.mkdir(parents=True)
+            td = {"season": 2026, "week": 12, "games": [
+                {"key": "BUF@MIA", "kickoffUtc": "2026-11-29T18:00Z", "sides": []},
+                {"key": "NYJ@NE", "kickoffUtc": "2026-11-30T01:15Z", "note": "leave me"},
+            ]}
+            parlays = {"version": 2, "week": 12, "games": {"NYJ-NE": {"note": "leave me"}, "BUF-MIA": {"legs": []}}}
+            (data / "td-riskscale-wk12.json").write_text(json.dumps(td, indent=2) + "\n")
+            (data / "parlays-wk12.json").write_text(json.dumps(parlays, indent=2) + "\n")
+            bundle = {
+                "td": {"games": [{"key": "BUF@MIA", "kickoffUtc": "2026-11-29T18:00Z", "sides": [], "dropped": [{"player": "Alpha Back"}]}]},
+                "parlays": {"version": 2, "games": {"BUF-MIA": {"legs": [], "dropped": [{"player": "Alpha Back"}]}}},
+                "scatter": {"games": {"BUF-MIA": {"players": []}}},
+            }
+            write_bundle(root, 2026, 12, bundle, "game-day")
+            saved = json.loads((data / "td-riskscale-wk12.json").read_text())
+            self.assertEqual(saved["games"][1]["note"], "leave me")
+            self.assertEqual(saved["games"][0]["dropped"][0]["player"], "Alpha Back")
+            self.assertEqual(json.loads((data / "parlays-wk12.json").read_text())["games"]["NYJ-NE"]["note"], "leave me")
+            self.assertFalse((data / "scatter-wk12.json").exists())
+
+    def test_schedule_and_kickoff_use_eastern_time(self):
+        schedule = pd.DataFrame([
+            _game(12, "BUF", "MIA", None, None),
+            _game(12, "NYJ", "NE", None, None),
+        ])
+        schedule.loc[0, "gameday"] = "2026-11-29"
+        schedule.loc[1, "gameday"] = "2026-11-30"
+        rows = schedule_on(schedule, 2026, date(2026, 11, 29))
+        self.assertEqual(rows.iloc[0]["away_team"], "BUF")
+        # 01:15 UTC Monday is 8:15 PM Eastern on Sunday.
+        self.assertTrue(kickoff_on({"kickoffUtc": "2026-11-30T01:15Z"}, date(2026, 11, 29)))
+        self.assertFalse(kickoff_on({"kickoffUtc": "2026-11-30T01:15Z"}, date(2026, 11, 30)))
+
+
+if __name__ == "__main__":
+    unittest.main()
