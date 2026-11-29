@@ -83,3 +83,18 @@ class QbStarterTest(unittest.TestCase):
             self.assertEqual(json.loads(dashboard.read_text()), saved)
             self.assertEqual(merge_override_docs({"weeks": {"12": {"GB": {"qb": "Only Here"}}}}, doc)["weeks"]["12"]["GB"]["qb"], "Only Here")
             self.assertEqual(save_override_docs(root, doc), [])
+
+    def test_an_explicit_null_clears_the_earlier_override(self):
+        payload = {
+            "weeks": {
+                "12": {"LAC": {"season": 2026, "team": "LAC", "qb": "DJ Uiagalelei", "efficiency": 1}},
+                "13": {"LAC": None, "NE": {"season": 2026, "team": "NE", "qb": "Tommy DeVito", "efficiency": 0.67}},
+            }
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb_starters.json"
+            path.write_text(json.dumps(payload))
+            self.assertEqual(starter_for(2026, 12, "LAC", path)["qb"], "DJ Uiagalelei")
+            self.assertIsNone(starter_for(2026, 13, "LAC", path))
+            self.assertIsNone(starter_for(2026, 14, "LAC", path))
+            self.assertEqual(starter_for(2026, 13, "NE", path)["qb"], "Tommy DeVito")

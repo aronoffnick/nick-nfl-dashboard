@@ -16,7 +16,10 @@ def load_starters(path: Path | None = None) -> dict:
 
 
 def starter_for(season: int, week: int, team: str, path: Path | None = None) -> dict | None:
-    """The latest override for this team at or before `week`. A later week replaces it."""
+    """The latest override for this team at or before `week`. A later week replaces it.
+
+    An explicit null clears an earlier override, matching the dashboard loader.
+    """
     chosen = None
     chosen_week = -1
     for key, teams in (load_starters(path).get("weeks") or {}).items():
