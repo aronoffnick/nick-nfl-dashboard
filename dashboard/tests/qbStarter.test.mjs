@@ -32,3 +32,16 @@ test('the team score uses a lower Pittsburgh total and leaves Denver alone', () 
   assert.equal(adjusted.qbOverride.qb, 'Mason Rudolph')
   assert.equal(applyTeamStarter({ abbr: 'DEN', pf: 21, recent: { passO: 10, rushO: 10 } }, 12).pf, 21)
 })
+
+test('backup QB overrides for Miami, New England and the Chargers, and null clears a carry-over', () => {
+  assert.equal(starterFor('MIA', 12).qb, 'Kyle McCord')
+  assert.equal(starterFor('MIA', 13).qb, 'Kyle McCord')
+  assert.ok(starterFor('MIA', 12).efficiency < 1)
+  assert.equal(starterFor('NE', 13).qb, 'Tommy DeVito')
+  assert.equal(starterFor('LAC', 12).qb, 'DJ Uiagalelei')
+  assert.ok(starterFor('LAC', 12).efficiency <= 1)
+  assert.equal(starterFor('LAC', 13), null)
+  assert.equal(starterFor('LAC', 14), null)
+  const lac = { abbr: 'LAC', pf: 20, recent: { passO: 200, rushO: 100 } }
+  assert.equal(applyTeamStarter(lac, 13), lac)
+})
