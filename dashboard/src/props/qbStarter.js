@@ -9,8 +9,9 @@ export function starterFor(abbr, week) {
   for (const [key, teams] of Object.entries(starters.weeks || {})) {
     const number = Number(key)
     if (!Number.isFinite(number) || number > target || number < chosenWeek) continue
-    const spec = teams?.[abbr]
-    if (!spec) continue
+    if (!teams || !(abbr in teams)) continue
+    // An explicit null in a later week clears an earlier override (starter back).
+    const spec = teams[abbr]
     chosen = spec
     chosenWeek = number
   }
