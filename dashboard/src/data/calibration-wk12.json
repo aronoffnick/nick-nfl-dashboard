@@ -2,68 +2,68 @@
   "season": 2026,
   "week": 12,
   "partial": true,
-  "gamesScored": 3,
+  "gamesScored": 5,
   "gamesOnSlate": 16,
-  "matchedPlayers": 28,
+  "matchedPlayers": 68,
   "byStat": {
     "QB:passYds": {
-      "n": 4,
-      "mae": 79.15,
-      "bias": -11.0,
-      "meanPred": 260.0,
-      "meanActual": 249.0,
-      "clearedProjection": 0.5
+      "n": 10,
+      "mae": 82.7,
+      "bias": -32.0,
+      "meanPred": 250.4,
+      "meanActual": 218.4,
+      "clearedProjection": 0.4
     },
     "QB:rushYds": {
-      "n": 4,
-      "mae": 6.02,
-      "bias": -0.57,
-      "meanPred": 8.57,
-      "meanActual": 8.0,
+      "n": 10,
+      "mae": 8.66,
+      "bias": -2.16,
+      "meanPred": 13.96,
+      "meanActual": 11.8,
       "clearedProjection": 0.5
     },
     "RB:rec": {
-      "n": 8,
-      "mae": 1.25,
-      "bias": 0.45,
-      "meanPred": 2.42,
-      "meanActual": 2.88,
-      "clearedProjection": 0.5
+      "n": 18,
+      "mae": 1.39,
+      "bias": 0.03,
+      "meanPred": 2.36,
+      "meanActual": 2.39,
+      "clearedProjection": 0.444
     },
     "RB:recYds": {
-      "n": 8,
-      "mae": 18.53,
-      "bias": 7.85,
-      "meanPred": 19.52,
-      "meanActual": 27.38,
-      "clearedProjection": 0.625
+      "n": 18,
+      "mae": 15.13,
+      "bias": -1.26,
+      "meanPred": 19.81,
+      "meanActual": 18.56,
+      "clearedProjection": 0.444
     },
     "RB:rushYds": {
-      "n": 8,
-      "mae": 43.04,
-      "bias": 20.41,
-      "meanPred": 49.21,
-      "meanActual": 69.62,
+      "n": 18,
+      "mae": 32.83,
+      "bias": 5.21,
+      "meanPred": 52.74,
+      "meanActual": 57.94,
       "clearedProjection": 0.5
     },
     "TE:rec": {
-      "n": 6,
-      "mae": 1.8,
-      "bias": -1.67,
-      "meanPred": 3.83,
-      "meanActual": 2.17,
-      "clearedProjection": 0.333
+      "n": 13,
+      "mae": 1.86,
+      "bias": -1.65,
+      "meanPred": 3.42,
+      "meanActual": 1.77,
+      "clearedProjection": 0.231
     },
     "TE:recYds": {
-      "n": 6,
-      "mae": 21.63,
-      "bias": -21.63,
-      "meanPred": 38.3,
-      "meanActual": 16.67,
-      "clearedProjection": 0.167
+      "n": 13,
+      "mae": 20.02,
+      "bias": -18.61,
+      "meanPred": 35.45,
+      "meanActual": 16.85,
+      "clearedProjection": 0.154
     },
     "TE:rushYds": {
-      "n": 6,
+      "n": 13,
       "mae": 0.0,
       "bias": 0.0,
       "meanPred": 0.0,
@@ -71,94 +71,102 @@
       "clearedProjection": 1.0
     },
     "WR:rec": {
-      "n": 10,
-      "mae": 1.91,
-      "bias": -0.81,
-      "meanPred": 4.31,
-      "meanActual": 3.5,
-      "clearedProjection": 0.4
+      "n": 27,
+      "mae": 2.01,
+      "bias": -1.21,
+      "meanPred": 4.43,
+      "meanActual": 3.22,
+      "clearedProjection": 0.296
     },
     "WR:recYds": {
-      "n": 10,
-      "mae": 29.97,
-      "bias": -3.81,
-      "meanPred": 57.91,
-      "meanActual": 54.1,
-      "clearedProjection": 0.4
+      "n": 27,
+      "mae": 28.21,
+      "bias": -8.22,
+      "meanPred": 57.0,
+      "meanActual": 48.78,
+      "clearedProjection": 0.37
     },
     "WR:rushYds": {
-      "n": 10,
-      "mae": 3.1,
-      "bias": 3.1,
+      "n": 27,
+      "mae": 1.15,
+      "bias": 1.15,
       "meanPred": 0.0,
-      "meanActual": 3.1,
+      "meanActual": 1.15,
       "clearedProjection": 1.0
     }
   },
   "touchdowns": {
     "anytime": {
-      "n": 28,
-      "predictedRate": 0.272,
-      "actualRate": 0.286,
-      "brier": 0.1429,
+      "n": 68,
+      "predictedRate": 0.256,
+      "actualRate": 0.235,
+      "brier": 0.1416,
       "bins": [
         {
           "lo": 0,
           "hi": 0.2,
-          "n": 10,
-          "predicted": 0.128,
-          "actual": 0.0
+          "n": 30,
+          "hits": 2,
+          "sumPred": 4.088206927649463,
+          "predicted": 0.136,
+          "actual": 0.067
         },
         {
           "lo": 0.2,
           "hi": 0.4,
-          "n": 13,
-          "predicted": 0.282,
-          "actual": 0.385
+          "n": 27,
+          "hits": 8,
+          "sumPred": 7.348305921426216,
+          "predicted": 0.272,
+          "actual": 0.296
         },
         {
           "lo": 0.4,
           "hi": 0.6,
-          "n": 4,
-          "predicted": 0.501,
-          "actual": 0.5
+          "n": 7,
+          "hits": 3,
+          "sumPred": 3.423972565882422,
+          "predicted": 0.489,
+          "actual": 0.429
         },
         {
           "lo": 0.6,
           "hi": 1,
-          "n": 1,
-          "predicted": 0.677,
-          "actual": 1.0
+          "n": 4,
+          "hits": 3,
+          "sumPred": 2.524286785913325,
+          "predicted": 0.631,
+          "actual": 0.75
         }
       ]
     },
     "byTier": {
       "confident": {
-        "n": 13,
-        "hits": 5,
-        "predicted": 0.352
+        "n": 33,
+        "hits": 12,
+        "predicted": 0.329
       },
       "relativelySafe": {
-        "n": 6,
-        "hits": 3,
-        "predicted": 0.316
+        "n": 15,
+        "hits": 4,
+        "predicted": 0.257
       },
       "upside": {
-        "n": 15,
-        "hits": 0,
-        "predicted": 0.105
+        "n": 28,
+        "hits": 1,
+        "predicted": 0.107
       }
     },
     "bySlot": {
       "slot": {
-        "n": 4,
-        "hits": 0,
-        "predicted": 0.211
+        "n": 9,
+        "hits": 1,
+        "predicted": 0.192
       },
       "boundary": {
-        "n": 6,
-        "hits": 2,
-        "predicted": 0.279
+        "n": 18,
+        "hits": 4,
+        "predicted": 0.267
       },
       "unknown": {
         "n": 0,
@@ -168,53 +176,250 @@
     }
   },
   "coverage": {
-    "compared": 22,
-    "brierBase": 0.1732,
-    "brierAdjusted": 0.1734,
+    "compared": 51,
+    "brierBase": 0.1311,
+    "brierAdjusted": 0.1311,
     "helped": false,
-    "damp": 0.999
+    "damp": 1.0
   },
   "adjustments": {
     "projection": {
       "QB": {
-        "passYds": 0.996,
-        "rushYds": 0.994
+        "passYds": 0.974,
+        "rushYds": 0.969
       },
       "RB": {
-        "rushYds": 1.069,
-        "recYds": 1.067,
-        "rec": 1.032
+        "rushYds": 1.031,
+        "recYds": 0.98,
+        "rec": 1.004
       },
       "WR": {
         "rushYds": 1.0,
-        "recYds": 0.987,
-        "rec": 0.962
+        "recYds": 0.942,
+        "rec": 0.9
       },
       "TE": {
         "rushYds": 1.0,
-        "recYds": 0.926,
-        "rec": 0.943
+        "recYds": 0.9,
+        "rec": 0.9
       }
     },
     "tdLambda": {
-      "QB": 1.0,
+      "QB": 1.06,
       "RB": 1.1,
-      "WR": 0.999,
-      "TE": 0.948
+      "WR": 0.959,
+      "TE": 0.9
     },
-    "coverageDamp": 0.999
+    "tiers": {
+      "confident": 1.048,
+      "relativelySafe": 1.01,
+      "upside": 0.9
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "scale": 0.9
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "scale": 1.036
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "scale": 0.982
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "scale": 1.017
+      }
+    ],
+    "coverageDamp": 1.0
+  },
+  "rollup": {
+    "weeks": [
+      12
+    ],
+    "byStat": {
+      "QB:passYds": {
+        "n": 10,
+        "sumPred": 2504.0,
+        "sumActual": 2184.0,
+        "sumAbs": 827.0000000000001
+      },
+      "QB:rushYds": {
+        "n": 10,
+        "sumPred": 139.6,
+        "sumActual": 118.0,
+        "sumAbs": 86.6
+      },
+      "QB:td": {
+        "n": 10,
+        "sumPred": 1.5400000000000003,
+        "sumActual": 2.0,
+        "sumAbs": 2.64
+      },
+      "RB:rushYds": {
+        "n": 18,
+        "sumPred": 949.3000000000001,
+        "sumActual": 1043.0,
+        "sumAbs": 590.9
+      },
+      "RB:recYds": {
+        "n": 18,
+        "sumPred": 356.59999999999997,
+        "sumActual": 334.0,
+        "sumAbs": 272.4
+      },
+      "RB:rec": {
+        "n": 18,
+        "sumPred": 42.49999999999999,
+        "sumActual": 43.0,
+        "sumAbs": 25.099999999999998
+      },
+      "RB:td": {
+        "n": 18,
+        "sumPred": 9.74,
+        "sumActual": 13.0,
+        "sumAbs": 10.3
+      },
+      "WR:rushYds": {
+        "n": 27,
+        "sumPred": 0.0,
+        "sumActual": 31.0,
+        "sumAbs": 31.0
+      },
+      "WR:recYds": {
+        "n": 27,
+        "sumPred": 1539.0000000000002,
+        "sumActual": 1317.0,
+        "sumAbs": 761.6
+      },
+      "WR:rec": {
+        "n": 27,
+        "sumPred": 119.60000000000001,
+        "sumActual": 87.0,
+        "sumAbs": 54.4
+      },
+      "WR:td": {
+        "n": 27,
+        "sumPred": 7.790000000000002,
+        "sumActual": 7.0,
+        "sumAbs": 11.770000000000001
+      },
+      "TE:rushYds": {
+        "n": 13,
+        "sumPred": 0.0,
+        "sumActual": 0.0,
+        "sumAbs": 0.0
+      },
+      "TE:recYds": {
+        "n": 13,
+        "sumPred": 460.9000000000001,
+        "sumActual": 219.0,
+        "sumAbs": 260.3
+      },
+      "TE:rec": {
+        "n": 13,
+        "sumPred": 44.400000000000006,
+        "sumActual": 23.0,
+        "sumAbs": 24.200000000000003
+      },
+      "TE:td": {
+        "n": 13,
+        "sumPred": 2.8000000000000007,
+        "sumActual": 1.0,
+        "sumAbs": 3.1200000000000006
+      }
+    },
+    "tiers": {
+      "confident": {
+        "n": 33,
+        "hits": 12,
+        "sumPred": 10.857000000000001
+      },
+      "relativelySafe": {
+        "n": 15,
+        "hits": 4,
+        "sumPred": 3.855
+      },
+      "upside": {
+        "n": 28,
+        "hits": 1,
+        "sumPred": 2.996
+      }
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "n": 30,
+        "hits": 2,
+        "sumPred": 4.088206927649463
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 27,
+        "hits": 8,
+        "sumPred": 7.348305921426216
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 7,
+        "hits": 3,
+        "sumPred": 3.423972565882422
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "n": 4,
+        "hits": 3,
+        "sumPred": 2.524286785913325
+      }
+    ]
+  },
+  "picks": {
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "hitRate": null,
+    "byKey": {},
+    "tiers": {},
+    "bands": [],
+    "winners": {
+      "n": 0,
+      "wins": 0,
+      "losses": 0,
+      "pushes": 0,
+      "hitRate": null
+    },
+    "line": null
+  },
+  "pickRollup": {
+    "weeks": [],
+    "byStat": {},
+    "tiers": {},
+    "bands": []
   },
   "lines": [
-    "Week 12 check (3 of 16 games final).",
-    "Anytime chance from expected touchdowns: predicted 27% versus actual 29% on 28 players (Brier 0.1429).",
-    "Touchdown-board tiers that scored: confident 5/13, relatively safe 3/6, upside 0/15.",
-    "Receiver touchdowns by listed slot: slot 0/4, boundary 2/6.",
-    "Receiving yards: RB bias +7.8 (n=8); WR bias -3.8 (n=10). Bias is actual minus projection.",
-    "Receptions: RB bias +0.5 (n=8); WR bias -0.8 (n=10). Bias is actual minus projection.",
-    "Rushing yards: RB bias +20.4 (n=8); WR bias +3.1 (n=10). Bias is actual minus projection.",
-    "Poisson bins: 0\u201320% predicted 13% actual 0% (n=10); 20\u201340% predicted 28% actual 38% (n=13); 40\u201360% predicted 50% actual 50% (n=4); 60\u2013100% predicted 68% actual 100% (n=1).",
-    "Coverage multiplier Brier 0.1734 versus 0.1732 without it on 22 players.",
-    "Next week uses bounded scales: QB rushYds \u00d70.99, RB rushYds \u00d71.07, RB recYds \u00d71.07, RB rec \u00d71.03, WR recYds \u00d70.99, WR rec \u00d70.96, TE recYds \u00d70.93, TE rec \u00d70.94, RB TDs \u00d71.10, TE TDs \u00d70.95."
+    "Week 12 check (5 of 16 games final).",
+    "Anytime chance from expected touchdowns: predicted 26% versus actual 24% on 68 players (Brier 0.1416).",
+    "Touchdown-board tiers that scored: confident 12/33, relatively safe 4/15, upside 1/28.",
+    "Receiver touchdowns by listed slot: slot 1/9, boundary 4/18.",
+    "Receiving yards: RB bias -1.3 (n=18); WR bias -8.2 (n=27); TE bias -18.6 (n=13). Bias is actual minus projection.",
+    "Receptions: RB bias +0.0 (n=18); WR bias -1.2 (n=27); TE bias -1.6 (n=13). Bias is actual minus projection.",
+    "Rushing yards: QB bias -2.2 (n=10); RB bias +5.2 (n=18); WR bias +1.1 (n=27); TE bias +0.0 (n=13). Bias is actual minus projection.",
+    "Passing yards: QB bias -32.0 (n=10). Bias is actual minus projection.",
+    "Poisson bins: 0\u201320% predicted 14% actual 7% (n=30); 20\u201340% predicted 27% actual 30% (n=27); 40\u201360% predicted 49% actual 43% (n=7); 60\u2013100% predicted 63% actual 75% (n=4).",
+    "Coverage multiplier Brier 0.1311 versus 0.1311 without it on 51 players.",
+    "Next week uses bounded scales: QB passYds \u00d70.97, QB rushYds \u00d70.97, RB rushYds \u00d71.03, RB recYds \u00d70.98, WR recYds \u00d70.94, WR rec \u00d70.90, TE recYds \u00d70.90, TE rec \u00d70.90, QB TDs \u00d71.06, RB TDs \u00d71.10, WR TDs \u00d70.96, TE TDs \u00d70.90.",
+    "Tier and probability-band scales use a small finished sample so far, including the Week 12 games. They stay inside 10% and carry forward when the next week is scored."
   ],
-  "note": "Scored only where a final score and a player stat row both exist. Scales shrink toward 1 and are clipped to 0.90\u20131.10. They feed the next week, not this one."
+  "note": "Scored only where a final score and a player stat row both exist. The rollup adds this week to every earlier calibration. Scales shrink toward 1 and are clipped to 0.90\u20131.10. They feed the next week, not this one."
 }
