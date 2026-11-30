@@ -3,13 +3,15 @@ import { timingSafeEqual } from 'node:crypto'
 export const DISPATCH_EVENT = 'gameday-refresh'
 export const RECENT_RUN_MS = 20 * 60 * 1000
 // Vercel Hobby allows 100 deployments per rolling 24 hours for the whole
-// account, and every push to main is one. Game-day refreshes stop
-// dispatching once main has DEPLOY_BUDGET commits in the last 24 hours, which
-// leaves room for merges and previews. The weekly rebuild may use up to
-// WEEKLY_DEPLOY_CAP. Both can be lowered with env vars.
+// account. A push to main counts only when it deploys. Game-day refreshes
+// stop dispatching once DEPLOY_BUDGET deploying commits landed in the last
+// 24 hours, which leaves room for merges and previews. The weekly rebuild
+// may use up to WEEKLY_DEPLOY_CAP. Both can be lowered with env vars.
 export const DEPLOY_BUDGET = 60
 export const WEEKLY_DEPLOY_CAP = 85
 const DAY_MS = 24 * 60 * 60 * 1000
+const COMMITS_MAX_PAGES = 10
+const PICKS_DATA_FILE = /^dashboard\/src\/data\/picks-[^/]+\.json$/
 
 const WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
 
@@ -136,18 +138,62 @@ export async function refreshSkipReason(fetchImpl, owner, repo, token, now) {
   return started ? RECENT_RUN_REASON : ''
 }
 
-// Commits on main in the last 24 hours, or null when GitHub did not answer.
-// One page of 100 is enough: every budget is below 100.
+function commitMessage(commit) {
+  if (typeof commit?.commit?.message === 'string') return commit.commit.message
+  if (typeof commit?.message === 'string') return commit.message
+  return ''
+}
+
+function picksDataFile(file) {
+  const path = typeof file === 'string' ? file : file?.filename
+  return PICKS_DATA_FILE.test(String(path || ''))
+}
+
+// A main commit deploys unless Vercel will skip it. Pick-tracker syncs and
+// any message containing [skip ci] do not deploy. Neither does a commit that
+// only touches the picks JSON files. The commits list includes messages and
+// not files, so the message rules are the cheap check. The file rule runs
+// when the payload already has a files array.
+export function commitDeploys(commit) {
+  const message = commitMessage(commit)
+  if (message.startsWith('Sync pick tracker results')) return false
+  if (message.toLowerCase().includes('[skip ci]')) return false
+  const files = commit?.files
+  if (Array.isArray(files) && files.length > 0 && files.every(picksDataFile)) return false
+  return true
+}
+
+function nextCommitsPage(response) {
+  const link = response?.headers?.get?.('link') || ''
+  const match = /<([^>]+)>;\s*rel="next"/.exec(String(link))
+  return match ? match[1] : ''
+}
+
+// Deploying commits on main in the last 24 hours, or null when the commits
+// API did not answer. Null fails open: runRefresh still dispatches, because
+// a refresh that changes nothing makes no commit and a GitHub blip should
+// not cancel the window. One list call returns 100 commits. A full page of
+// pick-tracker syncs would hide older deploys, so a Link rel="next" is
+// followed, up to COMMITS_MAX_PAGES. An error on any page, including a
+// later one, returns null rather than a partial count.
 export async function mainCommitsLastDay(fetchImpl, owner, repo, token, now) {
   const since = new Date(now.getTime() - DAY_MS).toISOString()
+  let url = `https://api.github.com/repos/${owner}/${repo}/commits?sha=main&since=${encodeURIComponent(since)}&per_page=100`
+  const seen = new Set()
+  let deploying = 0
   try {
-    const response = await fetchImpl(
-      `https://api.github.com/repos/${owner}/${repo}/commits?sha=main&since=${encodeURIComponent(since)}&per_page=100`,
-      { headers: githubHeaders(token) },
-    )
-    if (!response?.ok) return null
-    const payload = await response.json()
-    return Array.isArray(payload) ? payload.length : null
+    while (url && !seen.has(url) && seen.size < COMMITS_MAX_PAGES) {
+      seen.add(url)
+      const response = await fetchImpl(url, { headers: githubHeaders(token) })
+      if (!response?.ok) return null
+      const payload = await response.json()
+      if (!Array.isArray(payload)) return null
+      for (const commit of payload) {
+        if (commitDeploys(commit)) deploying += 1
+      }
+      url = nextCommitsPage(response)
+    }
+    return deploying
   } catch {
     return null
   }
@@ -198,8 +244,9 @@ export async function runRefresh({
   }
   const budget = deployBudget(next.mode, env)
   const used = await mainCommitsLastDay(fetchImpl, owner, repo, token, date)
-  // An unknown count still dispatches. A refresh with no data change makes no
-  // commit, so it costs nothing.
+  // Fail open. mainCommitsLastDay returns null when the commits API errors
+  // (non-OK status, a body that is not a list, or a thrown request), and a
+  // null count still dispatches.
   if (used != null && used >= budget) {
     return {
       status: 200,
@@ -208,7 +255,7 @@ export async function runRefresh({
         dispatched: false,
         mode: next.mode,
         slot: payload.slot,
-        reason: `Deploy budget reached: ${used} commits on main in 24 hours (limit ${budget}).`,
+        reason: `Deploy budget reached: ${used} deploying commits on main in 24 hours (limit ${budget}).`,
       },
     }
   }

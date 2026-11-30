@@ -261,7 +261,7 @@ test('game-day refreshes stop once main has used the deploy budget', async () =>
   const env = { CRON_SECRET: SECRET, GAMEDAY_DISPATCH_TOKEN: TOKEN }
   const full = await runRefresh({ now, env, fetch: fetchWith(DEPLOY_BUDGET), authorization: `Bearer ${SECRET}` })
   assert.equal(full.body.dispatched, false)
-  assert.match(full.body.reason, /Deploy budget reached: 60 commits/)
+  assert.match(full.body.reason, /Deploy budget reached: 60 deploying commits/)
   assert.match(commitsUrl, /sha=main&since=2026-11-28T23%3A53%3A00.000Z/)
   assert.equal(dispatched, 0)
   const room = await runRefresh({ now, env, fetch: fetchWith(DEPLOY_BUDGET - 1), authorization: `Bearer ${SECRET}` })
@@ -271,4 +271,129 @@ test('game-day refreshes stop once main has used the deploy budget', async () =>
   assert.equal(lower.body.dispatched, false)
   assert.equal(deployBudget('weekly', {}), WEEKLY_DEPLOY_CAP)
   assert.equal(deployBudget('gameday', { DEPLOY_BUDGET: '500' }), DEPLOY_BUDGET)
+})
+
+function listedCommit(message, files) {
+  const commit = { sha: message, commit: { message } }
+  if (files) commit.files = files.map(filename => ({ filename }))
+  return commit
+}
+
+function repeat(count, build) {
+  return Array.from({ length: count }, (_, index) => build(index))
+}
+
+// commitsFor(url) returns { body, next }. next is a Link rel="next" URL.
+async function budgetDispatch(commitsFor) {
+  let dispatched = 0
+  const fetchImpl = async (url, options) => {
+    if (String(url).includes('/commits?')) {
+      const { body, next } = commitsFor(String(url))
+      return {
+        ok: true,
+        status: 200,
+        json: async () => body,
+        headers: {
+          get: name => (String(name).toLowerCase() === 'link' && next ? `<${next}>; rel="next"` : null),
+        },
+      }
+    }
+    if (String(url).includes('/actions/workflows/')) return { ok: true, json: async () => ({ workflow_runs: [] }) }
+    if (String(url).endsWith('/dispatches') && options?.method === 'POST') {
+      dispatched += 1
+      return { status: 204 }
+    }
+    throw new Error(`unexpected ${url}`)
+  }
+  const now = new Date('2026-11-29T23:53:00Z')
+  const result = await runRefresh({
+    now,
+    env: { CRON_SECRET: SECRET, GAMEDAY_DISPATCH_TOKEN: TOKEN },
+    fetch: fetchImpl,
+    authorization: `Bearer ${SECRET}`,
+  })
+  return { result, dispatched }
+}
+
+test('pick-tracker syncs do not spend the deploy budget', async () => {
+  const refresh = () => listedCommit("Refresh today's NFL games")
+  const sync = index => listedCommit(index % 2
+    ? 'Sync pick tracker results'
+    : 'Sync pick tracker results\n\nGraded the Sunday props.')
+  const allowed = await budgetDispatch(() => ({
+    body: [...repeat(130, sync), ...repeat(5, refresh)],
+  }))
+  assert.equal(allowed.result.body.dispatched, true)
+  assert.equal(allowed.dispatched, 1)
+
+  const blocked = await budgetDispatch(() => ({
+    body: repeat(61, refresh),
+  }))
+  assert.equal(blocked.result.body.dispatched, false)
+  assert.match(blocked.result.body.reason, /Deploy budget reached: 61 deploying commits/)
+  assert.equal(blocked.dispatched, 0)
+
+  // 59 real deploys stay under the cap. Counting any of these would cross 60.
+  const ignored = await budgetDispatch(() => ({
+    body: [
+      ...repeat(59, refresh),
+      ...repeat(130, sync),
+      ...repeat(10, index => listedCommit(index % 2 ? 'Save refresh state [skip ci]' : 'Notes [Skip CI]')),
+      ...repeat(10, index => listedCommit('Write the pick tracker', [
+        `dashboard/src/data/picks-${index % 2 ? 2025 : 2026}.json`,
+      ])),
+    ],
+  }))
+  assert.equal(ignored.result.body.dispatched, true)
+
+  // A picks file plus board data still deploys, so the 60th one blocks.
+  const mixed = await budgetDispatch(() => ({
+    body: [
+      ...repeat(59, refresh),
+      listedCommit("Refresh today's NFL games", [
+        'dashboard/src/data/picks-2026.json',
+        'dashboard/src/data/parlays-wk12.json',
+      ]),
+    ],
+  }))
+  assert.equal(mixed.result.body.dispatched, false)
+  assert.match(mixed.result.body.reason, /Deploy budget reached: 60 deploying commits/)
+
+  const pageTwo = 'https://api.github.com/repos/aronoffnick/nick-nfl-dashboard/commits?sha=main&page=2'
+  const pagedBlock = await budgetDispatch(url => (
+    url.includes('page=2')
+      ? { body: repeat(61, refresh) }
+      : { body: repeat(100, sync), next: pageTwo }
+  ))
+  assert.equal(pagedBlock.result.body.dispatched, false)
+  assert.match(pagedBlock.result.body.reason, /Deploy budget reached: 61 deploying commits/)
+
+  const pagedAllow = await budgetDispatch(url => (
+    url.includes('page=2')
+      ? { body: [...repeat(30, sync), ...repeat(5, refresh)] }
+      : { body: repeat(100, sync), next: pageTwo }
+  ))
+  assert.equal(pagedAllow.result.body.dispatched, true)
+})
+
+test('a commits API error still dispatches', async () => {
+  const now = new Date('2026-11-29T23:53:00Z')
+  const env = { CRON_SECRET: SECRET, GAMEDAY_DISPATCH_TOKEN: TOKEN }
+  const fetchStatus = async (url, options) => {
+    if (String(url).includes('/commits?')) return { ok: false, status: 502, json: async () => ({ message: 'unavailable' }) }
+    if (String(url).includes('/actions/workflows/')) return { ok: true, json: async () => ({ workflow_runs: [] }) }
+    if (String(url).endsWith('/dispatches') && options?.method === 'POST') return { status: 204 }
+    throw new Error(`unexpected ${url}`)
+  }
+  const status = await runRefresh({ now, env, fetch: fetchStatus, authorization: `Bearer ${SECRET}` })
+  assert.equal(status.body.dispatched, true)
+
+  const fetchThrow = async (url, options) => {
+    if (String(url).includes('/commits?')) throw new Error('github down')
+    if (String(url).includes('/actions/workflows/')) return { ok: true, json: async () => ({ workflow_runs: [] }) }
+    if (String(url).endsWith('/dispatches') && options?.method === 'POST') return { status: 204 }
+    throw new Error(`unexpected ${url}`)
+  }
+  const thrown = await runRefresh({ now, env, fetch: fetchThrow, authorization: `Bearer ${SECRET}` })
+  assert.equal(thrown.body.dispatched, true)
 })
