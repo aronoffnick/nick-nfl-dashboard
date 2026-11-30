@@ -63,6 +63,14 @@ function finite(value, lo, hi) {
   return number
 }
 
+// An ISO time a browser stamped on a pick when it last changed it, or null.
+function stampOf(value) {
+  if (typeof value !== 'string' || value.length > 40) return null
+  const time = Date.parse(value)
+  if (!Number.isFinite(time)) return null
+  return new Date(time).toISOString()
+}
+
 function asList(value) {
   return Array.isArray(value) ? value : []
 }
@@ -96,6 +104,8 @@ function sanitizeProp(item, season) {
   if (TIERS.has(item.tier)) row.tier = item.tier
   const prob = finite(item.modelProb, 0, 1)
   if (prob != null) row.modelProb = prob
+  const savedAt = stampOf(item.savedAt)
+  if (savedAt) row.savedAt = savedAt
   return row
 }
 
@@ -122,6 +132,8 @@ function sanitizeBoard(item, season) {
   if (winnerId) row.winnerId = winnerId
   if (result) row.result = result
   if (margin != null) row.margin = margin
+  const savedAt = stampOf(item.savedAt)
+  if (savedAt) row.savedAt = savedAt
   return row
 }
 
@@ -148,6 +160,8 @@ function sanitizeMoneyline(item, season) {
   if (result) row.result = result
   if (margin != null) row.margin = margin
   if (matchup) row.matchup = matchup
+  const savedAt = stampOf(item.savedAt)
+  if (savedAt) row.savedAt = savedAt
   return row
 }
 
@@ -161,13 +175,35 @@ export function sanitizePicks(body) {
   }
 }
 
+function settled(item) {
+  const result = item?.result
+  return result != null && result !== '' && result !== 'Pending'
+}
+
+// Decide whether an incoming copy of a pick replaces the stored one.
+// Two browsers with different board settings used to overwrite each other on
+// every status poll, which committed the file every couple of minutes. Now the
+// stored copy stays unless the incoming copy was changed later (savedAt), or
+// it settles a pick the stored copy still has open. A copy with no savedAt
+// never replaces a stored copy that has the same id.
+export function incomingWins(stored, incoming) {
+  if (!stored) return true
+  const before = Date.parse(stored.savedAt || '')
+  const after = Date.parse(incoming.savedAt || '')
+  if (Number.isFinite(after) && (!Number.isFinite(before) || after > before)) return true
+  if (!settled(stored) && settled(incoming)) return true
+  return false
+}
+
 function mergeList(current, incoming) {
   const map = new Map()
   for (const item of current || []) {
     if (item?.id) map.set(String(item.id), item)
   }
   for (const item of incoming || []) {
-    if (item?.id) map.set(String(item.id), item)
+    if (!item?.id) continue
+    const id = String(item.id)
+    if (incomingWins(map.get(id), item)) map.set(id, item)
   }
   return [...map.values()]
 }

@@ -50,3 +50,35 @@ test('the accuracy note reads the one pick line and ignores a blank report', () 
   assert.equal(pickFeedbackLine({ picks: { line: '  ' } }), '')
   assert.equal(pickFeedbackLine({ picks: { line: 'Pick feedback: 3 of 4 graded props hit (75%).' } }), 'Pick feedback: 3 of 4 graded props hit (75%).')
 })
+
+test('two browsers that disagree stop overwriting each other', async () => {
+  const { incomingWins } = await import('../api/picksCore.js')
+  const stored = { id: 'g1', winnerAbbr: 'SF', margin: 5, tie: false, savedAt: '2026-11-29T17:00:00.000Z' }
+  const older = { id: 'g1', tie: true, margin: 0, savedAt: '2026-11-29T16:00:00.000Z' }
+  const newer = { id: 'g1', tie: true, margin: 0, savedAt: '2026-11-29T18:00:00.000Z' }
+  assert.equal(incomingWins(stored, older), false)
+  assert.equal(incomingWins(stored, newer), true)
+  assert.equal(incomingWins(stored, { id: 'g1', tie: true }), false)
+  assert.equal(incomingWins(undefined, { id: 'g1' }), true)
+  assert.equal(incomingWins({ id: 'p', result: 'Pending' }, { id: 'p', result: 'Win' }), true)
+  assert.equal(incomingWins({ id: 'p', result: 'Win' }, { id: 'p', result: 'Pending' }), false)
+
+  const current = { season: 2026, props: [], moneylines: [], board: [{ ...stored, season: 2026, week: 12 }] }
+  const fromOther = sanitizePicks({ season: 2026, board: [{ ...older, week: 12 }] })
+  assert.equal(samePicks(current, mergePicks(current, fromOther)), true)
+  const later = sanitizePicks({ season: 2026, board: [{ ...newer, week: 12 }] })
+  assert.equal(mergePicks(current, later).board[0].tie, true)
+})
+
+test('a browser posts each set of picks once, at most every ten minutes', async () => {
+  const { syncDecision, syncFingerprint, MIN_SYNC_MS } = await import('../src/data/picksSync.js')
+  const a = syncFingerprint({ season: 2026, board: [{ id: 'b' }, { id: 'a' }] })
+  const same = syncFingerprint({ season: 2026, board: [{ id: 'a' }, { id: 'b' }] })
+  const b = syncFingerprint({ season: 2026, board: [{ id: 'a', margin: 1 }] })
+  assert.equal(a, same)
+  const now = Date.parse('2026-11-29T20:00:00Z')
+  assert.equal(syncDecision(a, null, now), 'now')
+  assert.equal(syncDecision(a, { fingerprint: a, at: now - 1000 }, now), 'skip')
+  assert.equal(syncDecision(b, { fingerprint: a, at: now - 60_000 }, now), MIN_SYNC_MS - 60_000)
+  assert.equal(syncDecision(b, { fingerprint: a, at: now - MIN_SYNC_MS - 1 }, now), 'now')
+})

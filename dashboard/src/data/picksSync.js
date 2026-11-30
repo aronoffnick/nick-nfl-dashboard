@@ -48,6 +48,7 @@ export function normalizePicks(storage = {}, context = {}) {
       margin: pick.margin ?? null,
       tie: Boolean(pick.tie),
       result: game?.result || pick.result || null,
+      savedAt: pick.savedAt || null,
     })
   }
   const props = []
@@ -65,6 +66,7 @@ export function normalizePicks(storage = {}, context = {}) {
       line: item.line,
       side: item.side || item.pick,
       result: item.result || 'Pending',
+      savedAt: item.savedAt || item.updatedAt || null,
     })
   }
   const moneylines = []
@@ -81,28 +83,87 @@ export function normalizePicks(storage = {}, context = {}) {
       margin: item.margin ?? null,
       result: item.result || null,
       matchup: item.matchup || null,
+      savedAt: item.savedAt || item.updatedAt || null,
     })
   }
   return { season: context.season || seasonNumber(board[0]?.season) || 2026, props, board, moneylines }
 }
 
+// Every tab and window on this browser shares these two keys, so only one of
+// them posts a given set of picks, and none posts more than once per
+// MIN_SYNC_MS. The status poll re-renders every couple of minutes on game
+// day; without this each render posted, and two browsers that disagreed
+// committed the file back and forth.
+export const MIN_SYNC_MS = 10 * 60 * 1000
+const SENT_KEY = 'nfl-picks-sync-sent-v1'
+const DEBOUNCE_MS = 1500
+
 let timer = null
 let context = null
+
+export function syncFingerprint(body) {
+  const sort = list => [...(list || [])].sort((left, right) => String(left.id).localeCompare(String(right.id)))
+  return JSON.stringify({
+    season: body?.season || null,
+    props: sort(body?.props),
+    board: sort(body?.board),
+    moneylines: sort(body?.moneylines),
+  })
+}
+
+// When to post: 'skip' when this exact set already went out, 'now' when the
+// last post is older than MIN_SYNC_MS, or the wait in ms before posting.
+export function syncDecision(fingerprint, sent, now = Date.now(), minMs = MIN_SYNC_MS) {
+  if (sent && sent.fingerprint === fingerprint) return 'skip'
+  const last = Number(sent?.at) || 0
+  const wait = last + minMs - now
+  return wait > 0 ? wait : 'now'
+}
+
+function readSent() {
+  try { return JSON.parse(localStorage.getItem(SENT_KEY) || 'null') }
+  catch { return null }
+}
+
+function writeSent(fingerprint, at) {
+  try { localStorage.setItem(SENT_KEY, JSON.stringify({ fingerprint, at })) }
+  catch { /* storage full or blocked */ }
+}
+
+function currentBody() {
+  return normalizePicks({
+    board: readKey(BOARD_KEY),
+    moneylines: readKey(MONEYLINE_KEY),
+    props: readKey(PROPS_KEY),
+  }, context || {})
+}
+
+function attempt() {
+  timer = null
+  const body = currentBody()
+  const fingerprint = syncFingerprint(body)
+  const decision = syncDecision(fingerprint, readSent())
+  if (decision === 'skip') return
+  if (decision !== 'now') {
+    timer = setTimeout(attempt, decision)
+    return
+  }
+  // Claim the slot before the request so another tab does not post too.
+  writeSent(fingerprint, Date.now())
+  fetch('/api/picks', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  }).then(response => (response.ok ? response.json() : null)).then(result => {
+    // Not saved: keep the time so the next try waits, but drop the
+    // fingerprint so the same picks are offered again then.
+    if (!result?.ok) writeSent('', Date.now())
+  }).catch(() => writeSent('', Date.now()))
+}
 
 export function schedulePicksSync(next) {
   if (next) context = next
   if (typeof localStorage === 'undefined') return
   clearTimeout(timer)
-  timer = setTimeout(() => {
-    const body = normalizePicks({
-      board: readKey(BOARD_KEY),
-      moneylines: readKey(MONEYLINE_KEY),
-      props: readKey(PROPS_KEY),
-    }, context || {})
-    fetch('/api/picks', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
-    }).catch(() => {})
-  }, 1500)
+  timer = setTimeout(attempt, DEBOUNCE_MS)
 }

@@ -2,6 +2,14 @@ import { timingSafeEqual } from 'node:crypto'
 
 export const DISPATCH_EVENT = 'gameday-refresh'
 export const RECENT_RUN_MS = 20 * 60 * 1000
+// Vercel Hobby allows 100 deployments per rolling 24 hours for the whole
+// account, and every push to main is one. Game-day refreshes stop
+// dispatching once main has DEPLOY_BUDGET commits in the last 24 hours, which
+// leaves room for merges and previews. The weekly rebuild may use up to
+// WEEKLY_DEPLOY_CAP. Both can be lowered with env vars.
+export const DEPLOY_BUDGET = 60
+export const WEEKLY_DEPLOY_CAP = 85
+const DAY_MS = 24 * 60 * 60 * 1000
 
 const WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
 
@@ -128,6 +136,33 @@ export async function refreshSkipReason(fetchImpl, owner, repo, token, now) {
   return started ? RECENT_RUN_REASON : ''
 }
 
+// Commits on main in the last 24 hours, or null when GitHub did not answer.
+// One page of 100 is enough: every budget is below 100.
+export async function mainCommitsLastDay(fetchImpl, owner, repo, token, now) {
+  const since = new Date(now.getTime() - DAY_MS).toISOString()
+  try {
+    const response = await fetchImpl(
+      `https://api.github.com/repos/${owner}/${repo}/commits?sha=main&since=${encodeURIComponent(since)}&per_page=100`,
+      { headers: githubHeaders(token) },
+    )
+    if (!response?.ok) return null
+    const payload = await response.json()
+    return Array.isArray(payload) ? payload.length : null
+  } catch {
+    return null
+  }
+}
+
+export function deployBudget(mode, env = {}) {
+  const read = (value, fallback) => {
+    const number = Number(value)
+    return Number.isInteger(number) && number > 0 && number < 100 ? number : fallback
+  }
+  return mode === 'weekly'
+    ? read(env.WEEKLY_DEPLOY_CAP, WEEKLY_DEPLOY_CAP)
+    : read(env.DEPLOY_BUDGET, DEPLOY_BUDGET)
+}
+
 export async function runRefresh({
   now = new Date(),
   env = process.env,
@@ -160,6 +195,22 @@ export async function runRefresh({
   const reason = await refreshSkipReason(fetchImpl, owner, repo, token, date)
   if (reason) {
     return { status: 200, body: { ok: true, dispatched: false, mode: next.mode, slot: payload.slot, reason } }
+  }
+  const budget = deployBudget(next.mode, env)
+  const used = await mainCommitsLastDay(fetchImpl, owner, repo, token, date)
+  // An unknown count still dispatches. A refresh with no data change makes no
+  // commit, so it costs nothing.
+  if (used != null && used >= budget) {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        dispatched: false,
+        mode: next.mode,
+        slot: payload.slot,
+        reason: `Deploy budget reached: ${used} commits on main in 24 hours (limit ${budget}).`,
+      },
+    }
   }
   const response = await fetchImpl(`https://api.github.com/repos/${owner}/${repo}/dispatches`, {
     method: 'POST',
