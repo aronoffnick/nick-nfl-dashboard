@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { slotNote } from '../src/props/tdRiskBoard.js'
 import { applyCoverage, coverageMultiplier, DEFAULT_TOUCHDOWN_VIEW, lambdaFromAnytime, lambdaFromTail, mergeTouchdownSides, probAtLeast } from '../src/props/tdCoverage.js'
@@ -130,8 +130,10 @@ test('both-teams view keeps the higher projection in each slot', () => {
 })
 
 test('coverage files match the published sources', () => {
-  const expected = execFileSync('git', ['show', '30919d7:dashboard/src/data/coverage-wk12.json'])
-  assert.equal(coverage.equals(expected), true)
+  // SHA-256 of dashboard/src/data/coverage-wk12.json as published in 30919d7.
+  // That commit is not on main, and Actions checks out one commit, so a
+  // git show of it fails there.
+  assert.equal(createHash('sha256').update(coverage).digest('hex'), '427a82f25dc0117002c6f45245d937536fc0e76741dd69577e39c85749db6155')
   assert.ok(tdCoverage.league.WR.man > 0 && tdCoverage.league.WR.zone > 0)
   assert.ok(tdCoverage.league.TE.man > 0 && tdCoverage.league.RB.zone > 0)
   const [key, player] = Object.entries(tdCoverage.players)[0]
