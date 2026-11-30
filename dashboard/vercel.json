@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "data-sync": false
+    }
+  },
   "schedules": {
     "refresh-sunday": {
       "schedule": "23,53 9-23 * * 0",

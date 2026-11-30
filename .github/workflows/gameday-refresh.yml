@@ -2,7 +2,10 @@ name: Game-day refresh
 
 # The Vercel cron in dashboard/vercel.json triggers this through
 # repository_dispatch. Morning ticks rebuild the week. Game-day ticks refresh
-# only today's games. A commit to main is what deploys the site.
+# only today's games. A commit to main is what deploys the site, and Vercel
+# Hobby allows 100 deploys a day, so main gets a commit only when board data
+# really changed. The slot record, the Odds API ledger, and the pick tracker
+# file live on the data-sync branch, which never deploys.
 on:
   workflow_dispatch:
     inputs:
@@ -46,6 +49,18 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
+      - name: Load state and picks from data-sync
+        run: |
+          set -euo pipefail
+          if git fetch --depth=1 origin data-sync 2>/dev/null; then
+            for path in pipeline/state/last_refresh_slot.json pipeline/state/odds_api_usage.json dashboard/src/data/picks-2026.json; do
+              if git cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+                git show "FETCH_HEAD:$path" > "$path"
+              fi
+            done
+          else
+            echo "No data-sync branch yet. Using main's copies."
+          fi
       - name: Skip a slot already handled
         id: slot
         env:
@@ -170,7 +185,7 @@ jobs:
           else
             python pipeline/odds_api.py --game-day --season "$SEASON"
           fi
-      - name: Commit to main when files changed
+      - name: Commit to main when board data changed
         if: steps.slot.outputs.skip != 'true'
         env:
           MODE: ${{ steps.mode.outputs.mode }}
@@ -180,19 +195,53 @@ jobs:
           if [ -n "$REFRESH_SLOT" ]; then
             python pipeline/refresh_slot.py --record
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dashboard/src/data dashboard/src/props pipeline/overrides/qb_starters.json pipeline/state/odds_api_usage.json
           if [ -f pipeline/state/last_refresh_slot.json ]; then
             git add pipeline/state/last_refresh_slot.json
           fi
           if git diff --cached --quiet; then
-            echo "No data changes."
-            exit 0
+            echo "No file changes."
+          elif python pipeline/data_changed.py; then
+            if [ "$MODE" = "weekly" ]; then
+              git commit -m "Refresh the weekly NFL slate"
+            else
+              git commit -m "Refresh today's NFL games"
+            fi
+            git push origin HEAD:main
+          else
+            echo "Only stamps or state changed. Not committing to main."
           fi
+      - name: Save state to data-sync
+        if: always() && steps.slot.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$MODE" = "weekly" ]; then
-            git commit -m "Refresh the weekly NFL slate"
-          else
-            git commit -m "Refresh today's NFL games"
-          fi
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            rm -rf "$RUNNER_TEMP/sync"
+            if git fetch --depth=1 origin data-sync 2>/dev/null; then
+              git worktree add --force --detach "$RUNNER_TEMP/sync" FETCH_HEAD
+            else
+              git worktree add --force --detach "$RUNNER_TEMP/sync" HEAD
+            fi
+            mkdir -p "$RUNNER_TEMP/sync/pipeline/state"
+            for path in pipeline/state/last_refresh_slot.json pipeline/state/odds_api_usage.json; do
+              if [ -f "$path" ]; then cp "$path" "$RUNNER_TEMP/sync/$path"; fi
+            done
+            (
+              cd "$RUNNER_TEMP/sync"
+              git add pipeline/state
+              if git diff --cached --quiet; then
+                echo "data-sync already current."
+                exit 0
+              fi
+              git commit -m "Save refresh state [skip ci]"
+              git push origin HEAD:refs/heads/data-sync
+            ) && { git worktree remove --force "$RUNNER_TEMP/sync"; exit 0; }
+            git worktree remove --force "$RUNNER_TEMP/sync" || true
+            echo "data-sync moved under us. Retrying ($attempt)."
+            sleep 3
+          done
+          exit 1

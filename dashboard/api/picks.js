@@ -2,7 +2,12 @@ import { mergePicks, persistenceMode, samePicks, sanitizePicks, seasonOf, stable
 
 const OWNER = process.env.PICKS_GITHUB_OWNER || 'aronoffnick'
 const REPO = process.env.PICKS_GITHUB_REPO || 'nick-nfl-dashboard'
-const BRANCH = process.env.PICKS_GITHUB_BRANCH || 'main'
+// Picks live on their own branch. dashboard/vercel.json turns off deployments
+// for it, so a pick sync never uses the Hobby plan's 100 deploys a day. The
+// game-day workflow copies the file into main when it commits real data.
+export const PICKS_BRANCH = 'data-sync'
+const BRANCH = process.env.PICKS_GITHUB_BRANCH || PICKS_BRANCH
+const BASE_BRANCH = 'main'
 
 function filePath(season) {
   return `dashboard/src/data/picks-${seasonOf(season) || 2026}.json`
@@ -28,7 +33,31 @@ async function github(path, options = {}) {
   return response.json()
 }
 
+let branchReady = false
+
+// Create the picks branch from main the first time it is needed.
+async function ensureBranch() {
+  if (branchReady || BRANCH === BASE_BRANCH) return
+  const ref = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${encodeURIComponent(BRANCH)}`)
+  if (!ref) {
+    const base = await github(`/repos/${OWNER}/${REPO}/git/ref/heads/${encodeURIComponent(BASE_BRANCH)}`)
+    if (!base?.object?.sha) throw new Error('GitHub responded 404 for main')
+    try {
+      await github(`/repos/${OWNER}/${REPO}/git/refs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ref: `refs/heads/${BRANCH}`, sha: base.object.sha }),
+      })
+    } catch (error) {
+      // 422 means another request created it first.
+      if (!String(error.message || '').includes('422')) throw error
+    }
+  }
+  branchReady = true
+}
+
 async function readPicks(season) {
+  await ensureBranch()
   const payload = await github(`/repos/${OWNER}/${REPO}/contents/${filePath(season)}?ref=${encodeURIComponent(BRANCH)}`)
   if (!payload?.content) return { picks: { season: seasonOf(season) || 2026, props: [], board: [], moneylines: [] }, sha: payload?.sha || null }
   try {
@@ -41,7 +70,7 @@ async function readPicks(season) {
 
 async function writePicks(season, picks, sha) {
   const body = {
-    message: 'Sync pick tracker results',
+    message: 'Sync pick tracker results [skip ci]',
     content: Buffer.from(`${JSON.stringify(stablePicks(picks), null, 2)}\n`, 'utf8').toString('base64'),
     branch: BRANCH,
   }

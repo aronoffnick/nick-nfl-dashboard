@@ -243,3 +243,32 @@ test('github workflow has no schedule and keeps both dispatch triggers', () => {
   assert.match(yml, /steps\.slot\.outputs\.skip != 'true'/)
   assert.match(yml, /cancel-in-progress: false/)
 })
+
+test('game-day refreshes stop once main has used the deploy budget', async () => {
+  const { deployBudget, DEPLOY_BUDGET, WEEKLY_DEPLOY_CAP } = await import('../api/refreshCron.js')
+  const now = new Date('2026-11-29T23:53:00Z')
+  let commitsUrl = ''
+  let dispatched = 0
+  const fetchWith = count => async (url, options) => {
+    if (url.includes('/commits?')) {
+      commitsUrl = url
+      return { ok: true, json: async () => Array.from({ length: count }, (_, i) => ({ sha: String(i) })) }
+    }
+    if (url.includes('/actions/workflows/')) return { ok: true, json: async () => ({ workflow_runs: [] }) }
+    if (url.endsWith('/dispatches') && options?.method === 'POST') { dispatched += 1; return { status: 204 } }
+    throw new Error(`unexpected ${url}`)
+  }
+  const env = { CRON_SECRET: SECRET, GAMEDAY_DISPATCH_TOKEN: TOKEN }
+  const full = await runRefresh({ now, env, fetch: fetchWith(DEPLOY_BUDGET), authorization: `Bearer ${SECRET}` })
+  assert.equal(full.body.dispatched, false)
+  assert.match(full.body.reason, /Deploy budget reached: 60 commits/)
+  assert.match(commitsUrl, /sha=main&since=2026-11-28T23%3A53%3A00.000Z/)
+  assert.equal(dispatched, 0)
+  const room = await runRefresh({ now, env, fetch: fetchWith(DEPLOY_BUDGET - 1), authorization: `Bearer ${SECRET}` })
+  assert.equal(room.body.dispatched, true)
+  assert.equal(dispatched, 1)
+  const lower = await runRefresh({ now, env: { ...env, DEPLOY_BUDGET: '40' }, fetch: fetchWith(45), authorization: `Bearer ${SECRET}` })
+  assert.equal(lower.body.dispatched, false)
+  assert.equal(deployBudget('weekly', {}), WEEKLY_DEPLOY_CAP)
+  assert.equal(deployBudget('gameday', { DEPLOY_BUDGET: '500' }), DEPLOY_BUDGET)
+})
