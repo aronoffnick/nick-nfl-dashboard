@@ -13,6 +13,26 @@ test('sunday afternoon eastern is a game-day refresh', () => {
   assert.equal(refreshPlan(new Date('2026-11-29T13:59:00Z')), null)
 })
 
+test('sunday night eastern stays a game-day refresh through 11:59 PM', () => {
+  // 9:15 PM, 10:23 PM, 11:53 PM, and 11:59 PM EST on Sunday Nov 29.
+  assert.equal(refreshPlan(new Date('2026-11-30T02:15:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-30T03:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-30T04:53:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-30T04:59:00Z')).mode, 'gameday')
+  // EDT season: 11:53 PM Sunday is 03:53 UTC Monday.
+  assert.equal(refreshPlan(new Date('2026-09-14T03:53:00Z')).mode, 'gameday')
+  // Monday 12:30 AM EST is outside every window.
+  assert.equal(refreshPlan(new Date('2026-11-30T05:30:00Z')), null)
+})
+
+test('vercel sunday schedule runs every half hour from 9 AM through 11 PM eastern', () => {
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
+  const sunday = config.schedules['refresh-sunday']
+  assert.equal(sunday.schedule, '23,53 9-23 * * 0')
+  assert.equal(sunday.timezone, 'America/New_York')
+  assert.equal(config.schedules['refresh-primetime'].schedule, '23,53 18-23 * * 1,4')
+})
+
 test('weekly hours stay on the utc morning slots in both seasons', () => {
   assert.equal(refreshPlan(new Date('2026-11-29T11:23:00Z')).mode, 'weekly')
   assert.equal(refreshPlan(new Date('2026-12-01T11:38:00Z')).mode, 'weekly')
@@ -208,13 +228,12 @@ test('a missing or wrong cron secret never calls github', async () => {
   assert.equal(called, false)
 })
 
-test('github crons stay off the top and bottom of the hour and the ui default is not empty', () => {
+test('github workflow has no schedule and keeps both dispatch triggers', () => {
   const yml = readFileSync(new URL('../../.github/workflows/gameday-refresh.yml', import.meta.url), 'utf8')
-  const crons = [...yml.matchAll(/cron: "([^"]+)"/g)].map(match => match[1])
-  assert.deepEqual(crons.map(cron => cron.split(' ')[0]), [
-    '8', '8', '8', '8', '8,38', '8,38', '8,38', '8,38',
-  ])
-  assert.match(yml, /"8 11 \* \* 2"\|"8 11 \* \* 4"\|"8 15 \* \* 5"\|"8 11 \* \* 0"/)
+  assert.equal(/^\s*schedule:/m.test(yml), false)
+  assert.equal(/cron: "/.test(yml), false)
+  assert.match(yml, /^  workflow_dispatch:/m)
+  assert.match(yml, /^  repository_dispatch:/m)
   assert.match(yml, /types: \[gameday-refresh\]/)
   assert.equal(yml.includes('default: ""'), false)
   assert.match(yml, /default: "auto"/)

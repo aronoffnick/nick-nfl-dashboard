@@ -42,9 +42,9 @@ export function refreshPlan(now) {
 
   const et = easternParts(date)
   const minute = et.hour * 60 + et.minute
-  // Sunday 9:00 AM–8:30 PM Eastern. 9:15 PM leaves room for a 15-minute
-  // Hobby schedule jitter after the 8:53 PM tick.
-  if (et.day === 0 && minute >= 9 * 60 && minute <= 21 * 60 + 15) return plan('gameday')
+  // Sunday 9:00 AM–11:59 PM Eastern, so Sunday Night Football gets refreshed.
+  // The last tick is 11:53 PM.
+  if (et.day === 0 && minute >= 9 * 60) return plan('gameday')
   // Monday and Thursday 6:00–11:30 PM Eastern. Through 11:59 PM covers jitter.
   if ((et.day === 1 || et.day === 4) && minute >= 18 * 60) return plan('gameday')
   return null
