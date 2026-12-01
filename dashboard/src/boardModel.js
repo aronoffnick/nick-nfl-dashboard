@@ -71,8 +71,12 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null) {
   return { teams: all, matchups }
 }
 
-/** The pick using only games already played before this kickoff. Defaults match the board. */
-export function preKickoffPick(data, matchup) {
+/**
+ * The official pre-kickoff board at the default sliders (3-game half-life, +2 home).
+ * pWin is the same margin curve the matchup page uses: 1 / (1 + e^(-margin / 7)).
+ * Only games already played before kickoff are included.
+ */
+export function preKickoffBoard(data, matchup) {
   const kick = Date.parse(matchup.date)
   const games = (data.games || []).filter(game => Date.parse(game.date) < kick)
   const away = matchup.away?.id || matchup.away
@@ -90,7 +94,23 @@ export function preKickoffPick(data, matchup) {
     winnerAbbr: tie ? null : game.winner.abbr,
     margin: game.margin,
     tie,
+    awayPoints: game.awayPoints,
+    homePoints: game.homePoints,
+    pWin: tie ? 0.5 : 1 / (1 + Math.exp(-game.margin / 7)),
     source: 'pre-kickoff',
+  }
+}
+
+/** The pick using only games already played before this kickoff. Defaults match the board. */
+export function preKickoffPick(data, matchup) {
+  const board = preKickoffBoard(data, matchup)
+  if (!board) return null
+  return {
+    winnerId: board.winnerId,
+    winnerAbbr: board.winnerAbbr,
+    margin: board.margin,
+    tie: board.tie,
+    source: board.source,
   }
 }
 

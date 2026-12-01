@@ -3,7 +3,7 @@
 // and the deduped prop list's hit chance `p`. Nothing here invents a price.
 import { americanImplied, valueParlayLegs } from '../matchupValue.js'
 import { coverProb } from '../teamParlayPick.js'
-import { americanToDecimal, decimalToAmerican } from './betGenerator.js'
+import { americanToDecimal, correlatedHit, decimalToAmerican } from './betGenerator.js'
 import { favoriteWinEstimate } from './diversifiedParlays.js'
 import { valid, weightedShare } from './model.js'
 import { boardGame, filePropCandidates, legHit, normName } from './parlayBoard.js'
@@ -48,11 +48,11 @@ export function validateCustomParlay({ legs, games, legsPerGame, types } = {}) {
   if (perText !== '') {
     perGame = wholeNumber(perText)
     if (perGame == null) return { ok: false, message: 'Legs per game has to be a whole number, or left blank.' }
-    const product = gameCount * perGame
-    if (product !== legCount) {
+    const room = gameCount * perGame
+    if (room < legCount) {
       return {
         ok: false,
-        message: `${gameCount} ${gameCount === 1 ? 'game' : 'games'} × ${perGame} ${perGame === 1 ? 'leg' : 'legs'} per game is ${product} legs, not ${legCount}. Change the counts, or clear legs per game.`,
+        message: `${gameCount} ${gameCount === 1 ? 'game' : 'games'} × ${perGame} ${perGame === 1 ? 'leg' : 'legs'} per game is ${room}, which is fewer than ${legCount} legs. Check more matchups, raise legs per game, or lower the leg count.`,
       }
     }
   } else if (legCount < gameCount) {
@@ -76,6 +76,82 @@ export function validateCustomParlay({ legs, games, legsPerGame, types } = {}) {
       types: { outcome: selected.includes('outcome'), td: selected.includes('td'), prop: selected.includes('prop') },
     },
   }
+}
+
+/** Live generator fields. A separate team menu, script control, and game-count box are not part of this form. */
+export const MATCHUP_LABEL = 'Matchup'
+export const GENERATOR_FIELDS = Object.freeze([
+  { id: 'matchups', label: MATCHUP_LABEL },
+  { id: 'legs', label: 'Number of legs' },
+  { id: 'legsPerGame', label: 'Legs per game' },
+])
+
+export function listOpenMatchups(matchups) {
+  return (matchups || []).filter(game => (
+    game && !game.started && !game.final && game.away?.abbr && game.home?.abbr && game.id != null
+  ))
+}
+
+export function matchupLabel(game) {
+  return `${game.away?.abbr || ''} at ${game.home?.abbr || ''}`.trim()
+}
+
+export function selectAllMatchupIds(matchups) {
+  return listOpenMatchups(matchups).map(game => String(game.id))
+}
+
+export function toggleMatchupId(selected, id) {
+  const key = String(id)
+  const current = (selected || []).map(item => String(item))
+  return current.includes(key) ? current.filter(item => item !== key) : [...current, key]
+}
+
+export function allMatchupsSelected(matchups, selected) {
+  const ids = selectAllMatchupIds(matchups)
+  if (!ids.length) return false
+  const chosen = new Set((selected || []).map(item => String(item)))
+  return ids.every(id => chosen.has(id))
+}
+
+export function filterByMatchups(pools, ids) {
+  const allow = new Set((ids || []).map(id => String(id)))
+  const keep = leg => allow.has(String(leg?.gameId))
+  return {
+    outcome: (pools?.outcome || []).filter(keep),
+    td: (pools?.td || []).filter(keep),
+    prop: (pools?.prop || []).filter(keep),
+  }
+}
+
+/**
+ * Checked matchups are the only games a slip may use.
+ * The slip spans every checked game when the leg count can cover them,
+ * and otherwise the best subset of that size. Legs per game is a maximum.
+ * A blank cap means no per-game limit. `games` on the input is derived here,
+ * not taken from a separate control.
+ */
+export function planMatchupSlip({ legs, legsPerGame, checkedIds, matchups, types } = {}) {
+  const open = listOpenMatchups(matchups)
+  const allow = new Set((checkedIds || []).map(id => String(id)))
+  const checked = open.filter(game => allow.has(String(game.id)))
+  if (!checked.length) return { ok: false, message: 'Select at least one matchup.' }
+  const capText = legsPerGame == null ? '' : String(legsPerGame).trim()
+  const legCount = wholeNumber(legs)
+  if (capText !== '') {
+    const cap = wholeNumber(capText)
+    if (cap == null) return { ok: false, message: 'Legs per game has to be a whole number, or left blank.' }
+    if (legCount != null && checked.length * cap < legCount) {
+      const room = checked.length * cap
+      return {
+        ok: false,
+        message: `${checked.length} checked ${checked.length === 1 ? 'game' : 'games'} × ${cap} ${cap === 1 ? 'leg' : 'legs'} per game is ${room}, which is fewer than ${legCount} legs. Check more matchups, raise legs per game, or lower the leg count.`,
+      }
+    }
+  }
+  const games = legCount == null ? checked.length : Math.min(checked.length, legCount)
+  const validation = validateCustomParlay({ legs, games: String(games), legsPerGame, types })
+  if (!validation.ok) return validation
+  return { ...validation, checkedIds: checked.map(game => String(game.id)), matchupCount: checked.length }
 }
 
 function signedSpread(value) {
@@ -123,6 +199,7 @@ function outcomeLeg(game, team, pick) {
     subtitle: pick.bet === 'Spread' ? 'Spread' : 'Moneyline',
     detail: [formatAmerican(pick.price), pick.book].filter(Boolean).join(' '),
     confidence: pick.prob,
+    corrId: `ml:${scatterAbbrev(team.abbr)}`,
     valueScore: Number(pick.kelly) || 0,
     priced: true,
     price: pick.price,
@@ -316,6 +393,7 @@ export function propCandidates(parlayData, matchups) {
         market: leg.market,
         side: leg.side,
         confidence: hit,
+        corrId: leg.id,
         valueScore: edge == null ? 0 : edge,
         priced: edge != null,
         price: edge == null ? null : leg.price,
@@ -368,6 +446,7 @@ export function touchdownCandidate({ game, player, share, team, price = null }) 
     subtitle: `${player.position || 'Player'} · season-weighted`,
     detail: share.n ? `${share.hits} of ${share.n} games` : '',
     confidence: share.rate,
+    corrId: `td:${normName(player.name)}:TD:Yes:0.5`,
     valueScore: edge == null ? 0 : edge,
     priced: edge != null,
     price: edge == null ? null : price,
@@ -495,7 +574,8 @@ export function revealedLegs(legs, shown, expandAll) {
 
 export function priceInRange(price, range) {
   if (!range || (range.min == null && range.max == null)) return true
-  if (!price) return false
+  if (!price || price.kind === 'partial' || price.kind === 'none' || price.partial) return false
+  if (!Number.isFinite(price.number)) return false
   const bounds = [range.min, range.max].filter(value => value != null)
   if (bounds.length === 2) {
     const [lo, hi] = [...bounds].sort((a, b) => a - b)
@@ -507,9 +587,16 @@ export function priceInRange(price, range) {
 
 function withPrice(parlay, range) {
   if (!parlay) return null
-  const price = combinedAmerican(parlay.legs)
-  const next = { ...parlay, priceText: price?.text || null, priceNumber: price?.number ?? null }
-  if (range && !priceInRange(price, range)) return null
+  const quote = bookQuote(parlay.legs, 'price')
+  const complete = quote.kind === 'complete'
+  const next = {
+    ...parlay,
+    priceText: complete ? quote.text : null,
+    priceNumber: complete ? quote.number : null,
+    bookLabel: quote.label,
+    bookKind: quote.kind,
+  }
+  if (range && !priceInRange(complete ? quote : { kind: quote.kind }, range)) return null
   return next
 }
 
@@ -559,12 +646,101 @@ export function priceMatchesTarget(price, target, scale = 1) {
   return Math.abs(got - base) <= Math.abs(base) * 0.15 * widen
 }
 
+function finiteQuote(value) {
+  const number = Number(value)
+  return Number.isFinite(number) && number !== 0
+}
+
+/**
+ * Book product for the legs currently in view.
+ * A missing price is not dropped: the quote is complete only when every leg
+ * has a finite price. Anything less is "Partial: N of M priced" or "No line",
+ * and neither is a book price the min/max filter or priceText may use.
+ */
+export function bookQuote(legs, field = 'price') {
+  const list = legs || []
+  const total = list.length
+  const priced = list.filter(leg => finiteQuote(leg?.[field])).length
+  if (!total || priced === 0) {
+    return { kind: 'none', label: 'No line', text: null, number: null, priced: 0, total, partial: false }
+  }
+  if (priced < total) {
+    return {
+      kind: 'partial',
+      label: `Partial: ${priced} of ${total} priced`,
+      text: null,
+      number: null,
+      priced,
+      total,
+      partial: true,
+    }
+  }
+  const combined = combinedAmerican(list.map(leg => ({ price: leg[field] })))
+  if (!combined) return { kind: 'none', label: 'No line', text: null, number: null, priced, total, partial: false }
+  return { kind: 'complete', label: 'Book odds', text: combined.text, number: combined.number, priced, total, partial: false }
+}
+
 export function runningAmerican(legs, field = 'price') {
-  const priced = (legs || [])
-    .map(leg => ({ price: leg?.[field] }))
-    .filter(leg => Number.isFinite(Number(leg.price)) && Number(leg.price) !== 0)
-  if (!priced.length) return null
-  return combinedAmerican(priced)
+  const quote = bookQuote(legs, field)
+  if (quote.kind !== 'complete') return null
+  return { text: quote.text, number: quote.number }
+}
+
+/** Pairwise same-game correlation from parlays-wkN.json, keyed by dashboard game id. */
+export function gameCorrelations(parlayData, matchups) {
+  if (!parlayData || Number(parlayData.version) < 2) return {}
+  const wrapped = { matched: true, data: parlayData }
+  const out = {}
+  for (const game of matchups || []) {
+    const board = boardGame(wrapped, game.away?.abbr, game.home?.abbr)
+    const corr = board?.corr
+    if (corr && typeof corr === 'object' && Object.keys(corr).length) out[game.id] = corr
+  }
+  return out
+}
+
+/**
+ * Same-game legs use the pipeline correlation table through `correlatedHit`.
+ * Legs from different games stay independent: their group probabilities multiply.
+ * An empty table returns the plain product, so cross-game slips do not move.
+ */
+export function combineLegs(legs, correlations = null) {
+  const ordered = legs || []
+  const independent = ordered.reduce((product, leg) => product * (Number(leg.confidence) || 0), 1)
+  const groups = new Map()
+  for (const leg of ordered) {
+    const key = String(leg?.gameId ?? '')
+    const list = groups.get(key) || []
+    list.push(leg)
+    groups.set(key, list)
+  }
+  let combined = ordered.length ? 1 : 0
+  let correlated = false
+  for (const [gameId, group] of groups) {
+    const plain = group.reduce((product, leg) => product * (Number(leg.confidence) || 0), 1)
+    if (group.length < 2) {
+      combined *= plain
+      continue
+    }
+    const corr = group.find(leg => leg.gameCorr && Object.keys(leg.gameCorr).length)?.gameCorr
+      || correlations?.[gameId]
+      || {}
+    const model = group.map(leg => ({
+      id: leg.corrId || leg.id,
+      p: Number(leg.confidence) || 0,
+    }))
+    const hit = correlatedHit(model, corr)
+    const used = Number.isFinite(hit) ? hit : plain
+    if (Number.isFinite(hit) && Math.abs(hit - plain) > 1e-6) correlated = true
+    combined *= used
+  }
+  return {
+    combined,
+    independent,
+    correlated,
+    fair: fairAmerican(combined),
+    independentFair: fairAmerican(independent),
+  }
 }
 
 export function oddsDirection(previous, next) {
@@ -611,23 +787,29 @@ function supplyCount(legs) {
   return (outcome ? 1 : 0) + players.size + loose
 }
 
-function summarize(legs, mode) {
+function summarize(legs, mode, correlations) {
   const ordered = [...legs].sort((a, b) => (
     String(a.kickoff).localeCompare(String(b.kickoff))
     || String(a.gameId).localeCompare(String(b.gameId))
     || (TYPE_ORDER[a.type] ?? 9) - (TYPE_ORDER[b.type] ?? 9)
     || (b.confidence || 0) - (a.confidence || 0)
-  ))
-  const combined = ordered.reduce((product, leg) => product * (Number(leg.confidence) || 0), 1)
+  )).map(leg => {
+    const table = leg.gameCorr || correlations?.[leg.gameId] || null
+    return table && Object.keys(table).length ? { ...leg, gameCorr: table } : leg
+  })
+  const joint = combineLegs(ordered)
   const value = ordered.reduce((sum, leg) => sum + (leg.hasLine ? Number(leg.ev) || 0 : 0), 0)
   const nudge = ordered.reduce((sum, leg) => sum + (Number(leg.scriptNudge) || 0), 0)
   return {
     id: ordered.map(leg => leg.id).sort().join('|'),
     legs: ordered,
-    combined,
+    combined: joint.combined,
+    independent: joint.independent,
+    correlated: joint.correlated,
+    fairNumber: joint.correlated ? joint.fair : null,
     value,
     missingLine: ordered.some(leg => !leg.hasLine),
-    rank: mode === 'value' ? ordered.reduce((sum, leg) => sum + legScore(leg, 'value'), 0) : combined + nudge,
+    rank: mode === 'value' ? ordered.reduce((sum, leg) => sum + legScore(leg, 'value'), 0) : joint.combined + nudge,
     games: new Set(ordered.map(leg => leg.gameId)).size,
     mode,
   }
@@ -643,7 +825,7 @@ function compareParlays() {
   }
 }
 
-function bestFill(gameList, pools, input, mode, banned, targets = null, prioritizeMismatch = false) {
+function bestFill(gameList, pools, input, mode, banned, targets = null, prioritizeMismatch = false, correlations = null) {
   const types = checkedTypes(input.types)
   const ids = new Set(gameList.map(game => game.id))
   const limited = input.legsPerGame != null
@@ -744,14 +926,14 @@ function bestFill(gameList, pools, input, mode, banned, targets = null, prioriti
   }
   if (chosen.length !== input.legs) return null
 
-  if (!limited && !coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch)) return null
+  if (!coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch)) return null
   if (limited) {
     for (const game of gameList) {
-      if (chosen.filter(leg => leg.gameId === game.id).length !== input.legsPerGame) return null
+      if (chosen.filter(leg => leg.gameId === game.id).length > input.legsPerGame) return null
     }
   }
   if (new Set(chosen.map(leg => leg.gameId)).size !== gameList.length) return null
-  return summarize(chosen, mode)
+  return summarize(chosen, mode, correlations)
 }
 
 function coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch = false) {
@@ -801,10 +983,10 @@ export function skipNote(type) {
 
 function emptyReason(types) {
   const names = types.map(type => TYPE_LABEL[type] || type).join(', ')
-  return `None of the selected types have a leg on an unstarted game (${names}). Uncheck an empty type, or lower Number of games. The generator only uses games that have not kicked off.`
+  return `None of the selected types have a leg on an unstarted game (${names}). Uncheck an empty type, or check a matchup that has not kicked off. The generator only uses games that have not kicked off.`
 }
 
-export function buildCustomParlays(pools = {}, input, { mode = 'confidence', limit = 8, oddsRange = null, targets = null, prioritizeMismatch = false } = {}) {
+export function buildCustomParlays(pools = {}, input, { mode = 'confidence', limit = 8, oddsRange = null, targets = null, prioritizeMismatch = false, correlations = null } = {}) {
   const requested = checkedTypes(input?.types)
   const byType = {
     outcome: (pools.outcome || []).map(decorateLeg),
@@ -827,10 +1009,10 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
     }
   }
   let catalog = [...games.values()]
-  if (working.legsPerGame != null) catalog = catalog.filter(game => supplyCount(game.legs) >= working.legsPerGame)
+  if (working.legsPerGame != null) catalog = catalog.filter(game => supplyCount(game.legs) >= 1)
   if (catalog.length < working.games) {
     const count = catalog.length
-    return { parlays: [], reason: `Only ${count} unstarted ${count === 1 ? 'game has' : 'games have'} these legs, and Number of games is ${working.games}. Lower Number of games${working.legsPerGame != null ? ', or clear Legs per game' : ''}.`, skipped, note }
+    return { parlays: [], reason: `Only ${count} checked ${count === 1 ? 'matchup has' : 'matchups have'} these legs, and this slip needs ${working.games}. Check more matchups${working.legsPerGame != null ? ', or raise Legs per game' : ''}.`, skipped, note }
   }
   const order = compareLegs(mode, prioritizeMismatch)
   const ranked = [...catalog].sort((a, b) => {
@@ -852,7 +1034,7 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
     seen.add(priced.id)
     found.push(priced)
   }
-  for (const combo of combinations(pool, working.games)) keep(bestFill(combo, byType, working, mode, new Set(), targets, prioritizeMismatch))
+  for (const combo of combinations(pool, working.games)) keep(bestFill(combo, byType, working, mode, new Set(), targets, prioritizeMismatch, correlations))
   found.sort(compareParlays(mode))
   if (found.length < 2 && found[0]) {
     const ids = new Set(found[0].legs.map(leg => leg.gameId))
@@ -862,14 +1044,14 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
       const worst = [...found[found.length - 1].legs].sort(order).reverse().find(leg => !leg.targetMet)
       if (!worst) break
       banned.add(worst.id)
-      keep(bestFill(combo.length ? combo : pool.filter(game => ids.has(game.id)), byType, working, mode, banned, targets, prioritizeMismatch))
+      keep(bestFill(combo.length ? combo : pool.filter(game => ids.has(game.id)), byType, working, mode, banned, targets, prioritizeMismatch, correlations))
     }
     found.sort(compareParlays(mode))
   }
   if (!found.length) {
     const reason = rejectedByOdds
       ? 'No mix has a saved price inside Min American and Max American. Clear those boxes. Props and touchdowns often have no snapshot price, so a range only fits when every leg is priced.'
-      : `No mix of ${working.games} ${working.games === 1 ? 'game' : 'games'} can fill ${working.legs} legs without repeating a leg. Lower Number of legs or Number of games, or clear Legs per game.`
+      : `No mix of ${working.games} ${working.games === 1 ? 'game' : 'games'} can fill ${working.legs} legs without repeating a leg. Lower Number of legs, check more matchups, or clear Legs per game.`
     return { parlays: [], reason, skipped, note }
   }
   return { parlays: found.slice(0, limit), reason: null, skipped, note }

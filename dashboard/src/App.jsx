@@ -5,8 +5,9 @@ import WeeklyGames from './WeeklyGames.jsx'
 import { bundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek } from './data/weekFiles.js'
+import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
 import { boardSnapshot, compute, gradePick, preKickoffPick, usableSnapshot } from './boardModel.js'
-import { compareValue, gradeDisplayedPick, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
+import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
 import { ValueHelp } from './MatchupValue.jsx'
 import CustomParlay from './props/CustomParlay.jsx'
 import PositionRankings from './PositionRankings.jsx'
@@ -340,6 +341,7 @@ export default function App() {
   }, [gameDay, data?.matchups])
 
   const result = useMemo(() => compute(data, halfLife, advantage, mode, feed), [data, halfLife, advantage, mode, feed])
+  const boardFile = useMemo(() => fileForWeek('board', data?.week), [data?.week])
   useEffect(() => {
     function scrollToGenerator() {
       if (window.location.hash.replace(/^#/, '') !== 'parlay-generator') return
@@ -384,14 +386,17 @@ export default function App() {
     const marks = {}
     let wins = 0, losses = 0
     for (const game of result?.matchups || []) {
-      const pick = usableSnapshot(snapshots[game.id], game) || (game.final ? preKickoffPick(data, game) : null)
+      const frozen = frozenPick(boardFile, game)
+      const pick = frozen?.pick
+        ? { ...frozen.pick, source: frozen.locked ? 'board-file-locked' : 'board-file' }
+        : usableSnapshot(snapshots[game.id], game) || (game.final ? preKickoffPick(data, game) : null)
       const mark = gradePick(pick, game.final)
       marks[game.id] = mark
       if (mark === 'W') wins += 1
       if (mark === 'L') losses += 1
     }
     return { marks, wins, losses }
-  }, [result, data, snapshots])
+  }, [result, data, snapshots, boardFile])
   useEffect(() => {
     if (!data) return
     schedulePicksSync({
@@ -498,7 +503,8 @@ export default function App() {
       </tr> : <tr><th>{header('Team', 'name')}</th>{metrics.map(([k, name]) => <th key={k}>{header(name, k)}</th>)}<th>Points / game</th><th>Allowed / game</th></tr>}</thead>
       <tbody>{rows.map(row => {
         if (view !== 'matchups') return <tr key={row.id}><td><Team team={row} /></td>{metrics.map(([k]) => <td key={k}><Rank value={row.ranks[k]} /><small>{fmt(row.display[k])} yd</small></td>)}<td>{fmt(row.ppg)}</td><td>{fmt(row.papg)}</td></tr>
-        const pickClass = resultClass(gradeDisplayedPick(row))
+        const frozen = frozenPick(boardFile, row)
+        const pickClass = resultClass(gradeOfficialPick(row, frozen))
         return <tr key={row.id}>
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.away.ranks[k]} /><small>{fmt(row.away.display[k])} yd</small></td>)}
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.away.ranks[k]} /><small>{fmt(row.away.display[k])} yd</small></td>)}
@@ -507,7 +513,7 @@ export default function App() {
         <td><Team team={row.home} /></td>
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
-        <td className={pickClass}><span className={`pick-readout ${pickClass}`}>{row.margin < .05 ? 'Toss-up' : `${row.winner.abbr} by ${fmt(row.margin)}`}</span></td>
+        <td className={pickClass}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}</span></td>
         <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => setSelected(row.id)}>Explore</button></td>
       </tr>})}</tbody>
     </table>{!rows.length && <p className="notice">No teams or games match these filters.</p>}</div>}

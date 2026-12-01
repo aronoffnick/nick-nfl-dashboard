@@ -25,7 +25,8 @@
 .custom-parlay-ticker{display:flex;flex-wrap:wrap;gap:12px 18px;margin-top:12px;padding:10px 12px;border:1px solid #3d684f;border-radius:10px;background:#10211a}
 .custom-parlay-ticker small{display:block;color:#9db5aa;font-size:.66rem;font-weight:800;letter-spacing:.04em}
 .custom-parlay-ticker strong{display:block;margin-top:2px;color:#e7fff1;font-size:1.35rem;font-variant-numeric:tabular-nums;line-height:1.1}
-.custom-parlay-include{grid-column:1 / -1;margin:0;padding:10px 12px;border:1px solid #365344;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.custom-parlay-include,.custom-parlay-matchups{grid-column:1 / -1;margin:0;padding:10px 12px;border:1px solid #365344;border-radius:10px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.custom-parlay-matchups{align-items:center}
 .custom-parlay-include legend{padding:0 6px;color:#9fe2b4;font-size:.72rem;font-weight:800;letter-spacing:.06em}
 .custom-parlay-include label,.custom-parlay-form label.custom-parlay-value{flex-direction:row;align-items:center;gap:8px;min-height:44px;font-weight:600}
 .custom-parlay-include input,.custom-parlay-value input{width:18px;height:18px;accent-color:#a5e6bd}

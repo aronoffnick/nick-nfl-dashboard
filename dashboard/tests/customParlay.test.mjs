@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  allMatchupsSelected,
   americanBounds,
   applyGameScript,
+  bookQuote,
   buildCustomParlays,
+  combineLegs,
   combinedAmerican,
   fairAmerican,
+  filterByMatchups,
   filterMismatchPools,
   filterPools,
+  GENERATOR_FIELDS,
   legValue,
+  MATCHUP_LABEL,
   oddsDirection,
   outcomeCandidates,
+  planMatchupSlip,
   presentLegs,
   priceMatchesTarget,
   propCandidates,
@@ -18,6 +25,8 @@ import {
   revealedLegs,
   runningAmerican,
   seasonTdShare,
+  selectAllMatchupIds,
+  toggleMatchupId,
   validateCustomParlay,
 } from '../src/props/customParlay.js'
 import { mismatchRank } from '../src/props/tdScorers.js'
@@ -46,10 +55,13 @@ test('blank legs per game is not a constraint', () => {
   assert.equal(result.note, null)
 })
 
-test('legs per game must multiply back to the leg count', () => {
-  const result = validateCustomParlay({ legs: '4', games: '2', legsPerGame: '3', types: types(true, false, false) })
-  assert.equal(result.ok, false)
-  assert.match(result.message, /2 games × 3 legs per game is 6 legs, not 4/)
+test('legs per game is a cap and a short slate is rejected', () => {
+  const tight = validateCustomParlay({ legs: '4', games: '2', legsPerGame: '1', types: types(true, false, false) })
+  assert.equal(tight.ok, false)
+  assert.match(tight.message, /2 games × 1 leg per game is 2, which is fewer than 4 legs/)
+  const room = validateCustomParlay({ legs: '4', games: '2', legsPerGame: '3', types: types(false, false, true) })
+  assert.equal(room.ok, true)
+  assert.equal(room.input.legsPerGame, 3)
 })
 
 test('fewer legs than games cannot cover every game', () => {
@@ -482,4 +494,174 @@ test('expand all parlay legs shows every leg immediately', () => {
   assert.deepEqual(revealedLegs(legs, 4, false).map(item => item.id), ['a', 'b', 'c', 'd'])
   assert.deepEqual(revealedLegs(legs, 1, false).map(item => item.id), ['a'])
   assert.deepEqual(revealedLegs(legs, 2, false).map(item => item.id), ['a', 'b'])
+})
+
+test('book odds stay unlabeled unless every leg is priced', () => {
+  const all = bookQuote([
+    { price: -110 },
+    { price: 150 },
+  ])
+  assert.equal(all.kind, 'complete')
+  assert.equal(all.label, 'Book odds')
+  assert.equal(all.text, runningAmerican([{ price: -110 }, { price: 150 }])?.text)
+  assert.equal(priceInRange(all, { min: -500, max: 800 }), true)
+
+  const partial = bookQuote([
+    { price: -106 },
+    { price: null },
+  ])
+  assert.equal(partial.kind, 'partial')
+  assert.equal(partial.label, 'Partial: 1 of 2 priced')
+  assert.equal(partial.text, null)
+  assert.equal(runningAmerican([{ price: -106 }, { price: null }]), null)
+  assert.equal(priceInRange(partial, { min: -200, max: 200 }), false)
+  assert.notEqual(partial.label, 'Book odds')
+
+  const none = bookQuote([{ price: null }, { price: 0 }, {}])
+  assert.equal(none.kind, 'none')
+  assert.equal(none.label, 'No line')
+  assert.equal(none.text, null)
+  assert.equal(runningAmerican([{ price: null }, {}], 'price'), null)
+  assert.equal(priceInRange(none, { min: 100, max: 500 }), false)
+
+  const mixed = buildCustomParlays({
+    prop: [
+      leg({ id: 'priced', gameId: 'A', playerId: 'a', confidence: 0.4, price: -106, priced: true }),
+      leg({ id: 'open', gameId: 'B', playerId: 'b', confidence: 0.9 }),
+    ],
+  }, validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input).parlays[0]
+  assert.equal(mixed.priceText, null)
+  assert.equal(mixed.bookKind, 'partial')
+  assert.equal(mixed.bookLabel, 'Partial: 1 of 2 priced')
+
+  const blank = buildCustomParlays({
+    prop: [
+      leg({ id: 'a', gameId: 'A', playerId: 'a', confidence: 0.8 }),
+      leg({ id: 'b', gameId: 'B', playerId: 'b', confidence: 0.7 }),
+    ],
+  }, validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input).parlays[0]
+  assert.equal(blank.priceText, null)
+  assert.equal(blank.bookKind, 'none')
+  assert.equal(blank.bookLabel, 'No line')
+
+  const priced = buildCustomParlays({
+    prop: [
+      leg({ id: 'a', gameId: 'A', playerId: 'a', confidence: 0.55, price: -110, priced: true }),
+      leg({ id: 'b', gameId: 'B', playerId: 'b', confidence: 0.45, price: 150, priced: true }),
+    ],
+  }, validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input).parlays[0]
+  assert.equal(priced.bookKind, 'complete')
+  assert.equal(priced.bookLabel, 'Book odds')
+  assert.ok(priced.priceText)
+  const ranged = buildCustomParlays({
+    prop: [
+      leg({ id: 'priced', gameId: 'A', playerId: 'a', confidence: 0.4, price: -106, priced: true }),
+      leg({ id: 'open', gameId: 'B', playerId: 'b', confidence: 0.9 }),
+    ],
+  }, validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input, { oddsRange: { min: -500, max: 500 } })
+  assert.equal(ranged.parlays.length, 0)
+})
+
+test('same-game correlation moves the joint probability and fair price', () => {
+  const same = [
+    leg({ id: 'qb', corrId: 'prop:qb', gameId: 'G', playerId: 'qb', confidence: 0.5 }),
+    leg({ id: 'wr', corrId: 'prop:wr', gameId: 'G', playerId: 'wr', confidence: 0.5 }),
+  ]
+  const corr = { G: { 'prop:qb|prop:wr': 0.9 } }
+  const input = validateCustomParlay({ legs: '2', games: '1', legsPerGame: '', types: types(false, false, true) }).input
+  const stacked = buildCustomParlays({ prop: same }, input, { correlations: corr }).parlays[0]
+  assert.equal(stacked.correlated, true)
+  assert.ok(stacked.combined > stacked.independent + 0.05)
+  assert.equal(stacked.independent, 0.25)
+  assert.ok(stacked.fairNumber < fairAmerican(stacked.independent))
+  const quiet = combineLegs(same, { G: {} })
+  assert.equal(quiet.correlated, false)
+  assert.equal(quiet.combined, quiet.independent)
+
+  const split = [
+    leg({ id: 'qb', corrId: 'prop:qb', gameId: 'A', playerId: 'qb', confidence: 0.5 }),
+    leg({ id: 'wr', corrId: 'prop:wr', gameId: 'B', playerId: 'wr', confidence: 0.4 }),
+  ]
+  const apart = buildCustomParlays({ prop: split }, validateCustomParlay({
+    legs: '2', games: '2', legsPerGame: '', types: types(false, false, true),
+  }).input, {
+    correlations: {
+      A: { 'prop:qb|prop:wr': 0.9 },
+      B: { 'prop:qb|prop:wr': 0.9 },
+    },
+  }).parlays[0]
+  assert.equal(apart.correlated, false)
+  assert.equal(apart.combined, apart.independent)
+  assert.equal(apart.fairNumber, null)
+  assert.equal(apart.combined, 0.2)
+})
+
+function openGame(id, away, home) {
+  return { id, away: { abbr: away }, home: { abbr: home }, started: false, final: null }
+}
+
+test('checked matchups select the slip, including select all and a leg cap', () => {
+  const games = [openGame('a', 'KC', 'LAR'), openGame('b', 'BUF', 'NE'), openGame('c', 'DET', 'ATL')]
+  assert.equal(MATCHUP_LABEL, 'Matchup')
+  assert.deepEqual(GENERATOR_FIELDS.map(field => field.id), ['matchups', 'legs', 'legsPerGame'])
+  assert.equal(GENERATOR_FIELDS.some(field => /script|number of games|team/i.test(`${field.id} ${field.label}`)), false)
+  assert.deepEqual(selectAllMatchupIds(games), ['a', 'b', 'c'])
+  assert.equal(allMatchupsSelected(games, selectAllMatchupIds(games)), true)
+  const dropped = toggleMatchupId(selectAllMatchupIds(games), 'b')
+  assert.deepEqual(dropped, ['a', 'c'])
+  assert.equal(allMatchupsSelected(games, dropped), false)
+  assert.equal(allMatchupsSelected(games, []), false)
+  assert.equal(allMatchupsSelected(games, toggleMatchupId(toggleMatchupId(selectAllMatchupIds(games), 'a'), 'a')), true)
+
+  const pools = {
+    prop: [
+      leg({ id: 'a1', gameId: 'a', playerId: 'a1', confidence: 0.9 }),
+      leg({ id: 'a2', gameId: 'a', playerId: 'a2', confidence: 0.2 }),
+      leg({ id: 'b1', gameId: 'b', playerId: 'b1', confidence: 0.8 }),
+      leg({ id: 'b2', gameId: 'b', playerId: 'b2', confidence: 0.7 }),
+      leg({ id: 'c1', gameId: 'c', playerId: 'c1', confidence: 0.6 }),
+    ],
+  }
+  assert.deepEqual(filterByMatchups(pools, ['a', 'c']).prop.map(item => item.id), ['a1', 'a2', 'c1'])
+  assert.deepEqual(filterByMatchups(pools, ['b']).prop.map(item => item.id), ['b1', 'b2'])
+
+  const multi = planMatchupSlip({
+    legs: '2', legsPerGame: '', checkedIds: ['a', 'c'], matchups: games, types: types(false, false, true),
+  })
+  assert.equal(multi.ok, true)
+  assert.equal(multi.input.games, 2)
+  assert.deepEqual(multi.checkedIds, ['a', 'c'])
+  const multiSlip = buildCustomParlays(filterByMatchups(pools, multi.checkedIds), multi.input).parlays[0]
+  assert.ok(multiSlip.legs.every(item => item.gameId === 'a' || item.gameId === 'c'))
+  assert.equal(multiSlip.legs.some(item => item.gameId === 'b'), false)
+
+  const single = planMatchupSlip({
+    legs: '2', legsPerGame: '', checkedIds: ['b'], matchups: games, types: types(false, false, true), gamesCount: '9',
+  })
+  assert.equal(single.ok, true)
+  assert.equal(single.input.games, 1)
+  const singleSlip = buildCustomParlays(filterByMatchups(pools, single.checkedIds), single.input).parlays[0]
+  assert.deepEqual(singleSlip.legs.map(item => item.gameId), ['b', 'b'])
+
+  const cleared = planMatchupSlip({
+    legs: '2', legsPerGame: '', checkedIds: [], matchups: games, types: types(false, false, true),
+  })
+  assert.equal(cleared.ok, false)
+  assert.match(cleared.message, /at least one matchup/)
+
+  const short = planMatchupSlip({
+    legs: '4', legsPerGame: '1', checkedIds: ['a', 'b'], matchups: games, types: types(false, false, true),
+  })
+  assert.equal(short.ok, false)
+  assert.match(short.message, /2 checked games × 1 leg per game is 2, which is fewer than 4 legs/)
+
+  const capped = planMatchupSlip({
+    legs: '3', legsPerGame: '2', checkedIds: ['a', 'b'], matchups: games, types: types(false, false, true),
+  })
+  assert.equal(capped.ok, true)
+  assert.equal(capped.input.legsPerGame, 2)
+  const cappedSlip = buildCustomParlays(filterByMatchups(pools, capped.checkedIds), capped.input).parlays[0]
+  assert.equal(cappedSlip.legs.length, 3)
+  for (const gameId of ['a', 'b']) assert.ok(cappedSlip.legs.filter(item => item.gameId === gameId).length <= 2)
+  assert.equal(new Set(cappedSlip.legs.map(item => item.gameId)).size, 2)
 })
