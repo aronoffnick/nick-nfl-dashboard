@@ -194,7 +194,7 @@ test('a best-value parlay prefers the stronger Kelly total inside the odds windo
 test('every saved week 13 price can be scored without inventing a side', () => {
   const odds = JSON.parse(readFileSync(new URL('../src/data/team-odds-wk13.json', import.meta.url)))
   assert.equal(odds.source, 'ESPN scoreboard odds')
-  assert.equal(odds.asOf, 'Nov 27, 2:23 PM ET')
+  assert.match(odds.asOf, /^[A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M ET$/)
   const matchups = Object.entries(odds.games).map(([key, row], index) => {
     const [away, home] = key.split('-')
     return game({
@@ -205,13 +205,19 @@ test('every saved week 13 price can be scored without inventing a side', () => {
     })
   })
   const scored = scoreMatchups(matchups, odds)
-  assert.equal(scored.meta.asOf, 'Nov 27, 2:23 PM ET')
+  assert.equal(scored.meta.asOf, odds.asOf)
+  assert.equal(scored.meta.source, odds.source)
+  assert.equal(scored.meta.week, odds.week)
   assert.equal(scored.meta.book, 'DraftKings')
   for (const matchup of matchups) {
     const value = scored.byId[matchup.id]
+    const row = odds.games[matchup.id]
     assert.equal(value.noLine, false, matchup.id)
     assert.ok(value.ml?.price, matchup.id)
     assert.ok(value.ats?.price, matchup.id)
-    assert.ok(value.ml.abbr === matchup.away.abbr || value.ml.abbr === matchup.home.abbr)
+    assert.ok(value.ml.abbr === matchup.away.abbr || value.ml.abbr === matchup.home.abbr, matchup.id)
+    assert.ok(value.ats.abbr === matchup.away.abbr || value.ats.abbr === matchup.home.abbr, matchup.id)
+    assert.equal(value.asOf, row.asOf || odds.asOf, matchup.id)
+    assert.equal(value.source, row.source || odds.source, matchup.id)
   }
 })
