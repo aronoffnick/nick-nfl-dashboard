@@ -60,6 +60,27 @@
   },
   "candidates": [
     {
+      "name": "Bucky Irving",
+      "team": "TB",
+      "position": "RB",
+      "opponent": "LAC",
+      "games": 11,
+      "score": 5,
+      "implied": 24.73,
+      "signals": {
+        "redZoneShare": 0.469,
+        "inside10Share": 0.477,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
       "name": "Jonah Coleman",
       "team": "DEN",
       "position": "RB",
@@ -243,27 +264,6 @@
       },
       "flags": [],
       "negative": {}
-    },
-    {
-      "name": "Bucky Irving",
-      "team": "TB",
-      "position": "RB",
-      "opponent": "LAC",
-      "games": 11,
-      "score": 4,
-      "implied": 24.73,
-      "signals": {
-        "redZoneShare": 0.469,
-        "inside10Share": 0.477,
-        "snapShareRising": false,
-        "opportunitiesRising": true
-      },
-      "flags": [
-        "priorSpike"
-      ],
-      "negative": {
-        "priorSpike": 0.63
-      }
     },
     {
       "name": "Javonte Williams",
@@ -512,6 +512,27 @@
   ],
   "players": [
     {
+      "name": "Bucky Irving",
+      "team": "TB",
+      "position": "RB",
+      "opponent": "LAC",
+      "games": 11,
+      "score": 5,
+      "implied": 24.73,
+      "signals": {
+        "redZoneShare": 0.469,
+        "inside10Share": 0.477,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
       "name": "Jonah Coleman",
       "team": "DEN",
       "position": "RB",
@@ -695,27 +716,6 @@
       },
       "flags": [],
       "negative": {}
-    },
-    {
-      "name": "Bucky Irving",
-      "team": "TB",
-      "position": "RB",
-      "opponent": "LAC",
-      "games": 11,
-      "score": 4,
-      "implied": 24.73,
-      "signals": {
-        "redZoneShare": 0.469,
-        "inside10Share": 0.477,
-        "snapShareRising": false,
-        "opportunitiesRising": true
-      },
-      "flags": [
-        "priorSpike"
-      ],
-      "negative": {
-        "priorSpike": 0.63
-      }
     },
     {
       "name": "Javonte Williams",
@@ -1766,8 +1766,12 @@
         "snapShareRising": false,
         "opportunitiesRising": false
       },
-      "flags": [],
-      "negative": {}
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
     },
     {
       "name": "Elijah Mitchell",
