@@ -455,22 +455,6 @@ export function touchdownCandidate({ game, player, share, team, price = null }) 
   }
 }
 
-export function parseAmerican(value) {
-  const text = String(value ?? '').trim()
-  if (!text) return { ok: true, value: null }
-  const number = Number(text.replace(/^\+/, ''))
-  if (!Number.isFinite(number) || Math.abs(number) < 100) return { ok: false, value: null }
-  return { ok: true, value: number }
-}
-
-export function americanBounds(minOdds, maxOdds) {
-  const min = parseAmerican(minOdds)
-  const max = parseAmerican(maxOdds)
-  if (!min.ok || !max.ok) return { ok: false, message: 'American odds look like +200 or -150. Leave a box blank to skip that side.' }
-  if (min.value == null && max.value == null) return { ok: true, range: null }
-  return { ok: true, range: { min: min.value, max: max.value } }
-}
-
 export function combinedAmerican(legs) {
   let decimal = 1
   for (const leg of legs || []) {
@@ -572,32 +556,17 @@ export function revealedLegs(legs, shown, expandAll) {
   return list.slice(0, count)
 }
 
-export function priceInRange(price, range) {
-  if (!range || (range.min == null && range.max == null)) return true
-  if (!price || price.kind === 'partial' || price.kind === 'none' || price.partial) return false
-  if (!Number.isFinite(price.number)) return false
-  const bounds = [range.min, range.max].filter(value => value != null)
-  if (bounds.length === 2) {
-    const [lo, hi] = [...bounds].sort((a, b) => a - b)
-    return price.number >= lo && price.number <= hi
-  }
-  if (range.min != null) return price.number >= range.min
-  return price.number <= range.max
-}
-
-function withPrice(parlay, range) {
+function withPrice(parlay) {
   if (!parlay) return null
   const quote = bookQuote(parlay.legs, 'price')
   const complete = quote.kind === 'complete'
-  const next = {
+  return {
     ...parlay,
     priceText: complete ? quote.text : null,
     priceNumber: complete ? quote.number : null,
     bookLabel: quote.label,
     bookKind: quote.kind,
   }
-  if (range && !priceInRange(complete ? quote : { kind: quote.kind }, range)) return null
-  return next
 }
 
 function legScore(leg, mode) {
@@ -627,25 +596,6 @@ function compareLegs(mode, prioritizeMismatch = false) {
   }
 }
 
-function profitOf(american) {
-  const price = Number(american)
-  if (!Number.isFinite(price) || Math.abs(price) < 100) return null
-  return price > 0 ? price / 100 : 100 / -price
-}
-
-/** Base window: ±25 American points at |odds| <= 200, otherwise ±15% of the profit. `scale` widens it. */
-export function priceMatchesTarget(price, target, scale = 1) {
-  const quoted = Number(price)
-  const goal = Number(target)
-  if (!Number.isFinite(quoted) || quoted === 0 || !Number.isFinite(goal)) return false
-  const widen = Number(scale) > 0 ? Number(scale) : 1
-  if (Math.abs(goal) <= 200) return Math.abs(quoted - goal) <= 25 * widen
-  const base = profitOf(goal)
-  const got = profitOf(quoted)
-  if (base == null || got == null || base === 0) return false
-  return Math.abs(got - base) <= Math.abs(base) * 0.15 * widen
-}
-
 function finiteQuote(value) {
   const number = Number(value)
   return Number.isFinite(number) && number !== 0
@@ -655,7 +605,7 @@ function finiteQuote(value) {
  * Book product for the legs currently in view.
  * A missing price is not dropped: the quote is complete only when every leg
  * has a finite price. Anything less is "Partial: N of M priced" or "No line",
- * and neither is a book price the min/max filter or priceText may use.
+ * and neither is used as the slip's book price.
  */
 export function bookQuote(legs, field = 'price') {
   const list = legs || []
@@ -825,7 +775,7 @@ function compareParlays() {
   }
 }
 
-function bestFill(gameList, pools, input, mode, banned, targets = null, prioritizeMismatch = false, correlations = null) {
+function bestFill(gameList, pools, input, mode, banned, prioritizeMismatch = false, correlations = null) {
   const types = checkedTypes(input.types)
   const ids = new Set(gameList.map(game => game.id))
   const limited = input.legsPerGame != null
@@ -846,13 +796,12 @@ function bestFill(gameList, pools, input, mode, banned, targets = null, prioriti
     if (limited && (cap.get(leg.gameId) ?? 0) < 1) return false
     return ids.has(leg.gameId)
   }
-  function take(leg, extra) {
-    const row = extra ? { ...leg, ...extra } : leg
-    chosen.push(row)
-    usedIds.add(row.id)
-    if (row.playerId) usedPlayers.add(row.playerId)
-    if (row.type === 'outcome') usedOutcomes.add(row.gameId)
-    if (limited) cap.set(row.gameId, cap.get(row.gameId) - 1)
+  function take(leg) {
+    chosen.push(leg)
+    usedIds.add(leg.id)
+    if (leg.playerId) usedPlayers.add(leg.playerId)
+    if (leg.type === 'outcome') usedOutcomes.add(leg.gameId)
+    if (limited) cap.set(leg.gameId, cap.get(leg.gameId) - 1)
   }
   function release(leg) {
     const index = chosen.indexOf(leg)
@@ -861,39 +810,6 @@ function bestFill(gameList, pools, input, mode, banned, targets = null, prioriti
     if (leg.playerId) usedPlayers.delete(leg.playerId)
     if (leg.type === 'outcome') usedOutcomes.delete(leg.gameId)
     if (limited) cap.set(leg.gameId, cap.get(leg.gameId) + 1)
-  }
-
-  const filled = (targets || []).slice(0, input.legs)
-    .map((value, index) => ({ value, index }))
-    .filter(item => item.value != null && item.value !== '')
-    .map(item => ({ value: Number(item.value), index: item.index }))
-    .filter(item => Number.isFinite(item.value) && Math.abs(item.value) >= 100)
-  if (filled.length) {
-    const open = poolLegs()
-    const pending = [...filled].sort((a, b) => {
-      const count = item => open.filter(leg => priceMatchesTarget(leg.price, item.value, 1)).length
-      return count(a) - count(b) || a.index - b.index
-    })
-    for (const item of pending) {
-      if (chosen.length >= input.legs) break
-      let pick = null
-      let met = false
-      for (const scale of [1, 2, 3, 4]) {
-        const fits = open.filter(leg => priceMatchesTarget(leg.price, item.value, scale) && canTake(leg)).sort(order)
-        if (!fits.length) continue
-        pick = fits[0]
-        met = scale === 1
-        break
-      }
-      const fallback = !pick
-      if (!pick) pick = open.filter(leg => canTake(leg)).sort(order)[0]
-      if (!pick) return null
-      take(pick, {
-        targetOdds: item.value,
-        targetMet: met && !fallback,
-        targetFallback: fallback,
-      })
-    }
   }
 
   const placeOrder = [...types].sort((a, b) => {
@@ -909,8 +825,7 @@ function bestFill(gameList, pools, input, mode, banned, targets = null, prioriti
         continue
       }
       const donor = [...chosen].sort(order).reverse().find(leg => (
-        !leg.targetMet
-        && !(types.includes(leg.type) && chosen.filter(item => item.type === leg.type).length <= 1)
+        !(types.includes(leg.type) && chosen.filter(item => item.type === leg.type).length <= 1)
       ))
       const replacement = donor && available(type).sort(order).find(leg => canTake(leg, donor))
       if (!donor || !replacement) return null
@@ -939,11 +854,6 @@ function bestFill(gameList, pools, input, mode, banned, targets = null, prioriti
 function coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch = false) {
   const requiredTypes = required ? types : []
   const order = compareLegs(mode, prioritizeMismatch)
-  const removalOrder = (a, b) => {
-    const sticky = (a.targetMet ? 1 : 0) - (b.targetMet ? 1 : 0)
-    if (sticky) return -sticky
-    return order(a, b)
-  }
   let guard = 0
   while (guard++ < 24) {
     const counts = new Map(gameList.map(game => [game.id, 0]))
@@ -953,7 +863,7 @@ function coverEveryGame(chosen, gameList, pools, types, mode, required, canTake,
     const donors = [...counts.entries()].filter(([, count]) => count >= 2).map(([id]) => id)
     let swapped = false
     for (const donorId of donors) {
-      const donorLegs = chosen.filter(leg => leg.gameId === donorId).sort(removalOrder)
+      const donorLegs = chosen.filter(leg => leg.gameId === donorId).sort(order)
       for (let i = donorLegs.length - 1; i >= 0 && !swapped; i--) {
         const removed = donorLegs[i]
         const alone = requiredTypes.includes(removed.type) && chosen.filter(leg => leg.type === removed.type).length <= 1
@@ -986,7 +896,7 @@ function emptyReason(types) {
   return `None of the selected types have a leg on an unstarted game (${names}). Uncheck an empty type, or check a matchup that has not kicked off. The generator only uses games that have not kicked off.`
 }
 
-export function buildCustomParlays(pools = {}, input, { mode = 'confidence', limit = 8, oddsRange = null, targets = null, prioritizeMismatch = false, correlations = null } = {}) {
+export function buildCustomParlays(pools = {}, input, { mode = 'confidence', limit = 8, prioritizeMismatch = false, correlations = null } = {}) {
   const requested = checkedTypes(input?.types)
   const byType = {
     outcome: (pools.outcome || []).map(decorateLeg),
@@ -1023,35 +933,29 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
   if (combinationCount(pool.length, working.games) > 5000) pool = ranked.slice(0, Math.min(ranked.length, working.games + 6))
   const seen = new Set()
   const found = []
-  let rejectedByOdds = false
   const keep = parlay => {
     if (!parlay || seen.has(parlay.id)) return
-    const priced = withPrice(parlay, oddsRange)
-    if (!priced) {
-      if (oddsRange) rejectedByOdds = true
-      return
-    }
+    const priced = withPrice(parlay)
+    if (!priced) return
     seen.add(priced.id)
     found.push(priced)
   }
-  for (const combo of combinations(pool, working.games)) keep(bestFill(combo, byType, working, mode, new Set(), targets, prioritizeMismatch, correlations))
+  for (const combo of combinations(pool, working.games)) keep(bestFill(combo, byType, working, mode, new Set(), prioritizeMismatch, correlations))
   found.sort(compareParlays(mode))
   if (found.length < 2 && found[0]) {
     const ids = new Set(found[0].legs.map(leg => leg.gameId))
     const combo = pool.filter(game => ids.has(game.id))
     const banned = new Set()
     for (let step = 0; found.length < limit && step < limit * 3; step++) {
-      const worst = [...found[found.length - 1].legs].sort(order).reverse().find(leg => !leg.targetMet)
+      const worst = [...found[found.length - 1].legs].sort(order).at(-1)
       if (!worst) break
       banned.add(worst.id)
-      keep(bestFill(combo.length ? combo : pool.filter(game => ids.has(game.id)), byType, working, mode, banned, targets, prioritizeMismatch, correlations))
+      keep(bestFill(combo.length ? combo : pool.filter(game => ids.has(game.id)), byType, working, mode, banned, prioritizeMismatch, correlations))
     }
     found.sort(compareParlays(mode))
   }
   if (!found.length) {
-    const reason = rejectedByOdds
-      ? 'No mix has a saved price inside Min American and Max American. Clear those boxes. Props and touchdowns often have no snapshot price, so a range only fits when every leg is priced.'
-      : `No mix of ${working.games} ${working.games === 1 ? 'game' : 'games'} can fill ${working.legs} legs without repeating a leg. Lower Number of legs, check more matchups, or clear Legs per game.`
+    const reason = `No mix of ${working.games} ${working.games === 1 ? 'game' : 'games'} can fill ${working.legs} legs without repeating a leg. Lower Number of legs, check more matchups, or clear Legs per game.`
     return { parlays: [], reason, skipped, note }
   }
   return { parlays: found.slice(0, limit), reason: null, skipped, note }

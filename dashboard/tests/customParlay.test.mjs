@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   allMatchupsSelected,
-  americanBounds,
   applyGameScript,
   bookQuote,
   buildCustomParlays,
@@ -19,9 +18,7 @@ import {
   outcomeCandidates,
   planMatchupSlip,
   presentLegs,
-  priceMatchesTarget,
   propCandidates,
-  priceInRange,
   revealedLegs,
   runningAmerican,
   seasonTdShare,
@@ -315,9 +312,7 @@ test('the default home settings still build a parlay when touchdowns are not rea
   assert.match(result.note, /Uncheck Touchdown scorers/)
 })
 
-test('blank American odds are optional and a real range keeps the priced leg inside it', () => {
-  assert.deepEqual(americanBounds('', ''), { ok: true, range: null })
-  assert.equal(americanBounds('50', '').ok, false)
+test('a one-leg slip ranks by confidence and still prices a longshot mix', () => {
   const pools = {
     prop: [
       leg({ id: 'short', gameId: 'A', playerId: 'a', confidence: 0.9, price: -110, priced: true }),
@@ -328,11 +323,11 @@ test('blank American odds are optional and a real range keeps the priced leg ins
   const input = validateCustomParlay({ legs: '1', games: '1', legsPerGame: '', types: types(false, false, true) }).input
   const open = buildCustomParlays(pools, input)
   assert.equal(open.parlays[0].id, 'open')
-  assert.equal(combinedAmerican(open.parlays.find(item => item.id === 'long').legs).text, '+250')
-  const ranged = buildCustomParlays(pools, input, { oddsRange: americanBounds('+400', '+200').range })
-  assert.deepEqual(ranged.parlays.map(item => item.id), ['long'])
-  assert.equal(ranged.parlays[0].priceText, '+250')
-  assert.equal(priceInRange({ number: 250 }, { min: 400, max: 200 }), true)
+  const long = open.parlays.find(item => item.id === 'long')
+  assert.ok(long)
+  assert.equal(combinedAmerican(long.legs).text, '+250')
+  assert.equal(long.priceText, '+250')
+  assert.equal(long.bookKind, 'complete')
 })
 
 test('outcome candidates use the model pick and skip games that already started', () => {
@@ -416,10 +411,7 @@ test('a likely touchdown mismatch ranks ahead of a longer-shot mismatch', () => 
   assert.equal(parlay.legs.map(item => item.id).includes('long'), false)
 })
 
-test('a target odds slot keeps the closest priced leg and a miss falls back', () => {
-  assert.equal(priceMatchesTarget(180, 200, 1), true)
-  assert.equal(priceMatchesTarget(280, 200, 1), false)
-  assert.equal(priceMatchesTarget(280, 200, 4), true)
+test('legs rank by the model and do not carry a per-leg target price', () => {
   const pools = {
     prop: [
       leg({ id: 'short', gameId: 'A', playerId: 'a', confidence: 0.8, price: -110, priced: true }),
@@ -428,15 +420,11 @@ test('a target odds slot keeps the closest priced leg and a miss falls back', ()
     ],
   }
   const input = validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input
-  const matched = buildCustomParlays(pools, input, { targets: [200, null] }).parlays[0]
-  assert.ok(matched.legs.some(item => item.id === 'near' && item.targetMet))
-  assert.equal(matched.legs.some(item => item.id === 'far'), false)
-  const missed = buildCustomParlays(pools, input, { targets: [5000, null] }).parlays[0]
-  const fallback = missed.legs.find(item => item.targetFallback)
-  assert.ok(fallback)
-  assert.equal(fallback.targetOdds, 5000)
-  const book = runningAmerican(matched.legs, 'price')
-  const fair = runningAmerican(matched.legs, 'fairLine')
+  const parlay = buildCustomParlays(pools, input).parlays[0]
+  assert.deepEqual(parlay.legs.map(item => item.id).sort(), ['far', 'short'])
+  assert.equal(parlay.legs.some(item => item.targetOdds != null || item.targetMet || item.targetFallback), false)
+  const book = runningAmerican(parlay.legs, 'price')
+  const fair = runningAmerican(parlay.legs, 'fairLine')
   assert.ok(book?.text)
   assert.ok(fair?.text)
   assert.equal(oddsDirection(150, 420), 'up')
@@ -504,7 +492,6 @@ test('book odds stay unlabeled unless every leg is priced', () => {
   assert.equal(all.kind, 'complete')
   assert.equal(all.label, 'Book odds')
   assert.equal(all.text, runningAmerican([{ price: -110 }, { price: 150 }])?.text)
-  assert.equal(priceInRange(all, { min: -500, max: 800 }), true)
 
   const partial = bookQuote([
     { price: -106 },
@@ -514,7 +501,6 @@ test('book odds stay unlabeled unless every leg is priced', () => {
   assert.equal(partial.label, 'Partial: 1 of 2 priced')
   assert.equal(partial.text, null)
   assert.equal(runningAmerican([{ price: -106 }, { price: null }]), null)
-  assert.equal(priceInRange(partial, { min: -200, max: 200 }), false)
   assert.notEqual(partial.label, 'Book odds')
 
   const none = bookQuote([{ price: null }, { price: 0 }, {}])
@@ -522,7 +508,6 @@ test('book odds stay unlabeled unless every leg is priced', () => {
   assert.equal(none.label, 'No line')
   assert.equal(none.text, null)
   assert.equal(runningAmerican([{ price: null }, {}], 'price'), null)
-  assert.equal(priceInRange(none, { min: 100, max: 500 }), false)
 
   const mixed = buildCustomParlays({
     prop: [
@@ -553,13 +538,6 @@ test('book odds stay unlabeled unless every leg is priced', () => {
   assert.equal(priced.bookKind, 'complete')
   assert.equal(priced.bookLabel, 'Book odds')
   assert.ok(priced.priceText)
-  const ranged = buildCustomParlays({
-    prop: [
-      leg({ id: 'priced', gameId: 'A', playerId: 'a', confidence: 0.4, price: -106, priced: true }),
-      leg({ id: 'open', gameId: 'B', playerId: 'b', confidence: 0.9 }),
-    ],
-  }, validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input, { oddsRange: { min: -500, max: 500 } })
-  assert.equal(ranged.parlays.length, 0)
 })
 
 test('same-game correlation moves the joint probability and fair price', () => {
