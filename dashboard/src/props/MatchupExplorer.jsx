@@ -135,7 +135,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     {tab==='bets'&&<nav className="prop-tabs prop-subtabs" aria-label="Bets views">{[['parlays','Parlays'],['projections','Player Projections'],['touchdowns','Touchdowns'],['flyers','Flyers']].map(([id,name])=><button key={id} aria-pressed={betsView===id} className={betsView===id?'active':''} onClick={()=>setBetsView(id)}>{name}</button>)}</nav>}
     {tab==='stats'&&<nav className="prop-tabs prop-subtabs" aria-label="Stats views">{[['scatter','Scatter Plot'],['stocks','Stat Metrics'],['history','Opponents']].map(([id,name])=><button key={id} aria-pressed={statsView===id} className={statsView===id?'active':''} onClick={()=>setStatsView(id)}>{name}</button>)}</nav>}
       {tab==='stats'&&statsView==='scatter'&&<ScatterTab away={matchup.away} home={matchup.home} week={data.week}/>}
-      {tab==='bets'&&betsView==='touchdowns'&&<Touchdowns away={matchup.away} home={matchup.home} week={data.week} roster={rosters?.roster}/>}
+      {tab==='bets'&&betsView==='touchdowns'&&<Touchdowns away={matchup.away} home={matchup.home} week={data.week} roster={rosters?.roster} data={data} halfLife={halfLife} window={recentGames} matchup={matchup}/>}
       {tab==='stats'&&statsView==='stocks'&&<Stocks week={data.week} away={matchup.away.abbr} home={matchup.home.abbr}/>}
     {tab==='bets'&&betsView==='projections'&&<div className="projection-filters" aria-label="Player projection filters">
       <ProjectionFilters title="Teams" items={[[matchup.away.id,matchup.away.name],[matchup.home.id,matchup.home.name]]} selected={projectionTeams} onToggle={key=>toggle(setProjectionTeams,projectionTeams,key)}/>
