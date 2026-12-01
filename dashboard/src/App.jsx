@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import PickTracker from './PickTracker.jsx'
 import WeeklyGames from './WeeklyGames.jsx'
+import Breakouts from './Breakouts.jsx'
 import { bundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek } from './data/weekFiles.js'
@@ -489,7 +490,10 @@ export default function App() {
     <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · Pre-kickoff card ${card.wins}–${card.losses}` : ''}
       {view === 'matchups' && result && <ValueHelp meta={values.meta} matchups={result.matchups} byId={values.byId} />}
     </div>
-    {view === 'matchups' && result && <WeeklyGames matchups={result.matchups} onOpen={setSelected} />}
+    {view === 'matchups' && result && <div className="slate-strip">
+      <div className="slate-strip-favorites"><WeeklyGames matchups={result.matchups} onOpen={setSelected} /></div>
+      <Breakouts />
+    </div>}
     {result && <div className="table-wrap"><table>
       <thead>{view === 'matchups' ? <tr>
         <th>{header('Away pass O', 'away.passO')}</th><th>{header('Away rush O', 'away.rushO')}</th>
