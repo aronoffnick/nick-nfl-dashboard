@@ -21,10 +21,14 @@ import {
 import { availabilityTag, dropOutLegs, removedLabel } from './availability.js'
 import { useAvailability } from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
+import { mismatchPointsPhrase, mismatchRuleText, mismatchTuningNote } from './mismatchThresholds.js'
 import { bookShort, buildTdScorers, collectTdPrices, filterTdAxis } from './tdScorers.js'
 import './customParlay.css'
 
 const EMPTY_TYPES = { outcome: true, td: true, prop: true }
+const MISMATCH_RULE = mismatchRuleText()
+const MISMATCH_POINTS = mismatchPointsPhrase()
+const MISMATCH_TUNING = mismatchTuningNote()
 const SNAPSHOT_NOTE = 'Unstarted games only. Prices are a static snapshot, not live odds. A getoddy moneyline is kept when one was already saved. Otherwise the price is the ESPN scoreboard odds snapshot. A nearest-line prop price is labeled with the book line and is not the model line.'
 
 function formatBook(price) {
@@ -269,7 +273,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     : !oddsCheck.ok ? oddsCheck.message : !validation.ok ? validation.message
       : mismatchRows.length ? null
         : mismatchesOnly && !parlay
-          ? 'Mismatches only is on, and no unstarted leg clears +5 pts and 1.25×.'
+          ? `Mismatches only is on, and no unstarted leg clears ${MISMATCH_RULE}.`
           : built?.reason
   const skippedNote = parlay && built?.note ? built.note : ''
   const visibleLegs = revealedLegs(parlay?.legs, shown, showAll)
@@ -299,9 +303,10 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     <div className="custom-parlay-title"><h3>Bet generator</h3><span>Week {data?.week} · {summary}</span></div>
     {removedLabel(pools.removed) && <p className="removed-out">{removedLabel(pools.removed)}</p>}
     <p className="custom-parlay-mismatches">{slateSummary.count} mismatches found this slate</p>
+    <p className="custom-parlay-note" data-mismatch-thresholds>{MISMATCH_TUNING}</p>
     {slateSummary.count === 0 ? <p className="custom-parlay-note">{slateSummary.near.length
-      ? `No mismatch at +5 pts and 1.25×. Closest: ${slateSummary.near.map(leg => `${leg.playerName || leg.title} +${(leg.edge * 100).toFixed(1)} pts`).join(', ')}.`
-      : 'No mismatch at +5 pts and 1.25× on this slate.'}</p> : null}
+      ? `No mismatch at ${MISMATCH_RULE}. Closest: ${slateSummary.near.map(leg => `${leg.playerName || leg.title} +${(leg.edge * 100).toFixed(1)} pts`).join(', ')}.`
+      : `No mismatch at ${MISMATCH_RULE} on this slate.`}</p> : null}
     <p className="custom-parlay-help">Pick a team, or all of them. Legs, games, and the checked types fill one parlay across this week’s unstarted games. Touchdown scorers are built for every unstarted game. Leave legs per game blank for no per-game limit. Leave the odds blank to skip a price filter. A blank target odds box leaves that leg on the normal ranking.</p>
     <p className="custom-parlay-note">{SNAPSHOT_NOTE}</p>
     <form className="custom-parlay-form" onSubmit={generate}>
@@ -368,7 +373,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
         <input type="checkbox" checked={valueMode} onChange={event => { setValueMode(event.target.checked); setOption(0) }} />
         Optimize for value
       </label>
-      <label className="custom-parlay-value" title="Keep only legs the model prices at least 5 points and 1.25× above the book.">
+      <label className="custom-parlay-value" title={`Keep only legs the model prices at least ${MISMATCH_POINTS} above the book.`}>
         <input type="checkbox" checked={mismatchesOnly} onChange={event => { setMismatchesOnly(event.target.checked); setOption(0) }} />
         Mismatches only
       </label>
@@ -390,7 +395,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
       ? 'No game is being scripted. The parlay uses the model as it stands.'
       : valueMode
         ? 'Value ranks by expected profit per dollar: model probability times the decimal price, minus 1. A book −500 the model makes −220 is overvalued. A +150 the model makes +110 is undervalued. Mismatch touchdowns rank first. A touchdown with no line yet can still fill a leg.'
-        : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Mix and Value still put mismatch touchdowns first.'}{mismatchesOnly ? ' Mismatches only keeps a leg when the model beats the book by at least 5 points and 1.25×, including moneylines and spreads.' : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
+        : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Mix and Value still put mismatch touchdowns first.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads.` : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
     <div id="parlay-result">
     {validation.note ? <p className="custom-parlay-note">{validation.note}</p> : null}
     {skippedNote ? <p className="custom-parlay-note">{skippedNote}</p> : null}
@@ -402,7 +407,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
           <h4>{mismatchRows.length} {mismatchRows.length === 1 ? 'leg' : 'legs'} on this slate</h4>
         </div>
       </header>
-      <p className="custom-parlay-note">These legs beat the book by at least 5 points and 1.25×. There are not enough of them to fill {validation.input.legs} {validation.input.legs === 1 ? 'leg' : 'legs'} across {validation.input.games} {validation.input.games === 1 ? 'game' : 'games'}.</p>
+      <p className="custom-parlay-note">These legs beat the book by at least {MISMATCH_POINTS}. There are not enough of them to fill {validation.input.legs} {validation.input.legs === 1 ? 'leg' : 'legs'} across {validation.input.games} {validation.input.games === 1 ? 'game' : 'games'}.</p>
       {mismatchGroups.map(group => <div key={group.id} className="custom-parlay-game">
         <h5>{group.label}</h5>
         <ol>{group.legs.map(leg => <LegRow key={leg.id} leg={leg} />)}</ol>

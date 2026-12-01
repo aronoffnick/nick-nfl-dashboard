@@ -453,7 +453,7 @@ function decoratedLegs(pools) {
   return LEG_TYPES.flatMap(type => (pools?.[type] || []).map(decorateLeg))
 }
 
-/** A leg the model prices at least 5 points and 1.25× above the book. */
+/** A leg the model prices above the book by the active mismatch edge and ratio. */
 export function isPricedMismatch(leg) {
   return Boolean(classifyMismatch(leg?.confidence, leg?.price, leg?.oppositePrice))
 }
