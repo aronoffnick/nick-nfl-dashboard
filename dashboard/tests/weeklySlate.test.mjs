@@ -35,21 +35,54 @@ test('week 12 and week 13 boards cover every scatter game', () => {
   }
 })
 
-test('pipeline games leave prices blank and the saved Thanksgiving prices stay', () => {
+const SNAPSHOT_AS_OF = /^[A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M ET$/
+
+test('pipeline games leave prices blank and the saved snapshot prices stay', () => {
   const week12 = read('../src/data/td-riskscale-wk12.json')
   const lions = week12.games.find(game => game.key === 'CHI@DET').sides[1].rows[0].confident
   assert.equal(lions.player, 'Jahmyr Gibbs')
   assert.equal(lions.price, '-263')
   const packers = week12.games.find(game => game.key === 'GB@LAR')
   assert.ok(pricesOf(packers).every(pick => pick.price == null))
+
   const week13 = read('../src/data/td-riskscale-wk13.json')
-  for (const game of week13.games) assert.ok(pricesOf(game).every(pick => pick.price == null))
+  const chiefs = week13.games.find(game => game.key === 'KC@LAR')
+  const chiefsPriced = pricesOf(chiefs).filter(pick => pick.price != null)
+  assert.equal(chiefs.priceSnapshot.playersPriced, 16)
+  assert.equal(chiefsPriced.length, chiefs.priceSnapshot.playersPriced)
+  assert.match(chiefs.priceSnapshot.asOf, SNAPSHOT_AS_OF)
+  assert.ok(chiefsPriced.some(pick => pick.team === 'KC'))
+  assert.ok(chiefsPriced.some(pick => pick.team === 'LAR'))
+  for (const pick of chiefsPriced) {
+    assert.match(pick.price, /^[+-]\d+$/, pick.player)
+    assert.ok(pick.book, pick.player)
+  }
+  for (const game of week13.games) {
+    if (game.key === 'KC@LAR') continue
+    assert.equal(game.priceSnapshot?.playersPriced || 0, 0, game.key)
+    assert.ok(pricesOf(game).every(pick => pick.price == null), game.key)
+  }
+
   const parlays = read('../src/data/parlays-wk13.json')
-  for (const game of Object.values(parlays.games)) {
-    for (const leg of game.legs) {
-      if (leg.market === 'ML') continue
-      assert.equal(leg.price, null)
-      assert.equal(leg.priced, false)
+  for (const [key, game] of Object.entries(parlays.games)) {
+    const props = game.legs.filter(leg => leg.market !== 'ML')
+    const priced = props.filter(leg => leg.priced)
+    if (key === 'KC-LAR') {
+      assert.match(game.snapshot.props_asof, SNAPSHOT_AS_OF)
+      assert.ok(priced.length > 0, 'KC-LAR keeps its saved prop prices')
+    } else {
+      assert.equal(priced.length, 0, `${key} props stay blank`)
+    }
+    for (const leg of props) {
+      if (leg.priced) {
+        assert.equal(typeof leg.price, 'number', leg.id)
+        assert.ok(Number.isFinite(leg.price) && leg.price !== 0, leg.id)
+        assert.ok(leg.book, leg.id)
+        assert.equal(leg.asof, game.snapshot.props_asof, leg.id)
+      } else {
+        assert.equal(leg.price, null, leg.id)
+        assert.equal(leg.priced, false, leg.id)
+      }
     }
   }
 })
