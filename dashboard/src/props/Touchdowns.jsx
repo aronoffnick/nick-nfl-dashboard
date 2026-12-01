@@ -1,6 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { calibrationBefore } from '../data/accuracy.js'
-import { fileForWeek } from '../data/weekFiles.js'
+import { decorateProjection } from '../availability.js'
+import { fileForWeek, roleBookForWeek } from '../data/weekFiles.js'
+import { boardFor } from './gameBoard.js'
+import { roleDecision } from './roleEligibility.js'
+import PilotBoard from './RamsChiefsPilot.jsx'
+import { isRamsChiefsMatchup, isRamsOrChiefs, playerTeam } from './ramsChiefsPilot.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { applyCoverage, DEFAULT_TOUCHDOWN_VIEW, mergeTouchdownSides } from './tdCoverage.js'
 import { removedLabel, stripTouchdownGame, tagTouchdownGame } from './availability.js'
@@ -86,8 +91,36 @@ function RiskRow({ row, ids, showTeam }) {
   </article>
 }
 
-export default function Touchdowns({ away, home, week, roster }) {
+function tdProjection(player) {
+  const keys = player.position === 'QB' ? ['passTD', 'rushTD'] : ['rushTD', 'recTD']
+  const parts = keys.map(key => player.stats?.[key]?.projection)
+  if (!parts.every(value => typeof value === 'number' && Number.isFinite(value))) return -1
+  return parts.reduce((sum, value) => sum + value, 0)
+}
+
+function TouchdownPilot({ data, matchup, roster, halfLife = 3, window = 18, book }) {
+  const players = useMemo(() => {
+    if (!data || !roster || !matchup?.away || !matchup?.home) return []
+    const roleBook = roleBookForWeek(data.week)
+    return boardFor(data, matchup, roster, halfLife, window).players
+      .map(player => decorateProjection(player, book))
+      .map(player => ({ ...player, gate: roleDecision(player, { book: roleBook }) }))
+      .filter(player => isRamsOrChiefs(playerTeam(player)))
+      .filter(player => ['QB', 'RB', 'FB', 'WR', 'TE'].includes(player.position))
+      .filter(player => player.availabilityState === 'out' || player.gate?.eligible)
+      .sort((a, b) => tdProjection(b) - tdProjection(a) || a.name.localeCompare(b.name))
+  }, [data, matchup, roster, halfLife, window, book])
+  if (!data?.games) return null
+  return <PilotBoard players={players} games={data.games} mode="td" />
+}
+
+export default function Touchdowns({ away, home, week, roster, data, halfLife, window, matchup }) {
   const book = useAvailability()
+  const pilotGame = isRamsChiefsMatchup(away?.abbr, home?.abbr)
+  const pilotMatchup = matchup || { id: `${away?.id || ''}-${home?.id || ''}`, away, home }
+  const pilotSection = pilotGame && data && roster
+    ? <TouchdownPilot data={data} matchup={pilotMatchup} roster={roster} halfLife={halfLife} window={window} book={book} />
+    : null
   const file = fileForWeek('tdRisk', week)
   const coverage = fileForWeek('coverage', week)
   const tdCoverage = fileForWeek('tdCoverage', week)
@@ -104,6 +137,7 @@ export default function Touchdowns({ away, home, week, roster }) {
   const mode = selection.key === matchKey ? selection.mode : DEFAULT_TOUCHDOWN_VIEW
   const chooseSide = next => setSelection({ key: matchKey, mode: next })
   if (!file.matched || !game) return <section className="td-board" aria-label="Touchdowns">
+    {pilotSection}
     <div className="prop-section-title"><h3>Touchdowns</h3><span>Estimates · entertainment, not advice</span></div>
     <p className="td-empty">Touchdown board for {file.matched ? 'this matchup' : `Week ${week}`} is coming soon.</p>
   </section>
@@ -111,6 +145,7 @@ export default function Touchdowns({ away, home, week, roster }) {
   const side = combined ? null : game.sides?.[mode]
   const rules = rulesText(file.data?.rules)
   return <section className="td-board" aria-label="Touchdowns">
+    {pilotSection}
     <div className="prop-section-title"><h3>Touchdowns</h3><span>Estimates · entertainment, not advice</span></div>
     {file.data?.disclaimer && <p className="td-intro">{file.data.disclaimer}</p>}
     {rules && <p className="td-intro">{rules} An Estimate tag is a rough season-usage figure. Injury status is shown when the file has one.{game.coverageApplied ? (game.coverageStale ? ' Chances use the previous week\'s coverage mix, marked stale, capped ±10%.' : ' Chances are coverage-adjusted: 2025 TD rate vs man/zone, weighted by this defense\'s coverage mix, capped ±10%. Estimates.') : ''}</p>}

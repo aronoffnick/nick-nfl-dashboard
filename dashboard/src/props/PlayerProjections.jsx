@@ -11,6 +11,8 @@ import { roleBookForWeek } from '../data/weekFiles.js'
 import { decorateProjection } from '../availability.js'
 import { useAvailability } from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
+import PilotBoard from './RamsChiefsPilot.jsx'
+import { isRamsChiefsMatchup, isRamsOrChiefs, playerTeam } from './ramsChiefsPilot.js'
 
 const format=(n,key='')=>valid(n)?n.toFixed(key.endsWith('TD')?2:1):'—'
 const date=d=>new Date(d).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'})
@@ -121,6 +123,9 @@ export default function PlayerProjections({matchup,saveProp,data,teams,roster,ha
   const roleVisible=roleOnly?players.filter(player=>player.availabilityState==='out'||player.gate.eligible):players
   const visible=breakoutFilter==='all'?roleVisible:roleVisible.filter(player=>ratingLevel(player.breakoutScore)===breakoutFilter)
   const breakoutHidden=roleVisible.length-visible.length
+  const pilotGame=isRamsChiefsMatchup(matchup?.away?.abbr,matchup?.home?.abbr)
+  const pilotPlayers=pilotGame?visible.filter(player=>isRamsOrChiefs(playerTeam(player))):[]
+  const otherPlayers=pilotGame?visible.filter(player=>!isRamsOrChiefs(playerTeam(player))):visible
   const selected=visible.find(player=>`${player.team.id}:${player.id}`===chosen)
   const selectedMetrics=selected?slotsFor(selected,categories).filter(Boolean):[]
   const validLine=line.trim()!==''&&Number.isFinite(Number(line))&&Number(line)>=0
@@ -131,8 +136,9 @@ export default function PlayerProjections({matchup,saveProp,data,teams,roster,ha
   function choosePlayer(player,key){setChosen(`${player.team.id}:${player.id}`);setLineMetric(key||slotsFor(player,categories).find(Boolean)||'');setLine('');setTrackMessage('')}
   return <section><div className="prop-section-title"><h3>Player projections · both teams</h3><span>One row per player · {ascending?'lowest':'highest'} selected stat first</span></div>
     <div className="projection-sort"><label>Order by <select value={activeSortKey} onChange={event=>setSortKey(event.target.value)}>{sortableKeys.map(key=><option key={key} value={key}>{fieldLabel[key]}</option>)}</select></label><button className="prop-action" onClick={()=>setAscending(value=>!value)}>{ascending?'Lowest first':'Highest first'}</button><label className="projection-role-toggle"><input type="checkbox" checked={roleOnly} onChange={event=>setRoleOnly(event.target.checked)}/> Role players only</label>{roleOnly?<span className="projection-hidden-count">{hiddenCount} non-role player{hiddenCount===1?'':'s'} hidden</span>:null}<div className="projection-window" aria-label="Breakout index filter"><strong>Breakout index</strong>{breakoutBuckets.map(([id,name])=><button key={id} type="button" aria-pressed={breakoutFilter===id} onClick={()=>setBreakoutFilter(id)}>{name}</button>)}</div>{breakoutFilter!=='all'?<span className="projection-hidden-count">{breakoutHidden} outside {breakoutFilter} hidden</span>:null}</div>
-    <div className="projection-card-board">{visible.map(player=><ProjectionCard key={player.id} player={player} matchup={matchup} slots={slotsFor(player,categories)} chosen={chosen} halfLife={halfLife} window={window} onOpen={choosePlayer}/>)}</div>
-    {!visible.length&&<p className="prop-warning">No players match the selected team, position, stat, and breakout filters.</p>}
+    {pilotGame&&<PilotBoard players={pilotPlayers} games={data.games} mode="yards" onOpen={choosePlayer}/>}
+    {(!pilotGame||otherPlayers.length>0)&&<div className="projection-card-board">{(pilotGame?otherPlayers:visible).map(player=><ProjectionCard key={player.id} player={player} matchup={matchup} slots={slotsFor(player,categories)} chosen={chosen} halfLife={halfLife} window={window} onOpen={choosePlayer}/>)}</div>}
+    {!visible.length&&!pilotGame&&<p className="prop-warning">No players match the selected team, position, stat, and breakout filters.</p>}
     {selected&&<div className="prop-comparison"><h3>{selected.name} · {fieldLabel[lineMetric]||'Game log'}</h3>
       <label>Your prop line <input type="number" min="0" step="0.5" placeholder="Enter a line, e.g. 64.5" value={line} onChange={event=>setLine(event.target.value)}/></label>
       {validLine&&!selected.unavailable&&valid(selectedStat)&&selectedStat!==Number(line)&&!matchup.started&&<button onClick={()=>{
