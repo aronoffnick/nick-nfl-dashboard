@@ -5,6 +5,8 @@
 // Player projections are independent rates. They are not shares of a team total,
 // so an out player's volume is not reassigned here.
 
+import { aliasNames } from './nameAliases.js'
+
 const ALIAS = { WSH: 'WAS', WAS: 'WSH', LA: 'LAR', LAR: 'LA', JAC: 'JAX', JAX: 'JAC' }
 
 export const REMOVED_WORDING = 'removed: player out'
@@ -200,7 +202,19 @@ export function resolveAvailability(person, sources) {
       const hit = index.byKey.get(`${team}|${name}`)
       if (hit) return hit
     }
-    return null
+    const aliasHits = []
+    for (const team of teams) {
+      for (const alt of aliasNames(name)) {
+        const hit = index.byKey.get(`${team}|${alt}`)
+        if (hit) aliasHits.push(hit)
+      }
+    }
+    const unique = []
+    for (const hit of aliasHits) {
+      const same = unique.some(item => item === hit || (item.id && item.id === hit.id) || normName(item.name) === normName(hit.name))
+      if (!same) unique.push(hit)
+    }
+    return unique.length === 1 ? unique[0] : null
   }
   let found = null
   for (const [key, entry] of index.byKey) {
@@ -265,7 +279,7 @@ export function personFrom(entry) {
     || player?.team?.abbr
     || entry.offense?.abbr
     || ''
-  const id = entry.espnId || (player && typeof player === 'object' ? player.id : '') || ''
+  const id = entry.espnId || entry.e || (player && typeof player === 'object' ? player.espnId || player.id : '') || ''
   return { name, team, id }
 }
 
@@ -292,7 +306,8 @@ export function dropOutPlayers(players, sources, fields = {}) {
   for (const player of players || []) {
     const name = player?.[nameKey]
     const team = player?.[teamKey]
-    if (isOutPlayer({ name, team, id: player?.id }, sources)) removed.push({ name, team })
+    const id = fields.id ? player?.[fields.id] : (player?.id || player?.espnId || player?.e || '')
+    if (isOutPlayer({ name, team, id }, sources)) removed.push({ name, team })
     else kept.push(player)
   }
   return { players: kept, removed }
@@ -374,7 +389,7 @@ export function stripTouchdownGame(game, sources) {
     const list = Array.isArray(value) ? value : value ? [value] : []
     const kept = []
     for (const pick of list) {
-      if (pick && isOutPlayer({ name: pick.player, team: pick.team, id: pick.id }, sources)) removed.push({ name: pick.player, team: pick.team })
+      if (pick && isOutPlayer({ name: pick.player, team: pick.team, id: pick.espnId || pick.e || pick.id }, sources)) removed.push({ name: pick.player, team: pick.team })
       else if (pick) kept.push(pick)
     }
     if (Array.isArray(value)) return kept
@@ -401,7 +416,7 @@ export function tagTouchdownGame(game, sources) {
   if (!game) return game
   const mark = pick => {
     if (!pick) return pick
-    const tag = availabilityTag({ name: pick.player, team: pick.team, id: pick.id }, sources)
+    const tag = availabilityTag({ name: pick.player, team: pick.team, id: pick.espnId || pick.e || pick.id }, sources)
     const self = classifyStatus(pick.status)
     if (tag !== 'Q' && self !== 'questionable') return pick
     if (/questionable/i.test(pick.status || '')) return pick

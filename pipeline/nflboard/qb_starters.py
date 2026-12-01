@@ -50,13 +50,18 @@ def _pass_attempts(player: dict) -> float:
     return float(avg.get("attempts") or 0) * int(player.get("games") or 0)
 
 
-def starting_quarterbacks(players, season: int, week: int, path: Path | None = None) -> dict[str, str]:
+def starting_quarterbacks(players, season: int, week: int, path: Path | None = None, unavailable=None) -> dict[str, str]:
     """Team -> quarterback who stays on a game-day board.
 
     A qb-starters.json entry names the starter and beats season volume.
-    With no entry, the quarterback with the most pass attempts stays and
-    the other quarterbacks on that team are backups.
+    With no entry, the available quarterback with the most pass attempts stays.
+    An injured-reserve leader does not take the job and then get removed.
     """
+    from nflboard.logic import _unavailable_reason
+
+    def available(team: str, player: dict) -> bool:
+        return _unavailable_reason(unavailable, team, player.get("name"), player.get("espnId")) is None
+
     by_team: dict[str, list] = {}
     for player in players:
         if player.get("pos") == "QB" and player.get("team"):
@@ -64,12 +69,16 @@ def starting_quarterbacks(players, season: int, week: int, path: Path | None = N
     chosen: dict[str, str] = {}
     for team, quarterbacks in by_team.items():
         spec = starter_for(season, week, team, path)
-        if spec and spec.get("qb"):
+        if spec and spec.get("qb") and available(team, {"name": spec["qb"]}):
             chosen[team] = spec["qb"]
             continue
-        if len(quarterbacks) < 2:
+        eligible = [qb for qb in quarterbacks if available(team, qb)]
+        if len(quarterbacks) < 2 or not eligible:
             continue
-        starter = max(quarterbacks, key=lambda qb: (_pass_attempts(qb), int(qb.get("games") or 0), qb.get("name") or ""))
+        if len(eligible) == 1:
+            chosen[team] = eligible[0]["name"]
+            continue
+        starter = max(eligible, key=lambda qb: (_pass_attempts(qb), int(qb.get("games") or 0), qb.get("name") or ""))
         chosen[team] = starter["name"]
     return chosen
 

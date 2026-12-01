@@ -15,7 +15,7 @@ export default function ScatterTab({ away, home, week }) {
  const key=AB(away.abbr)+'-'+AB(home.abbr);
  const scatterFile=fileForWeek('scatter',week);
  const data=scatterFile.data?.games?.[key];
- const dropped=dropOutPlayers(data?.players,book,{name:'n',team:'t'});
+ const dropped=dropOutPlayers(data?.players,book,{name:'n',team:'t',id:'e'});
  const players=dropped.players;
  const removedNote=removedLabel(dropped.removed);
  const [team,setTeam]=useState(AB(away.abbr));
@@ -70,7 +70,7 @@ export default function ScatterTab({ away, home, week }) {
  }
  // labels: greedy, highest projection first, skip overlaps
  const placed=[],fs=w<500?10:11;
- const lab=[...pts].sort((a,b)=>b.y-a.y).map(p=>{const q=availabilityTag({name:p.n,team:p.t,id:p.id},book)==='Q'?' Q':'';const txt=p.n.split(' ').slice(-1)[0]+q;const tw=txt.length*fs*0.58,x=X(p.x)+7,y=Y(p.y)+4;
+ const lab=[...pts].sort((a,b)=>b.y-a.y).map(p=>{const q=availabilityTag({name:p.n,team:p.t,id:p.e||p.id},book)==='Q'?' Q':'';const txt=p.n.split(' ').slice(-1)[0]+q;const tw=txt.length*fs*0.58,x=X(p.x)+7,y=Y(p.y)+4;
    const bx=x+tw>w-m.r?[X(p.x)-7-tw,y]:[x,y];const box=[bx[0],bx[1]-fs,bx[0]+tw,bx[1]+2];
    if(placed.some(q=>!(box[2]<q[0]||box[0]>q[2]||box[3]<q[1]||box[1]>q[3])))return null;placed.push(box);return h('text',{key:'l'+p.n,x:bx[0],y:bx[1],fontSize:fs,fill:p.noRole?'#6d7c88':'#c9d6df',opacity:p.noRole?0.35:1},txt)}).filter(Boolean);
  const svg=h('svg',{width:w,height:H,role:'img','aria-label':`${team} offense vs ${defAb} defense, ${statLbl}`,style:{display:'block'}},
@@ -92,7 +92,7 @@ export default function ScatterTab({ away, home, week }) {
  const S=pts.find(p=>p.n===sel);
  const legend=h('div',{className:'scatter-legend'},Object.entries(COL).filter(([k])=>pos==='All'||k===pos).map(([k,c])=>h('span',{key:k},h('i',{style:{background:c}}),k)),h('span',null,'Above the dashed line = projected above the player’s own average vs this defense. Tap a dot for details.'));
  const detail=S?h('div',{className:'scatter-detail'},h('b',null,`${S.n} · ${S.p} · ${S.t}`),S.roleMark?h('span',{className:'scatter-norole'},S.roleMark):null,
-   h('span',null,`2026 avg ${S.x.toFixed(dec)} (${S.g} games)`),h('span',null,`Week ${week} projection vs ${defAb}: ${S.y.toFixed(dec)}`),
+   h('span',null,`2026 avg ${S.x.toFixed(dec)} (${S.g} games)${S.qbOverride&&S.careerAttempts!=null?` · career ${S.careerAttempts} att`:''}`),h('span',null,`Week ${week} projection vs ${defAb}: ${S.y.toFixed(dec)}`),
    h('span',null,`Difference ${(S.y-S.x>=0?'+':'')}${(S.y-S.x).toFixed(dec)}`),(()=>{const d=defenseVs(defAb,S.p,week);const f=d&&(stat==='passYds'?d.passYdsFactor:stat==='rushYds'?d.rushYdsFactor:stat==='td'?d.tdFactor:stat==='rec'?d.pprFactor:d.recYdsFactor);return f!=null?h('span',null,`${defAb} defense vs ${S.p} factor ×${f.toFixed(2)}`):null})()):null;
  return h('div',{className:'scatter-tab'},controls,
    h('div',{className:'scatter-card'},h('h4',null,`${team} offense vs ${defAb} defense · ${statLbl}`),

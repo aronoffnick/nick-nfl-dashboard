@@ -74,8 +74,6 @@ def carry_touchdown_prices(old: dict | None, new: dict) -> dict:
     for pick in _td_picks(updated):
         source = saved.get((pick.get("player"), pick.get("prop")))
         _copy_price(pick, source, ("price", "book", "priceSource", "asOf"))
-        if source and not pick.get("status") and source.get("status"):
-            pick["status"] = source["status"]
     old_snap = old.get("priceSnapshot") or {}
     new_snap = updated.get("priceSnapshot") or {}
     if old_snap.get("asOf") and not new_snap.get("asOf"):
@@ -194,7 +192,7 @@ def dry_run_report(root, week: int, bundle: dict) -> dict:
     ]}
 
 
-def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = None, today: date | None = None, availability=None, dry_run: bool = False):
+def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = None, today: date | None = None, availability=None, dry_run: bool = False, espn_ids=None):
     """Rebuild touchdown and parlay entries for today's games, even when prices are saved.
 
     Availability comes from the ESPN injury report and each team's roster, so a
@@ -205,8 +203,14 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
     from nflboard.store import data_dir, load_adjustments, read_json, write_bundle
 
     today = today or datetime.now(ET).date()
+    live_ok = True
     if availability is None:
-        availability = fetch_availability(today)
+        try:
+            availability = fetch_availability(today)
+        except (Exception, SystemExit) as exc:  # noqa: BLE001 — saved Questionable tags still hold
+            live_ok = False
+            availability = None
+            print(f"Live availability fetch failed ({exc}). Using saved Questionable tags as a fallback.")
     stats, schedule, pbp = prepare(stats, schedule, pbp)
     rows = schedule_on(schedule, season, today)
     if week is not None:
@@ -220,6 +224,11 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
         group = rows[rows["week"].astype(int) == week_number]
         keys = {f"{away}@{home}" for away, home in zip(group["away_team"], group["home_team"])}
         saved_td = read_json(data_dir(root) / f"td-riskscale-wk{week_number}.json")
+        if live_ok:
+            parlay_skip = getattr(availability, "questionable", None) or {}
+        else:
+            parlay_skip = questionable_players(saved_td)
+            print("Questionable hold fallback: saved touchdown tags.")
         bundle = build_week(
             stats, schedule, pbp, season, week_number,
             load_adjustments(root, week_number),
@@ -227,7 +236,8 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             unavailable=availability,
             drop_backup_qbs=True,
             starters_path=DASHBOARD_FILE,
-            parlay_skip=questionable_players(saved_td),
+            parlay_skip=parlay_skip,
+            espn_ids=espn_ids,
         )
         from team_odds import apply_saved_team_odds
 

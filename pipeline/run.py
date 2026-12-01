@@ -7,6 +7,8 @@ Examples:
   python pipeline/run.py --auto
 
 A week that already has saved prices keeps those games. Other prices stay blank.
+`--auto` also re-scores the week that just finished, before it builds the open week.
+A weekly build drops roster IR, PUP, NFI, and suspended players, and quarterbacks who are not the starter. A failed availability fetch leaves that week's players in place.
 `--mode game-day` rebuilds only today's games, drops players ESPN lists as Out, Inactive, Doubtful, or roster IR/PUP/NFI, and drops quarterbacks who are not the starter in qb-starters.json. `--dry-run` prints that drop and does not write.
 """
 from __future__ import annotations
@@ -21,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
-from nflboard.fetch import paths_for  # noqa: E402
+from nflboard.fetch import load_espn_ids, paths_for  # noqa: E402
 from nflboard.history import write_history  # noqa: E402
 from nflboard.logic import build_week, score_week, select_weeks  # noqa: E402
 from nflboard.store import (  # noqa: E402
@@ -44,7 +46,10 @@ PBP_COLUMNS = ["season", "season_type", "week", "posteam", "yardline_100", "rush
 
 
 def load_frames(season: int, root: Path, cache: Path | None, names: tuple[str, ...] | None = None):
-    files = paths_for(season, root, cache, names=names)
+    wanted = tuple(names) if names else None
+    if wanted is not None and "players" not in wanted:
+        wanted = wanted + ("players",)
+    files = paths_for(season, root, cache, names=wanted)
     schedule = pd.read_csv(files["games"])
     stats = pd.read_csv(files["stats"], usecols=lambda name: name in STAT_COLUMNS)
     pbp = None
@@ -53,7 +58,7 @@ def load_frames(season: int, root: Path, cache: Path | None, names: tuple[str, .
             pbp = pd.read_parquet(files["pbp"], columns=PBP_COLUMNS)
         except Exception as exc:  # noqa: BLE001 — inside-5 is optional
             print(f"play-by-play could not be read ({exc}). Inside-5 shares left blank.")
-    return stats, schedule, pbp
+    return stats, schedule, pbp, load_espn_ids(files.get("players"))
 
 
 def score_existing(root: Path, stats, schedule, season: int, week: int):
@@ -92,10 +97,32 @@ def score_existing(root: Path, stats, schedule, season: int, week: int):
     return payload
 
 
-def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: str | None = None):
+_FETCH = object()
+
+
+def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: str | None = None, availability=_FETCH, espn_ids=None):
     mode = mode or ("fill" if week_has_priced_board(root, week) else "full")
     adjustments = {} if mode == "fill" else load_adjustments(root, week)
-    bundle = build_week(stats, schedule, pbp, season, week, adjustments)
+    drop_backup_qbs = True
+    if availability is _FETCH:
+        from datetime import datetime
+
+        from nflboard.availability import fetch_availability
+        from nflboard.logic import ET
+        try:
+            availability = fetch_availability(datetime.now(ET).date(), long_term=True)
+        except (Exception, SystemExit) as exc:  # noqa: BLE001 — keep today's board when ESPN is down
+            print(f"ESPN availability could not be fetched ({exc}). Weekly build will not drop players.")
+            availability = None
+            drop_backup_qbs = False
+    from nflboard.qb_starters import DASHBOARD_FILE
+    bundle = build_week(
+        stats, schedule, pbp, season, week, adjustments,
+        unavailable=availability,
+        drop_backup_qbs=drop_backup_qbs,
+        starters_path=DASHBOARD_FILE if drop_backup_qbs else None,
+        espn_ids=espn_ids,
+    )
     if not bundle["slate"]:
         raise SystemExit(f"No {season} week {week} games in the nflverse schedule. Nothing was written.")
     written = write_bundle(root, season, week, bundle, mode)
@@ -117,25 +144,32 @@ def main():
         parser.error("pass --week or --auto")
     root = args.root.resolve()
     names = ("games", "stats") if args.mode == "game-day" else None
-    stats, schedule, pbp = load_frames(args.season, root, args.cache, names=names)
+    stats, schedule, pbp, espn_ids = load_frames(args.season, root, args.cache, names=names)
     if args.mode == "game-day":
         from nflboard.gameday import refresh_today
-        refresh_today(root, stats, schedule, pbp, args.season, args.week, dry_run=args.dry_run)
+        refresh_today(root, stats, schedule, pbp, args.season, args.week, dry_run=args.dry_run, espn_ids=espn_ids)
         return
+    rescored = []
     if args.auto:
         plan = select_weeks(schedule, args.season)
         weeks = plan["targets"]
-        print(f"auto {plan['weekday']}: weeks {weeks}")
+        print(f"auto {plan['weekday']}: weeks {weeks}; rescore {plan.get('rescore') or []}")
+        for week in plan.get("rescore") or []:
+            if week in weeks:
+                continue
+            scored = score_existing(root, stats, schedule, args.season, week)
+            if scored:
+                rescored.append(week)
     else:
         weeks = [args.week]
     write_history(root, stats, schedule, args.season)
     reports = []
     for week in weeks:
-        report = build_one(root, stats, schedule, pbp, args.season, week, args.mode)
+        report = build_one(root, stats, schedule, pbp, args.season, week, args.mode, espn_ids=espn_ids)
         scored = score_existing(root, stats, schedule, args.season, week)
         report["scoredGames"] = None if scored is None else scored["gamesScored"]
         reports.append(report)
-    print(json.dumps({"season": args.season, "weeks": reports}))
+    print(json.dumps({"season": args.season, "weeks": reports, "rescored": rescored}))
 
 
 if __name__ == "__main__":

@@ -13,6 +13,8 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+from nflboard.aliases import alias_keys
+
 TEAM_NAMES = {
     "ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens",
     "BUF": "Buffalo Bills", "CAR": "Carolina Panthers", "CHI": "Chicago Bears",
@@ -567,7 +569,7 @@ def _multi_looks(top, offense, two, three, adjustments):
 
 
 def _pick(player, team, prop, prob, reason, role):
-    return {
+    pick = {
         "player": player["name"],
         "team": team,
         "position": player["pos"],
@@ -580,6 +582,11 @@ def _pick(player, team, prop, prob, reason, role):
         "reason": reason,
         "status": player.get("status") or None,
     }
+    if player.get("espnId"):
+        pick["espnId"] = player["espnId"]
+    if player.get("qbOverride") and player["games"] < 4:
+        pick["uncertain"] = True
+    return pick
 
 
 def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments):
@@ -616,7 +623,7 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
             if not group:
                 skipped.append(pos)
                 continue
-            role_name = {player["id"]: f"{pos}{index}" for index, (player, _) in enumerate(group, start=1)}
+            role_name = {_role_id(player): f"{pos}{index}" for index, (player, _) in enumerate(group, start=1)}
             made = []
             for player, lam in group[:6]:
                 anytime = poisson_at_least(lam, 1)
@@ -625,7 +632,7 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
                     f"({lam:.2f} expected this week). {defense} allowed {info['byPos'].get(pos, 0)} {pos} TDs "
                     f"in {info['games']} games."
                 )
-                made.append((player, lam, anytime, reason, role_name[player["id"]]))
+                made.append((player, lam, anytime, reason, role_name[_role_id(player)]))
             made.sort(key=lambda item: -item[2])
             top = made[0]
             second = made[1] if len(made) > 1 and made[1][2] >= TD_RULES["relativelySafeMinProb"] else None
@@ -696,7 +703,7 @@ def _prop_leg(player, stat, defense):
     edge = (float(proj) - line) / line * 100 if line else None
     season = f"{side} in {hits} of {n}"
     label = f"{player['name']} {side.lower()} {line:g} {market}"
-    return {
+    leg = {
         "id": f"prop:{name_key(player['name'])}:{market}:{side}:{line:g}",
         "kind": "prop",
         "player": player["name"],
@@ -724,6 +731,9 @@ def _prop_leg(player, stat, defense):
         "model_edge_pct": round_num(edge, 1),
         "defense": defense,
     }
+    if player.get("espnId"):
+        leg["espnId"] = player["espnId"]
+    return leg
 
 
 def _cards(legs):
@@ -934,15 +944,86 @@ def _season_slice(stats, schedule, pbp, season: int):
     return stats, schedule, pbp
 
 
-def _unavailable_reason(unavailable, team: str, name: str) -> str | None:
-    if not unavailable:
+def _lookup_status(table, team: str, name: str, espn_id: str | None = None) -> str | None:
+    """Id, then the exact name, then one first-name alias on that team.
+
+    Two different players who share an alias match nobody.
+    """
+    if not table:
         return None
-    return (unavailable.get(team) or {}).get(name_key(name))
+    bucket = table.get(team) or {}
+    if espn_id and str(espn_id) in bucket:
+        return bucket[str(espn_id)]
+    key = name_key(name)
+    if key in bucket:
+        return bucket[key]
+    found = [alt for alt in alias_keys(key) if alt in bucket]
+    if len(found) == 1:
+        return bucket[found[0]]
+    return None
 
 
-def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None):
+def _unavailable_reason(unavailable, team: str, name: str, espn_id: str | None = None) -> str | None:
+    return _lookup_status(unavailable, team, name, espn_id)
+
+
+def _hold_reason(parlay_skip, team: str, name: str, espn_id: str | None = None) -> str | None:
+    """Questionable status text. A set of (team, name) pairs means Questionable."""
+    if not parlay_skip:
+        return None
+    if isinstance(parlay_skip, dict):
+        sample = next(iter(parlay_skip), None)
+        if isinstance(sample, tuple):
+            key = name_key(name)
+            for pair, status in parlay_skip.items():
+                if pair in {(team, name), (team, key)}:
+                    return status or "Questionable"
+            return None
+        return _lookup_status(parlay_skip, team, name, espn_id)
+    key = name_key(name)
+    for pair in parlay_skip:
+        if pair in {(team, name), (team, key)}:
+            return "Questionable"
+    return None
+
+
+def _replacement_sample(hist, name: str | None, team: str) -> tuple[int, str | None]:
+    """2026 games and gsis id for this name on this team. Missing name → 0 games and no id."""
+    if hist is None or getattr(hist, "empty", True) or not name:
+        return 0, None
+    columns = set(getattr(hist, "columns", []))
+    if not {"player_display_name", "team"}.issubset(columns):
+        return 0, None
+    rows = hist[(hist["player_display_name"] == name) & (hist["team"] == team)]
+    if rows.empty:
+        return 0, None
+    games = int(rows["week"].nunique()) if "week" in columns else int(len(rows))
+    if "player_id" not in columns:
+        return games, None
+    pid = rows["player_id"].iloc[-1]
+    if pid is None or (isinstance(pid, float) and math.isnan(pid)) or str(pid).strip() in {"", "nan"}:
+        return games, None
+    return games, str(pid)
+
+
+def _with_espn(player: dict, espn_ids) -> dict:
+    if not espn_ids or not player.get("id"):
+        return player
+    eid = espn_ids.get(str(player["id"]))
+    if not eid:
+        return player
+    return {**player, "espnId": str(eid)}
+
+
+def _role_id(player: dict) -> str:
+    ident = player.get("id")
+    if ident:
+        return str(ident)
+    return str(player.get("name") or "")
+
+
+def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None):
     adjustments = adjustments or {}
-    parlay_skip = {(team, name) for team, name in (parlay_skip or ())}
     stats, schedule, pbp = _season_slice(stats, schedule, pbp, season)
     stats, schedule, pbp = prepare(stats, schedule, pbp)
     slate = schedule[schedule["week"] == week].copy()
@@ -967,7 +1048,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     qb_starter = {}
     if drop_backup_qbs:
         from nflboard.qb_starters import starting_quarterbacks
-        qb_starter = starting_quarterbacks(players, season, week, starters_path)
+        qb_starter = starting_quarterbacks(players, season, week, starters_path, unavailable)
     for away, home, meta in games:
         key = f"{away}-{home}"
         roster = []
@@ -994,36 +1075,55 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                     if drop_backup_qbs:
                         dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})
                     continue
-                player = {**player, "name": spec["qb"], "games": spec.get("careerAttempts") or player["games"]}
+                played, repl_id = _replacement_sample(hist, spec.get("qb"), player["team"])
+                renamed = {**player, "name": spec["qb"], "games": played, "qbOverride": spec.get("note")}
+                if repl_id:
+                    renamed["id"] = repl_id
+                else:
+                    renamed.pop("id", None)
+                player = renamed
                 stats["rushYds"] = [0.0, 0.0, None]
                 stats["td"] = [0.0, 0.0, None]
             if spec:
                 stats = scale_projection(player, stats, spec, weeks_for(player["team"], spec))
+            player = _with_espn(player, espn_ids)
+            if spec and player.get("pos") == "QB" and player.get("name") == spec.get("qb"):
+                player = {**player, "qbOverride": player.get("qbOverride") or spec.get("note")}
             starter_name = qb_starter.get(player["team"]) if drop_backup_qbs and player.get("pos") == "QB" else None
             if starter_name and player.get("name") != starter_name:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})
                 continue
-            reason = _unavailable_reason(unavailable, player["team"], player.get("name"))
+            reason = _unavailable_reason(unavailable, player["team"], player.get("name"), player.get("espnId"))
             if reason:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": reason})
                 continue
             row = {**player, "projected": stats}
-            if (player["team"], player.get("name")) in parlay_skip:
-                row["status"] = "Questionable"
+            hold = _hold_reason(parlay_skip, player["team"], player.get("name"), player.get("espnId"))
+            if hold:
+                row["status"] = hold
                 row["skipParlay"] = True
-                parlay_held.append({"player": player["name"], "team": player["team"], "reason": "Questionable", "label": player["name"]})
+                parlay_held.append({"player": player["name"], "team": player["team"], "reason": hold, "label": player["name"]})
             roster.append(row)
-            scatter_games.setdefault(key, {"players": []})
-            scatter_games[key]["players"].append({
+            override = bool(spec and row["pos"] == "QB" and row["name"] == spec.get("qb"))
+            scatter_row = {
                 "n": row["name"],
                 "p": row["pos"],
                 "t": row["team"],
                 "o": defense,
                 "g": row["games"],
                 "s": stats,
-                **({"uncertain": True} if row["games"] < 3 else {}),
-                **({"qbOverride": spec["note"]} if spec and row["pos"] == "QB" and row["name"] == spec.get("qb") else {}),
-            })
+            }
+            if row.get("espnId"):
+                scatter_row["e"] = row["espnId"]
+            if row["games"] < 3 or (override and row["games"] < 4):
+                scatter_row["uncertain"] = True
+            if override:
+                if spec.get("note"):
+                    scatter_row["qbOverride"] = spec["note"]
+                if spec.get("careerAttempts") is not None:
+                    scatter_row["careerAttempts"] = spec.get("careerAttempts")
+            scatter_games.setdefault(key, {"players": []})
+            scatter_games[key]["players"].append(scatter_row)
         touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments)
         parlay = parlay_game(away, home, meta, [player for player in roster if not player.get("skipParlay")], scoring)
         if parlay_held:
@@ -2114,4 +2214,6 @@ def select_weeks(schedule: pd.DataFrame, season: int, today: datetime | None = N
         targets = [current]
     else:
         targets = [current] + ([nxt] if nxt else [])
-    return {"current": current, "next": nxt, "targets": targets, "weekday": today.strftime("%A")}
+    previous = current - 1
+    rescore = [previous] if previous in weeks else []
+    return {"current": current, "next": nxt, "targets": targets, "rescore": rescore, "weekday": today.strftime("%A")}

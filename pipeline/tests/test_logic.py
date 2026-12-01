@@ -321,8 +321,83 @@ class LogicTest(unittest.TestCase):
         _, schedule = frames()
         tuesday = datetime(2026, 11, 3, 7, 0, tzinfo=ZoneInfo("America/New_York"))
         friday = datetime(2026, 11, 6, 7, 0, tzinfo=ZoneInfo("America/New_York"))
-        self.assertEqual(select_weeks(schedule, 2026, tuesday)["targets"], [5])
+        tuesday_plan = select_weeks(schedule, 2026, tuesday)
+        self.assertEqual(tuesday_plan["targets"], [5])
+        self.assertEqual(tuesday_plan["rescore"], [4])
         self.assertEqual(select_weeks(schedule, 2026, friday)["targets"], [5])
+        self.assertEqual(select_weeks(schedule, 2026, friday)["rescore"], [4])
+        later = pd.concat([schedule, pd.DataFrame([_game(6, "BUF", "MIA", None, None)])], ignore_index=True)
+        friday_plan = select_weeks(later, 2026, friday)
+        self.assertEqual(friday_plan["targets"], [5, 6])
+        self.assertEqual(friday_plan["rescore"], [4])
+        opening = pd.DataFrame([_game(1, "BUF", "MIA", None, None)])
+        self.assertEqual(select_weeks(opening, 2026, tuesday)["targets"], [1])
+        self.assertEqual(select_weeks(opening, 2026, tuesday)["rescore"], [])
+
+    def test_weekly_backup_drop_keeps_one_quarterback_and_an_override_wins(self):
+        stats, schedule = frames()
+        extra = []
+        for pid, name, attempts in (("lead", "Lead Passer", 40), ("backup", "Backup Passer", 10)):
+            extra.extend(_row(pid, name, "QB", "MIA", "BUF", week, attempts=attempts, pass_yds=attempts * 7, rush_td=1) for week in (1, 2, 3, 4))
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+        open_names = [player["n"] for player in build_week(stats, schedule, None, 2026, 5, {})["scatter"]["games"]["BUF-MIA"]["players"] if player["p"] == "QB"]
+        self.assertIn("Lead Passer", open_names)
+        self.assertIn("Backup Passer", open_names)
+        kept = [player["n"] for player in build_week(stats, schedule, None, 2026, 5, {}, drop_backup_qbs=True)["scatter"]["games"]["BUF-MIA"]["players"] if player["p"] == "QB"]
+        self.assertEqual(sorted(name for name in kept if name != "Delta Passer"), ["Lead Passer"])
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"MIA": {
+                "season": 2026, "team": "MIA", "qb": "Backup Passer", "efficiency": 1,
+                "passYdsBeforeDefense": 80, "passYds": 80,
+            }}}}))
+            overridden = [player["n"] for player in build_week(
+                stats, schedule, None, 2026, 5, {}, drop_backup_qbs=True, starters_path=path,
+            )["scatter"]["games"]["BUF-MIA"]["players"] if player["p"] == "QB" and player["t"] == "MIA"]
+        self.assertEqual(overridden, ["Backup Passer"])
+
+    def test_espn_ids_are_stamped_when_the_player_file_is_present(self):
+        stats, schedule = frames()
+        plain = build_week(stats, schedule, None, 2026, 5, {})
+        alpha = next(player for player in plain["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Alpha Back")
+        pick = next(side["rows"][0]["confident"] for side in plain["td"]["games"][0]["sides"] if side["offense"] == "BUF")
+        leg = next(leg for leg in plain["parlays"]["games"]["BUF-MIA"]["legs"] if leg.get("player") == "Alpha Back")
+        self.assertNotIn("e", alpha)
+        self.assertNotIn("espnId", pick)
+        self.assertNotIn("espnId", leg)
+        stamped = build_week(stats, schedule, None, 2026, 5, {}, espn_ids={"p1": "4242433", "p2": "111"})
+        alpha = next(player for player in stamped["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Alpha Back")
+        self.assertEqual(alpha["e"], "4242433")
+        pick = next(
+            row["confident"]
+            for side in stamped["td"]["games"][0]["sides"] if side["offense"] == "BUF"
+            for row in side["rows"] if row.get("confident") and row["confident"]["player"] == "Alpha Back"
+        )
+        self.assertEqual(pick["espnId"], "4242433")
+        leg = next(leg for leg in stamped["parlays"]["games"]["BUF-MIA"]["legs"] if leg.get("player") == "Alpha Back")
+        self.assertEqual(leg["espnId"], "4242433")
+
+    def test_a_renamed_quarterback_does_not_keep_the_out_quarterbacks_id(self):
+        stats, schedule = frames()
+        extra = [_row("rodgers", "Aaron Rodgers", "QB", "BUF", "MIA", week, attempts=30, pass_yds=250, rush_td=1) for week in (1, 2, 3, 4)]
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"BUF": {
+                "season": 2026, "team": "BUF", "qb": "Mason Rudolph", "out": "Aaron Rodgers",
+                "note": "Rudolph starting", "careerAttempts": 690, "efficiency": 1,
+                "passYdsBeforeDefense": 200, "passYds": 200,
+            }}}}))
+            built = build_week(stats, schedule, None, 2026, 5, {}, starters_path=path, espn_ids={"rodgers": "111", "qb": "222"})
+        row = next(player for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Mason Rudolph")
+        self.assertNotEqual(row.get("e"), "111")
+        self.assertNotIn("e", row)
 
 
 if __name__ == "__main__":

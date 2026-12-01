@@ -10,6 +10,7 @@ SOURCES = {
     "stats": f"{RELEASE}/stats_player/stats_player_week_{{season}}.csv",
     "snaps": f"{RELEASE}/snap_counts/snap_counts_{{season}}.csv",
     "pbp": f"{RELEASE}/pbp/play_by_play_{{season}}.parquet",
+    "players": f"{RELEASE}/players/players.csv",
 }
 
 
@@ -39,6 +40,33 @@ def download(url: str, dest: Path, required: bool) -> Path | None:
         dest.unlink()
         return None
     return dest
+
+
+def load_espn_ids(path: Path | None) -> dict[str, str]:
+    """gsis id → ESPN athlete id. An unreadable file matches on names only."""
+    if path is None or not Path(path).exists():
+        return {}
+    import pandas as pd
+
+    try:
+        frame = pd.read_csv(path, usecols=lambda name: name in {"gsis_id", "espn_id"})
+    except Exception as exc:  # noqa: BLE001 — ids are optional
+        print(f"players.csv could not be read ({exc}). Matching on names only.")
+        return {}
+    if "gsis_id" not in frame.columns or "espn_id" not in frame.columns:
+        return {}
+    found = {}
+    for gsis, espn in zip(frame["gsis_id"], frame["espn_id"]):
+        if pd.isna(gsis) or pd.isna(espn):
+            continue
+        if isinstance(espn, float) and espn == int(espn):
+            text = str(int(espn))
+        else:
+            text = str(espn).strip()
+        if not text or text.lower() == "nan":
+            continue
+        found[str(gsis)] = text
+    return found
 
 
 def paths_for(season: int, root: Path, cache: Path | None = None, names: tuple[str, ...] | None = None) -> dict[str, Path | None]:

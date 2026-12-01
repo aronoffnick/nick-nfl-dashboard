@@ -171,3 +171,41 @@ test('the shared book merges the live feed, the ESPN roster, and the saved sheet
   assert.equal(fromRosterText.availabilityTag, 'OUT')
   assert.equal(fromRosterText.stats.rec.projection, 0)
 })
+
+test('josh palmer drops by espn id and by alias, and two aliases drop nobody', () => {
+  const byId = availabilityBook({
+    status: { teams: { BUF: { abbr: 'BUF', out: [{ name: 'Joshua Palmer', id: '4242433', status: 'Injured Reserve' }] } } },
+  })
+  assert.equal(isOutPlayer({ name: 'Josh Palmer', team: 'BUF', id: '4242433' }, byId), true)
+  assert.deepEqual(dropOutPlayers([{ n: 'Josh Palmer', t: 'BUF', e: '4242433' }], byId, { name: 'n', team: 't', id: 'e' }).players, [])
+  assert.equal(dropOutLegs([{ player: 'Josh Palmer', team: 'BUF', espnId: '4242433' }], byId).legs.length, 0)
+  const stripped = stripTouchdownGame({
+    sides: [{ rows: [{ confident: { player: 'Josh Palmer', team: 'BUF', espnId: '4242433' }, relativelySafe: null, upside: [] }] }],
+  }, byId)
+  assert.equal(stripped.game.sides[0].rows[0].confident, null)
+
+  const byAlias = availabilityBook({
+    status: { teams: { BUF: { abbr: 'BUF', out: [{ name: 'Joshua Palmer', status: 'Injured Reserve' }] } } },
+  })
+  assert.equal(isOutPlayer({ name: 'Josh Palmer', team: 'BUF' }, byAlias), true)
+  assert.deepEqual(dropOutPlayers([{ n: 'Josh Palmer', t: 'BUF' }], byAlias, { name: 'n', team: 't', id: 'e' }).players, [])
+  assert.equal(dropOutLegs([{ player: 'Josh Palmer', team: 'BUF' }], byAlias).legs.length, 0)
+  const aliasStrip = stripTouchdownGame({
+    sides: [{ rows: [{ confident: { player: 'Josh Palmer', team: 'BUF' }, relativelySafe: null, upside: [] }] }],
+  }, byAlias)
+  assert.equal(aliasStrip.game.sides[0].rows[0].confident, null)
+
+  const both = availabilityBook({
+    status: { teams: { BUF: { abbr: 'BUF', out: [
+      { name: 'Robert Smith', id: '1', status: 'Out' },
+      { name: 'Bob Smith', id: '2', status: 'Out' },
+    ] } } },
+  })
+  assert.equal(isOutPlayer({ name: 'Rob Smith', team: 'BUF' }, both), false)
+  assert.equal(dropOutLegs([{ player: 'Rob Smith', team: 'BUF' }], both).legs.length, 1)
+  const kept = stripTouchdownGame({
+    sides: [{ rows: [{ confident: { player: 'Rob Smith', team: 'BUF' }, relativelySafe: null, upside: [] }] }],
+  }, both)
+  assert.equal(kept.game.sides[0].rows[0].confident.player, 'Rob Smith')
+  assert.equal(dropOutPlayers([{ n: 'Rob Smith', t: 'BUF' }], both, { name: 'n', team: 't', id: 'e' }).players.length, 1)
+})
