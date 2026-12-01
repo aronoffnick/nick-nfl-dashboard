@@ -113,6 +113,181 @@ export function allMatchupsSelected(matchups, selected) {
   return ids.every(id => chosen.has(id))
 }
 
+// Sunday slate windows, read in America/New_York.
+// 1 PM: Sunday before 4:00 PM, including earlier Sunday morning / international kickoffs.
+// 4 PM: Sunday from 4:00 PM through 5:59 PM (the 4:05 and 4:25 windows).
+// Prime Time: Sunday 6:00 PM or later, plus every other day — Thursday night,
+// Monday night, Saturday, and standalone holiday windows. A daytime game that is
+// not on the Sunday slate stays in Prime Time. A missing kickoff does too, so the
+// game remains selectable.
+export const KICKOFF_WINDOWS = Object.freeze([
+  Object.freeze({ id: 'early', label: '1 PM' }),
+  Object.freeze({ id: 'late', label: '4 PM' }),
+  Object.freeze({ id: 'prime', label: 'Prime Time' }),
+])
+
+const KICKOFF_EDGE_NOTES = {
+  'sunday-morning': 'Earlier Sunday kickoffs, including morning international games, stay in 1 PM.',
+  'standalone-daytime': 'Daytime games outside the Sunday slate stay in Prime Time.',
+  missing: 'A game with no kickoff time is listed under Prime Time.',
+}
+
+function kickoffMs(game) {
+  for (const raw of [game?.date, game?.kickoff]) {
+    if (raw == null || String(raw).trim() === '') continue
+    const ms = Date.parse(raw)
+    if (Number.isFinite(ms)) return ms
+  }
+  return null
+}
+
+function easternKickoff(game) {
+  const ms = kickoffMs(game)
+  if (ms == null) return null
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(ms))
+  const read = type => parts.find(part => part.type === type)?.value
+  let hour = Number(read('hour'))
+  if (hour === 24) hour = 0
+  const minute = Number(read('minute'))
+  if (!Number.isFinite(hour) || !Number.isFinite(minute)) return null
+  return { weekday: read('weekday'), minutes: hour * 60 + minute }
+}
+
+export function classifyKickoff(game) {
+  const when = easternKickoff(game)
+  if (!when) return { id: 'prime', edge: 'missing' }
+  if (when.weekday !== 'Sun') {
+    return { id: 'prime', edge: when.minutes < 18 * 60 ? 'standalone-daytime' : null }
+  }
+  if (when.minutes < 12 * 60) return { id: 'early', edge: 'sunday-morning' }
+  if (when.minutes < 16 * 60) return { id: 'early', edge: null }
+  if (when.minutes < 18 * 60) return { id: 'late', edge: null }
+  return { id: 'prime', edge: null }
+}
+
+export function groupMatchupsByKickoff(matchups) {
+  const buckets = new Map(KICKOFF_WINDOWS.map(window => [window.id, []]))
+  for (const game of matchups || []) {
+    const id = classifyKickoff(game).id
+    buckets.get(id).push(game)
+  }
+  for (const games of buckets.values()) {
+    games.sort((a, b) => (kickoffMs(a) ?? Number.POSITIVE_INFINITY) - (kickoffMs(b) ?? Number.POSITIVE_INFINITY))
+  }
+  return KICKOFF_WINDOWS
+    .map(window => ({ id: window.id, label: window.label, games: buckets.get(window.id) }))
+    .filter(window => window.games.length)
+}
+
+export function kickoffWindowNotes(matchups) {
+  const notes = []
+  const seen = new Set()
+  for (const game of matchups || []) {
+    const edge = classifyKickoff(game).edge
+    if (!edge || seen.has(edge)) continue
+    seen.add(edge)
+    const note = KICKOFF_EDGE_NOTES[edge]
+    if (note) notes.push(note)
+  }
+  return notes
+}
+
+export function selectionState(ids, selected) {
+  const list = (ids || []).map(id => String(id))
+  if (!list.length) return 'unchecked'
+  const chosen = new Set((selected || []).map(id => String(id)))
+  const count = list.filter(id => chosen.has(id)).length
+  if (count === 0) return 'unchecked'
+  if (count === list.length) return 'checked'
+  return 'indeterminate'
+}
+
+export function matchupSelectionState(matchups, selected) {
+  return selectionState(selectAllMatchupIds(matchups), selected)
+}
+
+export function windowSelectionState(games, selected) {
+  return selectionState((games || []).map(game => game?.id), selected)
+}
+
+export function setWindowMatchups(selected, games, on) {
+  const windowIds = (games || []).map(game => String(game.id))
+  const drop = new Set(windowIds)
+  const rest = []
+  const seen = new Set()
+  for (const id of (selected || []).map(item => String(item))) {
+    if (drop.has(id) || seen.has(id)) continue
+    seen.add(id)
+    rest.push(id)
+  }
+  if (!on) return rest
+  for (const id of windowIds) {
+    if (seen.has(id)) continue
+    seen.add(id)
+    rest.push(id)
+  }
+  return rest
+}
+
+export function shortTeamName(team) {
+  const named = team?.shortName || team?.nickname
+  if (named) return String(named)
+  const parts = String(team?.name || '').trim().split(/\s+/).filter(Boolean)
+  return parts.at(-1) || team?.abbr || 'Team'
+}
+
+export function formatSpreadLine(value) {
+  if (value == null || value === '') return null
+  const n = Number(value)
+  if (!Number.isFinite(n)) return null
+  const rounded = Math.round(n * 10) / 10
+  if (rounded === 0) return 'PK'
+  const body = Number.isInteger(rounded) ? String(Math.abs(rounded)) : Math.abs(rounded).toFixed(1)
+  return rounded > 0 ? `+${body}` : `-${body}`
+}
+
+function isSpreadLine(value) {
+  if (value == null || value === '') return false
+  return Number.isFinite(Number(value))
+}
+
+function spreadRecord(game, oddsFile) {
+  const games = oddsFile?.games
+  if (games && game?.away?.abbr && game?.home?.abbr) {
+    const row = games[scatterGameKey(game.away.abbr, game.home.abbr)]
+    if (row?.spread) return row.spread
+  }
+  if (game?.spread && (isSpreadLine(game.spread.homeLine) || isSpreadLine(game.spread.awayLine))) return game.spread
+  if (game?.odds?.spread) return game.odds.spread
+  return null
+}
+
+function lineForSide(spread, game, side) {
+  if (!spread) return null
+  const direct = side === 'home' ? spread.homeLine : side === 'away' ? spread.awayLine : null
+  if (isSpreadLine(direct)) return Number(direct)
+  const abbr = game?.[side]?.abbr
+  for (const key of [abbr, scatterAbbrev(abbr)]) {
+    if (!key || spread[key] == null) continue
+    const quote = spread[key]
+    const line = quote && typeof quote === 'object' ? quote.line : quote
+    if (isSpreadLine(line)) return Number(line)
+  }
+  return null
+}
+
+export function teamSpreadLabel(game, oddsFile, side) {
+  const line = lineForSide(spreadRecord(game, oddsFile), game, side)
+  if (line == null) return '—'
+  return formatSpreadLine(line)
+}
+
 export function filterByMatchups(pools, ids) {
   const allow = new Set((ids || []).map(id => String(id)))
   const keep = leg => allow.has(String(leg?.gameId))

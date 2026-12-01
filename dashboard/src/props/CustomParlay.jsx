@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { mergeOdds } from '../matchupValue.js'
 import { fileForWeek, roleBookForWeek } from '../data/weekFiles.js'
 import {
-  allMatchupsSelected,
   bookQuote,
   buildCustomParlays,
   combineLegs,
@@ -11,8 +10,11 @@ import {
   filterMismatchPools,
   formatSignedChance,
   gameCorrelations,
+  groupMatchupsByKickoff,
+  kickoffWindowNotes,
   MATCHUP_LABEL,
   matchupLabel,
+  matchupSelectionState,
   oddsDirection,
   outcomeCandidates,
   planMatchupSlip,
@@ -21,8 +23,12 @@ import {
   revealedLegs,
   runningAmerican,
   selectAllMatchupIds,
+  setWindowMatchups,
+  shortTeamName,
   slateMismatchSummary,
+  teamSpreadLabel,
   toggleMatchupId,
+  windowSelectionState,
 } from './customParlay.js'
 import { availabilityTag, dropOutLegs, removedLabel } from './availability.js'
 import { useAvailability } from './statusContext.js'
@@ -134,6 +140,69 @@ function unstarted(game) {
   return game && !game.started && !game.final && game.away?.abbr && game.home?.abbr
 }
 
+function TriStateCheckbox({ checked, indeterminate = false, ...props }) {
+  const ref = useRef(null)
+  const mixed = Boolean(indeterminate) && !checked
+  useEffect(() => {
+    if (ref.current) ref.current.indeterminate = mixed
+  }, [mixed])
+  return <input {...props} ref={ref} type="checkbox" checked={checked} />
+}
+
+function TeamLogo({ team }) {
+  const [failed, setFailed] = useState(false)
+  if (!team?.logo || failed) {
+    return <span className="kickoff-tile-logo kickoff-tile-logo-fallback" aria-hidden="true">{team?.abbr || '•'}</span>
+  }
+  return <img className="kickoff-tile-logo" src={team.logo} alt="" onError={() => setFailed(true)} />
+}
+
+function TeamMark({ team, line }) {
+  return <span className="kickoff-tile-side">
+    <TeamLogo team={team} />
+    <span className={line === '—' ? 'kickoff-tile-line is-open' : 'kickoff-tile-line'}>{line}</span>
+    <span className="kickoff-tile-name">{shortTeamName(team)}</span>
+  </span>
+}
+
+function MatchupTile({ game, odds, selected, onToggle }) {
+  return <label className={selected ? 'kickoff-tile is-selected' : 'kickoff-tile'}>
+    <input
+      className="kickoff-tile-check"
+      type="checkbox"
+      checked={selected}
+      onChange={() => onToggle(game.id)}
+      aria-label={matchupLabel(game)}
+    />
+    <TeamMark team={game.away} line={teamSpreadLabel(game, odds, 'away')} />
+    <TeamMark team={game.home} line={teamSpreadLabel(game, odds, 'home')} />
+  </label>
+}
+
+function KickoffWindow({ bucket, selectedIds, odds, onToggleWindow, onToggleOne }) {
+  const state = windowSelectionState(bucket.games, selectedIds)
+  return <div className={`kickoff-window kickoff-window-${bucket.id}`} role="group" aria-label={bucket.label} data-kickoff-window={bucket.label}>
+    <label className="kickoff-window-parent">
+      <TriStateCheckbox
+        checked={state === 'checked'}
+        indeterminate={state === 'indeterminate'}
+        onChange={() => onToggleWindow(bucket.games)}
+        aria-label={`${bucket.label} matchups`}
+      />
+      {bucket.label}
+    </label>
+    <div className="kickoff-window-games">
+      {bucket.games.map(game => <MatchupTile
+        key={game.id}
+        game={game}
+        odds={odds}
+        selected={selectedIds.includes(String(game.id))}
+        onToggle={onToggleOne}
+      />)}
+    </div>
+  </div>
+}
+
 function groupLegs(legs) {
   const groups = []
   for (const leg of legs) {
@@ -150,6 +219,8 @@ function groupLegs(legs) {
 export default function CustomParlay({ data, matchups, halfLife }) {
   const availability = useAvailability()
   const slate = useMemo(() => (matchups || []).filter(unstarted), [matchups])
+  const windows = useMemo(() => groupMatchupsByKickoff(slate), [slate])
+  const windowNotes = useMemo(() => kickoffWindowNotes(slate), [slate])
   const [legs, setLegs] = useState('4')
   const [legsPerGame, setLegsPerGame] = useState('')
   const [types, setTypes] = useState(EMPTY_TYPES)
@@ -168,7 +239,8 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     const open = new Set(ids)
     return picked.map(id => String(id)).filter(id => open.has(id))
   }, [slate, picked])
-  const allSelected = allMatchupsSelected(slate, selectedIds)
+  const slateState = matchupSelectionState(slate, selectedIds)
+  const allSelected = slateState === 'checked'
   const selectedGames = useMemo(
     () => slate.filter(game => selectedIds.includes(String(game.id))),
     [slate, selectedIds],
@@ -269,8 +341,12 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const unpricedFill = valueMode && parlay?.legs.some(leg => leg.type !== 'outcome' && !leg.priced)
   const summary = 'One parlay from the checked matchups'
 
-  function toggleAll(event) {
-    setPicked(event.target.checked ? null : [])
+  function toggleAll() {
+    setPicked(slateState === 'checked' ? [] : null)
+    setOption(0)
+  }
+  function toggleWindow(games) {
+    setPicked(setWindowMatchups(selectedIds, games, windowSelectionState(games, selectedIds) !== 'checked'))
     setOption(0)
   }
   function toggleOne(id) {
@@ -291,24 +367,41 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     {slateSummary.count === 0 ? <p className="custom-parlay-note">{slateSummary.near.length
       ? `No mismatch at ${MISMATCH_RULE}. Closest: ${slateSummary.near.map(leg => `${leg.playerName || leg.title} +${(leg.edge * 100).toFixed(1)} pts`).join(', ')}.`
       : `No mismatch at ${MISMATCH_RULE} on this slate.`}</p> : null}
-    <p className="custom-parlay-help">Check the matchups to include. Select all starts with every unstarted game. Number of legs is the slip size. Legs per game caps how many legs can come from one checked game; leave it blank for no cap. If the checked games cannot hold that many legs under the cap, the slip is rejected.</p>
+    <p className="custom-parlay-help">Check the matchups to include. Games are grouped by Eastern kickoff into 1 PM, 4 PM, and Prime Time. Select all starts with every unstarted game, and each window checkbox checks or clears that window. Number of legs is the slip size. Legs per game caps how many legs can come from one checked game; leave it blank for no cap. If the checked games cannot hold that many legs under the cap, the slip is rejected.</p>
     <p className="custom-parlay-note">{SNAPSHOT_NOTE}</p>
     <form className="custom-parlay-form" onSubmit={generate}>
       <fieldset className="custom-parlay-include custom-parlay-matchups">
         <legend>{MATCHUP_LABEL}</legend>
-        <label>
-          <input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label="Select all matchups" />
+        <label className="kickoff-select-all">
+          <TriStateCheckbox
+            checked={allSelected}
+            indeterminate={slateState === 'indeterminate'}
+            onChange={toggleAll}
+            aria-label="Select all matchups"
+          />
           Select all
         </label>
-        {slate.map(game => <label key={game.id}>
-          <input
-            type="checkbox"
-            checked={selectedIds.includes(String(game.id))}
-            onChange={() => toggleOne(game.id)}
-            aria-label={matchupLabel(game)}
-          />
-          {matchupLabel(game)}
-        </label>)}
+        {windowNotes.map(note => <p key={note} className="custom-parlay-note kickoff-window-note">{note}</p>)}
+        <div className="kickoff-windows">
+          {windows.filter(item => item.id === 'early').map(item => <KickoffWindow
+            key={item.id}
+            bucket={item}
+            selectedIds={selectedIds}
+            odds={odds.merged}
+            onToggleWindow={toggleWindow}
+            onToggleOne={toggleOne}
+          />)}
+          {windows.some(item => item.id === 'late' || item.id === 'prime') ? <div className="kickoff-window-split">
+            {windows.filter(item => item.id === 'late' || item.id === 'prime').map(item => <KickoffWindow
+              key={item.id}
+              bucket={item}
+              selectedIds={selectedIds}
+              odds={odds.merged}
+              onToggleWindow={toggleWindow}
+              onToggleOne={toggleOne}
+            />)}
+          </div> : null}
+        </div>
         {!slate.length ? <p className="custom-parlay-note">No unstarted matchups.</p> : null}
       </fieldset>
       <label>Number of legs
