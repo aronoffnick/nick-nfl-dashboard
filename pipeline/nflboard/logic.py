@@ -1048,7 +1048,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     qb_starter = {}
     if drop_backup_qbs:
         from nflboard.qb_starters import starting_quarterbacks
-        qb_starter = starting_quarterbacks(players, season, week, starters_path)
+        qb_starter = starting_quarterbacks(players, season, week, starters_path, unavailable)
     for away, home, meta in games:
         key = f"{away}-{home}"
         roster = []
@@ -1087,6 +1087,8 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             if spec:
                 stats = scale_projection(player, stats, spec, weeks_for(player["team"], spec))
             player = _with_espn(player, espn_ids)
+            if spec and player.get("pos") == "QB" and player.get("name") == spec.get("qb"):
+                player = {**player, "qbOverride": player.get("qbOverride") or spec.get("note")}
             starter_name = qb_starter.get(player["team"]) if drop_backup_qbs and player.get("pos") == "QB" else None
             if starter_name and player.get("name") != starter_name:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})

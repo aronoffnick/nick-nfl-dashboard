@@ -293,7 +293,7 @@ def same_odds(left: dict | None, right: dict | None) -> bool:
     return odds_signature(left) == odds_signature(right)
 
 
-def save_week(root: Path, season: int, week: int, fetched: str, board: dict | None = None) -> dict:
+def save_week(root: Path, season: int, week: int, fetched: str, board: dict | None = None, refresh: bool = False) -> dict:
     payload = board if board is not None else fetch_board(season, week)
     snapshot = parse_board(payload, season, week, fetched)
     path = data_dir(root) / f"team-odds-wk{week}.json"
@@ -306,8 +306,8 @@ def save_week(root: Path, season: int, week: int, fetched: str, board: dict | No
     else:
         write_json(path, snapshot)
         print(f"wrote {path.relative_to(root)} ({len(snapshot['games'])} unstarted games)")
-    filled = fill_parlay_moneylines(root, week, snapshot)
-    print(f"{filled} blank moneylines filled")
+    filled = fill_parlay_moneylines(root, week, snapshot, refresh=refresh)
+    print(f"{filled} moneylines filled" if refresh else f"{filled} blank moneylines filled")
     return snapshot
 
 
@@ -318,6 +318,7 @@ def main():
     parser.add_argument("--week", type=int)
     parser.add_argument("--auto", action="store_true")
     parser.add_argument("--current", action="store_true", help="Save the live ESPN week only")
+    parser.add_argument("--refresh", action="store_true", help="Overwrite saved moneyline and spread prices. Prop and touchdown prices stay.")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     if not args.week and not args.auto and not args.current:
@@ -330,7 +331,7 @@ def main():
     else:
         weeks = [args.week]
     for week in weeks:
-        save_week(args.root.resolve(), args.season, week, fetched)
+        save_week(args.root.resolve(), args.season, week, fetched, refresh=args.refresh)
 
 
 if __name__ == "__main__":

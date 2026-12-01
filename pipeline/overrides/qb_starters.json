@@ -244,6 +244,44 @@
         "backupYardsPerAttempt": 6.637,
         "sample2026Attempts": 86,
         "detail": "Career 110 attempts, 824 yards, 4 TD, 3 INT (nflverse player_stats through 2024, stats_player_week_2025, and stats_player_week_2026), regressed toward the 2026 non-starter pool (1568 attempts) with a 200-attempt prior. 2026 alone is 86 attempts and 641 yards. Efficiency is points per attempt versus Jalen Hurts's 2026 (154 attempts, 6.06 yards per attempt). Week 13 pass yards use the ARI pass-defense factor already on the Joe Milton III scatter projection (1.02). ESPN's depth chart lists Joe Milton ahead of Tanner McKee. Hurts (blood clots) is on IR and is out for the rest of the season."
+      },
+      "CLE": {
+        "season": 2026,
+        "team": "CLE",
+        "qb": "Shedeur Sanders",
+        "out": "Deshaun Watson",
+        "note": "QB override: Sanders starting (Watson out for the season)",
+        "careerAttempts": 35,
+        "attemptsPerGame": 32.82,
+        "yardsPerAttempt": 6.961,
+        "defenseFactor": 1.03,
+        "passYdsBeforeDefense": 228.4,
+        "passYds": 235.3,
+        "efficiency": 1.0,
+        "outYardsPerAttempt": 7.325,
+        "backupYardsPerAttempt": 6.684,
+        "sample2026Attempts": 35,
+        "detail": "Career 35 attempts, 299 yards, 2 TD, 0 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (1843 attempts) with a 200-attempt prior. 2026 alone is 35 attempts and 299 yards. Efficiency is points per attempt versus Deshaun Watson's 2026 (326 attempts, 7.33 yards per attempt). Week 13 pass yards use the CIN pass-defense factor already on the Deshaun Watson scatter projection (1.03). Watson is out for the season. Sanders is the Browns starter. The formula gives 1.0614 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
+        "uncappedEfficiency": 1.0614
+      },
+      "ARI": {
+        "season": 2026,
+        "team": "ARI",
+        "qb": "Carson Beck",
+        "out": "Josh Johnson",
+        "note": "QB override: Beck starting (Johnson not starting)",
+        "careerAttempts": 18,
+        "attemptsPerGame": 36.17,
+        "yardsPerAttempt": 6.628,
+        "defenseFactor": 1.03,
+        "passYdsBeforeDefense": 239.7,
+        "passYds": 246.9,
+        "efficiency": 1.0,
+        "outYardsPerAttempt": 4.702,
+        "backupYardsPerAttempt": 6.684,
+        "sample2026Attempts": 18,
+        "detail": "Career 18 attempts, 108 yards, 0 TD, 2 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (1843 attempts) with a 200-attempt prior. 2026 alone is 18 attempts and 108 yards. Efficiency is points per attempt versus Josh Johnson's 2026 (47 attempts, 4.70 yards per attempt). Week 13 pass yards use the PHI pass-defense factor already on the Josh Johnson scatter projection (1.03). ESPN's depth chart lists Beck ahead of Slovis. Beck is questionable, not out. Johnson's week-12 starter tag does not carry into week 13. The formula gives 1.4282 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
+        "uncappedEfficiency": 1.4282
       }
     }
   }

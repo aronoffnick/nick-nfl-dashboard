@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from compute_backup_qb_overrides import merge_override_docs, override_paths, save_override_docs  # noqa: E402
-from nflboard.qb_starters import passing_scale, primary_passer_weeks, scale_projection, starter_for, starter_weight_share  # noqa: E402
+from nflboard.qb_starters import passing_scale, primary_passer_weeks, scale_projection, starter_for, starter_weight_share, starting_quarterbacks  # noqa: E402
 
 
 class QbStarterTest(unittest.TestCase):
@@ -194,3 +194,15 @@ class QbStarterTest(unittest.TestCase):
         self.assertEqual(scatter["careerAttempts"], 690)
         self.assertNotIn("e", scatter)
         self.assertNotIn("Nobody New", [leg.get("player") for leg in built["parlays"]["games"]["BUF-MIA"]["legs"]])
+
+    def test_an_injured_attempt_leader_does_not_take_the_job(self):
+        players = [
+            {"pos": "QB", "team": "ARI", "name": "Gardner Minshew", "games": 2, "avg": {"attempts": 26.5}},
+            {"pos": "QB", "team": "ARI", "name": "Carson Beck", "games": 1, "avg": {"attempts": 18}},
+            {"pos": "QB", "team": "ARI", "name": "Kedon Slovis", "games": 1, "avg": {"attempts": 11}},
+        ]
+        missing = Path("/tmp/nick-nfl-no-qb-starters.json")
+        open_room = starting_quarterbacks(players, 2026, 13, missing)
+        self.assertEqual(open_room["ARI"], "Gardner Minshew")
+        held = starting_quarterbacks(players, 2026, 13, missing, {"ARI": {"gardner minshew": "Injured Reserve"}})
+        self.assertEqual(held["ARI"], "Carson Beck")

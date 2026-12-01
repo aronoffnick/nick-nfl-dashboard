@@ -118,6 +118,37 @@ class TeamOddsTest(unittest.TestCase):
             self.assertEqual(snapshot["games"], {})
             self.assertFalse((root / "dashboard" / "src" / "data" / "team-odds-wk18.json").exists())
 
+    def test_refresh_updates_moneyline_and_spread_and_leaves_props(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dashboard" / "src" / "data" / "parlays-wk13.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"games": {"KC-LAR": {"legs": [
+                {"kind": "ml", "market": "ML", "team": "LAR", "price": -136, "book": "DraftKings", "priced": True, "line": None, "asof": "Nov 27, 2:23 PM ET"},
+                {"kind": "spread", "market": "Spread", "team": "LAR", "line": -1.5, "price": -110, "book": "DraftKings", "priced": True},
+                {"kind": "prop", "market": "Rec yds", "team": "LAR", "player": "Puka Nacua", "price": -113, "book": "Novig", "priced": True, "line": 80.5},
+            ], "market": None, "snapshot": {}}}}))
+            board = {"events": [{"competitions": [{
+                "status": {"type": {"state": "pre"}},
+                "competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                    {"homeAway": "home", "team": {"abbreviation": "LAR"}},
+                ],
+                "odds": [{"spread": 2.5, "provider": {"displayName": "DraftKings"},
+                          "moneyline": {"away": {"close": {"odds": "-130"}}, "home": {"close": {"odds": "+110"}}},
+                          "pointSpread": {"away": {"close": {"odds": "-106"}}, "home": {"close": {"odds": "-113"}}}}],
+            }]}]}
+            save_week(root, 2026, 13, "Dec 1, 2:30 PM ET", board=board, refresh=True)
+            saved = json.loads(path.read_text())["games"]["KC-LAR"]
+            by_kind = {leg["kind"]: leg for leg in saved["legs"]}
+            self.assertEqual(by_kind["ml"]["price"], 110)
+            self.assertEqual(by_kind["ml"]["line"], None)
+            self.assertEqual(by_kind["spread"]["line"], 2.5)
+            self.assertEqual(by_kind["spread"]["price"], -113)
+            self.assertEqual(by_kind["prop"]["price"], -113)
+            self.assertEqual(by_kind["prop"]["line"], 80.5)
+            self.assertIn("LAR", saved["market"]["spread"])
+
 
 if __name__ == "__main__":
     unittest.main()
