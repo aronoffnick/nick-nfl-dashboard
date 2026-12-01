@@ -1,0 +1,74 @@
+name: Pregame Bets archive
+
+on:
+  schedule:
+    - cron: '7,22,37,52 0-5,12-23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pregame-bets-archive
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ARCHIVE_PREVIEW: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check for a kickoff soon
+        id: kickoff
+        run: |
+          node --input-type=module <<'JS' >> "$GITHUB_OUTPUT"
+          const res = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard', {signal: AbortSignal.timeout(15000)})
+          if (!res.ok) throw new Error('ESPN scoreboard HTTP ' + res.status)
+          const {events} = await res.json()
+          const due = events.some(event => {
+            const remaining = Date.parse(event.date) - Date.now()
+            return event.status?.type?.state === 'pre' && remaining > 0 && remaining <= 30 * 60_000
+          })
+          console.log('due=' + due)
+          JS
+        if: env.ARCHIVE_PREVIEW != 'true'
+      - name: Install Chromium for capture
+        if: env.ARCHIVE_PREVIEW == 'true' || steps.kickoff.outputs.due == 'true'
+        working-directory: dashboard
+        run: |
+          npm install --no-save --package-lock=false playwright@1.61.1
+          npx playwright install --with-deps chromium
+      - name: Capture rendered Bets views
+        if: env.ARCHIVE_PREVIEW == 'true' || steps.kickoff.outputs.due == 'true'
+        run: |
+          if [ "$ARCHIVE_PREVIEW" = true ]; then
+            node dashboard/scripts/archive-bets.mjs "$RUNNER_TEMP/bets-preview"
+          else
+            if git fetch origin refs/heads/bets-archive; then
+              git worktree add --detach "$RUNNER_TEMP/bets-archive" FETCH_HEAD
+            else
+              git worktree add --detach "$RUNNER_TEMP/bets-archive" HEAD
+              git -C "$RUNNER_TEMP/bets-archive" switch --orphan bets-archive
+            fi
+            node dashboard/scripts/archive-bets.mjs "$RUNNER_TEMP/bets-archive/games"
+          fi
+      - name: Save pregame captures
+        if: '!cancelled() && env.ARCHIVE_PREVIEW != ''true'' && steps.kickoff.outputs.due == ''true'''
+        working-directory: ${{ runner.temp }}/bets-archive
+        run: |
+          git add -A
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Archive rendered pregame Bets views"
+            git push origin HEAD:refs/heads/bets-archive
+          fi
+      - uses: actions/upload-artifact@v4
+        if: env.ARCHIVE_PREVIEW == 'true'
+        with:
+          name: bets-archive-preview
+          path: ${{ runner.temp }}/bets-preview
+          if-no-files-found: error
