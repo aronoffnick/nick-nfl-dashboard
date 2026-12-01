@@ -133,6 +133,37 @@ class GameDayTest(unittest.TestCase):
         self.assertEqual(found["LAC"]["suspended back"], "Inactive")
         self.assertNotIn("jayden daniels", found["WAS"])
         self.assertNotIn("marvin harrison", found["ARI"])
+        self.assertEqual(found.questionable["ARI"]["marvin harrison"], "Questionable")
+
+    def test_weekly_availability_keeps_roster_ir_and_skips_a_weekly_out(self):
+        def get_json(url):
+            if url.endswith("/injuries"):
+                return {"injuries": [{"id": "2", "displayName": "Buffalo Bills", "injuries": [
+                    {"status": "Out", "athlete": {"displayName": "Alpha Back", "id": "111"}, "details": {"fantasyStatus": {"abbreviation": "OUT"}}},
+                    {"status": "Questionable", "athlete": {"displayName": "Beta Wide"}, "details": {"fantasyStatus": {"abbreviation": "QUESTIONABLE"}}},
+                ]}]}
+            if "scoreboard" in url:
+                return {"events": [{"id": "1", "competitions": [{"competitors": [{"team": {"id": "2"}}]}]}]}
+            if url.endswith("/roster"):
+                return {"team": {"abbreviation": "BUF"}, "athletes": [
+                    {"position": "injuredReserveOrOut", "items": [
+                        {"displayName": "Josh Palmer", "id": "4242433", "status": {"name": "Injured Reserve"}},
+                    ]},
+                    {"position": "offense", "items": [
+                        {"displayName": "Alpha Back", "status": {"name": "Out"}},
+                    ]},
+                ]}
+            if url.endswith("/depthcharts"):
+                return {"team": {"abbreviation": "BUF"}, "depthchart": []}
+            if "summary" in url:
+                return {"injuries": []}
+            raise AssertionError(url)
+
+        found = fetch_availability(date(2026, 12, 1), get_json, long_term=True)
+        self.assertEqual(found["BUF"]["josh palmer"], "Injured Reserve")
+        self.assertEqual(found["BUF"]["4242433"], "Injured Reserve")
+        self.assertNotIn("alpha back", found["BUF"])
+        self.assertEqual(found.questionable, {})
 
     def test_a_failed_roster_fetch_keeps_the_injury_report(self):
         def get_json(url):
@@ -221,7 +252,7 @@ class GameDayTest(unittest.TestCase):
         self.assertEqual(row["confident"]["player"], "Echo Back")
         self.assertIsNone(row["confident"]["price"])
         self.assertEqual(row["relativelySafe"]["price"], "-120")
-        self.assertEqual(row["relativelySafe"]["status"], "Questionable")
+        self.assertIsNone(row["relativelySafe"].get("status"))
         self.assertIsNone(row["confident"].get("status"))
         self.assertEqual(merged["games"][0]["priceSnapshot"]["asOf"], "Nov 29, 9:00 AM ET")
         self.assertEqual(carry_touchdown_prices(None, generated["games"][0])["sides"][0]["rows"][0]["confident"]["player"], "Echo Back")
@@ -338,6 +369,132 @@ class GameDayTest(unittest.TestCase):
         self.assertNotIn("Jameis Winston", [name for name, _status in mia])
         self.assertTrue(any(name == "Anthony Richardson" for name, _status in buf))
         self.assertTrue(any(name == "Sam Darnold" for name, _status in mia))
+
+    def test_live_questionable_text_holds_parlays_only_and_an_out_player_leaves_every_board(self):
+        stats, schedule = frames()
+        feed = "Questionable (Hamstring)"
+        held = build_week(stats, schedule, None, 2026, 5, {}, parlay_skip={"BUF": {"beta wide": feed}})
+        game = held["td"]["games"][0]
+        scatter = [player["n"] for player in held["scatter"]["games"]["BUF-MIA"]["players"]]
+        td_names = [
+            pick["player"]
+            for side in game["sides"]
+            for row in side["rows"]
+            for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+            if pick
+        ]
+        legs = [leg["player"] for leg in held["parlays"]["games"]["BUF-MIA"]["legs"]]
+        self.assertIn("Beta Wide", scatter)
+        self.assertIn("Beta Wide", td_names)
+        self.assertNotIn("Beta Wide", legs)
+        reasons = {row["reason"] for row in held["parlays"]["games"]["BUF-MIA"]["dropped"]}
+        self.assertIn(feed, reasons)
+        statuses = [
+            pick.get("status")
+            for side in game["sides"]
+            for row in side["rows"]
+            for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+            if pick and pick["player"] == "Beta Wide"
+        ]
+        self.assertIn(feed, statuses)
+
+        ruled_out = build_week(stats, schedule, None, 2026, 5, {}, unavailable={"BUF": {"beta wide": "Inactive"}})
+        self.assertNotIn("Beta Wide", [player["n"] for player in ruled_out["scatter"]["games"]["BUF-MIA"]["players"]])
+        out_names = [
+            pick["player"]
+            for side in ruled_out["td"]["games"][0]["sides"]
+            for row in side["rows"]
+            for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+            if pick
+        ]
+        self.assertNotIn("Beta Wide", out_names)
+        self.assertNotIn("Beta Wide", [leg["player"] for leg in ruled_out["parlays"]["games"]["BUF-MIA"]["legs"]])
+        self.assertIn(("Beta Wide", "Inactive"), {(row["player"], row["reason"]) for row in ruled_out["td"]["games"][0]["dropped"]})
+
+    def test_an_id_or_one_alias_drops_a_player_and_two_aliases_do_not(self):
+        stats, schedule = frames()
+        extra = []
+        extra.extend(_row("palmer", "Josh Palmer", "WR", "BUF", "MIA", week, targets=8, rec=5, rec_yds=60, rec_td=1) for week in (1, 2, 3, 4))
+        extra.extend(_row("rob", "Rob Smith", "WR", "BUF", "MIA", week, targets=8, rec=4, rec_yds=40) for week in (1, 2, 3, 4))
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+
+        by_id = build_week(
+            stats, schedule, None, 2026, 5, {},
+            unavailable={"BUF": {"4242433": "Injured Reserve"}},
+            espn_ids={"palmer": "4242433"},
+        )
+        names = [player["n"] for player in by_id["scatter"]["games"]["BUF-MIA"]["players"]]
+        self.assertNotIn("Josh Palmer", names)
+        self.assertIn(("Josh Palmer", "Injured Reserve"), {(row["player"], row["reason"]) for row in by_id["td"]["games"][0]["dropped"]})
+
+        by_alias = build_week(stats, schedule, None, 2026, 5, {}, unavailable={"BUF": {"joshua palmer": "Injured Reserve"}})
+        names = [player["n"] for player in by_alias["scatter"]["games"]["BUF-MIA"]["players"]]
+        self.assertNotIn("Josh Palmer", names)
+        self.assertIn("Rob Smith", names)
+
+        ambiguous = build_week(
+            stats, schedule, None, 2026, 5, {},
+            unavailable={"BUF": {"robert smith": "Out", "bob smith": "Out"}},
+        )
+        names = [player["n"] for player in ambiguous["scatter"]["games"]["BUF-MIA"]["players"]]
+        self.assertIn("Rob Smith", names)
+
+    def test_saved_questionable_tag_loses_to_a_live_active_player_and_a_failed_fetch_falls_back(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from nflboard.availability import Availability
+        from nflboard.gameday import refresh_today
+
+        stats, schedule = frames()
+        schedule = schedule.copy()
+        schedule.loc[schedule["week"] == 5, "gameday"] = "2026-10-05"
+
+        def board(root):
+            data = root / "dashboard" / "src" / "data"
+            data.mkdir(parents=True)
+            saved = {"season": 2026, "week": 5, "games": [{
+                "key": "BUF@MIA",
+                "sides": [{"offense": "BUF", "rows": [{
+                    "confident": {"player": "Beta Wide", "team": "BUF", "prop": "Anytime TD", "status": "Questionable"},
+                    "relativelySafe": None,
+                    "upside": [],
+                }]}],
+            }]}
+            (data / "td-riskscale-wk5.json").write_text(json.dumps(saved))
+            return data
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            board(root)
+            refresh_today(
+                root, stats, schedule, None, 2026, today=date(2026, 10, 5),
+                availability=Availability({}, {}),
+            )
+            legs = [leg["player"] for leg in json.loads((root / "dashboard/src/data/parlays-wk5.json").read_text())["games"]["BUF-MIA"]["legs"]]
+            self.assertIn("Beta Wide", legs)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            board(root)
+
+            def explode(*_args, **_kwargs):
+                raise SystemExit("espn down")
+
+            import nflboard.gameday as gameday
+            original = gameday.fetch_availability
+            gameday.fetch_availability = explode
+            try:
+                output = StringIO()
+                with redirect_stdout(output):
+                    refresh_today(root, stats, schedule, None, 2026, today=date(2026, 10, 5))
+            finally:
+                gameday.fetch_availability = original
+            text = output.getvalue()
+            self.assertIn("fallback", text)
+            legs = [leg["player"] for leg in json.loads((root / "dashboard/src/data/parlays-wk5.json").read_text())["games"]["BUF-MIA"]["legs"]]
+            self.assertNotIn("Beta Wide", legs)
+            dropped = json.loads((root / "dashboard/src/data/parlays-wk5.json").read_text())["games"]["BUF-MIA"]["dropped"]
+            self.assertIn(("Beta Wide", "Questionable"), {(row["player"], row["reason"]) for row in dropped})
 
 
 if __name__ == "__main__":

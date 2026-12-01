@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -211,14 +211,66 @@ def fill_parlay_moneylines(root: Path, week: int, snapshot: dict, refresh: bool 
     return filled
 
 
-def current_and_next(season: int):
-    board = fetch_board(season, 1)
-    # The dated request still returns the requested week. Ask without a week for the live week.
-    url = f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&limit=100"
+# No `dates=` year. That query reports week 18 (the previous season's January
+# games) and was writing an empty team-odds-wk18.json on the weekly run.
+LIVE_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&limit=100"
+
+
+def _fetch_json(url: str) -> dict:
     request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
-        live = json.load(response)
-    week = int((live.get("week") or {}).get("number") or 1)
+        return json.load(response)
+
+
+def _parse_instant(value):
+    if not value:
+        return None
+    text = str(value).replace("Z", "+00:00")
+    try:
+        stamp = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp
+
+
+def week_containing(payload: dict, moment: datetime) -> int | None:
+    """Regular-season week whose calendar window contains `moment`."""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    leagues = payload.get("leagues") or []
+    calendar = []
+    if leagues and isinstance(leagues[0], dict):
+        calendar = leagues[0].get("calendar") or []
+    for entry in calendar:
+        if str(entry.get("value")) != "2":
+            continue
+        for week in entry.get("entries") or []:
+            start = _parse_instant(week.get("startDate"))
+            end = _parse_instant(week.get("endDate"))
+            if start is None or end is None or not (start <= moment < end):
+                continue
+            try:
+                return int(week.get("value"))
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def current_and_next(season: int, get_json=None, today: datetime | None = None) -> list[int]:
+    """The live week and the one after it. Week 18 has no following week."""
+    fetch = get_json or _fetch_json
+    moment = today or datetime.now(timezone.utc)
+    payload = fetch(LIVE_URL)
+    week = week_containing(payload, moment)
+    if week is None:
+        try:
+            week = int((payload.get("week") or {}).get("number") or 0)
+        except (TypeError, ValueError):
+            week = 0
+    if week < 1 or week > 18:
+        raise SystemExit(f"ESPN scoreboard did not report a regular-season week (got {week}).")
     return [week, week + 1] if week < 18 else [week]
 
 
@@ -241,9 +293,13 @@ def same_odds(left: dict | None, right: dict | None) -> bool:
     return odds_signature(left) == odds_signature(right)
 
 
-def save_week(root: Path, season: int, week: int, fetched: str) -> dict:
-    snapshot = parse_board(fetch_board(season, week), season, week, fetched)
+def save_week(root: Path, season: int, week: int, fetched: str, board: dict | None = None) -> dict:
+    payload = board if board is not None else fetch_board(season, week)
+    snapshot = parse_board(payload, season, week, fetched)
     path = data_dir(root) / f"team-odds-wk{week}.json"
+    if not snapshot.get("games"):
+        print(f"week {week} has no unstarted odds. Not writing {path.name}.")
+        return snapshot
     existing = read_json(path)
     if same_odds(existing, snapshot):
         print(f"{path.relative_to(root)} already has these lines. Left the file as saved.")

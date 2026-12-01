@@ -63,6 +63,19 @@ def unavailable_reason(status, fantasy=None) -> str | None:
     return None
 
 
+def questionable_label(status, fantasy=None) -> str | None:
+    """ESPN's own words when the player is questionable and not ruled out."""
+    if unavailable_reason(status, fantasy):
+        return None
+    text = str(status or "").strip()
+    fantasy_text = str(fantasy or "").strip()
+    if "questionable" in text.lower():
+        return text
+    if "questionable" in fantasy_text.lower():
+        return text or "Questionable"
+    return None
+
+
 def team_abbr(team: dict | None) -> str | None:
     team = team or {}
     if team.get("abbreviation"):
@@ -70,16 +83,37 @@ def team_abbr(team: dict | None) -> str | None:
     return BY_NAME.get(str(team.get("displayName") or "").strip().lower())
 
 
+class Availability(dict):
+    """Team → name or ESPN id → reason, plus the live questionable table.
+
+    `questionable` is team → name or ESPN id → ESPN's status text. It is not
+    merged into the unavailable map, so a questionable player is not dropped
+    from the touchdown board or the scatter.
+    """
+
+    def __init__(self, table=None, questionable=None):
+        super().__init__(table or {})
+        self.questionable = questionable or {}
+
+
 def _put(table: dict, abbr: str | None, athlete: dict | None, reason: str | None) -> None:
     if not abbr or not reason:
         return
-    name = (athlete or {}).get("displayName") or (athlete or {}).get("fullName")
-    key = name_key(name)
-    if not key:
+    athlete = athlete or {}
+    slots = []
+    key = name_key(athlete.get("displayName") or athlete.get("fullName"))
+    if key:
+        slots.append(key)
+    espn = athlete.get("id")
+    if espn is not None and str(espn).strip() and str(espn).strip().lower() != "nan":
+        slots.append(str(espn).strip())
+    if not slots:
         return
-    current = table.setdefault(abbr, {}).get(key)
-    if current is None or reason == "Inactive":
-        table[abbr][key] = reason
+    bucket = table.setdefault(abbr, {})
+    for slot in slots:
+        current = bucket.get(slot)
+        if current is None or reason == "Inactive":
+            bucket[slot] = reason
 
 
 def _rows(payload) -> list[tuple[str | None, dict]]:
@@ -92,11 +126,22 @@ def _rows(payload) -> list[tuple[str | None, dict]]:
     return found
 
 
+def _fantasy(row: dict) -> str | None:
+    return ((row.get("details") or {}).get("fantasyStatus") or {}).get("abbreviation")
+
+
 def parse_injuries(payload) -> dict[str, dict[str, str]]:
     table: dict[str, dict[str, str]] = {}
     for abbr, row in _rows(payload):
-        fantasy = ((row.get("details") or {}).get("fantasyStatus") or {}).get("abbreviation")
-        _put(table, abbr, row.get("athlete") or {}, unavailable_reason(row.get("status"), fantasy))
+        _put(table, abbr, row.get("athlete") or {}, unavailable_reason(row.get("status"), _fantasy(row)))
+    return table
+
+
+def parse_questionable(payload) -> dict[str, dict[str, str]]:
+    """Questionable rows from an injury payload, keyed by name and ESPN id."""
+    table: dict[str, dict[str, str]] = {}
+    for abbr, row in _rows(payload):
+        _put(table, abbr, row.get("athlete") or {}, questionable_label(row.get("status"), _fantasy(row)))
     return table
 
 
@@ -184,19 +229,119 @@ def _team_ids(*payloads) -> list[str]:
     return found
 
 
-def fetch_availability(today: date, get_json=fetch_json) -> dict[str, dict[str, str]]:
-    """League Out/IR list, today's game reports, and each team's roster."""
+def questionable_from_roster(payload) -> dict[str, dict[str, str]]:
+    team = (payload or {}).get("team") or {}
+    abbr = team_abbr(team)
+    table: dict[str, dict[str, str]] = {}
+    if not abbr:
+        return table
+    for group in (payload or {}).get("athletes") or []:
+        for item in group.get("items") or []:
+            named = ((item.get("status") or {}).get("name") or "")
+            _put(table, abbr, item, questionable_label(named))
+    return table
+
+
+def questionable_from_depth(payload) -> dict[str, dict[str, str]]:
+    abbr = team_abbr((payload or {}).get("team") or {})
+    table: dict[str, dict[str, str]] = {}
+    if not abbr:
+        return table
+    for chart in (payload or {}).get("depthchart") or []:
+        for block in (chart.get("positions") or {}).values():
+            for athlete in (block or {}).get("athletes") or []:
+                for injury in athlete.get("injuries") or []:
+                    status = injury.get("status") or ((injury.get("type") or {}).get("description") or "")
+                    _put(table, abbr, athlete, questionable_label(status))
+    return table
+
+
+def _long_term_reason(named: str, forced_ir: bool, forced_susp: bool) -> str | None:
+    """Roster IR, PUP, NFI, or suspension. A weekly Out or Questionable stays off this list."""
+    reason = unavailable_reason(named)
+    if forced_susp and reason in (None, "Inactive"):
+        return "Inactive"
+    if reason == "Injured Reserve":
+        return "Injured Reserve"
+    if forced_ir and reason is None:
+        return "Injured Reserve"
+    return None
+
+
+def parse_long_term_roster(payload) -> dict[str, dict[str, str]]:
+    """Season-long roster statuses. Weekly Out and Questionable are left for game day."""
+    team = (payload or {}).get("team") or {}
+    abbr = team_abbr(team)
+    table: dict[str, dict[str, str]] = {}
+    if not abbr:
+        return table
+    for group in (payload or {}).get("athletes") or []:
+        group_name = group.get("position") if isinstance(group.get("position"), str) else ((group.get("position") or {}).get("abbreviation") or "")
+        forced_ir = group_name == "injuredReserveOrOut"
+        forced_susp = group_name == "suspended"
+        for item in group.get("items") or []:
+            named = ((item.get("status") or {}).get("name") or "")
+            _put(table, abbr, item, _long_term_reason(named, forced_ir, forced_susp))
+    return table
+
+
+def parse_long_term_depth(payload) -> dict[str, dict[str, str]]:
+    """Depth-chart rows that are injured reserve, PUP, or NFI. Weekly Out is skipped."""
+    abbr = team_abbr((payload or {}).get("team") or {})
+    table: dict[str, dict[str, str]] = {}
+    if not abbr:
+        return table
+    for chart in (payload or {}).get("depthchart") or []:
+        for block in (chart.get("positions") or {}).values():
+            for athlete in (block or {}).get("athletes") or []:
+                for injury in athlete.get("injuries") or []:
+                    status = injury.get("status") or ((injury.get("type") or {}).get("description") or "")
+                    if unavailable_reason(status) == "Injured Reserve":
+                        _put(table, abbr, athlete, "Injured Reserve")
+    return table
+
+
+def _without_ruled_out(questionable: dict, unavailable: dict) -> dict:
+    """A player already ruled out is not also held as questionable."""
+    kept = {}
+    for abbr, players in (questionable or {}).items():
+        gone = (unavailable or {}).get(abbr) or {}
+        remain = {key: status for key, status in (players or {}).items() if key not in gone}
+        if remain:
+            kept[abbr] = remain
+    return kept
+
+
+def fetch_availability(today: date, get_json=fetch_json, long_term: bool = False) -> Availability:
+    """League Out/IR list, today's game reports, and each team's roster.
+
+    `long_term` keeps roster IR, PUP, NFI, and suspensions for a weekly build.
+    Weekly Out and Questionable change by the day, so they are left to game day.
+    The returned map also carries `questionable` (empty when `long_term` is set).
+    """
+    failure = None
     try:
         league_payload = get_json(LEAGUE_URL)
         league = parse_injuries(league_payload)
     except Exception as exc:  # noqa: BLE001 — do not rebuild boards without this list
-        raise SystemExit(f"ESPN injuries could not be fetched ({exc}). Game-day boards were not changed.") from exc
+        failure = exc
+        if not long_term:
+            raise SystemExit(f"ESPN injuries could not be fetched ({exc}). Game-day boards were not changed.") from exc
+        print(f"ESPN injuries could not be fetched ({exc}).")
+        league_payload = {}
+        league = {}
     try:
         board = get_json(SCOREBOARD_URL.format(ymd=today.strftime("%Y%m%d")))
     except Exception as exc:  # noqa: BLE001 — the league list still applies
+        failure = exc
         print(f"ESPN scoreboard could not be fetched ({exc}). Using the league injury list only.")
         board = None
+    if long_term and not league_payload and board is None:
+        raise SystemExit(f"ESPN availability could not be fetched ({failure}). No injury statuses were invented.")
     game_tables = []
+    questionable_tables = []
+    if not long_term:
+        questionable_tables.append(parse_questionable(league_payload))
     for event in (board or {}).get("events") or []:
         event_id = event.get("id")
         if not event_id:
@@ -206,15 +351,35 @@ def fetch_availability(today: date, get_json=fetch_json) -> dict[str, dict[str, 
         except Exception as exc:  # noqa: BLE001
             print(f"ESPN summary {event_id} could not be fetched ({exc}).")
             continue
+        if long_term:
+            continue
         game_tables.append(parse_injuries(summary))
+        questionable_tables.append(parse_questionable(summary))
     rosters = []
     for team_id in _team_ids(league_payload, board):
+        roster = None
+        depth = None
         try:
-            rosters.append(parse_roster(get_json(ROSTER_URL.format(team_id=team_id))))
+            roster = get_json(ROSTER_URL.format(team_id=team_id))
         except Exception as exc:  # noqa: BLE001 — roster is extra; the injury report still applies
             print(f"ESPN roster {team_id} could not be fetched ({exc}). Injury report still applies.")
         try:
-            rosters.append(parse_depth(get_json(DEPTH_URL.format(team_id=team_id))))
+            depth = get_json(DEPTH_URL.format(team_id=team_id))
         except Exception as exc:  # noqa: BLE001
             print(f"ESPN depth chart {team_id} could not be fetched ({exc}). Injury report still applies.")
-    return merge_availability(league, *game_tables, *rosters)
+        if long_term:
+            if roster is not None:
+                rosters.append(parse_long_term_roster(roster))
+            if depth is not None:
+                rosters.append(parse_long_term_depth(depth))
+            continue
+        if roster is not None:
+            rosters.append(parse_roster(roster))
+            questionable_tables.append(questionable_from_roster(roster))
+        if depth is not None:
+            rosters.append(parse_depth(depth))
+            questionable_tables.append(questionable_from_depth(depth))
+    if long_term:
+        return Availability(merge_availability(*rosters), {})
+    unavailable = merge_availability(league, *game_tables, *rosters)
+    return Availability(unavailable, _without_ruled_out(merge_availability(*questionable_tables), unavailable))

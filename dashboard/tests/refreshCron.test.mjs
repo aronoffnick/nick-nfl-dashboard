@@ -30,7 +30,7 @@ test('vercel sunday schedule runs every half hour from 9 AM through 11 PM easter
   const sunday = config.schedules['refresh-sunday']
   assert.equal(sunday.schedule, '23,53 9-23 * * 0')
   assert.equal(sunday.timezone, 'America/New_York')
-  assert.equal(config.schedules['refresh-primetime'].schedule, '23,53 18-23 * * 1,4')
+  assert.equal(config.schedules['refresh-primetime'].schedule, '23,53 13,16,18-23 * * 1,4')
 })
 
 test('weekly hours stay on the utc morning slots in both seasons', () => {
@@ -46,6 +46,19 @@ test('monday and thursday night stay on eastern time', () => {
   assert.equal(refreshPlan(new Date('2026-11-27T04:00:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-12-01T16:00:00Z')), null)
   assert.equal(refreshPlan(new Date('2026-11-28T18:00:00Z')), null)
+})
+
+test('monday afternoon has two eastern ticks and thursday afternoon does not', () => {
+  // Mon Nov 30 2026 1:23 PM EST and 4:23 PM EST.
+  assert.equal(refreshPlan(new Date('2026-11-30T18:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-30T21:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-30T18:53:00Z')), null)
+  assert.equal(refreshPlan(new Date('2026-11-30T21:53:00Z')), null)
+  // Thu Dec 3 1:23 PM EST, and Monday 11:00 AM EST.
+  assert.equal(refreshPlan(new Date('2026-12-03T18:23:00Z')), null)
+  assert.equal(refreshPlan(new Date('2026-11-30T16:00:00Z')), null)
+  // Mon Sep 14 2026 1:23 PM EDT.
+  assert.equal(refreshPlan(new Date('2026-09-14T17:23:00Z')).mode, 'gameday')
 })
 
 function jsonResponse(status, body) {

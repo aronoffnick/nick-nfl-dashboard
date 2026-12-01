@@ -3,7 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from team_odds import apply_saved_team_odds, close_odds, fill_parlay_moneylines, parse_board, same_odds
+from datetime import datetime, timezone
+
+from team_odds import LIVE_URL, apply_saved_team_odds, close_odds, current_and_next, fill_parlay_moneylines, parse_board, same_odds, save_week
 
 
 class TeamOddsTest(unittest.TestCase):
@@ -86,6 +88,35 @@ class TeamOddsTest(unittest.TestCase):
         self.assertEqual(game["snapshot"]["game_asof"], "Nov 29, 12:45 PM ET")
         self.assertEqual(game["market"]["moneyline"]["NE"]["price"], -178)
         self.assertIn("NE -3 -118 at DraftKings", game["market"]["spread"])
+
+    def test_a_year_only_scoreboard_is_not_the_live_week(self):
+        def get_json(url):
+            self.assertEqual(url, LIVE_URL)
+            self.assertNotIn("dates=", url)
+            return {
+                "week": {"number": 18},
+                "leagues": [{"calendar": [{"value": "2", "entries": [
+                    {"value": "12", "startDate": "2026-11-25T08:00Z", "endDate": "2026-12-02T07:59Z"},
+                    {"value": "13", "startDate": "2026-12-02T08:00Z", "endDate": "2026-12-09T07:59Z"},
+                    {"value": "18", "startDate": "2027-01-06T08:00Z", "endDate": "2027-01-13T07:59Z"},
+                ]}]}],
+            }
+        moment = datetime(2026, 12, 1, 11, 38, tzinfo=timezone.utc)
+        self.assertEqual(current_and_next(2026, get_json, today=moment), [12, 13])
+
+    def test_an_empty_odds_board_is_not_written(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            board = {"events": [{"competitions": [{
+                "status": {"type": {"state": "pre"}},
+                "competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "NYJ"}},
+                    {"homeAway": "home", "team": {"abbreviation": "BUF"}},
+                ],
+            }]}]}
+            snapshot = save_week(root, 2026, 18, "Dec 1, 6:38 AM ET", board=board)
+            self.assertEqual(snapshot["games"], {})
+            self.assertFalse((root / "dashboard" / "src" / "data" / "team-odds-wk18.json").exists())
 
 
 if __name__ == "__main__":

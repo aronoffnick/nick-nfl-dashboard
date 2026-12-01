@@ -55,6 +55,9 @@ export function refreshPlan(now) {
   // Sunday 9:00 AM–11:59 PM Eastern, so Sunday Night Football gets refreshed.
   // The last tick is 11:53 PM.
   if (et.day === 0 && minute >= 9 * 60) return plan('gameday')
+  // Monday 1:23 PM and 4:23 PM Eastern. The window covers the :23 tick and
+  // Vercel jitter. Thursday afternoon and the Monday :53 ticks stay outside.
+  if (et.day === 1 && ((minute >= 13 * 60 + 15 && minute < 13 * 60 + 45) || (minute >= 16 * 60 + 15 && minute < 16 * 60 + 45))) return plan('gameday')
   // Monday and Thursday 6:00–11:30 PM Eastern. Through 11:59 PM covers jitter.
   if ((et.day === 1 || et.day === 4) && minute >= 18 * 60) return plan('gameday')
   return null

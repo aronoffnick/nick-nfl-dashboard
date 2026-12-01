@@ -132,3 +132,65 @@ class QbStarterTest(unittest.TestCase):
             self.assertIsNone(starter_for(2026, 13, "LAC", path))
             self.assertIsNone(starter_for(2026, 14, "LAC", path))
             self.assertEqual(starter_for(2026, 13, "NE", path)["qb"], "Tommy DeVito")
+
+    def test_an_override_backup_uses_his_own_games_and_stays_off_parlays_until_four(self):
+        import pandas as pd
+        from nflboard.logic import build_week
+        from tests.test_logic import _game, _row
+
+        def row(pid, name, week, attempts=30, rush_td=1):
+            return _row(pid, name, "QB", "BUF", "MIA", week, attempts=attempts, pass_yds=220, carries=2, rush_yds=8, rush_td=rush_td)
+
+        stats = pd.DataFrame(
+            [row("rodgers", "Aaron Rodgers", week) for week in (1, 2, 3, 4)]
+            + [row("rudolph", "Mason Rudolph", 1, attempts=2, rush_td=0)]
+        )
+        schedule = pd.DataFrame([
+            _game(1, "BUF", "MIA", 20, 17),
+            _game(2, "MIA", "BUF", 14, 21),
+            _game(3, "BUF", "MIA", 24, 10),
+            _game(4, "MIA", "BUF", 17, 20),
+            _game(5, "BUF", "MIA", None, None),
+        ])
+        spec = {
+            "season": 2026, "team": "BUF", "qb": "Mason Rudolph", "out": "Aaron Rodgers",
+            "note": "Rudolph starting", "careerAttempts": 690, "efficiency": 1,
+            "passYdsBeforeDefense": 242.9, "passYds": 252.6, "defenseFactor": 1.04,
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"BUF": spec}}}))
+            built = build_week(
+                stats, schedule, None, 2026, 5, {},
+                starters_path=path, espn_ids={"rodgers": "111", "rudolph": "222"},
+            )
+        scatter = next(player for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Mason Rudolph")
+        self.assertEqual(scatter["g"], 1)
+        self.assertNotEqual(scatter["g"], 690)
+        self.assertTrue(scatter["uncertain"])
+        self.assertEqual(scatter["careerAttempts"], 690)
+        self.assertEqual(scatter["e"], "222")
+        self.assertNotEqual(scatter.get("e"), "111")
+        self.assertNotIn("Aaron Rodgers", [player["n"] for player in built["scatter"]["games"]["BUF-MIA"]["players"]])
+        self.assertNotIn("Mason Rudolph", [leg.get("player") for leg in built["parlays"]["games"]["BUF-MIA"]["legs"]])
+        picks = [
+            pick for side in built["td"]["games"][0]["sides"] for row in side["rows"]
+            for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+            if pick and pick["player"] == "Mason Rudolph"
+        ]
+        self.assertTrue(picks)
+        self.assertTrue(all(pick.get("uncertain") is True for pick in picks))
+        self.assertTrue(all(pick.get("espnId") == "222" for pick in picks))
+
+        missing = dict(spec)
+        missing["qb"] = "Nobody New"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"BUF": missing}}}))
+            built = build_week(stats, schedule, None, 2026, 5, {}, starters_path=path, espn_ids={"rodgers": "111"})
+        scatter = next(player for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Nobody New")
+        self.assertEqual(scatter["g"], 0)
+        self.assertTrue(scatter["uncertain"])
+        self.assertEqual(scatter["careerAttempts"], 690)
+        self.assertNotIn("e", scatter)
+        self.assertNotIn("Nobody New", [leg.get("player") for leg in built["parlays"]["games"]["BUF-MIA"]["legs"]])
