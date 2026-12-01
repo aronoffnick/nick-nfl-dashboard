@@ -18,6 +18,7 @@ const groups = {
   stocks: import.meta.glob('./stocks-wk*.json', { eager: true, import: 'default' }),
   breakout: import.meta.glob('./breakout-wk*.json', { eager: true, import: 'default' }),
   momentum: import.meta.glob('./momentum-wk*.json', { eager: true, import: 'default' }),
+  board: import.meta.glob('./board-wk*.json', { eager: true, import: 'default' }),
 }
 
 function index(modules) {

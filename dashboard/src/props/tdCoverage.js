@@ -249,25 +249,57 @@ function mergedUpside(rows) {
   return chosen.filter(Boolean)
 }
 
+function listedPicks(row) {
+  return [...picksOf(row?.confident), ...picksOf(row?.relativelySafe), ...picksOf(row?.upside)]
+}
+
+function rowHasListedPlayer(row) {
+  return listedPicks(row).length > 0
+}
+
+/** Confident pick, then relatively safe, then the best upside name actually on the card. */
+function topListedPick(rows) {
+  const listed = (rows || []).filter(rowHasListedPlayer)
+  return bestOf(listed.map(row => row.confident))
+    || bestOf(listed.map(row => row.relativelySafe))
+    || bestOf(listed.flatMap(row => picksOf(row.upside)))
+}
+
+/**
+ * Rank a card by the opposing defense facing the players who are rendered.
+ * A side with no listed player does not contribute its tdsAllowed.
+ * When more than one side has players, the top player's defense is the rank.
+ */
+export function relevantTdsAllowed(sources) {
+  const active = (sources || []).filter(item => rowHasListedPlayer(item?.row))
+  if (!active.length) return 0
+  const top = topListedPick(active.map(item => item.row))
+  const owner = top
+    ? active.find(item => listedPicks(item.row).some(pick => pick.player === top.player && pick.team === top.team && pick.prop === top.prop))
+    : null
+  return Number((owner || active[0]).row?.tdsAllowed) || 0
+}
+
 export function mergeTouchdownSides(sides) {
   const grouped = new Map()
   for (const side of sides || []) {
     for (const row of side?.rows || []) {
       const list = grouped.get(row.position) || []
-      list.push({ defense: side.defense, row })
+      list.push({ defense: side.defense, offense: side.offense, row })
       grouped.set(row.position, list)
     }
   }
   return [...grouped.keys()].sort((a, b) => {
-    const peak = position => Math.max(...grouped.get(position).map(item => Number(item.row.tdsAllowed) || 0))
-    return peak(b) - peak(a) || a.localeCompare(b)
+    const rank = position => relevantTdsAllowed(grouped.get(position))
+    return rank(b) - rank(a) || a.localeCompare(b)
   }).map(position => {
     const sources = grouped.get(position)
-    const rows = sources.map(item => item.row)
+    const active = sources.filter(item => rowHasListedPlayer(item.row))
+    const rows = (active.length ? active : sources).map(item => item.row)
     return {
       position,
-      tdsAllowed: Math.max(...rows.map(row => Number(row.tdsAllowed) || 0)),
-      sources,
+      tdsAllowed: relevantTdsAllowed(sources),
+      sources: active.length ? active : sources,
       confident: bestOf(rows.map(row => row.confident)),
       relativelySafe: bestOf(rows.map(row => row.relativelySafe)),
       upside: mergedUpside(rows),

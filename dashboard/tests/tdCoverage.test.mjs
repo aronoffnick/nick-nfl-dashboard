@@ -109,13 +109,14 @@ test('both-teams view keeps the higher projection in each slot', () => {
     ] },
   ]
   const rows = mergeTouchdownSides(sides)
-  assert.deepEqual(rows.map(row => row.position), ['WR', 'RB', 'QB'])
+  assert.deepEqual(rows.map(row => [row.position, row.tdsAllowed]), [['WR', 12], ['QB', 2], ['RB', 0]])
   assert.equal(rows[0].confident.player, 'Higher')
   assert.equal(rows[0].relativelySafe.player, 'Safe')
   assert.deepEqual(rows[0].upside.map(item => item.player), ['Long', 'Three', 'Backup High'])
-  assert.equal(rows[1].confident, null)
-  assert.equal(rows[1].relativelySafe, null)
-  assert.deepEqual(rows[1].upside, [])
+  const empty = rows.find(row => row.position === 'RB')
+  assert.equal(empty.confident, null)
+  assert.equal(empty.relativelySafe, null)
+  assert.deepEqual(empty.upside, [])
   const tied = mergeTouchdownSides([
     { defense: 'A', rows: [{ position: 'TE', tdsAllowed: 1, confident: pick('Zed', 'A', 'Anytime TD', 0.2, '+150'), relativelySafe: null, upside: [] }] },
     { defense: 'B', rows: [{ position: 'TE', tdsAllowed: 1, confident: pick('Amy', 'B', 'Anytime TD', 0.2, '+150'), relativelySafe: pick('Price', 'B', 'Anytime TD', 0.1, '-110'), upside: [pick('Plus', 'B', '2+ TDs', 0.04, '+200'), pick('Minus', 'A', '2+ TDs', 0.04, '-150')] }] },
@@ -127,6 +128,44 @@ test('both-teams view keeps the higher projection in each slot', () => {
     { defense: 'B', rows: [{ position: 'TE', tdsAllowed: 1, confident: pick('Dog', 'B', 'Anytime TD', 0.25, '+180'), relativelySafe: null, upside: [] }] },
   ])
   assert.equal(longerPrice[0].confident.player, 'Dog')
+})
+
+test('a stripped side does not lend its defense to the merged card rank', () => {
+  const pick = (player, team, prop, modelProb) => ({ player, team, prop, modelProb })
+  const kc = {
+    offense: 'KC',
+    defense: 'LAR',
+    rows: [
+      { position: 'RB', tdsAllowed: 7, confident: pick('Kenneth Walker III', 'KC', 'Anytime TD', 0.595), relativelySafe: pick('Emmett Johnson', 'KC', 'Anytime TD', 0.302), upside: [] },
+      { position: 'TE', tdsAllowed: 5, confident: pick('Travis Kelce', 'KC', 'Anytime TD', 0.258), relativelySafe: null, upside: [] },
+      { position: 'WR', tdsAllowed: 3, confident: null, relativelySafe: pick('Josh Downs', 'KC', 'Anytime TD', 0.258), upside: [pick('Rashee Rice', 'KC', 'Anytime TD', 0.197)] },
+      { position: 'QB', tdsAllowed: 0, confident: pick('Patrick Mahomes', 'KC', 'Anytime TD', 0.076), relativelySafe: null, upside: [] },
+    ],
+  }
+  const lar = {
+    offense: 'LAR',
+    defense: 'KC',
+    rows: [
+      { position: 'WR', tdsAllowed: 10, confident: null, relativelySafe: null, upside: [] },
+      { position: 'RB', tdsAllowed: 3, confident: pick('Kyren Williams', 'LAR', 'Anytime TD', 0.395), relativelySafe: null, upside: [] },
+      { position: 'TE', tdsAllowed: 1, confident: pick('Terrance Ferguson', 'LAR', 'Anytime TD', 0.256), relativelySafe: null, upside: [] },
+      { position: 'QB', tdsAllowed: 2, confident: null, relativelySafe: null, upside: [] },
+    ],
+  }
+  const merged = mergeTouchdownSides([kc, lar])
+  assert.deepEqual(merged.map(row => [row.position, row.tdsAllowed]), [['RB', 7], ['TE', 5], ['WR', 3], ['QB', 0]])
+  assert.equal(merged.find(row => row.position === 'WR').sources.some(item => item.defense === 'KC'), false)
+  assert.equal(merged.find(row => row.position === 'RB').tdsAllowed, 7)
+  const bothPresent = mergeTouchdownSides([
+    { defense: 'LAR', offense: 'KC', rows: [{ position: 'RB', tdsAllowed: 7, confident: pick('Kenneth Walker III', 'KC', 'Anytime TD', 0.595), relativelySafe: null, upside: [] }] },
+    { defense: 'KC', offense: 'LAR', rows: [{ position: 'RB', tdsAllowed: 3, confident: pick('Kyren Williams', 'LAR', 'Anytime TD', 0.395), relativelySafe: null, upside: [] }] },
+  ])
+  assert.equal(bothPresent[0].tdsAllowed, 7)
+  assert.equal(bothPresent[0].confident.player, 'Kenneth Walker III')
+  const kcOnly = mergeTouchdownSides([kc])
+  assert.deepEqual(kcOnly.map(row => [row.position, row.tdsAllowed]), [['RB', 7], ['TE', 5], ['WR', 3], ['QB', 0]])
+  const larOnly = mergeTouchdownSides([lar])
+  assert.deepEqual(larOnly.map(row => [row.position, row.tdsAllowed]), [['RB', 3], ['TE', 1], ['QB', 0], ['WR', 0]])
 })
 
 test('coverage files match the published sources', () => {

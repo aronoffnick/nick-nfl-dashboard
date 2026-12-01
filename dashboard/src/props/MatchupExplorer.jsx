@@ -4,6 +4,7 @@ import { getRosters } from './data.js'
 import { bindHistoryPlayers } from './bindHistory.js'
 import { findTdGame } from './tdRiskBoard.js'
 import { fileForWeek } from '../data/weekFiles.js'
+import { frozenPick, officialPickText } from '../boardFile.js'
 import { valid, historyFor, sides, positionOf, sampleRows, isSeasonWindow } from './model.js'
 import AccuracyNote from './AccuracyNote.jsx'
 import Flyers from './Flyers.jsx'
@@ -118,9 +119,14 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
   },[])
   const playerGames=data.games.filter(g=>[g.away,g.home].some(s=>s.playerBox?.players.length)).length
   const projectionTeamsList=[[matchup.away,matchup.home],[matchup.home,matchup.away]].filter(([team])=>projectionTeams.includes(team.id)).map(([team,opponent])=>({team,opponent}))
+  const board=fileForWeek('board', data.week)
+  const frozen=frozenPick(board, matchup)
+  const boardStamp=frozen?.pick && board.data?.generatedAt ? new Date(board.data.generatedAt).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET' : ''
+  const awayPoints=Number.isFinite(frozen?.pick?.awayPoints)?frozen.pick.awayPoints:matchup.awayPoints
+  const homePoints=Number.isFinite(frozen?.pick?.homePoints)?frozen.pick.homePoints:matchup.homePoints
   return <div className="overlay prop-overlay" onClick={onClose}><section ref={dialog} className="prop-modal" role="dialog" aria-modal="true" aria-labelledby="prop-title" onClick={e=>e.stopPropagation()}>
     <header className="prop-header"><div><p className="eyebrow">MATCHUP LAB · WEEK {data.week} · {date(matchup.date)}</p><h2 id="prop-title">{matchup.away.name} <span>at</span> {matchup.home.name}</h2></div><button className="close" onClick={onClose}>Close ✕</button></header>
-    <div className="prop-score"><div><small>TEAM MODEL</small><b>{matchup.margin<.05?'Toss-up':`${matchup.winner.abbr} by ${format(matchup.margin)}`}</b></div><div><small>PROJECTED SCORE</small><b>{matchup.away.abbr} {format(matchup.awayPoints)} · {matchup.home.abbr} {format(matchup.homePoints)}</b></div><div><small>VENUE</small><b>{matchup.neutral?'Neutral · no home boost':`Home advantage +${advantage.toFixed(1)}`}</b></div></div>
+    <div className="prop-score"><div><small>{frozen?.pick ? `PRE-KICKOFF BOARD${boardStamp ? ` · ${boardStamp}` : ''}` : 'TEAM MODEL'}</small><b>{officialPickText(matchup, frozen, value => format(value))}</b></div><div><small>PROJECTED SCORE</small><b>{matchup.away.abbr} {format(awayPoints)} · {matchup.home.abbr} {format(homePoints)}</b></div><div><small>VENUE</small><b>{matchup.neutral?'Neutral · no home boost':`Home advantage +${advantage.toFixed(1)}`}</b></div></div>
     <AccuracyNote compact />
     <p className="prop-help">{(() => { const td = findTdGame(fileForWeek('tdRisk', data.week).data, matchup.away.abbr, matchup.home.abbr); const prices = td?.priceSnapshot?.asOf && td.priceSnapshot.playersPriced ? `Prices ${td.priceSnapshot.asOf}` : 'No price snapshot'; const through = bundledHistory(data.year)?.asOf; return [prices, through ? `Data ${through}` : null].filter(Boolean).join(' · ') })()}</p>
     <p className="injury-feed">{injuryFeedLabel(feed)}</p>

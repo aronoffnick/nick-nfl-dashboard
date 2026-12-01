@@ -1,22 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
 import { mergeOdds } from '../matchupValue.js'
 import { fileForWeek, roleBookForWeek } from '../data/weekFiles.js'
-import { scatterAbbrev } from './scatterCheck.js'
 import {
+  allMatchupsSelected,
   americanBounds,
+  bookQuote,
   buildCustomParlays,
-  filterPools,
+  combineLegs,
+  filterByMatchups,
   formatChance,
   filterMismatchPools,
   formatSignedChance,
+  gameCorrelations,
+  MATCHUP_LABEL,
+  matchupLabel,
   oddsDirection,
   outcomeCandidates,
+  planMatchupSlip,
   presentLegs,
   propCandidates,
   revealedLegs,
   runningAmerican,
+  selectAllMatchupIds,
   slateMismatchSummary,
-  validateCustomParlay,
+  toggleMatchupId,
 } from './customParlay.js'
 import { availabilityTag, dropOutLegs, removedLabel } from './availability.js'
 import { useAvailability } from './statusContext.js'
@@ -101,26 +108,36 @@ function wholeSlots(value) {
   return number >= 1 && number <= 12 ? number : 0
 }
 
-function Ticker({ legs, active }) {
-  const book = runningAmerican(legs, 'price')
-  const fair = runningAmerican(legs, 'fairLine')
+function Ticker({ legs, slipLegs, active }) {
+  const full = bookQuote(slipLegs || legs, 'price')
+  const shown = bookQuote(legs, 'price')
+  const book = full.kind === 'complete' ? shown : full
+  const joint = combineLegs(legs)
+  const fairRunning = runningAmerican(legs, 'fairLine')
   const earlier = legs.slice(0, -1)
-  const bookArrow = earlier.length ? oddsDirection(runningAmerican(earlier, 'price')?.number, book?.number) : null
-  const fairArrow = earlier.length ? oddsDirection(runningAmerican(earlier, 'fairLine')?.number, fair?.number) : null
-  const latest = legs.at(-1)
+  const bookArrow = book.kind === 'complete' && earlier.length
+    ? oddsDirection(runningAmerican(earlier, 'price')?.number, book.number)
+    : null
+  const fairArrow = !joint.correlated && earlier.length
+    ? oddsDirection(runningAmerican(earlier, 'fairLine')?.number, fairRunning?.number)
+    : null
+  const fairText = joint.correlated && joint.fair != null ? formatBook(joint.fair) : (fairRunning?.text || '—')
   const arrow = direction => direction === 'up' ? ' ↑' : direction === 'down' ? ' ↓' : ''
+  const bookCaption = book.kind === 'complete' ? `Book odds${active ? ' · building' : ''}` : book.label
+  const bookValue = book.kind === 'complete' ? `${book.text}${arrow(bookArrow)}` : book.label
+  const latest = legs.at(-1)
   return <div className="custom-parlay-ticker" aria-live="polite">
     <div>
-      <small>Book odds {active ? '· building' : ''}</small>
-      <strong className={bookArrow === 'down' ? 'custom-parlay-down' : bookArrow === 'up' ? 'custom-parlay-up' : ''}>{book?.text || 'No line yet'}{arrow(bookArrow)}</strong>
+      <small>{bookCaption}</small>
+      <strong className={bookArrow === 'down' ? 'custom-parlay-down' : bookArrow === 'up' ? 'custom-parlay-up' : ''}>{bookValue}</strong>
     </div>
     <div>
-      <small>Model fair</small>
-      <strong className={fairArrow === 'down' ? 'custom-parlay-down' : fairArrow === 'up' ? 'custom-parlay-up' : ''}>{fair?.text || '—'}{arrow(fairArrow)}</strong>
+      <small>{joint.correlated ? 'Model fair · correlated' : 'Model fair'}</small>
+      <strong className={fairArrow === 'down' ? 'custom-parlay-down' : fairArrow === 'up' ? 'custom-parlay-up' : ''}>{fairText}{arrow(fairArrow)}</strong>
     </div>
     {latest?.type === 'td' ? <div>
       <small>This TD</small>
-      <strong>{latest.hasLine ? formatBook(latest.bookLine) : 'No line yet'} · fair {formatBook(latest.fairLine)}</strong>
+      <strong>{latest.hasLine ? formatBook(latest.bookLine) : 'No line'} · fair {formatBook(latest.fairLine)}</strong>
     </div> : null}
   </div>
 }
@@ -146,11 +163,9 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const availability = useAvailability()
   const slate = useMemo(() => (matchups || []).filter(unstarted), [matchups])
   const [legs, setLegs] = useState('4')
-  const [games, setGames] = useState('2')
   const [legsPerGame, setLegsPerGame] = useState('')
   const [types, setTypes] = useState(EMPTY_TYPES)
-  const [team, setTeam] = useState('all')
-  const [scriptGameId, setScriptGameId] = useState('')
+  const [picked, setPicked] = useState(null)
   const [minOdds, setMinOdds] = useState('')
   const [maxOdds, setMaxOdds] = useState('')
   const [valueMode, setValueMode] = useState(false)
@@ -162,23 +177,22 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const [option, setOption] = useState(0)
   const reset = setter => event => { setter(event.target.value); setOption(0) }
   const toggleType = key => event => { setTypes(current => ({ ...current, [key]: event.target.checked })); setOption(0) }
+  const selectedIds = useMemo(() => {
+    const ids = selectAllMatchupIds(slate)
+    if (picked == null) return ids
+    const open = new Set(ids)
+    return picked.map(id => String(id)).filter(id => open.has(id))
+  }, [slate, picked])
+  const allSelected = allMatchupsSelected(slate, selectedIds)
+  const selectedGames = useMemo(
+    () => slate.filter(game => selectedIds.includes(String(game.id))),
+    [slate, selectedIds],
+  )
 
-  const teams = useMemo(() => {
-    const map = new Map()
-    for (const game of slate) {
-      for (const side of [game.away, game.home]) {
-        const key = scatterAbbrev(side.abbr)
-        if (!map.has(key)) map.set(key, side)
-      }
-    }
-    return [...map.values()].sort((a, b) => String(a.name || a.abbr).localeCompare(String(b.name || b.abbr)))
-  }, [slate])
-  const scriptMatchup = useMemo(() => {
-    if (team !== 'all') return slate.find(game => scatterAbbrev(game.away.abbr) === scatterAbbrev(team) || scatterAbbrev(game.home.abbr) === scatterAbbrev(team)) || null
-    return slate.find(game => game.id === scriptGameId) || null
-  }, [slate, team, scriptGameId])
-
-  const validation = useMemo(() => validateCustomParlay({ legs, games, legsPerGame, types }), [legs, games, legsPerGame, types])
+  const validation = useMemo(
+    () => planMatchupSlip({ legs, legsPerGame, checkedIds: selectedIds, matchups: slate, types }),
+    [legs, legsPerGame, selectedIds, slate, types],
+  )
   const oddsCheck = useMemo(() => americanBounds(minOdds, maxOdds), [minOdds, maxOdds])
   const odds = useMemo(() => {
     const week = data?.week
@@ -193,10 +207,10 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const prices = useMemo(() => collectTdPrices(odds.touchdowns, odds.parlays), [odds])
   const roleBook = useMemo(() => roleBookForWeek(data?.week), [data?.week])
   const pools = useMemo(() => {
-    const props = dropOutLegs(propCandidates(odds.parlays, slate), availability)
-    const td = buildTdScorers({ data, matchups: slate, halfLife, book: roleBook, prices, unavailable: availability })
+    const props = dropOutLegs(propCandidates(odds.parlays, selectedGames), availability)
+    const td = buildTdScorers({ data, matchups: selectedGames, halfLife, book: roleBook, prices, unavailable: availability })
     return { td, prop: props.legs, removed: [...props.removed, ...(td.removed || [])] }
-  }, [slate, odds, data, halfLife, roleBook, prices, availability])
+  }, [selectedGames, odds, data, halfLife, roleBook, prices, availability])
   const slotCount = wholeSlots(legs)
   const targetSlots = useMemo(() => {
     const hints = []
@@ -209,24 +223,24 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     }
     return { hints, values }
   }, [targets, slotCount])
+  const correlations = useMemo(
+    () => gameCorrelations(odds.parlays, selectedGames),
+    [odds.parlays, selectedGames],
+  )
   const readyPools = useMemo(() => {
-    const picked = team === 'all' ? null : team
     const td = filterTdAxis(pools.td, tdMode)
-    const filtered = filterPools({
-      outcome: outcomeCandidates(slate, odds.merged, picked),
+    const filtered = filterByMatchups({
+      outcome: outcomeCandidates(selectedGames, odds.merged),
       td,
       prop: pools.prop,
-    }, picked)
+    }, selectedIds)
     return mismatchesOnly ? filterMismatchPools(filtered) : filtered
-  }, [team, pools.td, pools.prop, slate, odds.merged, tdMode, mismatchesOnly])
-  const slateSummary = useMemo(() => {
-    const picked = team === 'all' ? null : team
-    return slateMismatchSummary(filterPools({
-      outcome: outcomeCandidates(slate, odds.merged, picked),
-      td: pools.td,
-      prop: pools.prop,
-    }, picked))
-  }, [team, pools.td, pools.prop, slate, odds.merged])
+  }, [pools.td, pools.prop, selectedGames, selectedIds, odds.merged, tdMode, mismatchesOnly])
+  const slateSummary = useMemo(() => slateMismatchSummary(filterByMatchups({
+    outcome: outcomeCandidates(selectedGames, odds.merged),
+    td: pools.td,
+    prop: pools.prop,
+  }, selectedIds)), [pools.td, pools.prop, selectedGames, selectedIds, odds.merged])
   const built = useMemo(() => (
     validation.ok && oddsCheck.ok
       ? buildCustomParlays(readyPools, validation.input, {
@@ -234,9 +248,10 @@ export default function CustomParlay({ data, matchups, halfLife }) {
         oddsRange: oddsCheck.range,
         targets: targetSlots.values,
         prioritizeMismatch: valueMode || tdMode === 'value' || tdMode === 'mix',
+        correlations,
       })
       : null
-  ), [validation, oddsCheck, readyPools, valueMode, targetSlots.values, tdMode])
+  ), [validation, oddsCheck, readyPools, valueMode, targetSlots.values, tdMode, correlations])
   const parlays = built?.parlays || []
   const index = parlays.length ? Math.min(option, parlays.length - 1) : 0
   const parlay = parlays[index] || null
@@ -280,23 +295,22 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const building = Boolean(parlay && visibleLegs.length < (parlay.legs.length || 0))
   const groups = groupLegs(visibleLegs)
   const mismatchGroups = groupLegs(mismatchRows)
-  const perGameSet = validation.ok && validation.input.legsPerGame != null
+  const legCap = validation.ok ? validation.input.legsPerGame : null
   const unpricedFill = valueMode && parlay?.legs.some(leg => leg.type !== 'outcome' && !leg.priced)
-  const summary = 'One parlay from this week’s unstarted games'
+  const summary = 'One parlay from the checked matchups'
 
-  function chooseTeam(event) {
-    setTeam(event.target.value)
-    setScriptGameId('')
+  function toggleAll(event) {
+    setPicked(event.target.checked ? null : [])
+    setOption(0)
+  }
+  function toggleOne(id) {
+    setPicked(toggleMatchupId(selectedIds, id))
     setOption(0)
   }
   function generate(event) {
     event.preventDefault()
     setOption(0)
     document.getElementById('parlay-result')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }
-  function chooseScriptGame(event) {
-    setScriptGameId(event.target.value)
-    setOption(0)
   }
 
   return <section className="custom-parlay" id="parlay-generator" aria-label="Bet generator" data-custom-parlay>
@@ -307,29 +321,31 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     {slateSummary.count === 0 ? <p className="custom-parlay-note">{slateSummary.near.length
       ? `No mismatch at ${MISMATCH_RULE}. Closest: ${slateSummary.near.map(leg => `${leg.playerName || leg.title} +${(leg.edge * 100).toFixed(1)} pts`).join(', ')}.`
       : `No mismatch at ${MISMATCH_RULE} on this slate.`}</p> : null}
-    <p className="custom-parlay-help">Pick a team, or all of them. Legs, games, and the checked types fill one parlay across this week’s unstarted games. Touchdown scorers are built for every unstarted game. Leave legs per game blank for no per-game limit. Leave the odds blank to skip a price filter. A blank target odds box leaves that leg on the normal ranking.</p>
+    <p className="custom-parlay-help">Check the matchups to include. Select all starts with every unstarted game. Number of legs is the slip size. Legs per game caps how many legs can come from one checked game; leave it blank for no cap. If the checked games cannot hold that many legs under the cap, the slip is rejected. Leave the odds blank to skip a price filter. A blank target odds box leaves that leg on the normal ranking.</p>
     <p className="custom-parlay-note">{SNAPSHOT_NOTE}</p>
     <form className="custom-parlay-form" onSubmit={generate}>
-      <label>Team
-        <select value={team} aria-label="Team" onChange={chooseTeam}>
-          <option value="all">All teams</option>
-          {teams.map(side => <option key={side.abbr} value={side.abbr}>{side.name || side.abbr}</option>)}
-        </select>
-      </label>
-      {team === 'all' ? <label className="custom-parlay-span">Script this game
-        <select value={scriptGameId} aria-label="Script this game" onChange={chooseScriptGame}>
-          <option value="">Skip</option>
-          {slate.map(game => <option key={game.id} value={game.id}>{game.away.abbr} at {game.home.abbr}</option>)}
-        </select>
-      </label> : <p className="custom-parlay-note custom-parlay-span">{scriptMatchup ? `Scripting ${scriptMatchup.away.abbr} at ${scriptMatchup.home.abbr}.` : 'That team has no unstarted game to script.'}</p>}
+      <fieldset className="custom-parlay-include custom-parlay-matchups">
+        <legend>{MATCHUP_LABEL}</legend>
+        <label>
+          <input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label="Select all matchups" />
+          Select all
+        </label>
+        {slate.map(game => <label key={game.id}>
+          <input
+            type="checkbox"
+            checked={selectedIds.includes(String(game.id))}
+            onChange={() => toggleOne(game.id)}
+            aria-label={matchupLabel(game)}
+          />
+          {matchupLabel(game)}
+        </label>)}
+        {!slate.length ? <p className="custom-parlay-note">No unstarted matchups.</p> : null}
+      </fieldset>
       <label>Number of legs
         <input value={legs} onChange={reset(setLegs)} inputMode="numeric" aria-label="Number of legs" />
       </label>
-      <label>Number of games
-        <input value={games} onChange={reset(setGames)} inputMode="numeric" aria-label="Number of games" />
-      </label>
       <label>Legs per game
-        <input value={legsPerGame} onChange={reset(setLegsPerGame)} inputMode="numeric" placeholder="Optional" aria-label="Legs per game, optional" />
+        <input value={legsPerGame} onChange={reset(setLegsPerGame)} inputMode="numeric" placeholder="No cap" aria-label="Legs per game" />
       </label>
       <label>Min American
         <input value={minOdds} onChange={reset(setMinOdds)} inputMode="text" placeholder="Optional, +200" aria-label="Minimum American odds" />
@@ -391,11 +407,9 @@ export default function CustomParlay({ data, matchups, halfLife }) {
         <span>The result below updates as you change the controls. Generate jumps to it.</span>
       </div>
     </form>
-    <p className="custom-parlay-mode">{!scriptMatchup && team === 'all'
-      ? 'No game is being scripted. The parlay uses the model as it stands.'
-      : valueMode
-        ? 'Value ranks by expected profit per dollar: model probability times the decimal price, minus 1. A book −500 the model makes −220 is overvalued. A +150 the model makes +110 is undervalued. Mismatch touchdowns rank first. A touchdown with no line yet can still fill a leg.'
-        : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Mix and Value still put mismatch touchdowns first.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads.` : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
+    <p className="custom-parlay-mode">{valueMode
+      ? 'Value ranks by expected profit per dollar: model probability times the decimal price, minus 1. A book −500 the model makes −220 is overvalued. A +150 the model makes +110 is undervalued. Mismatch touchdowns rank first. A touchdown with no line yet can still fill a leg.'
+      : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Mix and Value still put mismatch touchdowns first. Same-game legs use the week file’s correlation when one is saved.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads.` : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
     <div id="parlay-result">
     {validation.note ? <p className="custom-parlay-note">{validation.note}</p> : null}
     {skippedNote ? <p className="custom-parlay-note">{skippedNote}</p> : null}
@@ -417,16 +431,19 @@ export default function CustomParlay({ data, matchups, halfLife }) {
       <header>
         <div>
           <small>{index === 0 ? 'BEST MIX' : `NEXT BEST · ${index + 1} OF ${parlays.length}`}</small>
-          <h4>{parlay.legs.length} legs across {parlay.games} {parlay.games === 1 ? 'game' : 'games'}{perGameSet ? ` · ${validation.input.legsPerGame} each` : ''}</h4>
+          <h4>{parlay.legs.length} legs across {parlay.games} {parlay.games === 1 ? 'game' : 'games'}{legCap != null ? ` · up to ${legCap} per game` : ''}</h4>
         </div>
         <div className="custom-parlay-score">
           <strong>{formatChance(parlay.combined)}</strong>
           <small>Combined estimate</small>
-          {parlay.priceText ? <small>Snapshot {parlay.priceText}</small> : null}
+          {parlay.bookKind === 'complete' && parlay.priceText ? <small>Snapshot {parlay.priceText}</small> : null}
+          {parlay.bookKind === 'partial' ? <small>{parlay.bookLabel}</small> : null}
+          {parlay.bookKind === 'none' ? <small>No line</small> : null}
+          {parlay.correlated ? <small>Includes same-game correlation</small> : null}
           {valueMode ? <small>EV {formatSignedChance(parlay.value)} per $1</small> : null}
         </div>
       </header>
-      <Ticker legs={visibleLegs} active={building} />
+      <Ticker legs={visibleLegs} slipLegs={parlay.legs} active={building} />
       {groups.map(group => <div key={group.id} className="custom-parlay-game">
         <h5>{group.label}</h5>
         <ol>{group.legs.map(leg => <LegRow key={leg.id} leg={leg} />)}</ol>
@@ -438,7 +455,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
           {parlays.length < 2 ? 'Only mix that fits' : 'Next best'}
         </button>
       </div>
-      <small className="custom-parlay-disclaimer">Estimates only. Same-game legs are not independent, so the combined figure is not a true parlay probability. Confirm status, lines, and odds with your sportsbook.</small>
+      <small className="custom-parlay-disclaimer">Estimates only. Same-game legs use the saved correlation from this week’s parlay file when one exists. Legs from different games stay independent. A partial book price is not labeled as the parlay’s book odds. Confirm status, lines, and odds with your sportsbook.</small>
     </article> : null}
     </div>
   </section>

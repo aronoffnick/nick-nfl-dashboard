@@ -125,6 +125,6 @@ export default function Touchdowns({ away, home, week, roster }) {
       })}
     </div>
     {combined ? (game.sides || []).map(item => <p className="td-caption" key={`${item.offense}-${item.defense}`}>{sideCaption(item)}</p>) : side && <p className="td-caption">{sideCaption(side)}</p>}
-    {(combined ? mergeTouchdownSides(game.sides) : (side?.rows || [])).map(row => <RiskRow key={row.position} row={row} ids={ids} showTeam={combined} />)}
+    {(combined ? mergeTouchdownSides(game.sides) : mergeTouchdownSides(side ? [side] : [])).map(row => <RiskRow key={row.position} row={row} ids={ids} showTeam={combined} />)}
   </section>
 }
