@@ -43,7 +43,7 @@ function BreakoutBand({ band, metric, compact = false }) {
 
 function SignalFlag({ signal }) {
   if (!signal) return null
-  return <div>
+  return <div className="pilot-signal">
     <span className={`pilot-flag pilot-flag-${signal.tone}`}>{signal.label}</span>
     {signal.detail ? <span className="pilot-flag-detail">{signal.detail}</span> : null}
   </div>
