@@ -30,17 +30,17 @@
 .kickoff-window-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}
 .kickoff-window-split:has(>:only-child){grid-template-columns:minmax(0,1fr)}
 .custom-parlay-matchups .kickoff-window-parent{align-self:flex-start;min-height:32px;gap:8px;color:#e7fff1;font-weight:800;letter-spacing:.04em}
-.kickoff-window-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;align-items:start}
-.custom-parlay-matchups label.kickoff-tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;justify-items:center;align-self:start;justify-self:stretch;gap:4px;width:100%;height:auto;min-height:0;aspect-ratio:1;margin:0;padding:22px 8px 8px;border:1px solid #365344;border-radius:12px;background:#14291f;cursor:pointer;box-sizing:border-box}
+.kickoff-window-games{display:grid;grid-template-columns:repeat(auto-fill,136px);gap:8px;align-items:start;justify-content:start}
+.custom-parlay-matchups label.kickoff-tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;justify-items:center;align-self:start;justify-self:start;gap:4px;width:136px;height:136px;min-height:0;aspect-ratio:1;margin:0;padding:22px 6px 8px;border:1px solid #365344;border-radius:12px;background:#14291f;cursor:pointer;box-sizing:border-box}
 .custom-parlay-matchups label.kickoff-tile.is-selected{border-color:#78d69b;background:#173528;box-shadow:inset 0 0 0 1px #78d69b}
 .kickoff-tile:focus-within{outline:2px solid #b2e7c8;outline-offset:2px}
 .kickoff-tile-check{position:absolute;top:6px;left:6px;margin:0}
 .kickoff-tile-side{display:grid;grid-template-rows:minmax(0,1fr) auto auto;align-items:center;justify-items:center;gap:3px;width:100%;height:100%;min-width:0;min-height:0;text-align:center}
 .kickoff-tile-logo{width:auto;max-width:92%;height:100%;max-height:100%;object-fit:contain}
 .kickoff-tile-logo-fallback{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1c2a34;color:#d5e4ec;font-size:.7rem;font-weight:800}
-.kickoff-tile-line{color:#f3fff7;font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.kickoff-tile-line{color:#f3fff7;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 .kickoff-tile-line.is-open{color:#8ea89a}
-.kickoff-tile-name{max-width:100%;color:#d5eee2;font-size:.78rem;font-weight:700;line-height:1.15}
+.kickoff-tile-name{max-width:100%;color:#d5eee2;font-size:.62rem;font-weight:700;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
 .custom-parlay-include legend{padding:0 6px;color:#9fe2b4;font-size:.72rem;font-weight:800;letter-spacing:.06em}
 .custom-parlay-include label,.custom-parlay-form label.custom-parlay-value{flex-direction:row;align-items:center;gap:8px;min-height:44px;font-weight:600}
 .custom-parlay-include input,.custom-parlay-value input{width:18px;height:18px;accent-color:#a5e6bd}
@@ -79,6 +79,7 @@
   .custom-parlay-form{grid-template-columns:1fr 1fr}
   .kickoff-window-split{grid-template-columns:minmax(0,1fr)}
   .kickoff-window-games{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .custom-parlay-matchups label.kickoff-tile{width:100%;height:auto}
   .custom-parlay-card>header{flex-direction:column}
   .custom-parlay-score{align-items:flex-start}
   .custom-parlay-leg{grid-template-columns:32px minmax(0,1fr);padding:10px}
