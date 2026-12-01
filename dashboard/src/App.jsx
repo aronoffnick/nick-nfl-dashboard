@@ -11,7 +11,6 @@ import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupVa
 import { ValueHelp } from './MatchupValue.jsx'
 import CustomParlay from './props/CustomParlay.jsx'
 import PositionRankings from './PositionRankings.jsx'
-import AccuracyNote from './props/AccuracyNote.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import { parsePlayers } from './props/model.js'
 import { getRosters } from './props/data.js'
@@ -472,7 +471,6 @@ export default function App() {
       <div><strong>+{advantage.toFixed(1)} pts</strong><span>Home advantage · neutral = 0</span></div>
     </section>
     {result && <CustomParlay data={data} matchups={result.matchups} halfLife={halfLife} />}
-    <AccuracyNote />
     <section className="controls">
       <div className="tabs">
         <button className={view === 'matchups' ? 'active' : ''} onClick={() => { setView('matchups'); setSort({ key: 'date', ascending: true }) }}>Matchups</button>
@@ -491,6 +489,7 @@ export default function App() {
     <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · Pre-kickoff card ${card.wins}–${card.losses}` : ''}
       {view === 'matchups' && result && <ValueHelp meta={values.meta} matchups={result.matchups} byId={values.byId} />}
     </div>
+    {view === 'matchups' && result && <WeeklyGames matchups={result.matchups} onOpen={setSelected} />}
     {result && <div className="table-wrap"><table>
       <thead>{view === 'matchups' ? <tr>
         <th>{header('Away pass O', 'away.passO')}</th><th>{header('Away rush O', 'away.rushO')}</th>
@@ -531,8 +530,7 @@ export default function App() {
       </div>
     </section>
     <details className="landing-more">
-      <summary><span className="pick-chevron" aria-hidden="true" />Weekly favorites, picks, and sources</summary>
-      {result&&<WeeklyGames matchups={result.matchups} onOpen={setSelected}/>}
+      <summary><span className="pick-chevron" aria-hidden="true" />Weekly picks and sources</summary>
       <PickTracker data={data} matchups={trackedPicks} historicalPicks={historicalPicks} props={props} saveProp={saveProp} />
       <footer><strong>Sources & validation</strong><p>Schedule, scores and team box scores: <a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noreferrer">ESPN</a>, fetched through its public Site API. Injuries, game-day inactives, and depth-chart starters come from the same API through /api/status, cached about 1 minute on game days and about 5 minutes otherwise. On a game day the page checks every 2 minutes when a kickoff is inside 2 hours or a game is in progress, and every 5 minutes the rest of the day. Passing = net passing yards, including sack losses. Defense = the opponent's yards. Rankings cover all 32 teams, with equal values sharing a rank.</p>
         <p>Only completed {data?.year || 'current-season'} regular-season games from earlier weeks, before the first kickoff of Week {data?.week || '—'}, enter the model. All required box scores and 32-team coverage must pass validation before results display.</p>

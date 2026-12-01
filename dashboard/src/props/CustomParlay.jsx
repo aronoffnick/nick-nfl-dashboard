@@ -3,7 +3,6 @@ import { mergeOdds } from '../matchupValue.js'
 import { fileForWeek, roleBookForWeek } from '../data/weekFiles.js'
 import {
   allMatchupsSelected,
-  americanBounds,
   bookQuote,
   buildCustomParlays,
   combineLegs,
@@ -46,13 +45,10 @@ function formatBook(price) {
 
 function valueDetail(leg) {
   const bookName = leg.book ? ` ${bookShort(leg.book)}` : ''
-  const target = leg.targetOdds == null || leg.targetFallback
-    ? ''
-    : ` · Target ${formatBook(leg.targetOdds)}${leg.targetMet ? ' ✓' : ''}`
   const nearest = leg.lineNote ? ` · ${leg.lineNote}` : ''
-  if (!leg.hasLine) return `No line yet${target} · Fair ${formatBook(leg.fairLine)}`
+  if (!leg.hasLine) return `No line yet · Fair ${formatBook(leg.fairLine)}`
   const tag = leg.valueTag === 'undervalued' ? 'Undervalued ↑' : leg.valueTag === 'overvalued' ? 'Overvalued ↓' : 'Fair'
-  return `Book ${formatBook(leg.bookLine)}${bookName}${nearest}${target} · Fair ${formatBook(leg.fairLine)} · ${tag}`
+  return `Book ${formatBook(leg.bookLine)}${bookName}${nearest} · Fair ${formatBook(leg.fairLine)} · ${tag}`
 }
 
 function mismatchCopy(leg) {
@@ -91,7 +87,6 @@ function LegRow({ leg }) {
       <strong>{leg.title}{tag === 'Q' ? <AvailTag tag="Q" /> : null}</strong>
       <LegBadges leg={leg} />
       {leg.detail ? <span className="custom-parlay-detail">{leg.detail}</span> : null}
-      {leg.targetFallback ? <span className="custom-parlay-detail">No leg near {formatBook(leg.targetOdds)}; used best available</span> : null}
     </div>
     <div className="custom-parlay-confidence" role="img" aria-label={`${formatChance(leg.confidence)} confidence for ${leg.title}`}>
       <strong>{formatChance(leg.confidence)}</strong>
@@ -99,13 +94,6 @@ function LegRow({ leg }) {
       <small className={leg.valueTag === 'undervalued' ? 'custom-parlay-up' : leg.valueTag === 'overvalued' ? 'custom-parlay-down' : ''}>{valueDetail(leg)}</small>
     </div>
   </li>
-}
-
-function wholeSlots(value) {
-  const text = String(value ?? '').trim()
-  if (!/^\d+$/.test(text)) return 0
-  const number = Number(text)
-  return number >= 1 && number <= 12 ? number : 0
 }
 
 function Ticker({ legs, slipLegs, active }) {
@@ -166,12 +154,9 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const [legsPerGame, setLegsPerGame] = useState('')
   const [types, setTypes] = useState(EMPTY_TYPES)
   const [picked, setPicked] = useState(null)
-  const [minOdds, setMinOdds] = useState('')
-  const [maxOdds, setMaxOdds] = useState('')
   const [valueMode, setValueMode] = useState(false)
   const [tdMode, setTdMode] = useState('mix')
   const [mismatchesOnly, setMismatchesOnly] = useState(false)
-  const [targets, setTargets] = useState([])
   const [expandAll, setExpandAll] = useState(false)
   const [shown, setShown] = useState(1)
   const [option, setOption] = useState(0)
@@ -193,7 +178,6 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     () => planMatchupSlip({ legs, legsPerGame, checkedIds: selectedIds, matchups: slate, types }),
     [legs, legsPerGame, selectedIds, slate, types],
   )
-  const oddsCheck = useMemo(() => americanBounds(minOdds, maxOdds), [minOdds, maxOdds])
   const odds = useMemo(() => {
     const week = data?.week
     const teamOdds = fileForWeek('teamOdds', week)
@@ -211,18 +195,6 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     const td = buildTdScorers({ data, matchups: selectedGames, halfLife, book: roleBook, prices, unavailable: availability })
     return { td, prop: props.legs, removed: [...props.removed, ...(td.removed || [])] }
   }, [selectedGames, odds, data, halfLife, roleBook, prices, availability])
-  const slotCount = wholeSlots(legs)
-  const targetSlots = useMemo(() => {
-    const hints = []
-    const values = []
-    for (let i = 0; i < slotCount; i++) {
-      const parsed = americanBounds(targets[i] || '', '')
-      const text = String(targets[i] || '').trim()
-      if (text && !parsed.ok) hints.push(i)
-      values.push(text && parsed.ok ? parsed.range.min : null)
-    }
-    return { hints, values }
-  }, [targets, slotCount])
   const correlations = useMemo(
     () => gameCorrelations(odds.parlays, selectedGames),
     [odds.parlays, selectedGames],
@@ -242,16 +214,14 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     prop: pools.prop,
   }, selectedIds)), [pools.td, pools.prop, selectedGames, selectedIds, odds.merged])
   const built = useMemo(() => (
-    validation.ok && oddsCheck.ok
+    validation.ok
       ? buildCustomParlays(readyPools, validation.input, {
         mode: valueMode ? 'value' : 'confidence',
-        oddsRange: oddsCheck.range,
-        targets: targetSlots.values,
         prioritizeMismatch: valueMode || tdMode === 'value' || tdMode === 'mix',
         correlations,
       })
       : null
-  ), [validation, oddsCheck, readyPools, valueMode, targetSlots.values, tdMode, correlations])
+  ), [validation, readyPools, valueMode, tdMode, correlations])
   const parlays = built?.parlays || []
   const index = parlays.length ? Math.min(option, parlays.length - 1) : 0
   const parlay = parlays[index] || null
@@ -278,14 +248,14 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     return () => clearInterval(timer)
   }, [parlay, showAll])
   const emptySlate = slate.length === 0
-  const mismatchRows = mismatchesOnly && validation.ok && oddsCheck.ok && !parlay
+  const mismatchRows = mismatchesOnly && validation.ok && !parlay
     ? presentLegs(readyPools)
       .filter(leg => leg.mismatch)
       .sort((a, b) => (b.mismatch?.edge || 0) - (a.mismatch?.edge || 0) || String(a.id).localeCompare(String(b.id)))
     : []
   const message = emptySlate
     ? 'Every game this week has already kicked off. The generator only uses games that have not started, so there is no parlay to build.'
-    : !oddsCheck.ok ? oddsCheck.message : !validation.ok ? validation.message
+    : !validation.ok ? validation.message
       : mismatchRows.length ? null
         : mismatchesOnly && !parlay
           ? `Mismatches only is on, and no unstarted leg clears ${MISMATCH_RULE}.`
@@ -321,7 +291,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     {slateSummary.count === 0 ? <p className="custom-parlay-note">{slateSummary.near.length
       ? `No mismatch at ${MISMATCH_RULE}. Closest: ${slateSummary.near.map(leg => `${leg.playerName || leg.title} +${(leg.edge * 100).toFixed(1)} pts`).join(', ')}.`
       : `No mismatch at ${MISMATCH_RULE} on this slate.`}</p> : null}
-    <p className="custom-parlay-help">Check the matchups to include. Select all starts with every unstarted game. Number of legs is the slip size. Legs per game caps how many legs can come from one checked game; leave it blank for no cap. If the checked games cannot hold that many legs under the cap, the slip is rejected. Leave the odds blank to skip a price filter. A blank target odds box leaves that leg on the normal ranking.</p>
+    <p className="custom-parlay-help">Check the matchups to include. Select all starts with every unstarted game. Number of legs is the slip size. Legs per game caps how many legs can come from one checked game; leave it blank for no cap. If the checked games cannot hold that many legs under the cap, the slip is rejected.</p>
     <p className="custom-parlay-note">{SNAPSHOT_NOTE}</p>
     <form className="custom-parlay-form" onSubmit={generate}>
       <fieldset className="custom-parlay-include custom-parlay-matchups">
@@ -347,31 +317,6 @@ export default function CustomParlay({ data, matchups, halfLife }) {
       <label>Legs per game
         <input value={legsPerGame} onChange={reset(setLegsPerGame)} inputMode="numeric" placeholder="No cap" aria-label="Legs per game" />
       </label>
-      <label>Min American
-        <input value={minOdds} onChange={reset(setMinOdds)} inputMode="text" placeholder="Optional, +200" aria-label="Minimum American odds" />
-      </label>
-      <label>Max American
-        <input value={maxOdds} onChange={reset(setMaxOdds)} inputMode="text" placeholder="Optional, +600" aria-label="Maximum American odds" />
-      </label>
-      <fieldset className="custom-parlay-targets">
-        <legend>Target odds <button type="button" onClick={() => { setTargets([]); setOption(0) }}>Clear</button></legend>
-        {slotCount ? Array.from({ length: slotCount }, (_, index) => <label key={index}>Leg {index + 1}
-          <input
-            value={targets[index] || ''}
-            onChange={event => {
-              const next = targets.slice()
-              next[index] = event.target.value
-              setTargets(next)
-              setOption(0)
-            }}
-            inputMode="text"
-            placeholder="Optional"
-            aria-label={`Leg ${index + 1} target odds`}
-            aria-invalid={targetSlots.hints.includes(index) || undefined}
-          />
-          {targetSlots.hints.includes(index) ? <span className="custom-parlay-hint">Use −100 or lower, or +100 or higher.</span> : null}
-        </label>) : <p className="custom-parlay-note">Enter a leg count to set target odds.</p>}
-      </fieldset>
       <label>TD scorers
         <select value={tdMode} aria-label="Touchdown scorer mode" onChange={event => { setTdMode(event.target.value); setOption(0) }}>
           <option value="mix">Mix</option>

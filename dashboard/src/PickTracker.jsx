@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
+import AccuracyNote from './props/AccuracyNote.jsx'
 
 const storageKey = 'nfl-moneyline-picks-v1'
 
@@ -153,6 +154,7 @@ export default function PickTracker({ data, matchups, historicalPicks, props, sa
     <StatsBlock key="team-accuracy" title="Accuracy by picked team">
       {teamNames.map(name => accuracy(name, decided.map(([, item]) => item).filter(item => item.team === name)))}
     </StatsBlock>
+    <AccuracyNote />
     </>}
   </section>
 }
