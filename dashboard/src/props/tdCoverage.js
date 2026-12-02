@@ -38,8 +38,8 @@ export function lambdaFromTail(prob, count) {
 }
 
 export function coverageMultiplier({ idxMan, idxZone, manDef, zoneDef, manLg, zoneLg, position, recTd = 0, rushTd = 0, clipped = false, hasSample = true, hasMix = true, extraDamp = 1 }) {
-  if (!hasMix) return { mRaw: 1, m: 1, mAdj: 1, share: null, reason: 'no coverage mix' }
-  if (!hasSample || position === 'QB') return { mRaw: 1, m: 1, mAdj: 1, share: null, reason: 'no 2025 coverage sample' }
+  if (!hasMix) return { mRaw: 1, m: 1, mAdj: 1, share: null, reason: 'no coverage mix', capped: false }
+  if (!hasSample || position === 'QB') return { mRaw: 1, m: 1, mAdj: 1, share: null, reason: 'no 2025 coverage sample', capped: false }
   const denom = manLg * idxMan + zoneLg * idxZone
   const mRaw = denom === 0 ? 1 : (manDef * idxMan + zoneDef * idxZone) / denom
   let m = mRaw
@@ -52,8 +52,9 @@ export function coverageMultiplier({ idxMan, idxZone, manDef, zoneDef, manLg, zo
   const damp = Number.isFinite(rawDamp) ? Math.min(1, Math.max(0.5, rawDamp)) : 1
   let deviation = 0.5 * (m - 1) * damp
   if (clipped) deviation *= 0.5
-  const mAdj = Math.min(1.1, Math.max(0.9, 1 + deviation))
-  return { mRaw, m, mAdj, share, reason: null }
+  const uncapped = 1 + deviation
+  const mAdj = Math.min(1.1, Math.max(0.9, uncapped))
+  return { mRaw, m, mAdj, share, reason: null, capped: Math.abs(uncapped - mAdj) > 1e-9 }
 }
 
 export function leagueManShare(coverage) {
@@ -68,9 +69,13 @@ export function leagueManShare(coverage) {
   return shares.reduce((sum, value) => sum + value, 0) / shares.length
 }
 
-function manShare(mix) {
+export function mixManShare(mix) {
   if (!mix) return null
   return MAN_KEYS.reduce((sum, key) => sum + (Number(mix[key]) || 0), 0)
+}
+
+function manShare(mix) {
+  return mixManShare(mix)
 }
 
 function picksOf(value) {

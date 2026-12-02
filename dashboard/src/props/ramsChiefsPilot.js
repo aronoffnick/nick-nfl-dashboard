@@ -217,6 +217,9 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
       note: 'Fewer than four games with this stat, so the percentile band stays hidden.',
       breakout: false,
       band,
+      usageUp: false,
+      outputUp: false,
+      outRatio: null,
     }
   }
   const recent = finite.slice(-3)
@@ -263,6 +266,8 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
   const noun = usageNoun(useKey)
   const compare = `Last 3 (${weekLabel(recent)}): ${formatStat(recentOut, metric)} ${unit} / ${formatStat(recentUse, metric)} ${noun} vs prior ${formatStat(priorOut, metric)} / ${formatStat(priorUse, metric)}`
   const note = `Last 3 played games (${weekLabel(recent)}) averaged ${formatStat(recentOut, metric)} ${unit} on ${formatStat(recentUse, metric)} ${noun}, versus ${formatStat(priorOut, metric)} ${unit} on ${formatStat(priorUse, metric)} ${noun} before that.${shareText ? ` Recent ${shareText}.` : ''}`
+  const shift = { usageUp: Boolean(usageUp), outputUp: Boolean(outputUp), outRatio }
+  const pack = row => ({ ...row, ...shift })
 
   if (direction === 'down') {
     const drought = metric === 'td' && isNum(recentOut) && recentOut < 0.34 && isNum(priorOut) && priorOut >= 0.5
@@ -273,7 +278,7 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
         : position === 'QB'
           ? 'ROLE SHIFT ↓ VOLUME FADE'
           : 'ROLE SHIFT ↓ TARGET FADE'
-    return { kind: 'down', tone: 'down', label, detail: compare, note, breakout: false, band }
+    return pack({ kind: 'down', tone: 'down', label, detail: compare, note, breakout: false, band })
   }
   if (direction === 'up') {
     let label = 'ROLE SHIFT ↑'
@@ -284,7 +289,7 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
     else label = 'ROLE SHIFT ↑ TARGET SURGE'
     const shownShare = depth && depth !== 'RB1' && shareText ? shareText.replace('RB share', `carry share, depth ${depth}`) : shareText
     const detail = shownShare ? `${compare} · ${shownShare}` : compare
-    return { kind: 'up', tone: 'up', label, detail, note, breakout: true, band }
+    return pack({ kind: 'up', tone: 'up', label, detail, note, breakout: true, band })
   }
 
   const ceilingGap = isNum(band.breakoutAvg) && isNum(band.median) && band.median > 0 ? band.breakoutAvg / band.median : 1
@@ -293,7 +298,7 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
   const tight = isNum(band.p26) && isNum(band.p75) && isNum(band.median) && band.median > 0 && (band.p75 - band.p26) / band.median <= 0.9
   if (gamesAtCeiling >= 3 && ceilingGap >= 1.3) {
     const mark = metric === 'td' ? `${formatStat(band.topMin, 'td')}+` : `${Math.round(band.topMin)}+`
-    return {
+    return pack({
       kind: 'repeatable',
       tone: 'green',
       label: metric === 'td' && (band.twoPlus ?? 0) >= 2 ? 'ELITE MULTI-TD CEILING' : 'REPEATABLE CEILING',
@@ -301,10 +306,10 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
       note: `${gamesAtCeiling} games reached ${mark} ${unit}. The last three stayed in line with the earlier games, so the ceiling reads as repeatable.`,
       breakout: true,
       band,
-    }
+    })
   }
   if (starter && tight) {
-    return {
+    return pack({
       kind: 'elite',
       tone: 'green',
       label: metric === 'td' ? 'ELITE TD FLOOR' : 'ELITE FLOOR & CEILING',
@@ -312,9 +317,9 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
       note: `The weekly band is tight (P26 ${formatStat(band.p26, metric)} to P75 ${formatStat(band.p75, metric)}) and recent usage is ${formatStat(recentUse, metric)} ${noun}.`,
       breakout: true,
       band,
-    }
+    })
   }
-  return {
+  return pack({
     kind: 'steady',
     tone: 'steady',
     label: 'STEADY ROLE',
@@ -322,7 +327,7 @@ function classify({ pairs, position, metric, teamId, playerId, playerName }) {
     note: `No recent role shift against the earlier games. Median is ${formatStat(band.median, metric)} ${unit}.`,
     breakout: false,
     band,
-  }
+  })
 }
 
 function pairsFor(logs, position, metric, games, teamId) {
@@ -367,6 +372,9 @@ function evaluate(player, logs, position, metric, games) {
     projection: isNum(projection) ? projection : null,
     seasonAvg,
     qualifies: metric === 'td' ? tdExpectancyQualifies(player, position, logs) : true,
+    gamesAtCeiling: signal.band
+      ? pairs.filter(row => isNum(row.value) && row.value >= (signal.band.topMin ?? signal.band.p75)).length
+      : 0,
   }
 }
 

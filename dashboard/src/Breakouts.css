@@ -40,13 +40,18 @@
 .milestones-drawer{margin-top:12px}
 .milestones-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .milestone-board{min-width:0;padding:10px;border:1px solid #3d6a4e;border-radius:14px;background:#15241c}
-.milestone-row{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto auto;gap:6px;align-items:center;padding:6px 0;border-top:1px solid #2c4a3a}
+.milestone-row{display:grid;grid-template-columns:minmax(0,1.7fr) auto auto minmax(4.5rem,1fr);gap:6px;align-items:center;padding:6px 0;border-top:1px solid #2c4a3a}
 .milestone-list .milestone-row:first-child{border-top:0;padding-top:0}
 .milestone-player{min-width:0;font-size:.78rem;font-weight:700;line-height:1.25}
 .milestone-team{margin-left:4px;color:#99b6a4;font-size:10px;font-weight:700}
-.milestone-q{display:inline-flex;align-items:center;margin-left:4px;padding:0 4px;border-radius:4px;background:#3a3018;color:#f3d48a;font-size:10px;font-weight:800;letter-spacing:.04em}
-.milestone-stat,.milestone-odds{font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.milestone-stat{color:#cfe6d8}
+.milestone-q,.milestone-signal{display:inline-flex;align-items:center;margin-left:4px;padding:0 4px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:.03em}
+.milestone-q{background:#3a3018;color:#f3d48a}
+.milestone-signal{background:#1a3326;color:#b7efcf}
+.milestone-signal.is-down{background:#3a241c;color:#f0c2b0}
+.milestone-flag{display:block;margin-top:2px;color:#99b6a4;font-size:10px;font-weight:600;line-height:1.3}
+.milestone-stat,.milestone-odds{font-size:.74rem;font-weight:700;font-variant-numeric:tabular-nums}
+.milestone-stat{color:#cfe6d8;white-space:nowrap}
+.milestone-odds{white-space:normal;text-align:right;line-height:1.25}
 .milestones-note{max-width:none}
 @container(max-width:1040px){
   .milestones-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
