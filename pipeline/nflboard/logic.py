@@ -463,7 +463,8 @@ def _td_scale(adjustments, pos) -> float:
     return max(SCALE_LO, min(SCALE_HI, value))
 
 
-def project_player(player, defense, factors, adjustments):
+def project_player(player, defense, factors, adjustments, momentum=None):
+    """Baseline projection. `momentum` scales the primary stat only when its weight is non-zero."""
     projected = {}
     for stat in ("passYds", "rushYds", "rec", "recYds", "td"):
         if player["pos"] == "QB" and stat in {"rec", "recYds"}:
@@ -480,7 +481,44 @@ def project_player(player, defense, factors, adjustments):
         else:
             proj = avg * factor * scale
             projected[stat] = [round_num(avg, places), round_num(proj, places), round_num(factor, 2)]
+    _apply_momentum(player, projected, momentum)
     return projected
+
+
+def _momentum_weight(momentum) -> float:
+    if not momentum:
+        return 0.0
+    try:
+        weight = float(momentum.get("weight") or 0)
+    except (TypeError, ValueError, AttributeError):
+        return 0.0
+    if not math.isfinite(weight):
+        return 0.0
+    return weight
+
+
+def _apply_momentum(player, projected, momentum):
+    """Multiply the primary stat by `1 + weight * (net - 1)`. Weight 0 is skipped entirely."""
+    weight = _momentum_weight(momentum)
+    if weight == 0:
+        return
+    from nflboard.momentum import NET_CAP, PRIMARY
+
+    stat = PRIMARY.get(player.get("pos"))
+    if not stat or stat not in projected or projected[stat][1] is None:
+        return
+    try:
+        raw = momentum.get("net")
+        if raw is None:
+            raw = momentum.get("netMultiple")
+        net = float(raw)
+    except (TypeError, ValueError):
+        return
+    if not math.isfinite(net):
+        return
+    net = max(1 - NET_CAP, min(1 + NET_CAP, net))
+    places = 2 if stat == "td" else 1
+    projected[stat][1] = round_num(projected[stat][1] * (1 + weight * (net - 1)), places)
 
 
 def implied_points(scoring, offense, defense):
@@ -606,7 +644,30 @@ def _on_active_roster(active, player: dict) -> bool:
     return bool(keys & set(active[player["team"]]))
 
 
-def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None):
+def _usage_td_multiplier(player, features):
+    """Usage-trend touchdown multiplier. None means leave the lambda untouched.
+
+    Weight 0, a disabled table, or a missing feature row is a no-op. A live
+    weight moves the lambda by at most ±5% before team scale is applied.
+    """
+    if features is None or not getattr(features, "enabled", False):
+        return None
+    try:
+        weight = float((getattr(features, "weights", {}) or {}).get("trendUsage") or 0)
+    except (TypeError, ValueError):
+        return None
+    if weight == 0 or not math.isfinite(weight):
+        return None
+    row = features.get((player.get("team"), name_key(player.get("name"))))
+    if not row:
+        return None
+    direction = 1.0 if (row.get("trend") or {}).get("usage") == "up" else -1.0
+    from nflboard.features import feature_multiplier
+
+    return feature_multiplier(weight, direction)
+
+
+def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None, features=None):
     allowed = {
         away: _td_allowed(stats, home),
         home: _td_allowed(stats, away),
@@ -620,7 +681,11 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
             td = proj.get("td")
             if not td or td[1] is None:
                 continue
-            lambdas.append((player, float(td[1])))
+            lam = float(td[1])
+            mult = _usage_td_multiplier(player, features)
+            if mult is not None:
+                lam *= mult
+            lambdas.append((player, lam))
         implied = implied_points(scoring, offense, defense)
         implied_tds = None if implied is None else implied / 7
         total_lambda = sum(lam for _, lam in lambdas)
@@ -1053,7 +1118,51 @@ def _role_id(player: dict) -> str:
     return str(player.get("name") or "")
 
 
-def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None):
+def _projection_momentum(features, player):
+    """Momentum argument for `project_player`. None keeps the baseline stat."""
+    if features is None or not getattr(features, "enabled", False):
+        return None
+    try:
+        weight = float((getattr(features, "weights", {}) or {}).get("momentum") or 0)
+    except (TypeError, ValueError):
+        return None
+    if weight == 0 or not math.isfinite(weight):
+        return None
+    row = features.get((player.get("team"), name_key(player.get("name"))))
+    block = (row or {}).get("momentum") or {}
+    if block.get("net") is None:
+        return None
+    return {"weight": weight, "net": block.get("net"), "primary": block.get("primary")}
+
+
+def _stamp_leg_features(game, features):
+    """Attach the saved feature row and its boost. Lines, ids, and `p` stay as built."""
+    if features is None or not isinstance(game, dict):
+        return
+    for leg in game.get("legs") or []:
+        if not isinstance(leg, dict) or leg.get("kind") != "prop":
+            if isinstance(leg, dict):
+                leg["features"] = None
+                leg["boost"] = 1.0
+            continue
+        row = features.get((leg.get("team"), name_key(leg.get("player"))))
+        if not row:
+            leg["features"] = None
+            leg["boost"] = 1.0
+            continue
+        leg["features"] = {
+            "signal": row.get("signal"),
+            "signalParts": row.get("signalParts"),
+            "trend": row.get("trend"),
+            "momentum": row.get("momentum"),
+            "stocks": row.get("stocks"),
+            "breakout": row.get("breakout"),
+            "scores": row.get("scores"),
+        }
+        leg["boost"] = row.get("boost", 1.0)
+
+
+def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None, features=None):
     adjustments = adjustments or {}
     stats, schedule, pbp = _season_slice(stats, schedule, pbp, season)
     stats, schedule, pbp = prepare(stats, schedule, pbp)
@@ -1110,7 +1219,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             if player["team"] not in {away, home}:
                 continue
             defense = home if player["team"] == away else away
-            stats = project_player(player, defense, factors, adjustments)
+            stats = project_player(player, defense, factors, adjustments, momentum=_projection_momentum(features, player))
             spec = starter_for(season, week, player["team"], starters_path)
             if spec and player.get("pos") == "QB" and player.get("name") == spec.get("out"):
                 if spec.get("qb") in named:
@@ -1169,8 +1278,9 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                     scatter_row["careerAttempts"] = spec.get("careerAttempts")
             scatter_games.setdefault(key, {"players": []})
             scatter_games[key]["players"].append(scatter_row)
-        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter)
+        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter, features=features)
         parlay = parlay_game(away, home, meta, [player for player in roster if not player.get("skipParlay")], scoring)
+        _stamp_leg_features(parlay, features)
         if parlay_held:
             parlay["dropped"] = list(parlay.get("dropped") or []) + parlay_held
         if (unavailable is not None or drop_backup_qbs) and dropped:

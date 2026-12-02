@@ -93,6 +93,7 @@ class RunTest(unittest.TestCase):
             self.assertNotIn("Alpha Back", td_names)
             self.assertNotIn("Alpha Back", leg_names)
             self.assertNotIn("Backup Passer", scatter_names)
+            self._assert_features_written(root)
 
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -109,6 +110,15 @@ class RunTest(unittest.TestCase):
             self.assertIn("Alpha Back", td_names)
             self.assertIn("Alpha Back", leg_names)
             self.assertIn("Backup Passer", scatter_names)
+            self._assert_features_written(root)
+
+    def _assert_features_written(self, root):
+        payload = json.loads((root / "dashboard/src/data/features-wk5.json").read_text())
+        self.assertIs(payload["enabled"], False)
+        self.assertEqual(payload["week"], 5)
+        self.assertTrue(payload["players"])
+        self.assertTrue(all(row["boost"] == 1.0 for row in payload["players"]))
+        self.assertTrue(all(value == 0 for value in payload["weights"].values()))
 
 
 if __name__ == "__main__":

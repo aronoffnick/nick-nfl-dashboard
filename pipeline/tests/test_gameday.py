@@ -528,6 +528,78 @@ class GameDayTest(unittest.TestCase):
             dropped = json.loads((root / "dashboard/src/data/parlays-wk5.json").read_text())["games"]["BUF-MIA"]["dropped"]
             self.assertIn(("Beta Wide", "Questionable"), {(row["player"], row["reason"]) for row in dropped})
 
+    def test_saved_features_survive_game_day_and_leg_ids_stay_put(self):
+        from nflboard.availability import Availability
+        from nflboard.features import build_features, write_features
+        from nflboard.gameday import refresh_today
+        from nflboard.qb_starters import DASHBOARD_FILE
+
+        stats, schedule = frames()
+        schedule = schedule.copy()
+        schedule.loc[schedule["week"] == 5, "gameday"] = "2026-10-05"
+        features = build_features(stats, schedule, None, None, 2026, 5)
+        features[("BUF", "alpha back")]["signal"] = 7.77
+        shared = dict(
+            unavailable=Availability({}, {}),
+            drop_backup_qbs=True,
+            starters_path=DASHBOARD_FILE,
+            parlay_skip={},
+        )
+        plain = build_week(stats, schedule, None, 2026, 5, {}, only_keys={"BUF@MIA"}, **shared)
+        tagged = build_week(stats, schedule, None, 2026, 5, {}, only_keys={"BUF@MIA"}, features=features, **shared)
+
+        def carry_keys(game):
+            return [(leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team")) for leg in game.get("legs") or []]
+
+        def ids(game):
+            return [leg.get("id") for leg in game.get("legs") or []]
+
+        plain_game = plain["parlays"]["games"]["BUF-MIA"]
+        tagged_game = tagged["parlays"]["games"]["BUF-MIA"]
+        self.assertEqual(ids(tagged_game), ids(plain_game))
+        self.assertEqual(carry_keys(tagged_game), carry_keys(plain_game))
+        self.assertEqual(
+            [(leg["id"], leg["line"], leg["p"]) for leg in tagged_game["legs"]],
+            [(leg["id"], leg["line"], leg["p"]) for leg in plain_game["legs"]],
+        )
+        alpha = next(leg for leg in tagged_game["legs"] if leg.get("player") == "Alpha Back")
+        self.assertEqual(alpha["boost"], 1.0)
+        self.assertEqual(alpha["features"]["signal"], 7.77)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            feature_path = write_features(root, features)
+            data = root / "dashboard" / "src" / "data"
+            priced = json.loads(json.dumps(tagged["parlays"]))
+            for leg in priced["games"]["BUF-MIA"]["legs"]:
+                if leg.get("kind") != "prop":
+                    continue
+                leg["price"] = -115
+                leg["book"] = "FanDuel"
+                leg["priced"] = True
+                leg["price_str"] = "-115 FanDuel"
+            (data / "parlays-wk5.json").write_text(json.dumps(priced))
+            (data / "td-riskscale-wk5.json").write_text(json.dumps(tagged["td"]))
+            before = carry_keys(priced["games"]["BUF-MIA"])
+            refresh_today(
+                root, stats, schedule, None, 2026,
+                today=date(2026, 10, 5),
+                availability=Availability({}, {}),
+            )
+            saved = json.loads((data / "parlays-wk5.json").read_text())
+            refreshed = saved["games"]["BUF-MIA"]
+            self.assertEqual(ids(refreshed), ids(tagged_game))
+            self.assertEqual(carry_keys(refreshed), before)
+            kept = [leg for leg in refreshed["legs"] if leg.get("kind") == "prop"]
+            self.assertTrue(kept)
+            self.assertTrue(all(leg.get("price") == -115 and leg.get("book") == "FanDuel" for leg in kept))
+            survived = next(leg for leg in refreshed["legs"] if leg.get("player") == "Alpha Back")
+            self.assertEqual(survived["features"]["signal"], 7.77)
+            self.assertEqual(survived["boost"], 1.0)
+            on_disk = json.loads(feature_path.read_text())
+            sentinel = next(row["signal"] for row in on_disk["players"] if row["name"] == "Alpha Back")
+            self.assertEqual(sentinel, 7.77)
+
 
 if __name__ == "__main__":
     unittest.main()

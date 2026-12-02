@@ -100,6 +100,31 @@ def score_existing(root: Path, stats, schedule, season: int, week: int):
 _FETCH = object()
 
 
+def _load_snaps(root: Path, season: int):
+    """Snap counts for the breakout share. A missing file leaves that signal blank."""
+    import socket
+
+    from nflboard.fetch import paths_for
+
+    previous = socket.getdefaulttimeout()
+    socket.setdefaulttimeout(8)
+    try:
+        files = paths_for(season, root, names=("snaps",))
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — snaps are optional
+        print(f"snap counts unavailable ({exc}). Breakout snap share left blank.")
+        return None
+    finally:
+        socket.setdefaulttimeout(previous)
+    path = (files or {}).get("snaps")
+    if not path:
+        return None
+    try:
+        return pd.read_csv(path)
+    except Exception as exc:  # noqa: BLE001 — a bad download should not stop the week
+        print(f"snap counts could not be read ({exc}). Breakout snap share left blank.")
+        return None
+
+
 def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: str | None = None, availability=_FETCH, espn_ids=None):
     mode = mode or ("fill" if week_has_priced_board(root, week) else "full")
     adjustments = {} if mode == "fill" else load_adjustments(root, week)
@@ -115,17 +140,23 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
             print(f"ESPN availability could not be fetched ({exc}). Weekly build will not drop players.")
             availability = None
             drop_backup_qbs = False
+    from nflboard.features import build_features, write_features
     from nflboard.qb_starters import DASHBOARD_FILE
+
+    features = build_features(stats, schedule, pbp, _load_snaps(root, season), season, week)
     bundle = build_week(
         stats, schedule, pbp, season, week, adjustments,
         unavailable=availability,
         drop_backup_qbs=drop_backup_qbs,
         starters_path=DASHBOARD_FILE if drop_backup_qbs else None,
         espn_ids=espn_ids,
+        features=features,
     )
     if not bundle["slate"]:
         raise SystemExit(f"No {season} week {week} games in the nflverse schedule. Nothing was written.")
     written = write_bundle(root, season, week, bundle, mode)
+    feature_file = write_features(root, features)
+    written.append(str(feature_file.relative_to(root)))
     print(f"week {week} {mode}: {len(bundle['slate'])} games → {', '.join(written)}")
     return {"week": week, "mode": mode, "games": bundle["slate"], "files": written}
 

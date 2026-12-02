@@ -198,6 +198,7 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
     Availability comes from the ESPN injury report and each team's roster, so a
     long-term IR player who is missing from the injury report is still dropped.
     """
+    from nflboard.features import load_features
     from nflboard.logic import build_week
     from nflboard.qb_starters import DASHBOARD_FILE
     from nflboard.store import data_dir, load_adjustments, read_json, write_bundle
@@ -229,6 +230,10 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
         else:
             parlay_skip = questionable_players(saved_td)
             print("Questionable hold fallback: saved touchdown tags.")
+        feature_path = data_dir(root) / f"features-wk{week_number}.json"
+        saved_features = read_json(feature_path)
+        if saved_features is None:
+            print(f"no features-wk{week_number}.json; game-day rebuild will not attach feature tags.")
         bundle = build_week(
             stats, schedule, pbp, season, week_number,
             load_adjustments(root, week_number),
@@ -238,6 +243,7 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             starters_path=DASHBOARD_FILE,
             parlay_skip=parlay_skip,
             espn_ids=espn_ids,
+            features=load_features(saved_features),
         )
         from team_odds import apply_saved_team_odds
 
