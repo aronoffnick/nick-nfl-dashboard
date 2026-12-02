@@ -1,17 +1,14 @@
 import { useMemo, useState } from 'react'
 import { calibrationBefore } from '../data/accuracy.js'
-import { decorateProjection } from '../availability.js'
-import { fileForWeek, roleBookForWeek } from '../data/weekFiles.js'
-import { boardFor } from './gameBoard.js'
-import { roleDecision } from './roleEligibility.js'
-import PilotBoard from './RamsChiefsPilot.jsx'
-import { isRamsChiefsMatchup, isRamsOrChiefs, playerTeam } from './ramsChiefsPilot.js'
+import { fileForWeek } from '../data/weekFiles.js'
+import { isRamsChiefsMatchup, signalForTouchdownCard, touchdownFlagClass, touchdownFlagDetail, touchdownSignalsFromGames } from './ramsChiefsPilot.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { applyCoverage, DEFAULT_TOUCHDOWN_VIEW, mergeTouchdownSides } from './tdCoverage.js'
 import { removedLabel, stripTouchdownGame, tagTouchdownGame } from './availability.js'
 import { useAvailability } from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
 import { allowedText, chanceText, findTdGame, flavorLabel, picksOf, priceText, rulesText, sideCaption, snapshotText } from './tdRiskBoard.js'
+import './ramsChiefsPilot.css'
 import './touchdowns.css'
 
 function nameKey(value) {
@@ -53,7 +50,18 @@ function nickname(team) {
 function teamByAbbr(abbr, away, home) {
   return [away, home].find(team => scatterAbbrev(team?.abbr) === abbr) || null
 }
-function PickCard({ pick, ids, showTeam }) {
+function TouchdownSignal({ signal }) {
+  const flagClass = touchdownFlagClass(signal)
+  if (!flagClass) return null
+  const detail = touchdownFlagDetail(signal)
+  const tip = [signal.label, signal.note || signal.detail].filter(Boolean).join(' — ')
+  const steady = signal.tone === 'steady' || signal.kind === 'steady'
+  return <div className={`td-signal${steady ? ' is-steady' : ''}`} title={tip}>
+    <span className={flagClass}>{signal.label}</span>
+    {detail ? <span className="pilot-flag-detail">{detail}</span> : null}
+  </div>
+}
+function PickCard({ pick, ids, showTeam, signal }) {
   const flavor = flavorLabel(pick)
   return <div className="td-pick">
     <Avatar id={findId(ids, pick.player)} name={pick.player} />
@@ -65,62 +73,40 @@ function PickCard({ pick, ids, showTeam }) {
         {/questionable/i.test(pick.status || '') ? <AvailTag tag="Q" /> : null}
         {pick.status && !/^questionable$/i.test(pick.status) ? <i className="td-status">{pick.status}</i> : null}
       </span>}
+      <TouchdownSignal signal={signal} />
       {pick.reason && <em>{pick.reason}</em>}
     </div>
   </div>
 }
-function Slot({ title, picks, ids, showTeam }) {
+function Slot({ title, picks, ids, showTeam, signals }) {
   return <div className="td-slot">
     <h5>{title}</h5>
-    {picks.map(pick => <PickCard key={`${pick.team}:${pick.player}:${pick.prop}:${pick.modelProb}`} pick={pick} ids={ids} showTeam={showTeam} />)}
+    {picks.map(pick => <PickCard key={`${pick.team}:${pick.player}:${pick.prop}:${pick.modelProb}`} pick={pick} ids={ids} showTeam={showTeam} signal={signalForTouchdownCard(signals, pick)} />)}
   </div>
 }
-function RiskRow({ row, ids, showTeam }) {
+function RiskRow({ row, ids, showTeam, signals }) {
   const allowed = row.sources ? row.sources.map(source => `${source.defense}: ${allowedText(source.row)}`).join(' · ') : allowedText(row)
   return <article className="td-row">
     <header><h4>{row.position}</h4><span>{allowed}</span></header>
     <div className="td-scale" aria-hidden="true" />
     <div className="td-scale-labels"><span>More confident</span><span>More risk</span></div>
     <div className="td-slots">
-      <Slot title="Confident" picks={picksOf(row.confident)} ids={ids} showTeam={showTeam} />
+      <Slot title="Confident" picks={picksOf(row.confident)} ids={ids} showTeam={showTeam} signals={signals} />
       <span className="td-arrow" aria-hidden="true">→</span>
-      <Slot title="Relatively safe" picks={picksOf(row.relativelySafe)} ids={ids} showTeam={showTeam} />
+      <Slot title="Relatively safe" picks={picksOf(row.relativelySafe)} ids={ids} showTeam={showTeam} signals={signals} />
       <span className="td-arrow" aria-hidden="true">→</span>
-      <Slot title="Upside" picks={picksOf(row.upside)} ids={ids} showTeam={showTeam} />
+      <Slot title="Upside" picks={picksOf(row.upside)} ids={ids} showTeam={showTeam} signals={signals} />
     </div>
   </article>
 }
 
-function tdProjection(player) {
-  const keys = player.position === 'QB' ? ['passTD', 'rushTD'] : ['rushTD', 'recTD']
-  const parts = keys.map(key => player.stats?.[key]?.projection)
-  if (!parts.every(value => typeof value === 'number' && Number.isFinite(value))) return -1
-  return parts.reduce((sum, value) => sum + value, 0)
-}
-
-function TouchdownPilot({ data, matchup, roster, halfLife = 3, window = 18, book }) {
-  const players = useMemo(() => {
-    if (!data || !roster || !matchup?.away || !matchup?.home) return []
-    const roleBook = roleBookForWeek(data.week)
-    return boardFor(data, matchup, roster, halfLife, window).players
-      .map(player => decorateProjection(player, book))
-      .map(player => ({ ...player, gate: roleDecision(player, { book: roleBook }) }))
-      .filter(player => isRamsOrChiefs(playerTeam(player)))
-      .filter(player => ['QB', 'RB', 'FB', 'WR', 'TE'].includes(player.position))
-      .filter(player => player.availabilityState === 'out' || player.gate?.eligible)
-      .sort((a, b) => tdProjection(b) - tdProjection(a) || a.name.localeCompare(b.name))
-  }, [data, matchup, roster, halfLife, window, book])
-  if (!data?.games) return null
-  return <PilotBoard players={players} games={data.games} mode="td" />
-}
-
-export default function Touchdowns({ away, home, week, roster, data, halfLife, window, matchup }) {
+export default function Touchdowns({ away, home, week, roster, data }) {
   const book = useAvailability()
   const pilotGame = isRamsChiefsMatchup(away?.abbr, home?.abbr)
-  const pilotMatchup = matchup || { id: `${away?.id || ''}-${home?.id || ''}`, away, home }
-  const pilotSection = pilotGame && data && roster
-    ? <TouchdownPilot data={data} matchup={pilotMatchup} roster={roster} halfLife={halfLife} window={window} book={book} />
-    : null
+  const signals = useMemo(
+    () => (pilotGame ? touchdownSignalsFromGames(data?.games, away?.abbr, home?.abbr) : null),
+    [pilotGame, data?.games, away?.abbr, home?.abbr],
+  )
   const file = fileForWeek('tdRisk', week)
   const coverage = fileForWeek('coverage', week)
   const tdCoverage = fileForWeek('tdCoverage', week)
@@ -137,7 +123,6 @@ export default function Touchdowns({ away, home, week, roster, data, halfLife, w
   const mode = selection.key === matchKey ? selection.mode : DEFAULT_TOUCHDOWN_VIEW
   const chooseSide = next => setSelection({ key: matchKey, mode: next })
   if (!file.matched || !game) return <section className="td-board" aria-label="Touchdowns">
-    {pilotSection}
     <div className="prop-section-title"><h3>Touchdowns</h3><span>Estimates · entertainment, not advice</span></div>
     <p className="td-empty">Touchdown board for {file.matched ? 'this matchup' : `Week ${week}`} is coming soon.</p>
   </section>
@@ -145,7 +130,6 @@ export default function Touchdowns({ away, home, week, roster, data, halfLife, w
   const side = combined ? null : game.sides?.[mode]
   const rules = rulesText(file.data?.rules)
   return <section className="td-board" aria-label="Touchdowns">
-    {pilotSection}
     <div className="prop-section-title"><h3>Touchdowns</h3><span>Estimates · entertainment, not advice</span></div>
     {file.data?.disclaimer && <p className="td-intro">{file.data.disclaimer}</p>}
     {rules && <p className="td-intro">{rules} An Estimate tag is a rough season-usage figure. Injury status is shown when the file has one.{game.coverageApplied ? (game.coverageStale ? ' Chances use the previous week\'s coverage mix, marked stale, capped ±10%.' : ' Chances are coverage-adjusted: 2025 TD rate vs man/zone, weighted by this defense\'s coverage mix, capped ±10%. Estimates.') : ''}</p>}
@@ -160,6 +144,6 @@ export default function Touchdowns({ away, home, week, roster, data, halfLife, w
       })}
     </div>
     {combined ? (game.sides || []).map(item => <p className="td-caption" key={`${item.offense}-${item.defense}`}>{sideCaption(item)}</p>) : side && <p className="td-caption">{sideCaption(side)}</p>}
-    {(combined ? mergeTouchdownSides(game.sides) : mergeTouchdownSides(side ? [side] : [])).map(row => <RiskRow key={row.position} row={row} ids={ids} showTeam={combined} />)}
+    {(combined ? mergeTouchdownSides(game.sides) : mergeTouchdownSides(side ? [side] : [])).map(row => <RiskRow key={row.position} row={row} ids={ids} showTeam={combined} signals={signals} />)}
   </section>
 }

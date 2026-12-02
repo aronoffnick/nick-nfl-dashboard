@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   isRamsChiefsMatchup,
   isRepeatableCeiling,
@@ -11,6 +12,10 @@ import {
   selectNotableFlyers,
   selectView,
   buildPilotProfile,
+  signalForTouchdownCard,
+  touchdownFlagClass,
+  touchdownFlagDetail,
+  touchdownSignalsFromGames,
 } from '../src/props/ramsChiefsPilot.js'
 
 test('Rams–Chiefs matchup accepts LA, LAR, and KC only as a pair', () => {
@@ -121,4 +126,144 @@ test('weeks 7–12 mark a team bye separately from a player who did not play', (
   const rush = selectView(profile, { mode: 'yards', stat: 'rushYds', status: 'all' })
   assert.equal(rush.visible, true)
   assert.equal(rush.metric, 'rushYds')
+})
+
+function boxPlayer(name, position, row, id) {
+  return {
+    id,
+    name,
+    position,
+    passYds: row.passYds ?? 0,
+    passTD: position === 'QB' ? row.td : 0,
+    passAtt: row.passAtt ?? (position === 'QB' ? 30 : 0),
+    rushYds: row.rushYds ?? (position === 'RB' ? 40 : 0),
+    rushTD: position === 'QB' ? 0 : row.td,
+    carries: row.carries ?? (position === 'RB' ? 12 : 1),
+    rec: row.rec ?? 3,
+    recYds: row.recYds ?? 20,
+    recTD: 0,
+    targets: row.targets ?? (position === 'RB' ? 3 : 6),
+  }
+}
+
+function slate(homeAbbr, homeId, rows) {
+  const weeks = [...new Set(rows.flatMap(row => row.weeks.map(week => week.week)))].sort((a, b) => a - b)
+  return weeks.map(week => ({
+    id: `g${week}`,
+    week,
+    date: `2026-10-${String(week).padStart(2, '0')}`,
+    away: { id: 'sea', abbr: 'SEA', playerBox: { players: [] } },
+    home: {
+      id: homeId,
+      abbr: homeAbbr,
+      playerBox: {
+        players: rows.map(row => boxPlayer(row.name, row.position, row.weeks.find(item => item.week === week) || { td: 0 }, row.id)),
+      },
+    },
+  }))
+}
+
+test('touchdown risk-scale cards take the touchdown signal and its flag color', () => {
+  const games = slate('LA', 'lar', [
+    {
+      id: 'kyren',
+      name: 'Kyren Williams',
+      position: 'RB',
+      weeks: [1, 2, 3, 4, 5, 6].map(week => ({ week, td: week <= 3 ? 1 : 2, carries: week <= 3 ? 8 : 18, rushYds: week <= 3 ? 30 : 90 })),
+    },
+    {
+      id: 'blake',
+      name: 'Blake Corum',
+      position: 'RB',
+      weeks: [1, 1, 1, 0, 0, 0].map((td, index) => ({ week: index + 1, td, carries: 10, rushYds: 40 })),
+    },
+    {
+      id: 'puka',
+      name: 'Puka Nacua',
+      position: 'WR',
+      weeks: [1, 1, 1, 1, 1, 1].map((td, index) => ({ week: index + 1, td, targets: 10, recYds: 80 })),
+    },
+    {
+      id: 'adams',
+      name: 'Davante Adams',
+      position: 'WR',
+      weeks: [0, 0, 0, 0, 1, 0].map((td, index) => ({ week: index + 1, td, targets: 7, recYds: 40 })),
+    },
+  ])
+  const flags = touchdownSignalsFromGames(games, 'KC', 'LA')
+  const explosion = signalForTouchdownCard(flags, { player: 'Kyren Williams', team: 'LAR', prop: 'Anytime TD' })
+  const drought = signalForTouchdownCard(flags, { player: 'Blake Corum', team: 'LAR' })
+  const floor = signalForTouchdownCard(flags, { player: 'Puka Nacua', team: 'LAR' })
+  const steady = signalForTouchdownCard(flags, { player: 'Davante Adams', team: 'LAR' })
+  assert.equal(explosion.label, 'ROLE SHIFT ↑ TD EXPLOSION')
+  assert.equal(explosion.tone, 'up')
+  assert.equal(touchdownFlagClass(explosion), 'pilot-flag pilot-flag-up')
+  assert.match(touchdownFlagDetail(explosion), /Last 3/)
+  assert.equal(drought.label, 'TD DROUGHT')
+  assert.equal(drought.tone, 'down')
+  assert.equal(touchdownFlagClass(drought), 'pilot-flag pilot-flag-down')
+  assert.equal(floor.label, 'ELITE TD FLOOR')
+  assert.equal(floor.tone, 'green')
+  assert.equal(touchdownFlagClass(floor), 'pilot-flag pilot-flag-green')
+  assert.equal(steady.label, 'STEADY ROLE')
+  assert.equal(steady.tone, 'steady')
+  assert.equal(touchdownFlagClass(steady), 'pilot-flag pilot-flag-steady')
+  assert.equal(touchdownFlagDetail(steady), '')
+  const yards = buildPilotProfile({
+    id: 'kyren',
+    name: 'Kyren Williams',
+    position: 'RB',
+    team: { id: 'lar', abbr: 'LAR' },
+    logs: games.flatMap(game => game.home.playerBox.players.filter(player => player.name === 'Kyren Williams').map(player => ({ ...player, gameId: game.id }))),
+  }, games)
+  assert.equal(yards.yards.signal.label, 'ROLE SHIFT ↑ LEAD BACK')
+  assert.notEqual(explosion.label, yards.yards.signal.label)
+})
+
+test('touchdown risk-scale flags stay on the Rams–Chiefs cards and skip thin samples', () => {
+  const games = slate('KC', 'kc', [{
+    id: 'short',
+    name: 'Noah Gray',
+    position: 'TE',
+    weeks: [{ week: 10, td: 1 }, { week: 11, td: 0 }, { week: 12, td: 0 }],
+  }])
+  const ramsChiefs = touchdownSignalsFromGames(games, 'LAR', 'KC')
+  assert.equal(signalForTouchdownCard(ramsChiefs, { player: 'Noah Gray', team: 'KC' }), null)
+  assert.equal(touchdownSignalsFromGames(games, 'KC', 'BUF').size, 0)
+  assert.equal(signalForTouchdownCard(ramsChiefs, { player: 'Noah Gray', team: 'BUF' }), null)
+  assert.equal(signalForTouchdownCard(null, { player: 'Noah Gray', team: 'KC' }), null)
+  assert.equal(touchdownFlagClass(null), '')
+  assert.equal(touchdownFlagClass({ tone: 'limited', label: 'LIMITED SAMPLE' }), '')
+})
+
+test('week 13 Rams–Chiefs touchdown cards resolve a saved-game flag', () => {
+  const history = JSON.parse(readFileSync(new URL('../src/data/history-2026.json', import.meta.url)))
+  const board = JSON.parse(readFileSync(new URL('../src/data/td-riskscale-wk13.json', import.meta.url)))
+  const game = board.games.find(row => row.key === 'KC@LAR')
+  const flags = touchdownSignalsFromGames(history.games, 'KC', 'LAR')
+  const picks = []
+  for (const side of game.sides) {
+    for (const row of side.rows) {
+      for (const slot of ['confident', 'relativelySafe', 'upside']) {
+        const value = row[slot]
+        const list = Array.isArray(value) ? value : value ? [value] : []
+        for (const pick of list) if (pick?.prop === 'Anytime TD') picks.push(pick)
+      }
+    }
+  }
+  const flagged = picks.map(pick => ({ player: pick.player, team: pick.team, signal: signalForTouchdownCard(flags, pick) })).filter(row => row.signal)
+  assert.ok(flagged.length >= 8, `expected most KC @ LAR anytime cards to carry a flag, got ${flagged.length}`)
+  for (const row of flagged) {
+    assert.match(touchdownFlagClass(row.signal), /^pilot-flag pilot-flag-(up|green|down|steady)$/)
+    assert.match(row.signal.label, /ROLE SHIFT|ELITE|REPEATABLE|TD DROUGHT|TD DIP|STEADY ROLE/)
+  }
+  const tones = new Set(flagged.map(row => row.signal.tone))
+  assert.ok(tones.has('up') && tones.has('down') && tones.has('steady'))
+  const labels = new Set(flagged.map(row => row.signal.label))
+  assert.ok([...labels].some(label => label.startsWith('ROLE SHIFT ↑')))
+  assert.ok([...labels].some(label => label === 'TD DROUGHT' || label.startsWith('TD DIP') || label.startsWith('ROLE SHIFT ↓')))
+  const kyren = flagged.find(row => row.player === 'Kyren Williams')
+  const kelce = flagged.find(row => row.player === 'Travis Kelce')
+  assert.ok(kyren?.signal?.label)
+  assert.ok(kelce?.signal?.label)
 })

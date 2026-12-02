@@ -629,6 +629,88 @@ export function pilotProfiles(players, games) {
     .filter(profile => profile?.name)
 }
 
+export function indexTouchdownSignals(players, games) {
+  const map = new Map()
+  for (const profile of pilotProfiles(players, games)) {
+    if (!isRamsOrChiefs(profile.team)) continue
+    map.set(profileKey(profile.team, profile.name), profile.tds?.signal || null)
+  }
+  return map
+}
+
+function boxPlayer(player) {
+  return {
+    id: player?.id,
+    name: player?.name,
+    position: player?.position,
+    passYds: player?.passYds,
+    passTD: player?.passTD,
+    passAtt: player?.passAtt,
+    rushYds: player?.rushYds,
+    rushTD: player?.rushTD,
+    carries: player?.carries,
+    rec: player?.rec,
+    recYds: player?.recYds,
+    recTD: player?.recTD,
+    targets: player?.targets,
+  }
+}
+
+export function touchdownSignalsFromGames(games, away, home) {
+  if (!isRamsChiefsMatchup(away, home)) return new Map()
+  const byKey = new Map()
+  const ordered = [...(games || [])].sort((a, b) => (Number(a?.week) || 0) - (Number(b?.week) || 0) || String(a?.date || '').localeCompare(String(b?.date || '')))
+  for (const game of ordered) {
+    for (const side of [game?.away, game?.home]) {
+      const team = canonTeam(side?.abbr)
+      if (!isRamsOrChiefs(team)) continue
+      for (const raw of side?.playerBox?.players || []) {
+        const position = listedPosition(raw)
+        if (!raw?.name || !['QB', 'RB', 'WR', 'TE'].includes(position)) continue
+        const key = profileKey(team, raw.name)
+        let entry = byKey.get(key)
+        if (!entry) {
+          entry = {
+            id: raw.id,
+            name: raw.name,
+            position,
+            team: { id: side.id, abbr: team },
+            logs: [],
+          }
+          byKey.set(key, entry)
+        }
+        if (raw.id != null) entry.id = raw.id
+        entry.position = position
+        entry.logs.push({
+          ...boxPlayer(raw),
+          gameId: game.id,
+          week: game.week ?? null,
+          date: game.date,
+          opponent: side === game.away ? game.home?.abbr : game.away?.abbr,
+        })
+      }
+    }
+  }
+  return indexTouchdownSignals([...byKey.values()], ordered)
+}
+
+export function signalForTouchdownCard(index, pick) {
+  if (!index || !pick?.player || !isRamsOrChiefs(pick.team)) return null
+  const signal = index.get(profileKey(pick.team, pick.player)) || null
+  if (!signal?.label || signal.kind === 'limited') return null
+  return signal
+}
+
+export function touchdownFlagClass(signal) {
+  if (signal?.tone !== 'up' && signal?.tone !== 'green' && signal?.tone !== 'down' && signal?.tone !== 'steady') return ''
+  return `pilot-flag pilot-flag-${signal.tone}`
+}
+
+export function touchdownFlagDetail(signal) {
+  if (!signal?.detail || signal.kind === 'steady' || signal.tone === 'steady' || signal.kind === 'limited') return ''
+  return signal.detail
+}
+
 export function metricLabel(metric) {
   if (metric === 'passYds') return 'Pass yards'
   if (metric === 'rushYds') return 'Rush yards'
