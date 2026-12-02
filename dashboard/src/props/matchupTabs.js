@@ -1,8 +1,11 @@
 export const BET_VIEWS = ['parlays', 'projections', 'touchdowns', 'flyers']
-export const STAT_VIEWS = ['scatter', 'stocks', 'history']
+export const STAT_VIEWS = ['scatter', 'coverage', 'stocks', 'history']
 
 const ALIAS = {
   scatter: ['stats', 'scatter'],
+  coverage: ['stats', 'coverage'],
+  'coverage-breakdown': ['stats', 'coverage'],
+  'coverage breakdown': ['stats', 'coverage'],
   history: ['stats', 'history'],
   'recent-opponents': ['stats', 'history'],
   'recent opponents': ['stats', 'history'],

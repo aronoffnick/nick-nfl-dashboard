@@ -17,6 +17,7 @@ import {boardGame,filePropCandidates,legHit,uniqueProps} from './parlayBoard.js'
 import {applyOutToGame,availabilityTag,isOutPlayer,removedLabel} from './availability.js'
 import {useAvailability} from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
+import FavoritePosition from './FavoritePosition.jsx'
 import './parlays.css'
 
 const fmt=(value,key)=>valid(value)?value.toFixed(key.toLowerCase().includes('td')?2:1):'—'
@@ -100,12 +101,12 @@ function PropRow({leg,matchup,gameLabel,scope,pilotProfile,pilotView}){
     {pilotProfile?<PilotLegContext profile={pilotProfile} view={pilotView}/>:null}
   </li>
 }
-export default function Parlays({data,matchup,roster,halfLife,window}){
+export default function Parlays({data,matchup,roster,halfLife,window,includeBackups=false}){
   const book=useAvailability()
   const rawGame=useMemo(()=>boardGame(fileForWeek('parlays',data.week),matchup.away.abbr,matchup.home.abbr),[data.week,matchup.away.abbr,matchup.home.abbr])
   const filtered=useMemo(()=>applyOutToGame(rawGame,book),[rawGame,book])
   const game=filtered.game
-  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window,book),[data,matchup,roster,halfLife,window,book])
+  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window,book,includeBackups),[data,matchup,roster,halfLife,window,book,includeBackups])
   const reviewed=useMemo(()=>themes
     .filter(theme=>theme.tier==='Safe')
     .flatMap(theme=>theme.candidates.map(player=>safeOverlapLeg(theme,player,window,fileForWeek('scatter',data.week).data?.games,matchup.away.abbr,matchup.home.abbr,halfLife)).filter(Boolean)),[themes,window,matchup.away.abbr,matchup.home.abbr,halfLife])
@@ -122,12 +123,12 @@ export default function Parlays({data,matchup,roster,halfLife,window}){
   const scope=isSeasonWindow(window)?'season':'recent'
   const profiles=useMemo(()=>{
     const roleBook=roleBookForWeek(data.week)
-    const players=boardFor(data,matchup,roster,halfLife,window).players
-      .map(player=>decorateProjection(player,book))
-      .map(player=>({...player,gate:roleDecision(player,{book:roleBook})}))
+    const projected=boardFor(data,matchup,roster,halfLife,window).players.map(player=>decorateProjection(player,book))
+    const players=projected
+      .map(player=>({...player,gate:roleDecision(player,{book:roleBook,includeBackups,teammates:projected.filter(other=>other.team?.id===player.team?.id)})}))
       .filter(player=>player.availabilityState==='out'||player.gate?.eligible)
     return pilotProfiles(players,data.games)
-  },[data,matchup,roster,halfLife,window,book])
+  },[data,matchup,roster,halfLife,window,book,includeBackups])
   const flyerHits=useMemo(()=>{
     const viewed=themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
     return flyerEntries(selectFlyerRows(viewed).shown)
@@ -152,6 +153,7 @@ export default function Parlays({data,matchup,roster,halfLife,window}){
       ? 'No player props are in the week file for this game.'
       : `No individual legs currently satisfy the Bets signal, FLYERS Safe screen, Player Projection target, and ${scope} hit requirements.`
   return <><section className="parlays-section pilot-parlay-stack" aria-label="Parlays">
+    <FavoritePosition data={data} matchup={matchup} roster={roster} halfLife={halfLife} lookback={window}/>
     <p className="prop-help">The bet generator is on the <a href="#parlay-generator">home page</a>.</p>
     <NotableBreakouts profiles={profiles}/>
     <NotableFlyers flyers={flyerHits} profiles={profiles} scorers={scorers}/>

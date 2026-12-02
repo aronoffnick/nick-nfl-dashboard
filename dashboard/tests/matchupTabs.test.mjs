@@ -14,7 +14,10 @@ test('old tab names land on the Stats sub tabs', () => {
   assert.deepEqual(parseMatchupHash('#recent-opponents'), { tab: 'stats', view: 'history' })
   assert.deepEqual(parseMatchupHash('#stocks'), { tab: 'stats', view: 'stocks' })
   assert.deepEqual(parseMatchupHash('#stat-metrics'), { tab: 'stats', view: 'stocks' })
+  assert.deepEqual(parseMatchupHash('#coverage'), { tab: 'stats', view: 'coverage' })
+  assert.deepEqual(parseMatchupHash('#stats/coverage'), { tab: 'stats', view: 'coverage' })
   assert.equal(formatMatchupHash('stats', 'history'), '#stats/history')
+  assert.equal(formatMatchupHash('stats', 'coverage'), '#stats/coverage')
 })
 
 test('bet views stay under Bets', () => {
