@@ -73,7 +73,7 @@ function SignalFlag({ signal }) {
   </div>
 }
 
-export function PilotFilters({ status, stat, onStatus, onStat, shown, total, noun = 'Rams–Chiefs players' }) {
+export function PilotFilters({ status, stat, onStatus, onStat, shown, total, noun = 'players' }) {
   return <div className="pilot-filters">
     <label>Breakout status
       <select value={status} onChange={event => onStatus(event.target.value)} aria-label="Breakout status">
@@ -149,15 +149,15 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
   const rows = profiles.map(entry => ({ ...entry, selected: selectView(entry.profile, { mode, stat, status }) }))
   const visible = rows.filter(row => row.selected.visible)
   const title = mode === 'td'
-    ? 'Rams–Chiefs touchdowns — breakout band, role-shift & recent weeks'
-    : 'Rams–Chiefs projections — breakout band, role-shift & recent weeks'
+    ? 'Touchdowns — breakout band, role-shift & recent weeks'
+    : 'Projections — breakout band, role-shift & recent weeks'
   const empty = status === 'breakout'
-    ? 'No Rams–Chiefs breakout candidates match these filters.'
+    ? 'No breakout candidates match these filters.'
     : status === 'non'
-      ? 'No Rams–Chiefs non-breakout players match these filters.'
+      ? 'No non-breakout players match these filters.'
       : stat === 'td'
-        ? 'No Rams–Chiefs players meet the touchdown-expectancy filter (0.30 projected TD, or at least two scoring games at a 25% rate).'
-        : 'No Rams–Chiefs players match this stat filter.'
+        ? 'No players meet the touchdown-expectancy filter (0.30 projected TD, or at least two scoring games at a 25% rate).'
+        : 'No players match this stat filter.'
   function toggle(id) {
     setOpenIds(current => {
       const next = new Set(current)
@@ -169,13 +169,13 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
   return <section className="pilot-board" aria-label={title}>
     <div className="pilot-head">
       <div>
-        <span className="pilot-pill">Rams–Chiefs Pilot</span>
+        <span className="pilot-pill">Pilot</span>
         <h3>{title}</h3>
-        <p>Blue bar is P26–P75. White tick is the median. Green dot is the top-25% breakout average. ▸ and ▾ open weeks 7–12. This layout is only on the Rams–Chiefs game.</p>
+        <p>Blue bar is P26–P75. White tick is the median. Green dot is the top-25% breakout average. ▸ and ▾ open weeks 7–12.</p>
       </div>
     </div>
     <PilotFilters status={status} stat={stat} onStatus={setStatus} onStat={setStat} shown={visible.length} total={profiles.length} />
-    {!visible.length ? <p className="pilot-empty">{profiles.length ? empty : 'No Rams–Chiefs players in the current tab filters.'}</p> : <div className="pilot-scroll"><table className="pilot-table">
+    {!visible.length ? <p className="pilot-empty">{profiles.length ? empty : 'No players in the current tab filters.'}</p> : <div className="pilot-scroll"><table className="pilot-table">
       <colgroup>
         <col className="pilot-col-player" />
         <col className="pilot-col-proj" />
@@ -232,13 +232,13 @@ export function NotableBreakouts({ profiles }) {
   return <section className="pilot-flyers" aria-label="Notable Breakout Players">
     <div className="pilot-flyers-head">
       <div>
-        <span className="pilot-pill">Rams–Chiefs Pilot</span>
+        <span className="pilot-pill">Pilot</span>
         <h3>Notable Breakout Players</h3>
       </div>
       <p className="pilot-note">{rows.length} with a green Repeatable Ceiling tag</p>
     </div>
-    <p className="pilot-note">Rams–Chiefs players who carry a green Repeatable Ceiling tag on Player Projections or Touchdowns. The card uses that tab’s band.</p>
-    {!rows.length ? <p className="pilot-empty">0 Rams–Chiefs players currently carry a green Repeatable Ceiling tag.</p> : <div className="pilot-flyers-grid">
+    <p className="pilot-note">Players who carry a green Repeatable Ceiling tag on Player Projections or Touchdowns. Injured and out players are left off. The card uses that tab’s band.</p>
+    {!rows.length ? <p className="pilot-empty">0 players currently carry a green Repeatable Ceiling tag.</p> : <div className="pilot-flyers-grid">
       {rows.map(row => {
         const signal = row.view?.signal
         const band = row.view?.band
@@ -273,13 +273,13 @@ export function NotableFlyers({ flyers, profiles, scorers }) {
   return <section className="pilot-flyers" aria-label="Notable Flyers">
     <div className="pilot-flyers-head">
       <div>
-        <span className="pilot-pill">Rams–Chiefs Pilot</span>
+        <span className="pilot-pill">Pilot</span>
         <h3>Notable Flyers</h3>
       </div>
       <p className="pilot-note">{result.qualifying ? `Showing ${result.shown.length} of ${result.qualifying} qualifying · never padded` : 'Showing 0 qualifying · never padded'}</p>
     </div>
-    <p className="pilot-note">A Rams–Chiefs player is listed only when they appear on the Flyers tab and also have a green repeatable-ceiling or elite-floor projection, or a touchdown-scorer entry. The list caps at 3 and is never padded.</p>
-    {!result.shown.length ? <p className="pilot-empty">0 Rams–Chiefs players qualify. Nobody on the Flyers tab for this game also has a green ceiling projection or a touchdown-scorer entry.</p> : <div className="pilot-flyers-grid">
+    <p className="pilot-note">A player is listed only when they appear on the Flyers tab and also have a green repeatable-ceiling or elite-floor projection, or a touchdown-scorer entry. Injured and out players are left off. The list caps at 3 and is never padded.</p>
+    {!result.shown.length ? <p className="pilot-empty">0 players qualify. Nobody on the Flyers tab for this game also has a green ceiling projection or a touchdown-scorer entry.</p> : <div className="pilot-flyers-grid">
       {result.shown.map(match => {
         const view = match.tabs === 'Touchdowns' ? match.profile?.tds : match.profile?.yards
         const signal = view?.signal

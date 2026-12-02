@@ -1,7 +1,9 @@
-// Rams–Chiefs (LA/LAR vs KC) pilot metrics.
+// Pilot metrics for every matchup on the slate.
 // Reads player.logs and the week list already on dashboard games.
 // Does not call or modify breakoutRating, boardFor, roleDecision, or other shared boards.
 // Depth labels come from the Week 13 role sheet so a backup is not called the lead back.
+// History files, role sheets, and boards do not share one abbreviation for every club.
+// LA/LAR, WAS/WSH, and JAC/JAX collapse to one key before logs, sheets, and signals are joined.
 import rbSheet from './rb-starters-week13.json' with { type: 'json' }
 
 export const PILOT_WEEKS = [7, 8, 9, 10, 11, 12]
@@ -12,21 +14,36 @@ const YARD_FLOOR = { passYds: 12, rushYds: 12, recYds: 12, td: 0.35 }
 const USAGE_FLOOR = { passAtt: 3, carries: 2, targets: 1.5 }
 const STARTER_MEDIAN = { passYds: 180, rushYds: 40, recYds: 40, td: 0.45 }
 
+// Canonical abbreviations for all 32 clubs. Aliases that show up in history or week files
+// point at the same key the game logs use (LAR, WSH, JAX).
+export const NFL_TEAMS = Object.freeze([
+  'ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE',
+  'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC',
+  'LV', 'LAC', 'LAR', 'MIA', 'MIN', 'NE', 'NO', 'NYG',
+  'NYJ', 'PHI', 'PIT', 'SEA', 'SF', 'TB', 'TEN', 'WSH',
+])
+
+const TEAM_ALIAS = {
+  LA: 'LAR',
+  LAR: 'LAR',
+  WAS: 'WSH',
+  WSH: 'WSH',
+  JAC: 'JAX',
+  JAX: 'JAX',
+}
+
 export function canonTeam(abbr) {
   const key = String(abbr || '').trim().toUpperCase()
-  if (key === 'LA' || key === 'LAR') return 'LAR'
-  return key
+  return TEAM_ALIAS[key] || key
 }
 
-export function isRamsOrChiefs(abbr) {
-  const key = canonTeam(abbr)
-  return key === 'LAR' || key === 'KC'
-}
-
-export function isRamsChiefsMatchup(away, home) {
-  const a = canonTeam(away)
-  const b = canonTeam(home)
-  return (a === 'LAR' && b === 'KC') || (a === 'KC' && b === 'LAR')
+function matchupTeams(away, home) {
+  const teams = new Set()
+  for (const abbr of [away, home]) {
+    const key = canonTeam(abbr)
+    if (key) teams.add(key)
+  }
+  return teams
 }
 
 export function playerTeam(player) {
@@ -399,7 +416,6 @@ export function statMatches(position, stat) {
 
 export function selectView(profile, { mode = 'yards', stat = 'all', status = 'all' } = {}) {
   if (!profile) return { visible: false }
-  if (!isRamsOrChiefs(profile.team)) return { visible: false }
   if (!statMatches(profile.position, stat)) return { visible: false }
   const view = mode === 'td' || stat === 'td' ? profile.tds : profile.yards
   if (stat === 'td' && !profile.tds.qualifies) return { visible: false }
@@ -506,7 +522,6 @@ export function flyerEntries(shown) {
     const player = row.view?.closest
     if (!player?.name) continue
     const team = playerTeam(player) || row.theme?.offense?.abbr || ''
-    if (!isRamsOrChiefs(team)) continue
     const key = profileKey(team, player.name)
     const rate = isNum(row.view?.rate) ? row.view.rate : 0
     const prev = byKey.get(key)
@@ -530,7 +545,6 @@ export function touchdownScorers(game) {
   const take = pick => {
     if (!pick?.player) return
     const team = pick.team || ''
-    if (team && !isRamsOrChiefs(team)) return
     const key = profileKey(team, pick.player)
     if (seen.has(key)) return
     seen.add(key)
@@ -559,9 +573,9 @@ export function selectNotableFlyers({ flyers = [], profiles = [], scorers = [], 
   const scorerKeys = new Set(scorers.map(scorer => profileKey(scorer.team, scorer.name)))
   const matches = []
   for (const flyer of flyers) {
-    if (!isRamsOrChiefs(flyer.team)) continue
     const key = profileKey(flyer.team, flyer.name)
     const profile = profileBy.get(key) || null
+    if (profile?.availabilityState === 'out') continue
     const yardKind = profile?.yards?.signal?.kind
     const onProj = yardKind === 'repeatable' || yardKind === 'elite'
     const tdKind = profile?.tds?.signal?.kind
@@ -587,7 +601,7 @@ export function isRepeatableCeiling(signal) {
 export function selectNotableBreakouts(profiles = []) {
   const rows = []
   for (const profile of profiles) {
-    if (!profile || !isRamsOrChiefs(profile.team)) continue
+    if (!profile) continue
     if (profile.availabilityState === 'out') continue
     const onProj = isRepeatableCeiling(profile.yards?.signal)
     const onTd = isRepeatableCeiling(profile.tds?.signal)
@@ -632,7 +646,6 @@ export function profileForLeg(profiles, leg) {
   const file = typeof leg.player === 'string'
   const name = file ? leg.player : leg.player?.name
   const team = file ? leg.team : playerTeam(leg.player) || leg.theme?.offense?.abbr
-  if (!isRamsOrChiefs(team)) return null
   const key = profileKey(team, name)
   return (profiles || []).find(profile => profileKey(profile.team, profile.name) === key) || null
 }
@@ -646,7 +659,6 @@ export function pilotProfiles(players, games) {
 export function indexTouchdownSignals(players, games) {
   const map = new Map()
   for (const profile of pilotProfiles(players, games)) {
-    if (!isRamsOrChiefs(profile.team)) continue
     map.set(profileKey(profile.team, profile.name), profile.tds?.signal || null)
   }
   return map
@@ -671,13 +683,14 @@ function boxPlayer(player) {
 }
 
 export function touchdownSignalsFromGames(games, away, home) {
-  if (!isRamsChiefsMatchup(away, home)) return new Map()
+  const wanted = matchupTeams(away, home)
+  if (!wanted.size) return new Map()
   const byKey = new Map()
   const ordered = [...(games || [])].sort((a, b) => (Number(a?.week) || 0) - (Number(b?.week) || 0) || String(a?.date || '').localeCompare(String(b?.date || '')))
   for (const game of ordered) {
     for (const side of [game?.away, game?.home]) {
       const team = canonTeam(side?.abbr)
-      if (!isRamsOrChiefs(team)) continue
+      if (!team || !wanted.has(team)) continue
       for (const raw of side?.playerBox?.players || []) {
         const position = listedPosition(raw)
         if (!raw?.name || !['QB', 'RB', 'WR', 'TE'].includes(position)) continue
@@ -709,7 +722,7 @@ export function touchdownSignalsFromGames(games, away, home) {
 }
 
 export function signalForTouchdownCard(index, pick) {
-  if (!index || !pick?.player || !isRamsOrChiefs(pick.team)) return null
+  if (!index || !pick?.player) return null
   const signal = index.get(profileKey(pick.team, pick.player)) || null
   if (!signal?.label || signal.kind === 'limited') return null
   return signal
