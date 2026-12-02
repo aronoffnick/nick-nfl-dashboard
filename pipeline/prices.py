@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from line_match import clear_nearest_line, is_nearest_line, stamp_nearest_line  # noqa: E402
 from nflboard.correlation import rescore_parlay  # noqa: E402
 from nflboard.logic import TEAM_NAMES, name_key, recompute_gaps  # noqa: E402
+from nflboard.value import annotate_value  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 SNAPSHOT_URL = "https://getoddy.com/api/snapshot"
@@ -79,7 +80,17 @@ def quote_for(markets, market, player, side, line):
         book = side_row.get("bestBook")
         if price is None or not book:
             return None
-        return {"price": int(round(float(price))), "book": BOOKS.get(book, book), "line": point}
+        found = {"price": int(round(float(price))), "book": BOOKS.get(book, book), "line": point}
+        other_key = "under" if side_key == "over" else "over"
+        other = (row.get(other_key) or {}).get("bestAmerican")
+        if other not in (None, "", 0):
+            try:
+                opposite = int(round(float(other)))
+            except (TypeError, ValueError):
+                opposite = None
+            if opposite not in (None, 0):
+                found["oppositePrice"] = opposite
+        return found
     if nearest is not None and abs(float(nearest.get("point")) - float(line)) > 0.01:
         return {"mismatch": nearest.get("point")}
     return None
@@ -143,10 +154,38 @@ def apply_td_prices(game, markets, when, url, refresh=False):
     return filled
 
 
+def _other_moneyline(moneylines, team):
+    """The other team's posted moneyline, when that quote is actually there."""
+    if not isinstance(moneylines, dict):
+        return None
+    for abbr, quote in moneylines.items():
+        if abbr == team or not isinstance(quote, dict) or quote.get("price") in (None, ""):
+            continue
+        try:
+            number = int(round(float(quote["price"])))
+        except (TypeError, ValueError):
+            continue
+        if number != 0:
+            return number
+    return None
+
+
+def _remember_opposite(leg, opposite):
+    """Store a quoted other side. Returns True only when the value changes."""
+    if opposite is None or not isinstance(leg, dict):
+        return False
+    if leg.get("oppositePrice") == opposite:
+        return False
+    leg["oppositePrice"] = opposite
+    return True
+
+
 def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
     filled = 0
     for leg in game.get("legs") or []:
         if _team_market(leg):
+            if (leg.get("kind") == "ml" or leg.get("market") == "ML") and _remember_opposite(leg, _other_moneyline(moneylines, leg.get("team"))):
+                filled += 1
             if refresh or leg.get("price") not in (None, ""):
                 continue
             quote = moneylines.get(leg.get("team"))
@@ -193,6 +232,9 @@ def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
             clear_nearest_line(leg)
         price = found["price"]
         book = found["book"]
+        if found.get("oppositePrice") is not None and leg.get("oppositePrice") != found["oppositePrice"]:
+            leg["oppositePrice"] = found["oppositePrice"]
+            filled += 1
         if leg.get("price") == price and leg.get("book") == book and leg.get("asof") == when:
             continue
         leg["price"] = price
@@ -201,6 +243,8 @@ def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
         leg["priced"] = True
         leg["asof"] = when
         filled += 1
+    for leg in game.get("legs") or []:
+        annotate_value(leg)
     note = "Refreshed from a static getoddy snapshot. Not a live price." if refresh else "Saved when the weekly job ran. Not a live price."
     if refresh:
         snap = game.setdefault("snapshot", {})

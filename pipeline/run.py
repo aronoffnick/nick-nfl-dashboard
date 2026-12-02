@@ -146,6 +146,8 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
     from nflboard.features import build_features, write_features
     from nflboard.qb_starters import DASHBOARD_FILE
 
+    from nflboard.value import load_board_margins
+
     features = build_features(stats, schedule, pbp, _load_snaps(root, season), season, week)
     bundle = build_week(
         stats, schedule, pbp, season, week, adjustments,
@@ -154,6 +156,7 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
         starters_path=DASHBOARD_FILE if drop_backup_qbs else None,
         espn_ids=espn_ids,
         features=features,
+        board_margins=load_board_margins(root, week),
     )
     if not bundle["slate"]:
         raise SystemExit(f"No {season} week {week} games in the nflverse schedule. Nothing was written.")

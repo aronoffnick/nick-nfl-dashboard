@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 from nflboard.logic import recompute_gaps  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
+from nflboard.value import annotate_value  # noqa: E402
 
 API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
 ET = ZoneInfo("America/New_York")
@@ -156,6 +157,25 @@ def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
             continue
         if not quote or quote.get("price") is None:
             continue
+        if _is_moneyline(leg) or _is_spread(leg):
+            book_block = odds.get("moneyline") if _is_moneyline(leg) else (odds.get("spread") if isinstance(odds.get("spread"), dict) else None)
+            other = None
+            for abbr, side in (book_block or {}).items():
+                if abbr in {leg.get("team"), "homeLine", "awayLine"} or not isinstance(side, dict):
+                    continue
+                if side.get("price") in (None, ""):
+                    continue
+                try:
+                    other = int(round(float(side["price"])))
+                except (TypeError, ValueError):
+                    continue
+                if other != 0:
+                    break
+            else:
+                other = None
+            if other not in (None, 0) and leg.get("oppositePrice") != other:
+                leg["oppositePrice"] = other
+                changed += 1
         price = int(quote["price"])
         book = quote.get("book") or odds.get("book")
         saved = leg.get("priced") and leg.get("book") not in (None, "", "ESPN")
@@ -173,6 +193,9 @@ def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
         if line is not None:
             leg["line"] = line
         changed += 1
+    for leg in game.get("legs") or []:
+        if isinstance(leg, dict):
+            annotate_value(leg)
     if refresh and isinstance(odds.get("moneyline"), dict):
         market = game.get("market")
         if not isinstance(market, dict):

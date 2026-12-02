@@ -2,6 +2,7 @@
 // from the game-day leg pool in parlays-wkN.json. Only legs with a saved getoddy snapshot price are used.
 // Same-game parlays rank by the correlation-adjusted hit chance. Feature weights scale that
 // rank only while pipeline/feature-weights.json is enabled and a weight is non-zero.
+import { annotateValue, attachSiblingOpposite, isMismatchLeg } from './annotateValue.js'
 import { isOutPlayer } from './availability.js'
 import { resolveWeights, weightsActive } from './featureRank.js'
 import { rejectionReason, scoreParlay } from './generatorFilters.js'
@@ -24,11 +25,12 @@ function parseOdds(value) {
 }
 
 // Pool filtering. Returns { legs, excluded } where excluded counts why legs were left out.
-export function generatorPool(game, { teams, position = 'All positions', includeTD = false, unavailable = null, role = 'all', flyerTheme = 'all', flyerTier = 'any', trend = 'any', includeBackups = false, book = null, teammates = null, weights = null } = {}) {
-  const excluded = { unpriced: 0, td: 0, team: 0, position: 0, out: 0, unavailable: 0, role: 0, flyer: 0, trend: 0 }
+export function generatorPool(game, { teams, position = 'All positions', includeTD = false, unavailable = null, role = 'all', flyerTheme = 'all', flyerTier = 'any', trend = 'any', includeBackups = false, book = null, teammates = null, weights = null, mismatchesOnly = false } = {}) {
+  const excluded = { unpriced: 0, td: 0, team: 0, position: 0, out: 0, unavailable: 0, role: 0, flyer: 0, trend: 0, mismatch: 0 }
   const gate = { role, flyerTheme, flyerTier, trend, includeBackups, book, teammates, unavailable, weights: resolveWeights(weights) }
   const legs = []
-  for (const leg of game?.legs || []) {
+  for (const source of attachSiblingOpposite(game?.legs)) {
+    const leg = { ...source }
     if (leg.kind !== 'ml' && isOutPlayer({ name: leg.player, team: leg.team, id: leg.espnId }, unavailable)) { excluded.out++; continue }
     if (teams?.length && !teams.includes(leg.team)) { excluded.team++; continue }
     if (leg.kind === 'td' && !includeTD) { excluded.td++; continue }
@@ -37,6 +39,8 @@ export function generatorPool(game, { teams, position = 'All positions', include
     const reason = rejectionReason(leg, gate)
     if (reason === 'out' && (leg.unavailable || leg.stale)) { excluded.unavailable++; continue }
     if (reason) { excluded[reason] = (excluded[reason] || 0) + 1; continue }
+    annotateValue(leg)
+    if (mismatchesOnly && !isMismatchLeg(leg)) { excluded.mismatch++; continue }
     legs.push(leg)
   }
   return { legs: legs.sort((a, b) => b.p - a.p), excluded }
@@ -48,9 +52,9 @@ function playerKey(leg) {
 
 // Top combinations: one leg per player, at most one moneyline.
 // Rank is the correlation-adjusted hit chance times the capped feature boost.
-export function generateBets(game, { legs: size = 2, teams, position, includeTD, minOdds, maxOdds, top = 3, poolLimit = 30, unavailable = null, role = 'all', flyerTheme = 'all', flyerTier = 'any', trend = 'any', includeBackups = false, book = null, teammates = null, weights = null } = {}) {
+export function generateBets(game, { legs: size = 2, teams, position, includeTD, minOdds, maxOdds, top = 3, poolLimit = 30, unavailable = null, role = 'all', flyerTheme = 'all', flyerTier = 'any', trend = 'any', includeBackups = false, book = null, teammates = null, weights = null, mismatchesOnly = false } = {}) {
   const resolvedWeights = resolveWeights(weights)
-  const { legs: pool, excluded } = generatorPool(game, { teams, position, includeTD, unavailable, role, flyerTheme, flyerTier, trend, includeBackups, book, teammates, weights: resolvedWeights })
+  const { legs: pool, excluded } = generatorPool(game, { teams, position, includeTD, unavailable, role, flyerTheme, flyerTier, trend, includeBackups, book, teammates, weights: resolvedWeights, mismatchesOnly })
   const lo = parseOdds(minOdds), hi = parseOdds(maxOdds)
   if (Number.isNaN(lo) || Number.isNaN(hi)) return { results: [], excluded, pool: pool.length, error: 'Odds must be American odds like +300 or -150.' }
   const loD = lo == null ? null : americanToDecimal(lo), hiD = hi == null ? null : americanToDecimal(hi)
