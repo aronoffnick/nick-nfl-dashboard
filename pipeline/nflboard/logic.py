@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from nflboard.aliases import alias_keys
+from nflboard.correlation import build_corr, correlation_rows, joint_probability, team_margins
+from nflboard.distribution import hit_probability
 
 TEAM_NAMES = {
     "ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens",
@@ -793,9 +795,9 @@ def _prop_leg(player, stat, defense):
     n = len(values)
     if n < 4:
         return None
-    hits = sum(1 for value in values if (value > line if side == "Over" else value < line))
-    prob = (hits + SHRINK_K / 2) / (n + SHRINK_K)
-    prob = max(0.02, min(0.98, prob))
+    priced = hit_probability(proj, line, side, values, player.get("pos"), market)
+    hits = priced["hits"]
+    prob = priced["p"]
     edge = (float(proj) - line) / line * 100 if line else None
     season = f"{side} in {hits} of {n}"
     label = f"{player['name']} {side.lower()} {line:g} {market}"
@@ -810,7 +812,15 @@ def _prop_leg(player, stat, defense):
         "line": line,
         "label": label,
         "card_label": f"{player['name']} · {side.lower()} {line:g} {market.replace('yds', 'yards').replace('Pass yards', 'passing yards').replace('Rush yards', 'rushing yards').replace('Rec yards', 'receiving yards')}",
-        "p": round_num(prob, 3),
+        "p": priced["p"],
+        "modelP": priced["modelP"],
+        "normalP": priced["normalP"],
+        "mu": priced["mu"],
+        "sigma": priced["sigma"],
+        "sigmaSource": priced["sigmaSource"],
+        "sigmaN": priced["sigmaN"],
+        "modelLine": priced["modelLine"],
+        "pLine": priced["pLine"],
         "center": round_num(proj, 2),
         "center_kind": "mean",
         "season": season,
@@ -832,10 +842,12 @@ def _prop_leg(player, stat, defense):
     return leg
 
 
-def _cards(legs):
+def _cards(legs, corr=None, detail=None):
     pool = sorted(legs, key=lambda leg: (-leg["p"], leg["player"], leg["market"]))[:14]
     cards = []
     used = set()
+    table = corr or {}
+    notes = detail or {}
 
     def take(size, count, title):
         found = 0
@@ -860,12 +872,12 @@ def _cards(legs):
                 "label": f"{title} {found}" if count > 1 else title,
                 "score": int(score),
                 "legs": [leg["id"] for leg in combo],
-                "combined": round_num(product, 4),
+                "combined": round_num(joint_probability(combo, table), 4),
                 "independent": round_num(product, 4),
                 "all_priced": False,
                 "payout": None,
                 "implied": None,
-                "correlations": [],
+                "correlations": correlation_rows(combo, table, notes),
             })
             if found >= count:
                 return
@@ -927,7 +939,7 @@ def recompute_gaps(game: dict) -> None:
     game["gaps"] = ([_unpriced_gap(count)] if count else []) + rest
 
 
-def parlay_game(away, home, meta, players, scoring):
+def parlay_game(away, home, meta, players, scoring, margins=None):
     legs = []
     for player in players:
         if player["team"] not in {away, home} or player["games"] < 4:
@@ -983,6 +995,7 @@ def parlay_game(away, home, meta, players, scoring):
                 "flags": "",
             })
     prop_legs = [leg for leg in legs if leg["kind"] == "prop"]
+    corr, detail = build_corr(legs, players, margins)
     return {
         "game": f"{away}-{home}",
         "away": away,
@@ -1002,8 +1015,9 @@ def parlay_game(away, home, meta, players, scoring):
         "gaps": [NO_SNAPSHOT_GAP],
         "dropped": [],
         "legs": legs,
-        "safe_overlap_cards": _cards(prop_legs),
-        "corr": {},
+        "safe_overlap_cards": _cards(prop_legs, corr, detail),
+        "corr": corr,
+        "corrDetail": detail,
         "scoringRecord": {"away": off.get("record"), "home": home_s.get("record")},
     }
 
@@ -1185,6 +1199,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     td_games = []
     parlay_games = {}
     coverage_games = {}
+    margins = team_margins(schedule, week)
     active = getattr(unavailable, "active", None)
     depth_roles = getattr(unavailable, "depth_roles", None)
     qb_starter = {}
@@ -1279,7 +1294,12 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             scatter_games.setdefault(key, {"players": []})
             scatter_games[key]["players"].append(scatter_row)
         touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter, features=features)
-        parlay = parlay_game(away, home, meta, [player for player in roster if not player.get("skipParlay")], scoring)
+        parlay = parlay_game(
+            away, home, meta,
+            [player for player in roster if not player.get("skipParlay")],
+            scoring,
+            margins=margins,
+        )
         _stamp_leg_features(parlay, features)
         if parlay_held:
             parlay["dropped"] = list(parlay.get("dropped") or []) + parlay_held
@@ -1329,7 +1349,10 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             "disclaimer": "Model estimates. No sportsbook prices were available, so every price is blank. Entertainment, not advice.",
             "method": (
                 "Legs sit on the pipeline projection, on the side of a half-point line the projection favors. "
-                "Hit chances are the player's own prior games on that side, shrunk toward one half. "
+                "Hit chances are a normal distribution. Sigma is the player's game-to-game dispersion, "
+                "shrunk toward a position prior when the sample is small. "
+                "A nearest book line recomputes that probability at the posted line and leaves the leg id on the model line. "
+                "Same-game parlays use the correlation table instead of treating the legs as independent. "
                 "Prices are blank."
             ),
             "rules": {"min_games": 4, "min_line": MIN_LINE, "prices": "blank unless a saved snapshot is merged in"},

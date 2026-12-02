@@ -8,6 +8,8 @@ is not used. This module does not invent a number.
 """
 from __future__ import annotations
 
+from nflboard.distribution import recompute_at_line, restore_model_probability
+
 EXACT_GAP = 0.01
 NEAREST_FLAG = "nearest line, not the model line"
 NEAREST_RATIO = 0.15
@@ -165,6 +167,7 @@ def clear_nearest_line(leg, *, mismatch=None) -> bool:
         leg.pop(field, None)
     leg["price"] = None
     leg["priced"] = False
+    restore_model_probability(leg)
     if flags:
         leg["flags"] = flags
     else:
@@ -196,6 +199,7 @@ def stamp_nearest_line(leg, rows, *, name_key, books=None, asof=None, market=Non
         and leg.get("asof") == asof
     )
     if same:
+        recompute_at_line(leg, quote["bookLine"])
         return "kept"
     leg["price"] = quote["price"]
     leg["book"] = quote["book"]
@@ -208,4 +212,5 @@ def stamp_nearest_line(leg, rows, *, name_key, books=None, asof=None, market=Non
     if asof:
         leg["asof"] = asof
     leg["flags"] = _merge_flag(leg.get("flags"))
+    recompute_at_line(leg, quote["bookLine"])
     return "wrote"

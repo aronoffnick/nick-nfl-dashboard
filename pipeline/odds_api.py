@@ -47,6 +47,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from line_match import NEAREST_FLAG, is_nearest_line  # noqa: E402
+from nflboard.correlation import rescore_parlay  # noqa: E402
+from nflboard.distribution import restore_model_probability  # noqa: E402
 from nflboard.logic import TEAM_NAMES, name_key, recompute_gaps  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
@@ -559,6 +561,7 @@ def apply_quote(target: dict, quote: dict) -> bool:
     holder["priceSource"] = SOURCE
     holder["source"] = SOURCE
     _drop_nearest_mark(holder)
+    restore_model_probability(holder)
     return True
 
 
@@ -894,6 +897,7 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
             note_td_snapshot(plan["td"], fallback, td_filled)
             touched.setdefault(plan["week"], set()).add("td")
         if parlay_filled and plan["parlay"] is not None:
+            rescore_parlay(plan["parlay"])
             note_parlay_snapshot(plan["parlay"], fallback, parlay_filled)
             touched.setdefault(plan["week"], set()).add("parlay")
         record = events_log.get(plan["key"])
