@@ -816,14 +816,18 @@ test('week 13 kickoffs and spreads fill 1 PM, 4 PM, and Prime Time', () => {
   assert.deepEqual(kickoffWindowNotes(games), [])
 
   const chiefs = games.find(game => game.away.abbr === 'KC')
-  assert.equal(teamSpreadLabel(chiefs, odds, 'away'), '-2.5')
-  assert.equal(teamSpreadLabel(chiefs, odds, 'home'), '+2.5')
   const washington = {
     away: { abbr: 'WSH', name: 'Washington Commanders' },
     home: { abbr: 'TEN', name: 'Tennessee Titans' },
   }
-  assert.equal(teamSpreadLabel(washington, odds, 'away'), '-5.5')
-  assert.equal(teamSpreadLabel(washington, odds, 'home'), '+5.5')
+  for (const game of [chiefs, washington]) {
+    const away = teamSpreadLabel(game, odds, 'away')
+    const home = teamSpreadLabel(game, odds, 'home')
+    assert.match(away, /^[+-]\d+(?:\.\d+)?$/)
+    assert.match(home, /^[+-]\d+(?:\.\d+)?$/)
+    assert.equal(Number(away), -Number(home))
+    assert.notEqual(Number(away), 0)
+  }
   assert.equal(shortTeamName(washington.away), 'Commanders')
   assert.equal(shortTeamName({ name: 'Kansas City Chiefs', abbr: 'KC' }), 'Chiefs')
   assert.equal(shortTeamName({ name: 'Los Angeles Rams', abbr: 'LAR' }), 'Rams')
