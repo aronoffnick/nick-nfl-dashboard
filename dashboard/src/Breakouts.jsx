@@ -1,23 +1,15 @@
 import { useState } from 'react'
 import WeeklyGames from './WeeklyGames.jsx'
-import {
-  breakoutPicks,
-  breakoutsBoard,
-  formatEdge,
-  formatModelPct,
-  longshotOddsLabel,
-  longshotProps,
-  milestoneBoards,
-  milestonesFootnote,
-} from './data/breakoutsBoard.js'
+import { formatEdge, formatModelPct } from './data/breakoutsBoard.js'
+import { liveBreakouts } from './data/liveBreakouts.js'
 import './Breakouts.css'
 
-function BreakoutColumn() {
-  const picks = breakoutPicks()
+function BreakoutColumn({ board }) {
+  const picks = board.picks
   return <section className="breakouts-column" aria-label="Breakouts (v3)">
     <h3>Breakouts (v3)</h3>
-    {breakoutsBoard.meta ? <p className="breakouts-meta">{breakoutsBoard.meta}</p> : null}
-    {breakoutsBoard.snapshot?.oddsSource ? <p className="breakouts-source">{breakoutsBoard.snapshot.oddsSource}</p> : null}
+    {board.meta ? <p className="breakouts-meta">{board.meta}</p> : null}
+    {board.snapshot?.oddsSource ? <p className="breakouts-source">{board.snapshot.oddsSource}</p> : null}
     {picks.length ? <ol className="breakouts-list">
       {picks.map(pick => <li key={`${pick.player}-${pick.prop}`} className="breakouts-card">
         <span className="breakouts-copy">
@@ -35,9 +27,9 @@ function BreakoutColumn() {
   </section>
 }
 
-function LongshotColumn() {
-  const props = longshotProps()
-  const title = breakoutsBoard.longshots?.title || 'Longshots by Odds Tier'
+function LongshotColumn({ board }) {
+  const props = board.longshots.props
+  const title = board.longshots.title || 'Longshots by Odds Tier'
   return <section className="breakouts-column" aria-label={title}>
     <h3>{title}</h3>
     {props.length ? <ol className="breakouts-list">
@@ -47,27 +39,29 @@ function LongshotColumn() {
           <span className="breakouts-player">{prop.player}</span>
           <span className="breakouts-detail">{prop.team} · {prop.prop}</span>
           <span className="breakouts-detail">{prop.game}</span>
-          <span className="breakouts-note">{formatModelPct(prop.modelPct)} model · {prop.note}</span>
+          <span className="breakouts-note">{prop.note}</span>
         </span>
-        <span className={prop.posted ? 'breakouts-odds is-real' : 'breakouts-odds is-fair'}>{longshotOddsLabel(prop)}</span>
+        <span className={prop.posted ? 'breakouts-odds is-real' : 'breakouts-odds is-fair'}>{prop.oddsLabel}</span>
       </li>)}
     </ol> : <p className="breakouts-empty">No longshots in this snapshot.</p>}
   </section>
 }
 
-function MilestonesDrawer() {
-  const boards = milestoneBoards()
-  const footnote = milestonesFootnote()
+function MilestonesDrawer({ board }) {
+  const boards = board.milestones.boards
+  const footnote = board.milestones.footnote
   return <div className="milestones-drawer" id="milestones-drawer">
     <div className="milestones-grid">
-      {boards.map(board => <section key={board.id || board.title} className="milestone-board" aria-label={board.title}>
-        <h3>{board.title}</h3>
-        <ol className="milestone-list">
-          {board.rows.map(row => <li key={`${board.title}-${row.player}`} className="milestone-row">
+      {boards.map(item => <section key={item.id || item.title} className="milestone-board" aria-label={item.title}>
+        <h3>{item.title}</h3>
+        <ol className="milestone-list" start={item.rankStart || 1}>
+          {item.rows.map(row => <li key={`${item.title}-${row.player}`} className="milestone-row">
             <span className="milestone-player">
               {row.player}
               <span className="milestone-team">{row.team}</span>
               {row.availability === 'Q' ? <span className="milestone-q">Q</span> : null}
+              {row.tag ? <span className={row.fragile ? 'milestone-signal is-down' : 'milestone-signal'}>{row.tag}</span> : null}
+              {row.coverageNote ? <small className="milestone-flag">{row.coverageNote}</small> : null}
             </span>
             <span className="milestone-stat">{formatModelPct(row.modelPct)}</span>
             <span className="milestone-stat">{row.hit}</span>
@@ -80,8 +74,8 @@ function MilestonesDrawer() {
   </div>
 }
 
-function BreakoutsPanel({ open, onToggle }) {
-  const subtitle = breakoutsBoard.criteriaLabel || 'Tightened v3 criteria · role-shift & ceiling qualifiers only'
+function BreakoutsPanel({ open, onToggle, board }) {
+  const subtitle = board.criteriaLabel || 'Tightened v3 criteria · role-shift & ceiling qualifiers only'
   return <section className="breakouts-box" aria-label="Breakouts and longshots">
     <div className="breakouts-head">
       <div className="breakouts-title">
@@ -97,21 +91,22 @@ function BreakoutsPanel({ open, onToggle }) {
       >Milestones Drawer {open ? '▴' : '▾'}</button>
     </div>
     <div className="breakouts-columns">
-      <BreakoutColumn />
-      <LongshotColumn />
+      <BreakoutColumn board={board} />
+      <LongshotColumn board={board} />
     </div>
   </section>
 }
 
 export default function MatchupStrip({ matchups, onOpen }) {
   const [open, setOpen] = useState(false)
+  const board = liveBreakouts()
   return <div className="slate-stack">
     <div className="slate-strip">
       <div className="slate-strip-favorites">
         <WeeklyGames matchups={matchups} onOpen={onOpen} />
       </div>
-      <BreakoutsPanel open={open} onToggle={() => setOpen(value => !value)} />
+      <BreakoutsPanel open={open} onToggle={() => setOpen(value => !value)} board={board} />
     </div>
-    {open ? <MilestonesDrawer /> : null}
+    {open ? <MilestonesDrawer board={board} /> : null}
   </div>
 }

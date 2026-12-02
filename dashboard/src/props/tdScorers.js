@@ -270,8 +270,14 @@ function roleLabel(row) {
   return row.player.position
 }
 
+export function defenseLeaks(profile) {
+  const rate = Number(profile?.rate)
+  const lambda = Number(profile?.lambda)
+  return (Number.isFinite(rate) && rate >= LEAK_RATE) || (Number.isFinite(lambda) && lambda >= LEAK_LAMBDA)
+}
+
 function leaks(profile) {
-  return profile.rate >= LEAK_RATE || profile.lambda >= LEAK_LAMBDA
+  return defenseLeaks(profile)
 }
 
 export function filterTdAxis(legs, mode = 'mix') {

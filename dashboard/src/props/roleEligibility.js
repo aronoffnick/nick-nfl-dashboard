@@ -15,7 +15,7 @@ import wrRows from './wr-starters-week12.json' with { type: 'json' }
 export function nameKey(value) {
   return String(value || '').toLowerCase().replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim()
 }
-function teamKey(value) {
+export function teamKey(value) {
   return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 }
 function clamp(value, min, max) { return Math.max(min, Math.min(max, value)) }
