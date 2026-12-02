@@ -80,7 +80,7 @@ function PropRow({leg,matchup,gameLabel,scope,pilotProfile,pilotView}){
   const pct=hit==null?null:Math.round(hit*100)
   const note=file?(leg.confidence?`hit chance · ${leg.confidence}`:'hit chance'):'overlap'
   const tag=availabilityTag({name,team:abbr,id:leg.espnId||leg.player?.id},book)
-  return <li className="parlay-leg-card">
+  return <li className={pilotProfile ? 'parlay-leg-card has-pilot-leg' : 'parlay-leg-card'}>
     {team.logo?<img className="parlay-leg-logo" src={team.logo} alt=""/>:<span className="parlay-leg-logo parlay-leg-logo-fallback" aria-hidden="true">{abbr}</span>}
     <div className="parlay-leg-copy">
       <span className="parlay-team">{abbr} · {pos}</span>

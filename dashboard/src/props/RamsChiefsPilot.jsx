@@ -14,6 +14,17 @@ import {
 } from './ramsChiefsPilot.js'
 import './ramsChiefsPilot.css'
 
+function bandAria(band, metric) {
+  const unit = metric === 'td' ? 'TD' : 'yd'
+  return `P26 ${formatStat(band.p26, metric)}, median ${formatStat(band.median, metric)}, P75 ${formatStat(band.p75, metric)}, breakout average ${formatStat(band.breakoutAvg, metric)} ${unit}`
+}
+
+function bandDetail(band, metric) {
+  const max = `Max ${formatStat(band.max, metric, metric === 'td' ? 0 : 1)}${band.maxWeek ? ` (W${band.maxWeek})` : ''}`
+  const twoPlus = metric === 'td' && band.twoPlus != null ? `2+ TD: ${band.twoPlus}×` : ''
+  return [max, twoPlus].filter(Boolean).join(' · ')
+}
+
 function BreakoutBand({ band, metric, compact = false }) {
   if (!band) return <span className="pilot-band-empty">Fewer than 4 games</span>
   const unit = metric === 'td' ? 'TD' : 'yd'
@@ -24,7 +35,20 @@ function BreakoutBand({ band, metric, compact = false }) {
   const left = pct(band.p26)
   const right = pct(band.p75)
   const width = Math.max(right - left, 1.5)
-  return <div className={compact ? 'pilot-band pilot-band-compact' : 'pilot-band'} role="img" aria-label={`P26 ${formatStat(band.p26, metric)}, median ${formatStat(band.median, metric)}, P75 ${formatStat(band.p75, metric)}, breakout average ${formatStat(band.breakoutAvg, metric)} ${unit}`}>
+  const aria = bandAria(band, metric)
+  if (compact) {
+    const text = `P26–P75 ${formatStat(band.p26, metric)}–${formatStat(band.p75, metric)} ${unit} · med ${formatStat(band.median, metric)} · breakout ${formatStat(band.breakoutAvg, metric)}`
+    const title = [text, bandDetail(band, metric)].filter(Boolean).join(' · ')
+    return <div className="pilot-band pilot-band-compact" role="img" aria-label={aria} title={title}>
+      <span className="pilot-band-inline-copy">{text}</span>
+      <span className="pilot-track pilot-track-slim" aria-hidden="true">
+        <i className="pilot-floor" style={{ left: `${left}%`, width: `${width}%` }} />
+        <i className="pilot-median" style={{ left: `${pct(band.median)}%` }} />
+        <i className="pilot-breakout-mark" style={{ left: `${pct(band.breakoutAvg)}%` }} />
+      </span>
+    </div>
+  }
+  return <div className="pilot-band" role="img" aria-label={aria}>
     <div className="pilot-band-top">
       <span>P26–P75: {formatStat(band.p26, metric)}–{formatStat(band.p75, metric)} {unit}</span>
       <span className="pilot-breakout-label">Breakout Avg: {formatStat(band.breakoutAvg, metric)}</span>
@@ -233,7 +257,7 @@ export function NotableBreakouts({ profiles }) {
             <span className="pilot-flag pilot-flag-green">REPEATABLE CEILING</span>
             <span className="pilot-mini is-tab">{tabPill(row.tabs)}</span>
           </div>
-          {signal?.detail ? <span className="pilot-flag-detail">{signal.detail}</span> : null}
+          {signal?.detail ? <span className="pilot-card-note" title={signal.note || signal.detail}>{signal.detail}</span> : null}
           <BreakoutBand band={band} metric={row.view?.metric || 'rushYds'} compact />
         </article>
       })}
@@ -286,12 +310,13 @@ export function NotableFlyers({ flyers, profiles, scorers }) {
 export function PilotLegContext({ profile, view }) {
   const shown = view || profile?.yards
   if (!shown) return null
+  const signal = shown.signal
+  const note = signal?.detail || signal?.note || ''
+  const title = [signal?.detail, signal?.note].filter((value, index, list) => value && list.indexOf(value) === index).join(' — ')
   return <div className="pilot-leg-context">
-    <div>
-      <div className="pilot-leg-kicker"><span className="pilot-pill">Rams–Chiefs Pilot</span></div>
-      <BreakoutBand band={shown.band} metric={shown.metric} compact />
-    </div>
-    <SignalFlag signal={shown.signal} />
+    <BreakoutBand band={shown.band} metric={shown.metric} compact />
+    {signal?.label ? <span className={`pilot-flag pilot-flag-${signal.tone || 'steady'}`}>{signal.label}</span> : null}
+    {note ? <span className="pilot-leg-note" title={title}>{note}</span> : null}
   </div>
 }
 
