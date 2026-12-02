@@ -6,7 +6,7 @@ export function correlatedHit(legs, corr, sims = 20000) {
   if (n < 2) return legs[0]?.p ?? null
   const R = legs.map((a, i) => legs.map((b, j) => i === j ? 1 : (corr[`${a.id}|${b.id}`] ?? corr[`${b.id}|${a.id}`] ?? 0)))
   if (R.every((row, i) => row.every((v, j) => i === j || v === 0))) return legs.reduce((p, leg) => p * leg.p, 1)
-  const L = cholesky(R)
+  const L = factor(R)
   if (!L) return null
   const cut = legs.map(leg => invNorm(1 - leg.p))
   let seed = 12345, spare = null
@@ -35,9 +35,32 @@ function cholesky(A) {
   for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) {
     let sum = A[i][j]
     for (let k = 0; k < j; k++) sum -= L[i][k] * L[j][k]
-    if (i === j) { if (sum <= 0) return null; L[i][i] = Math.sqrt(sum) } else L[i][j] = sum / L[j][j]
+    if (i === j) {
+      if (sum <= 1e-12) return null
+      L[i][i] = Math.sqrt(sum)
+    } else {
+      const pivot = L[j][j]
+      if (pivot === 0) return null
+      L[i][j] = sum / pivot
+    }
   }
   return L
+}
+
+// Same rescue as pipeline/correlation.py `_factor`: shrink off-diagonals until
+// the matrix factors, up to eight tries. A matrix that never factors is null.
+function factor(matrix) {
+  const current = matrix.map(row => row.slice())
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const lower = cholesky(current)
+    if (lower) return lower
+    for (let i = 0; i < current.length; i++) {
+      for (let j = 0; j < current.length; j++) {
+        if (i !== j) current[i][j] *= 0.5
+      }
+    }
+  }
+  return null
 }
 
 // Acklam's inverse normal CDF approximation.

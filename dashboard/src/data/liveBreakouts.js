@@ -1,5 +1,5 @@
 import { bundledHistory } from './historyFile.js'
-import { fileForWeek, roleBookForWeek } from './weekFiles.js'
+import { fileForWeek, roleBookForWeek, weeksOnDisk } from './weekFiles.js'
 import { bookFrom } from '../props/roleEligibility.js'
 import { projectCrossPollination } from '../props/projectCrossPollination.js'
 import board from './breakouts-board.json' with { type: 'json' }
@@ -17,9 +17,25 @@ let cached = null
 
 export function liveBreakouts() {
   if (cached) return cached
+  const history = bundledHistory(2026)
+  const scatterReady = !weeksOnDisk('scatter').includes(13) || fileForWeek('scatter', 13).matched
+  if (!history || !scatterReady) {
+    return projectCrossPollination(board, {
+      history: null,
+      breakoutBook,
+      week13Book,
+      rbRows: rb13,
+      wrRows: wr13,
+      scatter: fileForWeek('scatter', 13).data,
+      tdRisk: fileForWeek('tdRisk', 13).data,
+      coverage: fileForWeek('coverage', 13).data,
+      tdCoverage: fileForWeek('tdCoverage', 13).data,
+      parlays: fileForWeek('parlays', 13).data,
+    })
+  }
   const week13 = roleBookForWeek(13)
   cached = projectCrossPollination(board, {
-    history: bundledHistory(2026),
+    history,
     breakoutBook,
     week13Book: week13.matched ? week13 : week13Book,
     rbRows: rb13,

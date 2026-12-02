@@ -37,6 +37,7 @@ import {
   validateCustomParlay,
   windowSelectionState,
 } from '../src/props/customParlay.js'
+import { americanToDecimal } from '../src/props/betGenerator.js'
 import { mismatchRank } from '../src/props/tdScorers.js'
 import { selectionFromChoices, scriptSummary } from '../src/props/gameScript.js'
 
@@ -493,6 +494,33 @@ test('expand all parlay legs shows every leg immediately', () => {
   assert.deepEqual(revealedLegs(legs, 4, false).map(item => item.id), ['a', 'b', 'c', 'd'])
   assert.deepEqual(revealedLegs(legs, 1, false).map(item => item.id), ['a'])
   assert.deepEqual(revealedLegs(legs, 2, false).map(item => item.id), ['a', 'b'])
+})
+
+test('slip EV uses combined odds and stays blank until every leg is priced', () => {
+  const partialInput = validateCustomParlay({ legs: '4', games: '2', legsPerGame: '2', types: types(false, false, true) }).input
+  const partial = buildCustomParlays({
+    prop: [
+      leg({ id: 'a1', gameId: 'A', playerId: 'a1', confidence: 0.6, price: -110, priced: true }),
+      leg({ id: 'a2', gameId: 'A', playerId: 'a2', confidence: 0.55, price: 120, priced: true }),
+      leg({ id: 'b1', gameId: 'B', playerId: 'b1', confidence: 0.5, price: 150, priced: true }),
+      leg({ id: 'b2', gameId: 'B', playerId: 'b2', confidence: 0.45 }),
+    ],
+  }, partialInput, { mode: 'value' }).parlays[0]
+  assert.equal(partial.legs.length, 4)
+  assert.equal(partial.legs.filter(item => item.hasLine).length, 3)
+  assert.equal(partial.value, null)
+
+  const fullInput = validateCustomParlay({ legs: '2', games: '2', legsPerGame: '', types: types(false, false, true) }).input
+  const full = buildCustomParlays({
+    prop: [
+      leg({ id: 'a', gameId: 'A', playerId: 'a', confidence: 0.55, price: -110, priced: true }),
+      leg({ id: 'b', gameId: 'B', playerId: 'b', confidence: 0.45, price: 150, priced: true }),
+    ],
+  }, fullInput, { mode: 'value' }).parlays[0]
+  const decimal = americanToDecimal(-110) * americanToDecimal(150)
+  assert.ok(Math.abs(full.value - (full.combined * decimal - 1)) < 1e-9)
+  const summed = full.legs.reduce((sum, item) => sum + item.ev, 0)
+  assert.ok(Math.abs(full.value - summed) > 1e-4)
 })
 
 test('book odds stay unlabeled unless every leg is priced', () => {

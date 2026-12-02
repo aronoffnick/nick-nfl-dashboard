@@ -27,6 +27,13 @@ export function flavorLabel(pick) {
   return FLAVOR_LABEL[pick?.kind] || FLAVOR_LABEL[pick?.flavor] || null
 }
 
+/** A depth-chart starter (QB1/RB1/WR1/TE1) is not a backup, even in the backup slot. */
+export function displayFlavor(pick) {
+  const flavor = flavorLabel(pick)
+  if (flavor === 'Backup' && /^[A-Z]+1$/.test(String(pick?.role || ''))) return null
+  return flavor
+}
+
 export function picksOf(value) {
   if (!value) return []
   return Array.isArray(value) ? value.filter(Boolean) : [value]

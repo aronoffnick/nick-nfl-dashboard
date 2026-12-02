@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import PickTracker from './PickTracker.jsx'
 import MatchupStrip from './Breakouts.jsx'
-import { bundledHistory, remember } from './data/historyFile.js'
+import { loadBundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
-import { fileForWeek } from './data/weekFiles.js'
+import { fileForWeek, preloadWeek, subscribeWeekFiles, weeksOnDisk } from './data/weekFiles.js'
 import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
 import { boardSnapshot, compute, gradePick, preKickoffPick, usableSnapshot } from './boardModel.js'
 import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
@@ -118,7 +118,7 @@ async function loadData(progress) {
   }
   progress(`Loading ${YEAR} Week ${WEEK}…`)
   const firstKickoff = Math.min(...schedule.events.map(e => +new Date(e.date)))
-  const history = bundledHistory(YEAR)
+  const history = await loadBundledHistory(YEAR)
   const teams = {}
   const games = []
   const historicalWeeks = []
@@ -206,7 +206,10 @@ async function loadData(progress) {
     year: YEAR, week: WEEK,
     teams, games, matchups, historicalWeeks, updated: new Date().toISOString(),
     cutoff: new Date(firstKickoff).toISOString(),
+    historyAsOf: history?.asOf || null,
   }
+  await preloadWeek(WEEK)
+  if (weeksOnDisk('scatter').includes(13) && Number(WEEK) !== 13) await preloadWeek(13)
   // Schedule is fetched fresh; completed box scores are cached for 24 hours.
   return data
 }
@@ -267,6 +270,8 @@ export default function App() {
   })
   const [feed, setFeed] = useState(null)
   const [rosterPack, setRosterPack] = useState(null)
+  const [weekFilesTick, setWeekFilesTick] = useState(0)
+  useEffect(() => subscribeWeekFiles(() => setWeekFilesTick(tick => tick + 1)), [])
   function saveProp(key, record) {
     const next = { ...props, [key]: record }
     remember('nfl-tracked-props-v1', JSON.stringify(next))
@@ -301,6 +306,7 @@ export default function App() {
   }, [data])
   const availability = useMemo(() => {
     const week = data?.week
+    void weekFilesTick
     const rb = week == null ? null : fileForWeek('rb', week)
     const usage = week == null ? null : fileForWeek('usage', week)
     return availabilityBook({
@@ -312,7 +318,7 @@ export default function App() {
         usage: usage?.matched ? usage.data : [],
       },
     })
-  }, [feed, rosterPack, data])
+  }, [feed, rosterPack, data, weekFilesTick])
   useEffect(() => {
     let stop = false
     async function pull() {
@@ -340,7 +346,10 @@ export default function App() {
   }, [gameDay, data?.matchups])
 
   const result = useMemo(() => compute(data, halfLife, advantage, mode, feed), [data, halfLife, advantage, mode, feed])
-  const boardFile = useMemo(() => fileForWeek('board', data?.week), [data?.week])
+  const boardFile = useMemo(() => {
+    void weekFilesTick
+    return fileForWeek('board', data?.week)
+  }, [data?.week, weekFilesTick])
   useEffect(() => {
     function scrollToGenerator() {
       if (window.location.hash.replace(/^#/, '') !== 'parlay-generator') return
@@ -413,6 +422,7 @@ export default function App() {
   const trackedPicks = useMemo(() => compute(data, 3, 2, 'season', feed)?.matchups, [data, feed])
   const days = [...new Set((data?.matchups || []).map(g => easternDay(g.date)))].sort()
   const values = useMemo(() => {
+    void weekFilesTick
     const week = data?.week
     if (week == null) return scoreMatchups(result?.matchups || [], null)
     const teamOdds = fileForWeek('teamOdds', week)
@@ -421,7 +431,7 @@ export default function App() {
       result?.matchups || [],
       mergeOdds(teamOdds.matched ? teamOdds.data : null, parlays.matched ? parlays.data : null),
     )
-  }, [result, data])
+  }, [result, data, weekFilesTick])
   function changeSort(key) {
     setSort(s => ({ key, ascending: s.key === key ? !s.ascending : key !== 'value' }))
   }

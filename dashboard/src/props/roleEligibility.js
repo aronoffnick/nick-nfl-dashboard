@@ -8,9 +8,9 @@
 // is not treated as fringe. A receiver outside the top three can still share a
 // role when his own recent targets overlap a listed starter.
 
-import rbRows from './rb-starters-week12.json' with { type: 'json' }
-import usageRows from './rb-usage-week12.json' with { type: 'json' }
-import wrRows from './wr-starters-week12.json' with { type: 'json' }
+import rbRows from './rb-starters-week13.json' with { type: 'json' }
+import usageRows from './rb-usage-week13.json' with { type: 'json' }
+import wrRows from './wr-starters-week13.json' with { type: 'json' }
 
 export function nameKey(value) {
   return String(value || '').toLowerCase().replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim()
@@ -37,7 +37,7 @@ export function bookFrom(rbSource = [], usageSource = [], wrSource = [], { match
   }
   return { matched, week, rbByName, wrByName }
 }
-const defaultBook = bookFrom(rbRows, usageRows, wrRows, { matched: true, week: 12 })
+const defaultBook = bookFrom(rbRows, usageRows, wrRows, { matched: true, week: 13 })
 const activeBook = book => book || defaultBook
 export function roleBook(book = null) {
   return activeBook(book)
