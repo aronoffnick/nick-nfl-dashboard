@@ -180,11 +180,13 @@ def _hits(values, line, side) -> tuple[int, int]:
         return 0, 0
     if not math.isfinite(target):
         return 0, 0
+    # Same operator as the side rule (projection on the line is an Over) and the
+    # dashboard hit rate (`value >= line`). An Under is everything strictly below.
     over = _overish(side)
     xs = _usable(values)
     hits = 0
     for value in xs:
-        if over and value > target:
+        if over and value >= target:
             hits += 1
         elif not over and value < target:
             hits += 1

@@ -104,12 +104,14 @@ class RunTest(unittest.TestCase):
             output = io.StringIO()
             with patch("nflboard.availability.fetch_availability", down), redirect_stdout(output):
                 run_mod.build_one(root, stats, schedule, None, 2026, 5)
-            self.assertIn("will not drop players", output.getvalue())
+            self.assertIn("will not drop injured players", output.getvalue())
             scatter_names, td_names, leg_names = names(root)
             self.assertIn("Alpha Back", scatter_names)
             self.assertIn("Alpha Back", td_names)
             self.assertIn("Alpha Back", leg_names)
-            self.assertIn("Backup Passer", scatter_names)
+            self.assertNotIn("Backup Passer", scatter_names)
+            self.assertNotIn("Backup Passer", td_names)
+            self.assertNotIn("Backup Passer", leg_names)
             self._assert_features_written(root)
 
     def _assert_features_written(self, root):

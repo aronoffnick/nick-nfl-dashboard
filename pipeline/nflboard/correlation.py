@@ -317,6 +317,10 @@ def build_corr(legs, players=None, margins=None) -> tuple[dict, dict]:
     for index, left in enumerate(usable):
         for right in usable[index + 1:]:
             described = pair_correlation(left, right, roster, margins)
+            if described.get("rule") == "opposing_moneylines":
+                # Both moneylines cannot cash except on a tie. The stored pair is 0
+                # so a same-game parlay does not keep a leftover negative prior.
+                described = {**described, "r": 0.0, "n": "same-game moneylines clamped to 0"}
             key = pair_key(left["id"], right["id"])
             detail[key] = {
                 "r": described["r"],
@@ -326,7 +330,7 @@ def build_corr(legs, players=None, margins=None) -> tuple[dict, dict]:
             }
             if described["empirical"] is not None:
                 detail[key]["empirical"] = described["empirical"]
-            if described["r"] != 0:
+            if described["r"] != 0 or described.get("rule") == "opposing_moneylines":
                 corr[key] = described["r"]
     return corr, detail
 
@@ -431,6 +435,12 @@ def joint_probability(legs, corr, sims: int = SIMS) -> float:
         return 0.0
     if len(chosen) == 1:
         return min(1.0, max(0.0, probs[0]))
+    moneylines = [
+        leg for leg in chosen
+        if str(leg.get("market") or "") == "ML" or str(leg.get("kind") or "") == "ml"
+    ]
+    if len({leg.get("team") for leg in moneylines if leg.get("team")}) >= 2:
+        return 0.0
     product = 1.0
     for prob in probs:
         product *= prob

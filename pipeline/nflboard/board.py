@@ -29,11 +29,14 @@ with pick null. Open games are rewritten from the current pre-kickoff model.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from nflboard.logic import name_key, norm_team
+from nflboard.qb_starters import passing_scale, starter_for
 from nflboard.store import data_dir, read_json, write_json
 
 SCHEMA_VERSION = 1
@@ -237,6 +240,126 @@ def compute_picks(root: Path, season: int, week: int, slate: list[dict]) -> dict
     return {str(item.get("id")): item for item in body.get("picks") or []}
 
 
+def half_point(value) -> float:
+    """Round to the nearest half point, matching the dashboard ``Math.round``."""
+    return math.floor(float(value) * 2 + 0.5) / 2
+
+
+def _passer_names(games, abbr: str) -> list[str]:
+    target = norm_team(abbr)
+    rows = []
+    for game in games or []:
+        if not isinstance(game, dict):
+            continue
+        for side in (game.get("away"), game.get("home")):
+            if not isinstance(side, dict) or norm_team(side.get("abbr")) != target:
+                continue
+            best = None
+            attempts = -1.0
+            for player in ((side.get("playerBox") or {}).get("players") or []):
+                try:
+                    thrown = float(player.get("passAtt") or 0)
+                except (TypeError, ValueError):
+                    thrown = 0.0
+                if thrown > attempts:
+                    attempts = thrown
+                    best = player.get("name")
+            if attempts > 0 and best:
+                rows.append((str(game.get("date") or ""), str(best)))
+    rows.sort(key=lambda item: item[0])
+    return [name for _date, name in rows]
+
+
+def _name_weight_share(names: list[str], starter: str | None) -> float | None:
+    if not names or not starter:
+        return None
+    target = name_key(starter)
+    weights = [2 ** (-(len(names) - 1 - index) / 3.0) for index in range(len(names))]
+    total = sum(weights)
+    if total <= 0:
+        return None
+    owned = sum(weight for name, weight in zip(names, weights) if name_key(name) == target)
+    return owned / total
+
+
+def team_point_scale(games, abbr: str, season: int, week: int, starters_path=None) -> float:
+    """Backup scoring factor applied to the whole team point total.
+
+    Efficiency at or above 1 does not raise the team. A missing log keeps the
+    raw efficiency, the same rule as ``passing_scale``.
+    """
+    spec = starter_for(season, week, norm_team(abbr) or abbr, starters_path)
+    if not spec or spec.get("efficiency") is None:
+        return 1.0
+    try:
+        efficiency = float(spec["efficiency"])
+    except (TypeError, ValueError):
+        return 1.0
+    if not math.isfinite(efficiency) or efficiency >= 1:
+        return 1.0
+    share = _name_weight_share(_passer_names(games, abbr), spec.get("out"))
+    return passing_scale(efficiency, share)
+
+
+def scale_board_pick(pick, away_scale=1.0, home_scale=1.0, away_abbr=None, home_abbr=None, away_id=None, home_id=None):
+    """Apply quarterback point scales to an unadjusted pre-kickoff pick."""
+    if not isinstance(pick, dict) or pick.get("awayPoints") is None or pick.get("homePoints") is None:
+        return pick
+    try:
+        away_scale = 1.0 if away_scale is None else float(away_scale)
+        home_scale = 1.0 if home_scale is None else float(home_scale)
+        away_points = half_point(max(0.0, float(pick["awayPoints"]) * away_scale))
+        home_points = half_point(max(0.0, float(pick["homePoints"]) * home_scale))
+    except (TypeError, ValueError):
+        return pick
+    if abs(away_scale - 1) < 1e-9 and abs(home_scale - 1) < 1e-9:
+        return pick
+    signed = home_points - away_points
+    margin = half_point(abs(signed))
+    tie = margin < 0.05
+    updated = dict(pick)
+    updated["awayPoints"] = away_points
+    updated["homePoints"] = home_points
+    updated["margin"] = margin
+    updated["tie"] = tie
+    updated["source"] = pick.get("source") or "pre-kickoff"
+    if tie:
+        updated["winnerId"] = None
+        updated["winnerAbbr"] = None
+        updated["pWin"] = 0.5
+        return updated
+    home_wins = signed >= 0
+    updated["winnerAbbr"] = home_abbr if home_wins else away_abbr
+    updated["winnerId"] = home_id if home_wins else away_id
+    updated["pWin"] = 1 / (1 + math.exp(-margin / 7))
+    return updated
+
+
+def apply_quarterback_margins(games: list[dict], history: dict, season: int, week: int, starters_path=None) -> list[dict]:
+    """Scale each open pick by the backup quarterback's point factor."""
+    played = (history or {}).get("games") or []
+    adjusted = []
+    for game in games or []:
+        row = dict(game)
+        pick = row.get("pick")
+        if not isinstance(pick, dict):
+            adjusted.append(row)
+            continue
+        away_scale = team_point_scale(played, row.get("away"), season, week, starters_path)
+        home_scale = team_point_scale(played, row.get("home"), season, week, starters_path)
+        row["pick"] = scale_board_pick(
+            pick,
+            away_scale,
+            home_scale,
+            away_abbr=row.get("away"),
+            home_abbr=row.get("home"),
+            away_id=row.get("awayId") or pick.get("awayId"),
+            home_id=row.get("homeId") or pick.get("homeId"),
+        )
+        adjusted.append(row)
+    return adjusted
+
+
 def attach_picks(slate: list[dict], picks: dict) -> list[dict]:
     fresh = []
     for game in slate:
@@ -261,6 +384,8 @@ def write_board(root: Path, season: int, week: int, now: datetime | None = None)
     previous = read_json(folder / f"board-wk{week}.json")
     picks = compute_picks(root, season, week, slate)
     fresh = attach_picks(slate, picks)
+    history = read_json(data_dir(root) / f"history-{season}.json") or {}
+    fresh = apply_quarterback_margins(fresh, history, season, week)
     games = merge_games(previous, fresh, now)
     document = board_document(season, week, games, now)
     path = folder / f"board-wk{week}.json"

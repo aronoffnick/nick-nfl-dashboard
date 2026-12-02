@@ -1,0 +1,123 @@
+"""Priced parlays keep their quotes and cannot cite a missing leg."""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from nflboard.breakouts_board import guard_active_week  # noqa: E402
+from nflboard.store import (  # noqa: E402
+    _merge_parlays,
+    backfill_parlay_game,
+    dangling_card_ids,
+    require_card_leg_ids,
+)
+from nflboard.value import MARKET_SHRINK, shrink_prob_to_market  # noqa: E402
+
+
+class ParlayIntegrityTest(unittest.TestCase):
+    def test_fill_backfills_model_fields_and_rejects_dangling_ids(self):
+        existing = {
+            "version": 2,
+            "games": {
+                "GB-NO": {
+                    "game": "GB-NO",
+                    "away": "GB",
+                    "home": "NO",
+                    "legs": [
+                        {"id": "prop:kept", "kind": "prop", "player": "Jordan Love", "team": "GB", "pos": "QB", "market": "Pass yds", "side": "Over", "line": 240.5, "p": 0.56, "rating": 56, "price": -110, "priced": True, "book": "DraftKings"},
+                        {"id": "prop:other", "kind": "prop", "player": "Chris Olave", "team": "NO", "pos": "WR", "market": "Rec yds", "side": "Over", "line": 60.5, "p": 0.54, "rating": 54, "price": -115, "priced": True, "book": "FanDuel"},
+                    ],
+                    "safe_overlap_cards": [{
+                        "label": "2-LEG PARLAY 1",
+                        "legs": ["prop:kept", "prop:gone"],
+                        "combined": 0.3,
+                        "independent": 0.3,
+                    }],
+                    "corr": {},
+                },
+            },
+        }
+        generated = {
+            "version": 2,
+            "games": {
+                "GB-NO": {
+                    "legs": [{
+                        "id": "prop:kept",
+                        "player": "Jordan Love",
+                        "team": "GB",
+                        "market": "Pass yds",
+                        "side": "Over",
+                        "line": 240.5,
+                        "mu": 251.2,
+                        "sigma": 48.0,
+                        "modelP": 0.56,
+                        "sigmaSource": "player",
+                        "sigmaN": 8,
+                        "modelLine": 240.5,
+                        "pLine": 240.5,
+                        "normalP": 0.58,
+                    }],
+                    "corr": {"prop:kept|prop:other": 0.4},
+                    "corrDetail": {},
+                },
+            },
+        }
+        self.assertTrue(dangling_card_ids(existing["games"]["GB-NO"]))
+        with self.assertRaises(ValueError):
+            require_card_leg_ids(existing["games"]["GB-NO"])
+        merged = _merge_parlays(existing, generated)
+        game = merged["games"]["GB-NO"]
+        kept = next(leg for leg in game["legs"] if leg["id"] == "prop:kept")
+        self.assertEqual(kept["price"], -110)
+        self.assertEqual(kept["mu"], 251.2)
+        self.assertEqual(kept["sigma"], 48.0)
+        self.assertEqual(kept["modelP"], 0.56)
+        self.assertIsNotNone(kept.get("value"))
+        self.assertEqual(dangling_card_ids(game), [])
+        require_card_leg_ids(game)
+        for card in game["safe_overlap_cards"]:
+            self.assertTrue(set(card["legs"]) <= {leg["id"] for leg in game["legs"]})
+            self.assertGreaterEqual(len(card["legs"]), 2)
+
+    def test_backfill_without_a_generated_game_still_scores_cards(self):
+        game = {
+            "game": "BUF-MIA",
+            "legs": [
+                {"id": "ml:BUF", "kind": "ml", "team": "BUF", "market": "ML", "side": "Yes", "player": "Bills moneyline", "pos": "TEAM", "p": 0.62, "price": -150, "priced": True, "rating": 62},
+                {"id": "ml:MIA", "kind": "ml", "team": "MIA", "market": "ML", "side": "Yes", "player": "Dolphins moneyline", "pos": "TEAM", "p": 0.38, "price": 130, "priced": True, "rating": 38},
+                {"id": "prop:a", "kind": "prop", "player": "A", "team": "BUF", "pos": "WR", "market": "Rec yds", "side": "Over", "line": 40.5, "p": 0.6, "price": -110, "priced": True, "rating": 60},
+                {"id": "prop:b", "kind": "prop", "player": "B", "team": "BUF", "pos": "QB", "market": "Pass yds", "side": "Over", "line": 220.5, "p": 0.58, "price": -105, "priced": True, "rating": 58},
+            ],
+            "safe_overlap_cards": [{"label": "2-LEG", "legs": ["prop:a", "prop:missing"], "combined": 0.2, "independent": 0.2}],
+            "corr": {},
+        }
+        filled = backfill_parlay_game(game, None)
+        self.assertEqual(dangling_card_ids(filled), [])
+        buf = next(leg for leg in filled["legs"] if leg["id"] == "ml:BUF")
+        self.assertEqual(buf["oppositePrice"], 130)
+        self.assertIsNotNone(buf["value"])
+        linked = next(card for card in filled["safe_overlap_cards"] if set(card["legs"]) >= {"prop:a", "prop:b"} or set(card["legs"]) == {"prop:a", "prop:b"})
+        self.assertNotEqual(linked["combined"], linked["independent"])
+
+    def test_market_shrink_matches_the_touchdown_and_breakout_weight(self):
+        self.assertEqual(MARKET_SHRINK, 0.65)
+        implied = 100 / 650
+        shrunk = shrink_prob_to_market(0.229, 550)
+        self.assertAlmostEqual(shrunk, (1 - 0.65) * 0.229 + 0.65 * implied)
+
+    def test_a_past_breakout_slate_cannot_be_emitted(self):
+        stale = {"slate": {"week": 12, "game": "CAR @ TB"}, "picks": [{"player": "Bucky Irving", "week": 12}]}
+        with self.assertRaises(ValueError):
+            guard_active_week(stale, 13)
+        current = {"slate": {"week": 13, "game": "KC @ LAR"}, "picks": [
+            {"player": "Old", "week": 12},
+            {"player": "Kenneth Walker III", "week": 13},
+        ]}
+        guarded = guard_active_week(current, 13)
+        self.assertEqual([pick["player"] for pick in guarded["picks"]], ["Kenneth Walker III"])
+
+
+if __name__ == "__main__":
+    unittest.main()

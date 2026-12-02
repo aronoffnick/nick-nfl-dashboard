@@ -3,6 +3,7 @@ name: Pregame Bets archive
 # Captures the public Matchups homepage and each upcoming game's four Bets
 # tabs in the half hour before kickoff. Scheduled runs commit to bets-archive,
 # which does not deploy. A manual run uploads one game as an artifact.
+# Thursday 8:15 PM ET is 01:15 UTC. Hours 0-5 cover that window (00:52 and 01:07).
 on:
   schedule:
     - cron: '7,22,37,52 0-5,12-23 * * *'
@@ -72,7 +73,7 @@ jobs:
         run: |
           git add games
           if ! git diff --cached --quiet; then
-            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Archive rendered pregame Bets views"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Archive rendered pregame Bets views"
             git push origin HEAD:refs/heads/bets-archive
           fi
       - uses: actions/upload-artifact@v4

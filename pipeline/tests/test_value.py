@@ -130,6 +130,15 @@ class AnnotateValueTest(unittest.TestCase):
         self.assertEqual(leg["price"], "+150")
         self.assertAlmostEqual(leg["market_p"], round(implied, 4))
 
+    def test_a_stale_market_probability_is_cleared_or_replaced(self):
+        stale = {"kind": "prop", "p": 0.62, "market_p": 0.55, "oppositePrice": -110}
+        annotate_value(stale)
+        self.assertNotIn("market_p", stale)
+        replaced = {"kind": "prop", "p": 0.62, "price": 150, "market_p": 0.55}
+        annotate_value(replaced)
+        self.assertAlmostEqual(replaced["market_p"], round(100 / 250, 4))
+        self.assertNotEqual(replaced["market_p"], 0.55)
+
     def test_missing_price_stays_blank(self):
         leg = {"kind": "prop", "p": 0.62}
         value = annotate_value(leg)

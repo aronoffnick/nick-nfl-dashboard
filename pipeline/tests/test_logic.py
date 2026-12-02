@@ -92,7 +92,9 @@ class LogicTest(unittest.TestCase):
         self.assertEqual(shrink_factor(10000, 4, 10), 1.35)
         self.assertEqual(bounded_scale(2, 1000), 1.1)
         self.assertEqual(bounded_scale(0.1, 1000), 0.9)
+        self.assertEqual(bounded_scale(0, 1000), 0.9)
         self.assertEqual(bounded_scale(1.2, 0), 1.0)
+        self.assertEqual(bounded_scale(-1, 1000), 1.0)
         self.assertAlmostEqual(poisson_at_least(0.5, 1), 1 - math.exp(-0.5))
 
     def test_week_build_has_a_game_and_blank_prices(self):
@@ -337,6 +339,42 @@ class LogicTest(unittest.TestCase):
         opening = pd.DataFrame([_game(1, "BUF", "MIA", None, None)])
         self.assertEqual(select_weeks(opening, 2026, tuesday)["targets"], [1])
         self.assertEqual(select_weeks(opening, 2026, tuesday)["rescore"], [])
+
+    def test_backup_quarterbacks_are_not_anytime_touchdown_picks(self):
+        stats, schedule = frames()
+        extra = []
+        for pid, name, team, opp, attempts, rush_td in (
+            ("caleb", "Caleb Williams", "BUF", "MIA", 40, 0),
+            ("keenum", "Case Keenum", "BUF", "MIA", 8, 1),
+            ("mccarthy", "J.J. McCarthy", "MIA", "BUF", 36, 0),
+            ("winston", "Jameis Winston", "MIA", "BUF", 12, 1),
+        ):
+            extra.extend(
+                _row(pid, name, "QB", team, opp, week, attempts=attempts, pass_yds=attempts * 7, carries=3, rush_yds=10, rush_td=rush_td)
+                for week in (1, 2, 3, 4)
+            )
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {
+                "BUF": {"season": 2026, "team": "BUF", "qb": "Caleb Williams", "efficiency": 1, "passYdsBeforeDefense": 200, "passYds": 200},
+                "MIA": {"season": 2026, "team": "MIA", "qb": "J.J. McCarthy", "efficiency": 1, "passYdsBeforeDefense": 180, "passYds": 180},
+            }}}))
+            built = build_week(stats, schedule, None, 2026, 5, {}, drop_backup_qbs=False, starters_path=path)
+        names = []
+        for side in built["td"]["games"][0]["sides"]:
+            for row in side["rows"]:
+                if row.get("position") != "QB":
+                    continue
+                for pick in (row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])):
+                    if pick:
+                        names.append(pick["player"])
+        self.assertIn("Caleb Williams", names)
+        self.assertIn("J.J. McCarthy", names)
+        self.assertNotIn("Case Keenum", names)
+        self.assertNotIn("Jameis Winston", names)
 
     def test_weekly_backup_drop_keeps_one_quarterback_and_an_override_wins(self):
         stats, schedule = frames()

@@ -17,6 +17,8 @@ BOARD_SCALE = 7.0
 SEASON_SCALE = 3.5
 TOSSUP = 0.05
 HIGH_CONFIDENCE_MIN = 0.40
+# Same weight the breakout and touchdown surfaces use when a posted price exists.
+MARKET_SHRINK = 0.65
 
 
 def _finite(value):
@@ -67,6 +69,20 @@ def american_implied(price):
     if number < 0:
         return (-number) / (-number + 100)
     return 100 / (number + 100)
+
+
+def shrink_prob_to_market(model, price):
+    """Blend a model probability toward the posted implied probability.
+
+    ``MARKET_SHRINK`` is the book weight. No price, or a probability outside
+    (0, 1), leaves the model number unchanged. The result is not written onto
+    a leg that has no quote.
+    """
+    implied = american_implied(price)
+    number = _finite(model)
+    if implied is None or number is None or number <= 0 or number >= 1:
+        return number
+    return (1.0 - MARKET_SHRINK) * number + MARKET_SHRINK * implied
 
 
 def decimal_odds(price):
@@ -290,8 +306,110 @@ def annotate_value(leg, thresholds=None):
         "gap": stored_gap,
     }
     leg["value"] = value
+    # A fresh quote replaces a stale market probability. No quote clears it.
     if devig is not None:
         leg["market_p"] = _round(devig)
-    elif implied is not None and leg.get("market_p") is None:
+    elif implied is not None:
         leg["market_p"] = _round(implied)
+    else:
+        leg.pop("market_p", None)
     return value
+
+
+def fill_sibling_opposite(game) -> None:
+    """Point each priced moneyline at the other team's posted price.
+
+    A one-team quote is left alone. A stale opposite is replaced, not kept.
+    """
+    if not isinstance(game, dict):
+        return
+    priced = []
+    for leg in game.get("legs") or []:
+        if not isinstance(leg, dict):
+            continue
+        if leg.get("kind") != "ml" and leg.get("market") != "ML":
+            continue
+        if _price(leg.get("price")) is None:
+            continue
+        priced.append(leg)
+    if len(priced) < 2:
+        return
+    for leg in priced:
+        other = next((item for item in priced if item is not leg and item.get("team") != leg.get("team")), None)
+        if other is None:
+            leg.pop("oppositePrice", None)
+            continue
+        leg["oppositePrice"] = _price(other.get("price"))
+
+
+def restamp_moneylines(game, board_margin) -> dict:
+    """Rewrite moneyline probabilities from a board margin when one exists."""
+    if not isinstance(game, dict):
+        return game
+    away = game.get("away")
+    home = game.get("home")
+    dash = dict(game.get("dashboard") or {})
+    away_pts = _finite(dash.get("awayPoints"))
+    home_pts = _finite(dash.get("homePoints"))
+    season_margin = None if away_pts is None or home_pts is None else home_pts - away_pts
+    resolved = resolve_moneyline(away, home, season_margin, board_margin)
+    if resolved is None:
+        return game
+    points = resolved.get("points") or {}
+    for leg in game.get("legs") or []:
+        if not isinstance(leg, dict):
+            continue
+        if leg.get("kind") != "ml" and leg.get("market") != "ML":
+            continue
+        team = leg.get("team")
+        if team not in (resolved.get("probs") or {}):
+            continue
+        prob = round(float(resolved["probs"][team]), 3)
+        leg["p"] = prob
+        leg["rating"] = int(round(prob * 100))
+        if team in points:
+            leg["center"] = round(float(points[team]), 1)
+    if resolved["source"] == "board":
+        if away in points:
+            dash["awayPoints"] = round(float(points[away]), 1)
+        if home in points:
+            dash["homePoints"] = round(float(points[home]), 1)
+        dash["note"] = "Win chance is a logistic of the board margin, not a sportsbook price."
+    dash["favorite"] = resolved["favorite"]
+    dash["margin"] = round(abs(float(resolved["margin"])), 1)
+    dash["marginSource"] = resolved["source"]
+    dash["boardMargin"] = round(abs(float(resolved["margin"])), 1) if resolved["source"] == "board" else None
+    dash["win_prob_model"] = round(float(resolved["favoriteProb"]), 4)
+    game["dashboard"] = dash
+    return game
+
+
+def shrink_priced_touchdowns(game) -> dict:
+    """Pull every priced touchdown probability toward that posted price.
+
+    ``modelProbRaw`` keeps the Poisson probability so a second pass does not
+    shrink an already shrunk number. Breakouts read the same helper.
+    """
+    if not isinstance(game, dict):
+        return game
+    for side in game.get("sides") or []:
+        for row in side.get("rows") or []:
+            picks = []
+            for slot in ("confident", "relativelySafe"):
+                if isinstance(row.get(slot), dict):
+                    picks.append(row[slot])
+            picks.extend(pick for pick in (row.get("upside") or []) if isinstance(pick, dict))
+            for pick in picks:
+                prop = str(pick.get("prop") or "")
+                if "2+" not in prop and "3+" not in prop:
+                    continue
+                price = pick.get("price")
+                if price in (None, ""):
+                    continue
+                raw = pick.get("modelProbRaw", pick.get("modelProb"))
+                shrunk = shrink_prob_to_market(raw, price)
+                if shrunk is None or raw is None:
+                    continue
+                pick["modelProbRaw"] = raw
+                pick["modelProb"] = round(float(shrunk), 3)
+    return game
