@@ -1,4 +1,7 @@
 import { classifyPlayerFields } from '../availability.js'
+import { injuryInfo, nameKey } from './roleEligibility.js'
+import rb12 from './rb-starters-week12.json' with { type: 'json' }
+import rb13 from './rb-starters-week13.json' with { type: 'json' }
 
 export const METRICS = [
   ['passYds', 'Pass yd'], ['passTD', 'Pass TD'], ['rushYds', 'Rush yd'],
@@ -88,12 +91,35 @@ export function parsePlayers(detail, teamId) {
 
 export function rosterPlayers(payload, teamId) {
   const groups = payload.athletes || []
-  return groups.flatMap(group => group.items || (group.id ? [group] : [])).map(a => ({
-    id:String(a.id), name:a.displayName, teamId:String(teamId), position:a.position?.abbreviation || '?',
-    status:a.status?.name || 'Unknown',
-    injury:(a.injuries || []).map(i => i.status || i.type?.description || '').filter(Boolean).join(', '),
-    source:a.links?.find(l => l.href)?.href,
-  }))
+  return groups.flatMap(group => {
+    const groupName = typeof group?.position === 'string' ? group.position : ''
+    const items = group.items || (group.id ? [group] : [])
+    return items.map(a => {
+      const listed = (a.injuries || []).map(i => i.status || i.type?.description || '').filter(Boolean)
+      let status = a.status?.name || 'Unknown'
+      let injury = listed.join(', ')
+      const soft = /^(day-to-day|day to day|questionable|probable)$/i.test(status)
+      if (groupName === 'injuredReserveOrOut' && !soft && !/questionable|injured reserve|out|doubtful/i.test(injury)) {
+        injury = injury || 'Injured Reserve'
+      }
+      if (/injured reserve|pup|nfi/i.test(injury) && !/^(out|doubtful|injured reserve)$/i.test(status)) status = 'Injured Reserve'
+      return {
+        id:String(a.id), name:a.displayName, teamId:String(teamId), position:a.position?.abbreviation || '?',
+        status, injury,
+        source:a.links?.find(l => l.href)?.href,
+      }
+    })
+  })
+}
+
+const RB_SHEETS = { 12: rb12, 13: rb13 }
+function sheetStarter(player, week) {
+  if (player.position !== 'RB' && player.position !== 'FB') return false
+  const rows = RB_SHEETS[Number(week)] || RB_SHEETS[13]
+  const key = nameKey(player.name)
+  const row = rows.find(item => nameKey(item.name) === key || nameKey(item.sheetName) === key)
+  if (!row || row.out || !/^RB[12]$/.test(row.depth || '')) return false
+  return injuryInfo(row.injury).state !== 'out'
 }
 
 export const historyFor = (data, teamId) => data.games.filter(g => g.away.id === teamId || g.home.id === teamId)
@@ -151,7 +177,7 @@ export function playerLogs(data, teamId, playerId) {
 export function projectTeam(data, team, opponent, roster, halfLife, window=null) {
   const latestGames = historyFor(data,team.id).slice(-2)
   const recentIds = new Set(latestGames.flatMap(g => sides(g,team.id)[0].playerBox?.players.map(p=>p.id) || []))
-  const eligible = Object.values(roster).filter(p => p.teamId === team.id && ['QB','RB','FB','WR','TE'].includes(p.position) && recentIds.has(p.id))
+  const eligible = Object.values(roster).filter(p => p.teamId === team.id && ['QB','RB','FB','WR','TE'].includes(p.position) && (recentIds.has(p.id) || sheetStarter(p, data?.week)))
   const profiles = new Map()
   return eligible.map(player => {
     const logs = playerLogs(data,team.id,player.id)

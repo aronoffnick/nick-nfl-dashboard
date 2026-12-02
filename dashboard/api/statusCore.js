@@ -110,6 +110,30 @@ export function parseSummaryOut(payload) {
   return rows
 }
 
+function injuryText(item) {
+  return (item?.injuries || [])
+    .map(injury => injury?.status || injury?.type?.description || injury?.type?.abbreviation || '')
+    .filter(Boolean)
+    .join(' ')
+}
+
+// ESPN files Day-To-Day and Questionable players in injuredReserveOrOut with
+// that status name. The group is not itself an Out designation.
+function softRosterStatus(named) {
+  const text = String(named || '').trim().toLowerCase()
+  return text === 'day-to-day' || text === 'day to day' || text === 'questionable' || text === 'probable'
+}
+
+function injuryDesignation(text) {
+  const lower = String(text || '').trim().toLowerCase()
+  if (!lower || !ruledOut(lower)) return ''
+  if (lower.includes('injured reserve') || lower.includes('pup') || lower.includes('nfi') || lower.includes('physically unable')) return 'Injured Reserve'
+  if (lower.includes('doubtful')) return 'Doubtful'
+  if (lower.includes('suspended')) return 'Suspended'
+  if (lower.includes('inactive')) return 'Inactive'
+  return 'Out'
+}
+
 export function parseRosterOut(payload) {
   const abbr = payload?.team?.abbreviation || ''
   if (!abbr) return []
@@ -119,9 +143,11 @@ export function parseRosterOut(payload) {
     const forced = groupName === 'injuredReserveOrOut' || groupName === 'suspended'
     for (const item of group?.items || []) {
       const named = item?.status?.name || ''
-      let status = ''
-      if (forced) status = ruledOut(named) ? named : (groupName === 'suspended' ? 'Suspended' : 'Out')
-      else if (ruledOut(named)) status = named
+      const injuries = injuryText(item)
+      let status = injuryDesignation(injuries)
+      if (!status && ruledOut(named)) status = named
+      else if (!status && (softRosterStatus(named) || /questionable/i.test(injuries))) status = ''
+      else if (!status && forced) status = groupName === 'suspended' ? 'Suspended' : 'Out'
       if (!status || !item?.displayName) continue
       rows.push({
         team: String(abbr).toUpperCase(),
@@ -136,6 +162,24 @@ export function parseRosterOut(payload) {
     }
   }
   return rows
+}
+
+export function completedSlate(scoreboard) {
+  const events = scoreboard?.events
+  if (!Array.isArray(events) || !events.length) return false
+  return events.every(event => {
+    const type = event?.competitions?.[0]?.status?.type || event?.status?.type || {}
+    return Boolean(type.completed)
+  })
+}
+
+// The default scoreboard stays on a finished week until the next slate kicks.
+// The app already advances; the status route uses the same rule.
+export function nextSlateWeek(scoreboard) {
+  const week = Number(scoreboard?.week?.number)
+  if (!Number.isInteger(week) || week < 1 || week >= 18) return null
+  if (!completedSlate(scoreboard)) return null
+  return week + 1
 }
 
 export function parseRosterQbs(payload) {

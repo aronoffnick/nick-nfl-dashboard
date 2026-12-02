@@ -9,7 +9,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from nflboard.availability import fetch_availability, parse_injuries, unavailable_reason  # noqa: E402
+from nflboard.availability import (  # noqa: E402
+    fetch_availability,
+    parse_active_roster,
+    parse_injuries,
+    roster_reason,
+    unavailable_reason,
+)
 from nflboard.gameday import carry_touchdown_prices, merge_parlays, merge_touchdowns, schedule_on  # noqa: E402
 from nflboard.logic import build_week  # noqa: E402
 from nflboard.store import write_bundle  # noqa: E402
@@ -67,6 +73,32 @@ class GameDayTest(unittest.TestCase):
         found = fetch_availability(date(2026, 11, 29), get_json)
         self.assertEqual(found["BUF"]["alpha back"], "Out")
         self.assertEqual(found["BUF"]["beta wide"], "Inactive")
+
+    def test_day_to_day_in_the_ir_group_is_not_forced_out(self):
+        self.assertIsNone(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Questionable"}]}, "injuredReserveOrOut"))
+        self.assertIsNone(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": []}, "injuredReserveOrOut"))
+        self.assertIsNone(roster_reason({"status": {"name": "Questionable"}, "injuries": []}, "offense"))
+        self.assertEqual(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve"}]}, "injuredReserveOrOut"), "Injured Reserve")
+        self.assertEqual(roster_reason({"status": {"name": "Out"}, "injuries": []}, "offense"), "Out")
+        self.assertEqual(roster_reason({"status": {"name": "Doubtful"}, "injuries": []}, "offense"), "Doubtful")
+        self.assertEqual(roster_reason({"status": {"name": ""}, "injuries": []}, "injuredReserveOrOut"), "Injured Reserve")
+        self.assertIsNone(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Questionable"}]}, "injuredReserveOrOut", long_term=True))
+        self.assertEqual(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve"}]}, "injuredReserveOrOut", long_term=True), "Injured Reserve")
+        active = parse_active_roster({
+            "team": {"abbreviation": "CHI"},
+            "athletes": [
+                {"position": "offense", "items": [{"id": "1", "displayName": "Caleb Williams", "status": {"name": "Active"}}]},
+                {"position": "practiceSquad", "items": [{"id": "2", "displayName": "Dameon Pierce", "status": {"name": "Practice Squad"}}]},
+                {"position": "injuredReserveOrOut", "items": [
+                    {"id": "3", "displayName": "Pat Bryant", "status": {"name": "Day-To-Day"}},
+                    {"id": "4", "displayName": "Davis Allen", "status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve"}]},
+                ]},
+            ],
+        })
+        self.assertIn("caleb williams", active["CHI"])
+        self.assertIn("pat bryant", active["CHI"])
+        self.assertNotIn("dameon pierce", active["CHI"])
+        self.assertNotIn("davis allen", active["CHI"])
 
     def test_roster_ir_is_unavailable_when_the_injury_report_omits_it(self):
         self.assertEqual(unavailable_reason("Physically Unable to Perform"), "Injured Reserve")

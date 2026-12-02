@@ -282,7 +282,26 @@
         "sample2026Attempts": 18,
         "detail": "Career 18 attempts, 108 yards, 0 TD, 2 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (1843 attempts) with a 200-attempt prior. 2026 alone is 18 attempts and 108 yards. Efficiency is points per attempt versus Josh Johnson's 2026 (47 attempts, 4.70 yards per attempt). Week 13 pass yards use the PHI pass-defense factor already on the Josh Johnson scatter projection (1.03). ESPN's depth chart lists Beck ahead of Slovis. Beck is questionable, not out. Johnson's week-12 starter tag does not carry into week 13. The formula gives 1.4282 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
         "uncappedEfficiency": 1.4282
-      }
+      },
+      "NO": {
+        "season": 2026,
+        "team": "NO",
+        "qb": "Spencer Rattler",
+        "out": "Tyler Shough",
+        "note": "QB override: Rattler starting (Shough out ~6 wks)",
+        "careerAttempts": 229,
+        "attemptsPerGame": 38.55,
+        "yardsPerAttempt": 6.186,
+        "defenseFactor": 0.96,
+        "passYdsBeforeDefense": 238.4,
+        "passYds": 228.9,
+        "efficiency": 0.8263,
+        "outYardsPerAttempt": 6.225,
+        "backupYardsPerAttempt": 6.684,
+        "sample2026Attempts": 1,
+        "detail": "Career 229 attempts, 1317 yards, 4 TD, 5 INT (nflverse player_stats plus stats_player_week_2026), regressed toward the 2026 non-starter pool (1843 attempts) with a 200-attempt prior. 2026 alone is 1 attempts and 0 yards. Efficiency is points per attempt versus Tyler Shough's 2026 (423 attempts, 6.22 yards per attempt). Week 13 pass yards use the GB pass-defense factor already on the Tyler Shough scatter projection (0.96). Shough is Out for about six weeks (ESPN Dec 1). Rattler is the Saints depth-chart QB1."
+      },
+      "SF": null
     }
   }
 }

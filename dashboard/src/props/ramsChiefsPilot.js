@@ -1,6 +1,8 @@
 // Rams–Chiefs (LA/LAR vs KC) pilot metrics.
-// Self-contained: reads player.logs and the week list already on dashboard games.
+// Reads player.logs and the week list already on dashboard games.
 // Does not call or modify breakoutRating, boardFor, roleDecision, or other shared boards.
+// Depth labels come from the Week 13 role sheet so a backup is not called the lead back.
+import rbSheet from './rb-starters-week13.json' with { type: 'json' }
 
 export const PILOT_WEEKS = [7, 8, 9, 10, 11, 12]
 export const NOTABLE_CAP = 3
@@ -196,7 +198,14 @@ function usageNoun(key) {
   return 'tgt'
 }
 
-function classify({ pairs, position, metric, teamId, playerId }) {
+function depthRank(name, position) {
+  if (position !== 'RB') return ''
+  const key = nameKey(name)
+  const row = rbSheet.find(item => nameKey(item.name) === key || nameKey(item.sheetName) === key)
+  return /^RB\d/.test(row?.depth || '') ? row.depth : ''
+}
+
+function classify({ pairs, position, metric, teamId, playerId, playerName }) {
   const band = bandFrom(pairs, metric, position)
   const finite = pairs.filter(pair => isNum(pair.value))
   if (finite.length < MIN_BAND_GAMES || !band) {
@@ -268,11 +277,13 @@ function classify({ pairs, position, metric, teamId, playerId }) {
   }
   if (direction === 'up') {
     let label = 'ROLE SHIFT ↑'
+    const depth = position === 'RB' ? depthRank(playerName, 'RB') : ''
     if (metric === 'td') label = outRatio != null && outRatio >= 1.8 ? 'ROLE SHIFT ↑ TD EXPLOSION' : 'ROLE SHIFT ↑ GOAL-LINE SURGE'
-    else if (position === 'RB') label = 'ROLE SHIFT ↑ LEAD BACK'
+    else if (position === 'RB') label = depth && depth !== 'RB1' ? `ROLE SHIFT ↑ ${depth}` : 'ROLE SHIFT ↑ LEAD BACK'
     else if (position === 'QB') label = 'ROLE SHIFT ↑ VOLUME SURGE'
     else label = 'ROLE SHIFT ↑ TARGET SURGE'
-    const detail = shareText ? `${compare} · ${shareText}` : compare
+    const shownShare = depth && depth !== 'RB1' && shareText ? shareText.replace('RB share', `carry share, depth ${depth}`) : shareText
+    const detail = shownShare ? `${compare} · ${shownShare}` : compare
     return { kind: 'up', tone: 'up', label, detail, note, breakout: true, band }
   }
 
@@ -346,7 +357,7 @@ export function tdExpectancyQualifies(player, position, logs) {
 function evaluate(player, logs, position, metric, games) {
   const teamId = player?.team?.id || player?.teamId || player?.offense?.id
   const pairs = pairsFor(logs, position, metric, games, teamId)
-  const signal = classify({ pairs, position, metric, teamId, playerId: player?.id })
+  const signal = classify({ pairs, position, metric, teamId, playerId: player?.id, playerName: player?.name || '' })
   const projection = metric === 'td' ? tdProjection(player, position) : player?.stats?.[metric]?.projection
   const seasonAvg = mean(pairs.map(row => row.value))
   return {
@@ -369,6 +380,8 @@ export function buildPilotProfile(player, games) {
     team: playerTeam(player),
     position,
     logs,
+    availabilityState: player?.availabilityState || null,
+    availabilityTag: player?.availabilityTag || '',
     teamId: player?.team?.id || player?.teamId || player?.offense?.id || null,
     gamesPlayed: (player?.logs || []).length,
     yards: evaluate(player, logs, position, metric, games),
@@ -575,6 +588,7 @@ export function selectNotableBreakouts(profiles = []) {
   const rows = []
   for (const profile of profiles) {
     if (!profile || !isRamsOrChiefs(profile.team)) continue
+    if (profile.availabilityState === 'out') continue
     const onProj = isRepeatableCeiling(profile.yards?.signal)
     const onTd = isRepeatableCeiling(profile.tds?.signal)
     if (!onProj && !onTd) continue

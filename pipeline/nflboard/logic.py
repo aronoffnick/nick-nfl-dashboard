@@ -589,7 +589,24 @@ def _pick(player, team, prop, prob, reason, role):
     return pick
 
 
-def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments):
+def _chart_role(depth_roles, team: str, player: dict) -> str | None:
+    if not depth_roles:
+        return None
+    table = depth_roles.get(team) or {}
+    return table.get(name_key(player.get("name")))
+
+
+def _on_active_roster(active, player: dict) -> bool:
+    """True when this team's ESPN active list was not loaded, or the player is on it."""
+    if not active or player.get("team") not in active:
+        return True
+    keys = {name_key(player.get("name"))}
+    if player.get("espnId"):
+        keys.add(str(player["espnId"]))
+    return bool(keys & set(active[player["team"]]))
+
+
+def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None):
     allowed = {
         away: _td_allowed(stats, home),
         home: _td_allowed(stats, away),
@@ -619,11 +636,22 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
         skipped = []
         for pos in POSITIONS:
             group = [(player, lam) for player, lam in tuned if player["pos"] == pos and lam > 0]
-            group.sort(key=lambda item: -item[1])
+            starter_name = (starters or {}).get(offense) if pos == "QB" else None
+            if starter_name and not any(player.get("name") == starter_name for player, _lam in group):
+                for player, lam in tuned:
+                    if player.get("pos") == "QB" and player.get("name") == starter_name:
+                        group.append((player, lam))
+                        break
+            if starter_name:
+                group.sort(key=lambda item: (item[0].get("name") != starter_name, -item[1]))
+            else:
+                group.sort(key=lambda item: -item[1])
             if not group:
                 skipped.append(pos)
                 continue
-            role_name = {_role_id(player): f"{pos}{index}" for index, (player, _) in enumerate(group, start=1)}
+            role_name = {}
+            for index, (player, _) in enumerate(group, start=1):
+                role_name[_role_id(player)] = _chart_role(depth_roles, offense, player) or f"{pos}{index}"
             made = []
             for player, lam in group[:6]:
                 anytime = poisson_at_least(lam, 1)
@@ -633,7 +661,10 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
                     f"in {info['games']} games."
                 )
                 made.append((player, lam, anytime, reason, role_name[_role_id(player)]))
-            made.sort(key=lambda item: -item[2])
+            if starter_name:
+                made.sort(key=lambda item: (item[0].get("name") != starter_name, -item[2]))
+            else:
+                made.sort(key=lambda item: -item[2])
             top = made[0]
             second = made[1] if len(made) > 1 and made[1][2] >= TD_RULES["relativelySafeMinProb"] else None
             backups = made[2:2 + TD_RULES["maxBackups"]] if second else made[1:1 + TD_RULES["maxBackups"]]
@@ -1045,10 +1076,21 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     td_games = []
     parlay_games = {}
     coverage_games = {}
+    active = getattr(unavailable, "active", None)
+    depth_roles = getattr(unavailable, "depth_roles", None)
     qb_starter = {}
-    if drop_backup_qbs:
+    if drop_backup_qbs or starters_path or depth_roles:
         from nflboard.qb_starters import starting_quarterbacks
-        qb_starter = starting_quarterbacks(players, season, week, starters_path, unavailable)
+        if drop_backup_qbs or starters_path:
+            qb_starter = starting_quarterbacks(players, season, week, starters_path, unavailable)
+        if depth_roles:
+            for player in players:
+                table = depth_roles.get(player.get("team")) or {}
+                if player.get("pos") != "QB" or table.get(name_key(player.get("name"))) != "QB1":
+                    continue
+                if _unavailable_reason(unavailable, player.get("team"), player.get("name"), player.get("espnId")):
+                    continue
+                qb_starter[player["team"]] = player["name"]
     for away, home, meta in games:
         key = f"{away}-{home}"
         roster = []
@@ -1089,6 +1131,9 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             player = _with_espn(player, espn_ids)
             if spec and player.get("pos") == "QB" and player.get("name") == spec.get("qb"):
                 player = {**player, "qbOverride": player.get("qbOverride") or spec.get("note")}
+            if not _on_active_roster(active, player):
+                dropped.append({"player": player["name"], "team": player["team"], "reason": "not on the active roster", "label": player["name"]})
+                continue
             starter_name = qb_starter.get(player["team"]) if drop_backup_qbs and player.get("pos") == "QB" else None
             if starter_name and player.get("name") != starter_name:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})
@@ -1124,7 +1169,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                     scatter_row["careerAttempts"] = spec.get("careerAttempts")
             scatter_games.setdefault(key, {"players": []})
             scatter_games[key]["players"].append(scatter_row)
-        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments)
+        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter)
         parlay = parlay_game(away, home, meta, [player for player in roster if not player.get("skipParlay")], scoring)
         if parlay_held:
             parlay["dropped"] = list(parlay.get("dropped") or []) + parlay_held
