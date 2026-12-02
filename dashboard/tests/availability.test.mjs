@@ -72,6 +72,28 @@ test('a parlay is repriced when a leg drops and hidden when one leg is left', ()
   assert.match(removedLabel(next.removed), /Tee Higgins/)
 })
 
+test('touchdowns omit backup quarterbacks even on an older snapshot', () => {
+  const board = stripTouchdownGame({
+    sides: [{
+      rows: [{
+        position: 'QB',
+        confident: { player: 'Caleb Williams', team: 'CHI', position: 'QB', role: 'QB1', prop: 'Anytime TD' },
+        relativelySafe: { player: 'Case Keenum', team: 'CHI', position: 'QB', role: 'QB3', prop: 'Anytime TD' },
+        upside: [
+          { player: 'Case Keenum', team: 'CHI', position: 'QB', role: 'QB3', prop: '2+ TDs' },
+          { player: 'Jameis Winston', team: 'NYG', position: 'QB', role: 'QB2', prop: 'Anytime TD' },
+          { player: 'J.J. McCarthy', team: 'NYG', position: 'QB', role: 'QB1', prop: 'Anytime TD' },
+        ],
+      }],
+    }],
+  }, null)
+  const row = board.game.sides[0].rows[0]
+  assert.equal(row.confident.player, 'Caleb Williams')
+  assert.equal(row.relativelySafe, null)
+  assert.deepEqual(row.upside.map(pick => pick.player), ['J.J. McCarthy'])
+  assert.equal(board.removed.length, 0)
+})
+
 test('touchdown picks and the bet generator omit an out player', () => {
   const board = stripTouchdownGame({
     sides: [{

@@ -75,8 +75,10 @@ export default function PlayerProjections({matchup,saveProp,data,teams,roster,ha
   },[teams,data,matchup,roster,halfLife,window,positions,categories,activeSortKey,ascending,book,includeBackups])
   const hiddenCount=players.filter(player=>player.availabilityState!=='out'&&!player.gate.eligible).length
   const roleVisible=roleOnly?players.filter(player=>player.availabilityState==='out'||player.gate.eligible):players
-  const visible=breakoutFilter==='all'?roleVisible:roleVisible.filter(player=>ratingLevel(player.breakoutScore)===breakoutFilter)
-  const breakoutHidden=roleVisible.length-visible.length
+  const outPlayers=roleVisible.filter(player=>player.availabilityState==='out')
+  const activePlayers=roleVisible.filter(player=>player.availabilityState!=='out')
+  const visible=breakoutFilter==='all'?activePlayers:activePlayers.filter(player=>ratingLevel(player.breakoutScore)===breakoutFilter)
+  const breakoutHidden=activePlayers.length-visible.length
   const selected=visible.find(player=>`${player.team.id}:${player.id}`===chosen)
   const selectedMetrics=selected?slotsFor(selected,categories).filter(Boolean):[]
   const validLine=line.trim()!==''&&Number.isFinite(Number(line))&&Number(line)>=0
@@ -87,6 +89,7 @@ export default function PlayerProjections({matchup,saveProp,data,teams,roster,ha
   function choosePlayer(player,key){setChosen(`${player.team.id}:${player.id}`);setLineMetric(key||slotsFor(player,categories).find(Boolean)||'');setLine('');setTrackMessage('')}
   return <section><div className="prop-section-title"><h3>Player projections · both teams</h3><span>One row per player · {ascending?'lowest':'highest'} selected stat first</span></div>
     <div className="projection-sort"><label>Order by <select value={activeSortKey} onChange={event=>setSortKey(event.target.value)}>{sortableKeys.map(key=><option key={key} value={key}>{fieldLabel[key]}</option>)}</select></label><button className="prop-action" onClick={()=>setAscending(value=>!value)}>{ascending?'Lowest first':'Highest first'}</button><label className="projection-role-toggle"><input type="checkbox" checked={roleOnly} onChange={event=>setRoleOnly(event.target.checked)}/> Role players only</label>{roleOnly?<span className="projection-hidden-count">{hiddenCount} non-role player{hiddenCount===1?'':'s'} hidden</span>:null}<div className="projection-window" aria-label="Breakout index filter"><strong>Breakout index</strong>{breakoutBuckets.map(([id,name])=><button key={id} type="button" aria-pressed={breakoutFilter===id} onClick={()=>setBreakoutFilter(id)}>{name}</button>)}</div>{breakoutFilter!=='all'?<span className="projection-hidden-count">{breakoutHidden} outside {breakoutFilter} hidden</span>:null}</div>
+    {outPlayers.length?<details className="projection-out"><summary>{outPlayers.length} OUT {outPlayers.length===1?'player':'players'} (0 yd)</summary><ul>{outPlayers.map(player=><li key={`${player.team.id}:${player.id}`}>{player.name} · {listedPosition(player)} · {player.team?.abbr||''} · 0 yd</li>)}</ul></details>:null}
     {visible.length?<PilotBoard players={visible} games={data.games} mode="yards" onOpen={choosePlayer}/>:<p className="prop-warning">No players match the selected team, position, stat, and breakout filters.</p>}
     {selected&&<div className="prop-comparison"><h3>{selected.name} · {fieldLabel[lineMetric]||'Game log'}</h3>
       <label>Your prop line <input type="number" min="0" step="0.5" placeholder="Enter a line, e.g. 64.5" value={line} onChange={event=>setLine(event.target.value)}/></label>

@@ -395,6 +395,16 @@ export function applyOutToGame(game, sources) {
   }
 }
 
+/** Starters-only: QB2/QB3 and any quarterback who is not QB1 stay off Touchdowns. */
+export function isBackupQuarterback(pick) {
+  if (!pick || typeof pick !== 'object') return false
+  const role = String(pick.role || '').trim()
+  const position = String(pick.position || '').trim().toUpperCase()
+  if (/^QB1$/i.test(role)) return false
+  if (/^QB[2-9]/i.test(role)) return true
+  return position === 'QB'
+}
+
 export function stripTouchdownGame(game, sources) {
   if (!game) return { game, removed: [] }
   const removed = []
@@ -402,8 +412,10 @@ export function stripTouchdownGame(game, sources) {
     const list = Array.isArray(value) ? value : value ? [value] : []
     const kept = []
     for (const pick of list) {
-      if (pick && isOutPlayer({ name: pick.player, team: pick.team, id: pick.espnId || pick.e || pick.id }, sources)) removed.push({ name: pick.player, team: pick.team })
-      else if (pick) kept.push(pick)
+      if (!pick) continue
+      if (isBackupQuarterback(pick)) continue
+      if (isOutPlayer({ name: pick.player, team: pick.team, id: pick.espnId || pick.e || pick.id }, sources)) removed.push({ name: pick.player, team: pick.team })
+      else kept.push(pick)
     }
     if (Array.isArray(value)) return kept
     return kept[0] || null

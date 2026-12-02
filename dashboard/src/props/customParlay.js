@@ -931,6 +931,25 @@ function supplyCount(legs) {
   return (outcome ? 1 : 0) + players.size + loose
 }
 
+/**
+ * Slip EV is the combined hit chance times the combined decimal price, minus 1.
+ * A partial slip (any leg without a price) has no slip EV. Per-leg EVs are not added.
+ */
+function slipExpectedValue(ordered, joint) {
+  if (!ordered.length || ordered.some(leg => !leg.hasLine)) return null
+  let decimal = 1
+  for (const leg of ordered) {
+    const price = Number(leg.price)
+    if (!Number.isFinite(price) || price === 0) return null
+    const quote = americanToDecimal(price)
+    if (!Number.isFinite(quote) || quote <= 1) return null
+    decimal *= quote
+  }
+  const probability = Number(joint?.combined)
+  if (!Number.isFinite(probability) || probability < 0) return null
+  return probability * decimal - 1
+}
+
 function summarize(legs, mode, correlations, weights = null) {
   const ordered = [...legs].sort((a, b) => (
     String(a.kickoff).localeCompare(String(b.kickoff))
@@ -942,7 +961,7 @@ function summarize(legs, mode, correlations, weights = null) {
     return table && Object.keys(table).length ? { ...leg, gameCorr: table } : leg
   })
   const joint = combineLegs(ordered)
-  const value = ordered.reduce((sum, leg) => sum + (leg.hasLine ? Number(leg.ev) || 0 : 0), 0)
+  const value = slipExpectedValue(ordered, joint)
   const nudge = ordered.reduce((sum, leg) => sum + (Number(leg.scriptNudge) || 0), 0)
   const boost = parlayBoost(ordered, weights)
   return {

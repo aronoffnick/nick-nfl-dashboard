@@ -19,6 +19,7 @@ export {
   removedLabel,
   repriceCard,
   applyOutToGame,
+  isBackupQuarterback,
   stripTouchdownGame,
   tagTouchdownGame,
 } from '../availability.js'

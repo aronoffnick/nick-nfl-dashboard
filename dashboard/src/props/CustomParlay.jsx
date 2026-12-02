@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { mergeOdds } from '../matchupValue.js'
-import { fileForWeek, roleBookForWeek } from '../data/weekFiles.js'
+import { fileForWeek, roleBookForWeek, subscribeWeekFiles } from '../data/weekFiles.js'
 import {
   bookQuote,
   buildCustomParlays,
@@ -119,7 +119,7 @@ function Ticker({ legs, slipLegs, active }) {
     : null
   const fairText = joint.correlated && joint.fair != null ? formatBook(joint.fair) : (fairRunning?.text || '—')
   const arrow = direction => direction === 'up' ? ' ↑' : direction === 'down' ? ' ↓' : ''
-  const bookCaption = book.kind === 'complete' ? `Book odds${active ? ' · building' : ''}` : book.label
+  const bookCaption = `Book odds${book.kind === 'complete' && active ? ' · building' : ''}`
   const bookValue = book.kind === 'complete' ? `${book.text}${arrow(bookArrow)}` : book.label
   const latest = legs.at(-1)
   return <div className="custom-parlay-ticker" aria-live="polite">
@@ -236,6 +236,8 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const [flyerTier, setFlyerTier] = useState('any')
   const [trend, setTrend] = useState('any')
   const themes = useMemo(() => flyerThemeOptions(), [])
+  const [weekFilesTick, setWeekFilesTick] = useState(0)
+  useEffect(() => subscribeWeekFiles(() => setWeekFilesTick(tick => tick + 1)), [])
   const [expandAll, setExpandAll] = useState(false)
   const [shown, setShown] = useState(1)
   const [option, setOption] = useState(0)
@@ -259,6 +261,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     [legs, legsPerGame, selectedIds, slate, types],
   )
   const odds = useMemo(() => {
+    void weekFilesTick
     const week = data?.week
     const teamOdds = fileForWeek('teamOdds', week)
     const parlays = fileForWeek('parlays', week)
@@ -267,9 +270,12 @@ export default function CustomParlay({ data, matchups, halfLife }) {
       parlays: parlays.matched ? parlays.data : null,
       touchdowns: fileForWeek('tdRisk', week).data,
     }
-  }, [data?.week])
+  }, [data?.week, weekFilesTick])
   const prices = useMemo(() => collectTdPrices(odds.touchdowns, odds.parlays), [odds])
-  const roleBook = useMemo(() => roleBookForWeek(data?.week), [data?.week])
+  const roleBook = useMemo(() => {
+    void weekFilesTick
+    return roleBookForWeek(data?.week)
+  }, [data?.week, weekFilesTick])
   const pools = useMemo(() => {
     const props = dropOutLegs(propCandidates(odds.parlays, selectedGames), availability)
     const td = buildTdScorers({ data, matchups: selectedGames, halfLife, book: roleBook, prices, unavailable: availability })
@@ -518,16 +524,15 @@ export default function CustomParlay({ data, matchups, halfLife }) {
       <header>
         <div>
           <small>{index === 0 ? 'BEST MIX' : `NEXT BEST · ${index + 1} OF ${parlays.length}`}</small>
-          <h4>{parlay.legs.length} legs across {parlay.games} {parlay.games === 1 ? 'game' : 'games'}{legCap != null ? ` · up to ${legCap} per game` : ''}</h4>
+          <h4>{parlay.legs.length} {parlay.legs.length === 1 ? 'leg' : 'legs'} across {parlay.games} {parlay.games === 1 ? 'game' : 'games'}{legCap != null ? ` · up to ${legCap} per game` : ''}</h4>
         </div>
         <div className="custom-parlay-score">
           <strong>{formatChance(parlay.combined)}</strong>
           <small>Combined estimate</small>
           {parlay.bookKind === 'complete' && parlay.priceText ? <small>Snapshot {parlay.priceText}</small> : null}
-          {parlay.bookKind === 'partial' ? <small>{parlay.bookLabel}</small> : null}
           {parlay.bookKind === 'none' ? <small>No line</small> : null}
           {parlay.correlated ? <small>Includes same-game correlation</small> : null}
-          {valueMode ? <small>EV {formatSignedChance(parlay.value)} per $1</small> : null}
+          {valueMode && parlay.value != null ? <small>EV {formatSignedChance(parlay.value)} per $1</small> : null}
         </div>
       </header>
       <Ticker legs={visibleLegs} slipLegs={parlay.legs} active={building} />

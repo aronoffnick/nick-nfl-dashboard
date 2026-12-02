@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { chanceText, findTdGame, flavorLabel, priceText, sideCaption } from '../src/props/tdRiskBoard.js'
+import { chanceText, displayFlavor, findTdGame, flavorLabel, priceText, sideCaption } from '../src/props/tdRiskBoard.js'
 
 const board = JSON.parse(readFileSync(new URL('../src/data/td-riskscale-wk12.json', import.meta.url)))
 
@@ -41,6 +41,12 @@ test('estimate flags and injury status stay on the pick', () => {
   assert.deepEqual(chiefs.positionsSkipped, ['QB'])
   assert.equal(chiefs.rows.some(row => row.position === 'QB'), false)
   assert.equal(flavorLabel(chiefs.rows[0].upside[1]), 'Backup')
+  assert.equal(displayFlavor({ role: 'WR1', flavor: 'backup_1td', kind: 'backup_1td' }), null)
+  assert.equal(displayFlavor({ role: 'RB1', kind: 'backup_1td' }), null)
+  assert.equal(displayFlavor({ role: 'TE1', flavor: 'backup_1td' }), null)
+  assert.equal(displayFlavor({ role: 'QB1', kind: 'backup_1td' }), null)
+  assert.equal(displayFlavor({ role: 'WR2', flavor: 'backup_1td' }), 'Backup')
+  assert.equal(displayFlavor({ role: 'WR5', kind: 'backup_1td' }), 'Backup')
 })
 
 test('rows stay in the file order', () => {

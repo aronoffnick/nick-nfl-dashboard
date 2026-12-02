@@ -70,7 +70,7 @@ export default function ScatterTab({ away, home, week, includeBackups=false }) {
  }
  // labels: greedy, highest projection first, skip overlaps
  const placed=[],fs=w<500?10:11;
- const lab=[...pts].sort((a,b)=>b.y-a.y).map(p=>{const q=availabilityTag({name:p.n,team:p.t,id:p.e||p.id},book)==='Q'?' Q':'';const txt=p.n.split(' ').slice(-1)[0]+q;const tw=txt.length*fs*0.58,x=X(p.x)+7,y=Y(p.y)+4;
+ const lab=[...pts].sort((a,b)=>b.y-a.y).map(p=>{const q=availabilityTag({name:p.n,team:p.t,id:p.e||p.id},book)==='Q'?' Q':'';const parts=String(p.n||'').split(/\s+/).filter(part=>part&&!/^(jr|sr|ii|iii|iv|v)\.?$/i.test(part));const txt=(parts.at(-1)||p.n)+q;const tw=txt.length*fs*0.58,x=X(p.x)+7,y=Y(p.y)+4;
    const bx=x+tw>w-m.r?[X(p.x)-7-tw,y]:[x,y];const box=[bx[0],bx[1]-fs,bx[0]+tw,bx[1]+2];
    if(placed.some(q=>!(box[2]<q[0]||box[0]>q[2]||box[3]<q[1]||box[1]>q[3])))return null;placed.push(box);return h('text',{key:'l'+p.n,x:bx[0],y:bx[1],fontSize:fs,fill:p.noRole?'#6d7c88':'#c9d6df',opacity:p.noRole?0.35:1},txt)}).filter(Boolean);
  const svg=h('svg',{width:w,height:H,role:'img','aria-label':`${team} offense vs ${defAb} defense, ${statLbl}`,style:{display:'block'}},

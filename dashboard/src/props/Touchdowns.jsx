@@ -7,10 +7,18 @@ import { applyCoverage, DEFAULT_TOUCHDOWN_VIEW, mergeTouchdownSides } from './td
 import { removedLabel, stripTouchdownGame, tagTouchdownGame } from './availability.js'
 import { useAvailability } from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
-import { allowedText, chanceText, findTdGame, flavorLabel, picksOf, priceText, rulesText, sideCaption, snapshotText } from './tdRiskBoard.js'
+import { allowedText, chanceText, displayFlavor, findTdGame, picksOf, priceText, rulesText, sideCaption, snapshotText } from './tdRiskBoard.js'
 import './ramsChiefsPilot.css'
 import './touchdowns.css'
 
+function TdCoverageBanner({ file }) {
+  if (!file?.stale && !file?.copyNote) return null
+  const note = file.copyNote || file.staleNote || 'This week’s touchdown coverage file is marked stale.'
+  return <p className="td-stale" role="status">
+    <strong>Stale touchdown coverage</strong>
+    <span>{note}</span>
+  </p>
+}
 function nameKey(value) {
   return String(value || '').toLowerCase().replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim()
 }
@@ -62,7 +70,7 @@ function TouchdownSignal({ signal }) {
   </div>
 }
 function PickCard({ pick, ids, showTeam, signal }) {
-  const flavor = flavorLabel(pick)
+  const flavor = displayFlavor(pick)
   return <div className="td-pick">
     <Avatar id={findId(ids, pick.player)} name={pick.player} />
     <div>
@@ -130,6 +138,7 @@ export default function Touchdowns({ away, home, week, roster, data }) {
   const rules = rulesText(file.data?.rules)
   return <section className="td-board" aria-label="Touchdowns">
     <div className="prop-section-title"><h3>Touchdowns</h3><span>Estimates · entertainment, not advice</span></div>
+    <TdCoverageBanner file={tdCoverage.data} />
     {file.data?.disclaimer && <p className="td-intro">{file.data.disclaimer}</p>}
     {rules && <p className="td-intro">{rules} An Estimate tag is a rough season-usage figure. Injury status is shown when the file has one.{game.coverageApplied ? (game.coverageStale ? ' Chances use the previous week\'s coverage mix, marked stale, capped ±10%.' : ' Chances are coverage-adjusted: 2025 TD rate vs man/zone, weighted by this defense\'s coverage mix, capped ±10%. Estimates.') : ''}</p>}
     {snapshotText(game) && <p className="td-caption">{snapshotText(game)}</p>}
