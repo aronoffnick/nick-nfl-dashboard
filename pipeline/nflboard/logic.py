@@ -1908,10 +1908,13 @@ def grade_tracked_picks(picks, actual_map, finals, scatter, td_board, season, we
     return {"rollup": fresh, "audit": audit}
 
 
-def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedule, season, week, partial_prior=40, prior_rollup=None, picks=None, prior_pick_rollup=None):
+def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedule, season, week, partial_prior=40, prior_rollup=None, picks=None, prior_pick_rollup=None, features=None):
     """Compare published projections to actuals for final games. Does not invent missing actuals.
 
     Tracked props, when present, are graded against those actuals and pooled into the same scales.
+    `_feature_block` records each feature signal beside those actuals. It does not
+    change scales, lines, or hit probabilities. A missing feature table leaves the
+    signals empty and the rest of the grade as it was.
     """
     stats, schedule, _ = _season_slice(stats, schedule, None, season)
     stats, schedule, _ = prepare(stats, schedule, None)
@@ -1973,6 +1976,9 @@ def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedul
         )
     audit = graded["audit"]
     audit["line"] = pick_feedback(audit, pick_rollup)
+    from nflboard.feature_grade import grade_rows
+
+    feature_block = grade_rows(rows, features, season=season, week=week)
     return {
         "season": season,
         "week": week,
@@ -1988,6 +1994,7 @@ def score_week(scatter, td_board, coverage, td_coverage, wr_rows, stats, schedul
         "picks": audit,
         "pickRollup": pick_rollup,
         "lines": lines,
+        "_feature_block": feature_block,
         "note": (
             "Scored only where a final score and a player stat row both exist. "
             "The rollup adds this week to every earlier calibration. "

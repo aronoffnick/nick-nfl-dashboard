@@ -75,6 +75,8 @@ def score_existing(root: Path, stats, schedule, season: int, week: int):
             earlier = read_json(path) or {}
             prior_rollup = earlier.get("rollup")
             prior_pick_rollup = earlier.get("pickRollup")
+    from nflboard.feature_grade import features_for_week
+
     payload = score_week(
         scatter,
         read_json(folder / f"td-riskscale-wk{week}.json") or {},
@@ -88,6 +90,7 @@ def score_existing(root: Path, stats, schedule, season: int, week: int):
         prior_rollup=prior_rollup,
         picks=load_picks(root, season),
         prior_pick_rollup=prior_pick_rollup,
+        features=features_for_week(root, week),
     )
     if not payload["gamesScored"]:
         print(f"week {week} has no final games to score")
