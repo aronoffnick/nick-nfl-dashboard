@@ -252,7 +252,7 @@ test('touchdown risk-scale cards take the touchdown signal and its flag color', 
     team: { id: 'lar', abbr: 'LAR' },
     logs: games.flatMap(game => game.home.playerBox.players.filter(player => player.name === 'Kyren Williams').map(player => ({ ...player, gameId: game.id }))),
   }, games)
-  assert.equal(yards.yards.signal.label, 'ROLE SHIFT ↑ LEAD BACK')
+  assert.equal(yards.yards.signal.label, 'ROLE SHIFT ↑ RB2')
   assert.notEqual(explosion.label, yards.yards.signal.label)
 })
 
