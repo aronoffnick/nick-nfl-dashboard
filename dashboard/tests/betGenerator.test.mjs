@@ -29,7 +29,12 @@ test('2 legs, Lions: top pick is ranked by model hit chance, one leg per player,
     assert.equal(new Set(r.legs.map(leg => leg.player)).size, 2)
     assert.ok(r.legs.filter(leg => leg.kind === 'ml').length <= 1)
   }
-  for (let i = 1; i < results.length; i++) assert.ok(results[i - 1].hit >= results[i].hit)
+  for (let i = 1; i < results.length; i++) assert.ok(results[i - 1].rank >= results[i].rank)
+  for (const r of results) {
+    const independent = r.legs.reduce((product, leg) => product * leg.p, 1)
+    assert.ok(Math.abs(r.hit - independent) < 1e-9)
+    assert.ok(r.adjusted <= Math.min(...r.legs.map(leg => leg.p)) + 1e-9)
+  }
 })
 
 test('odds range filters the combined price; position filter drops moneylines', () => {

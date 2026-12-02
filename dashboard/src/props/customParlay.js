@@ -4,6 +4,8 @@
 import { americanImplied, valueParlayLegs } from '../matchupValue.js'
 import { coverProb } from '../teamParlayPick.js'
 import { americanToDecimal, correlatedHit, decimalToAmerican } from './betGenerator.js'
+import { legBoost, parlayBoost, resolveWeights } from './featureRank.js'
+import { filterGeneratorPools } from './generatorFilters.js'
 import { favoriteWinEstimate } from './diversifiedParlays.js'
 import { valid, weightedShare } from './model.js'
 import { boardGame, filePropCandidates, legHit, normName } from './parlayBoard.js'
@@ -569,6 +571,12 @@ export function propCandidates(parlayData, matchups) {
         side: leg.side,
         confidence: hit,
         corrId: leg.id,
+        pos: leg.pos,
+        position: leg.pos,
+        line: leg.line,
+        kind: leg.kind || 'prop',
+        features: leg.features || null,
+        boost: Number.isFinite(Number(leg.boost)) ? Number(leg.boost) : 1,
         valueScore: edge == null ? 0 : edge,
         priced: edge != null,
         price: edge == null ? null : leg.price,
@@ -622,6 +630,12 @@ export function touchdownCandidate({ game, player, share, team, price = null }) 
     detail: share.n ? `${share.hits} of ${share.n} games` : '',
     confidence: share.rate,
     corrId: `td:${normName(player.name)}:TD:Yes:0.5`,
+    pos: player.position,
+    position: player.position,
+    line: 0.5,
+    kind: 'td',
+    market: 'TD',
+    side: 'Over',
     valueScore: edge == null ? 0 : edge,
     priced: edge != null,
     price: edge == null ? null : price,
@@ -744,16 +758,17 @@ function withPrice(parlay) {
   }
 }
 
-function legScore(leg, mode) {
+function legScore(leg, mode, weights = null) {
   const nudge = Number(leg.scriptNudge) || 0
+  const boost = legBoost(leg, weights)
   if (mode === 'value') {
     if (!leg.hasLine) return -2 + nudge * 0.01
     return (Number(leg.ev) || 0) + nudge * 0.05
   }
-  return (Number(leg.confidence) || 0) + nudge
+  return (Number(leg.confidence) || 0) * boost + nudge
 }
 
-function compareLegs(mode, prioritizeMismatch = false) {
+function compareLegs(mode, prioritizeMismatch = false, weights = null) {
   return (a, b) => {
     if (prioritizeMismatch) {
       const tier = mismatchRank(b) - mismatchRank(a)
@@ -763,7 +778,7 @@ function compareLegs(mode, prioritizeMismatch = false) {
         if (Math.abs(edge) > 1e-12) return edge
       }
     }
-    const diff = legScore(b, mode) - legScore(a, mode)
+    const diff = legScore(b, mode, weights) - legScore(a, mode, weights)
     if (diff) return diff
     const confidence = (b.confidence || 0) - (a.confidence || 0)
     if (confidence) return confidence
@@ -912,7 +927,7 @@ function supplyCount(legs) {
   return (outcome ? 1 : 0) + players.size + loose
 }
 
-function summarize(legs, mode, correlations) {
+function summarize(legs, mode, correlations, weights = null) {
   const ordered = [...legs].sort((a, b) => (
     String(a.kickoff).localeCompare(String(b.kickoff))
     || String(a.gameId).localeCompare(String(b.gameId))
@@ -925,6 +940,7 @@ function summarize(legs, mode, correlations) {
   const joint = combineLegs(ordered)
   const value = ordered.reduce((sum, leg) => sum + (leg.hasLine ? Number(leg.ev) || 0 : 0), 0)
   const nudge = ordered.reduce((sum, leg) => sum + (Number(leg.scriptNudge) || 0), 0)
+  const boost = parlayBoost(ordered, weights)
   return {
     id: ordered.map(leg => leg.id).sort().join('|'),
     legs: ordered,
@@ -933,8 +949,9 @@ function summarize(legs, mode, correlations) {
     correlated: joint.correlated,
     fairNumber: joint.correlated ? joint.fair : null,
     value,
+    boost,
     missingLine: ordered.some(leg => !leg.hasLine),
-    rank: mode === 'value' ? ordered.reduce((sum, leg) => sum + legScore(leg, 'value'), 0) : joint.combined + nudge,
+    rank: mode === 'value' ? ordered.reduce((sum, leg) => sum + legScore(leg, 'value', weights), 0) : joint.combined * boost + nudge,
     games: new Set(ordered.map(leg => leg.gameId)).size,
     mode,
   }
@@ -950,7 +967,7 @@ function compareParlays() {
   }
 }
 
-function bestFill(gameList, pools, input, mode, banned, prioritizeMismatch = false, correlations = null) {
+function bestFill(gameList, pools, input, mode, banned, prioritizeMismatch = false, correlations = null, weights = null) {
   const types = checkedTypes(input.types)
   const ids = new Set(gameList.map(game => game.id))
   const limited = input.legsPerGame != null
@@ -960,7 +977,7 @@ function bestFill(gameList, pools, input, mode, banned, prioritizeMismatch = fal
   const usedOutcomes = new Set()
   const chosen = []
   const required = types.length <= input.legs
-  const order = compareLegs(mode, prioritizeMismatch)
+  const order = compareLegs(mode, prioritizeMismatch, weights)
 
   const available = type => (pools[type] || []).filter(leg => ids.has(leg.gameId) && !banned.has(leg.id))
   const poolLegs = () => types.flatMap(type => pools[type] || []).filter(leg => ids.has(leg.gameId) && !banned.has(leg.id))
@@ -1016,19 +1033,19 @@ function bestFill(gameList, pools, input, mode, banned, prioritizeMismatch = fal
   }
   if (chosen.length !== input.legs) return null
 
-  if (!coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch)) return null
+  if (!coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch, weights)) return null
   if (limited) {
     for (const game of gameList) {
       if (chosen.filter(leg => leg.gameId === game.id).length > input.legsPerGame) return null
     }
   }
   if (new Set(chosen.map(leg => leg.gameId)).size !== gameList.length) return null
-  return summarize(chosen, mode, correlations)
+  return summarize(chosen, mode, correlations, weights)
 }
 
-function coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch = false) {
+function coverEveryGame(chosen, gameList, pools, types, mode, required, canTake, release, take, prioritizeMismatch = false, weights = null) {
   const requiredTypes = required ? types : []
-  const order = compareLegs(mode, prioritizeMismatch)
+  const order = compareLegs(mode, prioritizeMismatch, weights)
   let guard = 0
   while (guard++ < 24) {
     const counts = new Map(gameList.map(game => [game.id, 0]))
@@ -1071,17 +1088,20 @@ function emptyReason(types) {
   return `None of the selected types have a leg on an unstarted game (${names}). Uncheck an empty type, or check a matchup that has not kicked off. The generator only uses games that have not kicked off.`
 }
 
-export function buildCustomParlays(pools = {}, input, { mode = 'confidence', limit = 8, prioritizeMismatch = false, correlations = null } = {}) {
+export function buildCustomParlays(pools = {}, input, { mode = 'confidence', limit = 8, prioritizeMismatch = false, correlations = null, role = 'all', flyerTheme = 'all', flyerTier = 'any', trend = 'any', includeBackups = false, book = null, unavailable = null, teammates = null, weights = null } = {}) {
+  const resolvedWeights = resolveWeights(weights)
+  const filtered = filterGeneratorPools(pools, { role, flyerTheme, flyerTier, trend, includeBackups, book, unavailable, teammates, weights: resolvedWeights })
   const requested = checkedTypes(input?.types)
   const byType = {
-    outcome: (pools.outcome || []).map(decorateLeg),
-    td: (pools.td || []).map(decorateLeg),
-    prop: (pools.prop || []).map(decorateLeg),
+    outcome: (filtered.outcome || []).map(decorateLeg),
+    td: (filtered.td || []).map(decorateLeg),
+    prop: (filtered.prop || []).map(decorateLeg),
   }
   const skipped = requested.filter(type => !byType[type].length)
   const types = requested.filter(type => byType[type].length)
-  const note = skipped.map(skipNote).join(' ')
-  if (!types.length) return { parlays: [], reason: emptyReason(requested), skipped }
+  const note = [skipped.map(skipNote).join(' '), filtered.note].filter(Boolean).join(' ')
+  const weightsDoc = resolvedWeights
+  if (!types.length) return { parlays: [], reason: emptyReason(requested), skipped, note, excluded: filtered.excluded, trendIgnored: filtered.trendIgnored }
   const working = {
     ...input,
     types: { outcome: types.includes('outcome'), td: types.includes('td'), prop: types.includes('prop') },
@@ -1099,9 +1119,9 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
     const count = catalog.length
     return { parlays: [], reason: `Only ${count} checked ${count === 1 ? 'matchup has' : 'matchups have'} these legs, and this slip needs ${working.games}. Check more matchups${working.legsPerGame != null ? ', or raise Legs per game' : ''}.`, skipped, note }
   }
-  const order = compareLegs(mode, prioritizeMismatch)
+  const order = compareLegs(mode, prioritizeMismatch, weightsDoc)
   const ranked = [...catalog].sort((a, b) => {
-    const score = game => [...game.legs].sort(order).slice(0, working.legsPerGame || 3).reduce((sum, leg) => sum + legScore(leg, mode) + (prioritizeMismatch ? mismatchRank(leg) * 5 : 0), 0)
+    const score = game => [...game.legs].sort(order).slice(0, working.legsPerGame || 3).reduce((sum, leg) => sum + legScore(leg, mode, weightsDoc) + (prioritizeMismatch ? mismatchRank(leg) * 5 : 0), 0)
     return score(b) - score(a) || String(a.kickoff).localeCompare(String(b.kickoff)) || String(a.id).localeCompare(String(b.id))
   })
   let pool = ranked
@@ -1115,7 +1135,7 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
     seen.add(priced.id)
     found.push(priced)
   }
-  for (const combo of combinations(pool, working.games)) keep(bestFill(combo, byType, working, mode, new Set(), prioritizeMismatch, correlations))
+  for (const combo of combinations(pool, working.games)) keep(bestFill(combo, byType, working, mode, new Set(), prioritizeMismatch, correlations, weightsDoc))
   found.sort(compareParlays(mode))
   if (found.length < 2 && found[0]) {
     const ids = new Set(found[0].legs.map(leg => leg.gameId))
@@ -1125,13 +1145,13 @@ export function buildCustomParlays(pools = {}, input, { mode = 'confidence', lim
       const worst = [...found[found.length - 1].legs].sort(order).at(-1)
       if (!worst) break
       banned.add(worst.id)
-      keep(bestFill(combo.length ? combo : pool.filter(game => ids.has(game.id)), byType, working, mode, banned, prioritizeMismatch, correlations))
+      keep(bestFill(combo.length ? combo : pool.filter(game => ids.has(game.id)), byType, working, mode, banned, prioritizeMismatch, correlations, weightsDoc))
     }
     found.sort(compareParlays(mode))
   }
   if (!found.length) {
     const reason = `No mix of ${working.games} ${working.games === 1 ? 'game' : 'games'} can fill ${working.legs} legs without repeating a leg. Lower Number of legs, check more matchups, or clear Legs per game.`
-    return { parlays: [], reason, skipped, note }
+    return { parlays: [], reason, skipped, note, excluded: filtered.excluded, trendIgnored: filtered.trendIgnored }
   }
-  return { parlays: found.slice(0, limit), reason: null, skipped, note }
+  return { parlays: found.slice(0, limit), reason: null, skipped, note, excluded: filtered.excluded, trendIgnored: filtered.trendIgnored }
 }
