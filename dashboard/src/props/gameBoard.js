@@ -6,31 +6,7 @@ import { applyScatter } from './pipelineProjection.js'
 import { applyQbStarter } from './qbStarter.js'
 
 export { betSignalScore }
-
-export const THRESHOLDS = {
-  QB: [
-    { key: 'passYds', title: 'Pass yards', usage: 'passAtt', group: ['passing'], safe: 260, breakout: 300 },
-    { key: 'passTD', title: 'Pass TDs', usage: 'passAtt', group: ['passing'], safe: 2, breakout: 3 },
-    { key: 'rushYds', title: 'Rush yards', usage: 'carries', group: ['rushing'], safe: 20, breakout: 35 },
-    { key: 'rushTD', title: 'TDs (rushing)', usage: 'carries', group: ['rushing'], safe: 1, breakout: 2 },
-  ],
-  RB: [
-    { key: 'rushYds', title: 'Rush yards', usage: 'carries', group: ['rushing'], safe: 90, breakout: 110 },
-    { key: 'rec', title: 'Receptions', usage: 'targets', group: ['receiving'], safe: 4, breakout: 6 },
-    { key: 'recYds', title: 'Receiving yards', usage: 'targets', group: ['receiving'], safe: 15, breakout: 25 },
-    { key: 'totalTD', title: 'TDs (rush + receiving)', usage: 'carries', group: ['rushing', 'receiving'], safe: 1, breakout: 2 },
-  ],
-  WR: [
-    { key: 'rec', title: 'Receptions', usage: 'targets', group: ['receiving'], safe: 6, breakout: 8 },
-    { key: 'recYds', title: 'Receiving yards', usage: 'targets', group: ['receiving'], safe: 90, breakout: 110 },
-    { key: 'totalTD', title: 'TDs (rush + receiving)', usage: 'targets', group: ['rushing', 'receiving'], safe: 1, breakout: 2 },
-  ],
-  TE: [
-    { key: 'rec', title: 'Receptions', usage: 'targets', group: ['receiving'], safe: 5, breakout: 7 },
-    { key: 'recYds', title: 'Receiving yards', usage: 'targets', group: ['receiving'], safe: 40, breakout: 60 },
-    { key: 'totalTD', title: 'TDs (rush + receiving)', usage: 'targets', group: ['rushing', 'receiving'], safe: 1, breakout: 2 },
-  ],
-}
+export { THRESHOLDS } from './thresholds.js'
 
 const cache = new Map()
 

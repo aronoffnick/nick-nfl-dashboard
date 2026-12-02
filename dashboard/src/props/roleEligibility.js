@@ -39,6 +39,9 @@ export function bookFrom(rbSource = [], usageSource = [], wrSource = [], { match
 }
 const defaultBook = bookFrom(rbRows, usageRows, wrRows, { matched: true, week: 12 })
 const activeBook = book => book || defaultBook
+export function roleBook(book = null) {
+  return activeBook(book)
+}
 
 export function findRb(name, book = defaultBook) {
   const rows = activeBook(book)

@@ -6,6 +6,7 @@
 // so an out player's volume is not reassigned here.
 
 import { aliasNames } from './nameAliases.js'
+import { rankingProbability } from './props/parlayHit.js'
 
 const ALIAS = { WSH: 'WAS', WAS: 'WSH', LA: 'LAR', LAR: 'LA', JAC: 'JAX', JAX: 'JAC' }
 
@@ -332,13 +333,24 @@ function round4(value) {
   return Math.round(value * 10000) / 10000
 }
 
-export function repriceCard(card, legsById, sources) {
+export function repriceCard(card, legsById, sources, corr = null) {
   const resolved = (card?.legs || []).map(leg => (typeof leg === 'string' ? legsById?.get?.(leg) : leg)).filter(Boolean)
   const { legs, removed } = dropOutLegs(resolved, sources)
   if (!removed.length) return { card, removed, hidden: false }
   if (legs.length < 2) return { card: null, removed, hidden: true }
   const probs = legs.map(leg => Number(leg.p ?? leg.hit ?? leg.confidence))
-  const combined = probs.every(Number.isFinite) ? round4(probs.reduce((product, prob) => product * prob, 1)) : card.combined
+  const independent = probs.every(Number.isFinite) ? round4(probs.reduce((product, prob) => product * prob, 1)) : card.independent ?? card.combined
+  const table = corr && typeof corr === 'object' ? corr : {}
+  const games = new Set(legs.map(leg => leg?.gameId).filter(id => id != null && id !== ''))
+  let combined = independent
+  if (games.size <= 1 && Object.keys(table).length && probs.every(Number.isFinite)) {
+    const adjusted = rankingProbability(legs.map(leg => ({
+      id: leg.id,
+      p: Number(leg.p ?? leg.hit ?? leg.confidence),
+      gameId: leg.gameId,
+    })), table)
+    if (Number.isFinite(adjusted)) combined = round4(adjusted)
+  }
   const prices = legs.map(leg => Number(leg.price))
   const priced = prices.length > 0 && prices.every(price => Number.isFinite(price) && price !== 0)
   const payout = priced ? decimalToAmerican(prices.reduce((decimal, price) => decimal * americanToDecimal(price), 1)) : null
@@ -348,7 +360,7 @@ export function repriceCard(card, legsById, sources) {
       ...card,
       legs: ids ? legs.map(leg => leg.id) : legs,
       combined,
-      independent: combined,
+      independent,
       all_priced: priced,
       payout,
       removedOut: removed,
@@ -362,16 +374,17 @@ export function applyOutToGame(game, sources) {
   if (!game) return { game, removed: [] }
   const { legs, removed } = dropOutLegs(game.legs || [], sources)
   const byId = new Map((game.legs || []).filter(leg => leg?.id).map(leg => [leg.id, leg]))
+  const corr = game.corr && typeof game.corr === 'object' ? game.corr : {}
   const cards = []
   for (const card of game.safe_overlap_cards || []) {
-    const result = repriceCard(card, byId, sources)
+    const result = repriceCard(card, byId, sources, corr)
     if (!result.hidden && result.card) cards.push(result.card)
   }
   let parlays = game.parlays
   if (parlays && typeof parlays === 'object') {
     parlays = Object.fromEntries(Object.entries(parlays).map(([key, parlay]) => {
       if (!parlay || typeof parlay !== 'object' || !Array.isArray(parlay.legs)) return [key, parlay]
-      const result = repriceCard(parlay, byId, sources)
+      const result = repriceCard(parlay, byId, sources, corr)
       if (result.hidden) return [key, { ...parlay, legs: [], hidden: true, removedOut: result.removed }]
       return [key, result.card]
     }))

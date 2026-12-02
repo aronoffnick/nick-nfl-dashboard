@@ -30,6 +30,8 @@ import {
   toggleMatchupId,
   windowSelectionState,
 } from './customParlay.js'
+import { shippedFeatureWeights } from './featureRank.js'
+import { FLYER_TIERS, flyerThemeOptions, ROLE_FILTERS, TREND_FILTERS } from './generatorFilters.js'
 import { availabilityTag, dropOutLegs, removedLabel } from './availability.js'
 import { useAvailability } from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
@@ -90,7 +92,7 @@ function LegRow({ leg }) {
     {leg.logo ? <img className="custom-parlay-logo" src={leg.logo} alt="" /> : <span className="custom-parlay-logo custom-parlay-logo-fallback" aria-hidden="true">{leg.team || '•'}</span>}
     <div className="custom-parlay-copy">
       <span className="custom-parlay-kicker">{leg.subtitle}</span>
-      <strong>{leg.title}{tag === 'Q' ? <AvailTag tag="Q" /> : null}</strong>
+      <strong>{leg.title}{tag === 'Q' ? <AvailTag tag="Q" /> : null}{leg.roleNote === 'Shared role' || leg.roleNote === 'Backup' ? <em className={leg.roleNote === 'Shared role' ? 'custom-parlay-role custom-parlay-role-shared' : 'custom-parlay-role custom-parlay-role-backup'}>{leg.roleNote}</em> : null}</strong>
       <LegBadges leg={leg} />
       {leg.detail ? <span className="custom-parlay-detail">{leg.detail}</span> : null}
     </div>
@@ -228,6 +230,12 @@ export default function CustomParlay({ data, matchups, halfLife }) {
   const [valueMode, setValueMode] = useState(false)
   const [tdMode, setTdMode] = useState('mix')
   const [mismatchesOnly, setMismatchesOnly] = useState(false)
+  const [role, setRole] = useState('all')
+  const [includeBackups, setIncludeBackups] = useState(false)
+  const [flyerTheme, setFlyerTheme] = useState('all')
+  const [flyerTier, setFlyerTier] = useState('any')
+  const [trend, setTrend] = useState('any')
+  const themes = useMemo(() => flyerThemeOptions(), [])
   const [expandAll, setExpandAll] = useState(false)
   const [shown, setShown] = useState(1)
   const [option, setOption] = useState(0)
@@ -291,9 +299,16 @@ export default function CustomParlay({ data, matchups, halfLife }) {
         mode: valueMode ? 'value' : 'confidence',
         prioritizeMismatch: valueMode || tdMode === 'value' || tdMode === 'mix',
         correlations,
+        role,
+        flyerTheme,
+        flyerTier,
+        trend,
+        includeBackups,
+        book: roleBook,
+        unavailable: availability,
       })
       : null
-  ), [validation, readyPools, valueMode, tdMode, correlations])
+  ), [validation, readyPools, valueMode, tdMode, correlations, role, flyerTheme, flyerTier, trend, includeBackups, roleBook, availability])
   const parlays = built?.parlays || []
   const index = parlays.length ? Math.min(option, parlays.length - 1) : 0
   const parlay = parlays[index] || null
@@ -423,6 +438,40 @@ export default function CustomParlay({ data, matchups, halfLife }) {
         <label><input type="checkbox" checked={types.td} onChange={toggleType('td')} />Touchdown scorers</label>
         <label><input type="checkbox" checked={types.prop} onChange={toggleType('prop')} />Props</label>
       </fieldset>
+      <label>Role
+        <select value={role} aria-label="Role filter" onChange={event => {
+          const next = event.target.value
+          setRole(next)
+          if (next === 'backups') setIncludeBackups(true)
+          setOption(0)
+        }}>
+          {ROLE_FILTERS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
+      </label>
+      <label>Flyer theme
+        <select value={flyerTheme} aria-label="Flyer theme" onChange={event => { setFlyerTheme(event.target.value); setOption(0) }}>
+          {themes.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
+      </label>
+      <label>Theme tier
+        <select value={flyerTier} aria-label="Flyer theme tier" disabled={flyerTheme === 'all'} onChange={event => { setFlyerTier(event.target.value); setOption(0) }}>
+          {FLYER_TIERS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
+      </label>
+      <label>Trend
+        <select value={trend} aria-label="Trend rule" onChange={event => { setTrend(event.target.value); setOption(0) }}>
+          {TREND_FILTERS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
+      </label>
+      <label className="custom-parlay-value" title="Off keeps starters, plus a backup whose usage overlaps a listed starter. Out, Doubtful, unavailable, and stale players stay hidden.">
+        <input type="checkbox" checked={includeBackups} onChange={event => {
+          const next = event.target.checked
+          setIncludeBackups(next)
+          if (!next && role === 'backups') setRole('all')
+          setOption(0)
+        }} />
+        Include backups
+      </label>
       <label className="custom-parlay-value">
         <input type="checkbox" checked={valueMode} onChange={event => { setValueMode(event.target.checked); setOption(0) }} />
         Optimize for value
@@ -447,7 +496,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     </form>
     <p className="custom-parlay-mode">{valueMode
       ? 'Value ranks by expected profit per dollar: model probability times the decimal price, minus 1. A book −500 the model makes −220 is overvalued. A +150 the model makes +110 is undervalued. Mismatch touchdowns rank first. A touchdown with no line yet can still fill a leg.'
-      : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Mix and Value still put mismatch touchdowns first. Same-game legs use the week file’s correlation when one is saved.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads.` : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
+      : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Same-game parlays rank by the correlation-adjusted hit chance from that game’s corr table. An empty table, or legs from different games, keeps the product of the leg probabilities. Mix and Value still put mismatch touchdowns first.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads.` : ''}{shippedFeatureWeights().enabled ? ' Feature weights are on, so boost and the selected trend rule can change the order.' : ' Feature weights are off, so boost stays at 1 and a trend rule does not drop or reorder legs.'}{built?.trendIgnored ? ' The trend control is waiting on a non-zero trend weight.' : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
     <div id="parlay-result">
     {validation.note ? <p className="custom-parlay-note">{validation.note}</p> : null}
     {skippedNote ? <p className="custom-parlay-note">{skippedNote}</p> : null}

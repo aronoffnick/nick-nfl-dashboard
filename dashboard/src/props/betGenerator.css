@@ -7,4 +7,7 @@
 .bet-generator-form button{padding:8px 16px;border:1px solid #78d69b;border-radius:8px;background:#1d3b2a;color:#d8f5e2;font-weight:800;cursor:pointer}
 .bet-generator-form select:disabled{opacity:.5}
 .bet-generator-excluded{margin:10px 0 0;color:#8ea0ad;font-size:.74rem}
+.bet-generator .role-shared,.bet-generator .role-backup{font-style:normal;font-weight:800;font-size:.68rem;margin-left:6px;padding:1px 6px;border-radius:999px}
+.bet-generator .role-shared{color:#10261b;background:#9fe2b4}
+.bet-generator .role-backup{color:#2a2112;background:#efbd79}
 @media(max-width:600px){.bet-generator-form{flex-direction:column;align-items:stretch}.bet-generator-form input:not([type=checkbox]){width:auto}}
