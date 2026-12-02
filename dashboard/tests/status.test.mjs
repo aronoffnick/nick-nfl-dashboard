@@ -12,8 +12,10 @@ import {
   eventsForInactives,
   failSoft,
   isScoreboardGameDay,
+  nextSlateWeek,
   orderSummaryEvents,
   parseInjuryReport,
+  parseRosterOut,
   ruledOut,
 } from '../api/statusCore.js'
 import { createHandler, loadEspn } from '../api/status.js'
@@ -70,6 +72,53 @@ const injuries = {
     },
   ],
 }
+
+test('parseRosterOut keeps Day-To-Day and Questionable and still flags IR, Out, and Doubtful', () => {
+  const rows = parseRosterOut({
+    team: { abbreviation: 'MIN' },
+    athletes: [
+      { position: 'injuredReserveOrOut', items: [
+        { id: '1', displayName: 'Jordan Addison', position: { abbreviation: 'WR' }, status: { name: 'Day-To-Day' }, injuries: [{ status: 'Questionable' }] },
+        { id: '2', displayName: 'Pat Bryant', position: { abbreviation: 'WR' }, status: { name: 'Day-To-Day' }, injuries: [] },
+        { id: '3', displayName: 'Tank Dell', position: { abbreviation: 'WR' }, status: { name: 'Day-To-Day' } },
+        { id: '4', displayName: 'Davis Allen', position: { abbreviation: 'TE' }, status: { name: 'Day-To-Day' }, injuries: [{ status: 'Injured Reserve' }] },
+        { id: '5', displayName: 'Blank Reserve', position: { abbreviation: 'RB' }, status: { name: '' } },
+        { id: '6', displayName: 'Ruled Out', position: { abbreviation: 'RB' }, status: { name: 'Out' } },
+        { id: '7', displayName: 'Season Doubt', position: { abbreviation: 'RB' }, status: { name: 'Doubtful' } },
+      ] },
+      { position: 'offense', items: [
+        { id: '8', displayName: 'Active Starter', position: { abbreviation: 'QB' }, status: { name: 'Questionable' } },
+      ] },
+      { position: 'suspended', items: [
+        { id: '9', displayName: 'Suspended Back', position: { abbreviation: 'RB' }, status: { name: '' } },
+      ] },
+    ],
+  })
+  const byName = Object.fromEntries(rows.map(row => [row.name, row.status]))
+  assert.equal(byName['Jordan Addison'], undefined)
+  assert.equal(byName['Pat Bryant'], undefined)
+  assert.equal(byName['Tank Dell'], undefined)
+  assert.equal(byName['Active Starter'], undefined)
+  assert.equal(byName['Davis Allen'], 'Injured Reserve')
+  assert.equal(byName['Blank Reserve'], 'Out')
+  assert.equal(byName['Ruled Out'], 'Out')
+  assert.equal(byName['Season Doubt'], 'Doubtful')
+  assert.equal(byName['Suspended Back'], 'Suspended')
+  assert.equal(ruledOut('Day-To-Day'), false)
+  assert.equal(ruledOut('Questionable'), false)
+})
+
+test('a finished scoreboard advances to the next slate week', () => {
+  const done = {
+    season: { year: 2026 },
+    week: { number: 12 },
+    events: [{ competitions: [{ status: { type: { completed: true } } }] }],
+  }
+  assert.equal(nextSlateWeek(done), 13)
+  assert.equal(nextSlateWeek({ week: { number: 12 }, events: [] }), null)
+  assert.equal(nextSlateWeek({ week: { number: 13 }, events: [{ competitions: [{ status: { type: { completed: false } } }] }] }), null)
+  assert.equal(nextSlateWeek({ week: { number: 18 }, events: [{ competitions: [{ status: { type: { completed: true } } }] }] }), null)
+})
 
 test('ruled-out statuses skip questionable and active', () => {
   assert.equal(ruledOut('Out'), true)

@@ -266,6 +266,74 @@ def _rb_row(player, rows, defense, off, other, margin, red_share, inside_share, 
     }
 
 
+def apply_slate_flags(payload, spreads=None, bye=None, ruled_out=None, qb_change=None):
+    """Align saved breakout flags with the week's spreads, byes, and availability.
+
+    `spreads` maps a team to its points line (positive means underdog).
+    `ruled_out` maps a team to name keys who are Out, IR, or Doubtful.
+    Scores for those backs are zeroed. Nothing here invents a new score.
+    """
+    if not payload:
+        return payload
+    spreads = spreads or {}
+    bye = set(bye or [])
+    ruled_out = ruled_out or {}
+    qb_change = set(qb_change or [])
+    weight = ((payload.get("weights") or {}).get("negative") or {}).get("qbChange", 0.82)
+
+    def keep_team(team):
+        return team not in bye
+
+    def adjust(row):
+        team = row.get("team")
+        if not keep_team(team):
+            return None
+        ranked = "score" in row
+        if not ranked and row.get("position") not in {"RB", "FB"}:
+            return row
+        flags = [flag for flag in (row.get("flags") or []) if flag not in {"underdog", "IR", "Doubtful", "Out"}]
+        line = spreads.get(team)
+        if ranked and line is not None and float(line) >= 3:
+            flags.append("underdog")
+        if ranked and team in qb_change and "qbChange" not in flags:
+            flags.append("qbChange")
+        gone = ruled_out.get(team) or {}
+        key = name_key(row.get("name"))
+        if key in gone:
+            label = gone[key] if isinstance(gone, dict) else "IR"
+            if label not in flags:
+                flags.append(label)
+            row = {**row, "score": 0}
+        row = {**row, "flags": flags}
+        if ranked:
+            negative = {}
+            block = (payload.get("weights") or {}).get("negative") or {}
+            if "underdog" in flags:
+                negative["underdogBy3"] = block.get("underdogBy3", 0.76)
+            if "priorSpike" in flags:
+                negative["priorSpike"] = block.get("priorSpike", 0.63)
+            if "qbChange" in flags:
+                negative["qbChange"] = weight
+            row["negative"] = negative
+        return row
+
+    players = []
+    for row in payload.get("players") or []:
+        adjusted = adjust(row)
+        if adjusted is not None:
+            players.append(adjusted)
+    minimum = ((payload.get("weights") or {}).get("rb") or {}).get("minScore", 3)
+    payload["players"] = players
+    payload["candidates"] = [row for row in players if (row.get("score") or 0) >= minimum]
+    unvalidated = []
+    for row in payload.get("unvalidated") or []:
+        adjusted = adjust(row)
+        if adjusted is not None:
+            unvalidated.append(adjusted)
+    payload["unvalidated"] = unvalidated
+    return payload
+
+
 def _qb_changed(team, rows, qb_week) -> bool:
     if len(rows) < 2:
         return False

@@ -6,6 +6,7 @@ import {
   eventsForInactives,
   failSoft,
   isScoreboardGameDay,
+  nextSlateWeek,
   orderSummaryEvents,
 } from './statusCore.js'
 
@@ -52,11 +53,20 @@ export async function loadEspn(now = new Date(), options = {}) {
   const summaryBudgetMs = options.summaryBudgetMs ?? SUMMARY_BUDGET_MS
   const fetchTimeoutMs = options.fetchTimeoutMs ?? FETCH_TIMEOUT_MS
   const totalDeadline = Date.now() + totalBudgetMs
-  const [injuries, scoreboard] = await Promise.all([
+  let [injuries, scoreboard] = await Promise.all([
     getJson(INJURIES, totalDeadline, fetchTimeoutMs).catch(() => null),
     getJson(SCOREBOARD, totalDeadline, fetchTimeoutMs).catch(() => null),
   ])
   if (!injuries && !scoreboard) throw new Error('espn')
+  const upcoming = nextSlateWeek(scoreboard)
+  if (upcoming && scoreboard?.season?.year) {
+    const next = await getJson(
+      `${API}/scoreboard?dates=${scoreboard.season.year}&seasontype=2&week=${upcoming}&limit=100`,
+      totalDeadline,
+      fetchTimeoutMs,
+    ).catch(() => null)
+    if (Number(next?.week?.number) === upcoming && next?.events?.length) scoreboard = next
+  }
   const ids = []
   const seen = new Set()
   for (const team of injuries?.injuries || []) {

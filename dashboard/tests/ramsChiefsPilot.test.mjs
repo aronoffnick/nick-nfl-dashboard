@@ -94,6 +94,42 @@ test('parlay leg filters use the leg market and the matching signal', () => {
   assert.equal(legMatchesPilotFilters(null, { player: 'Other', team: 'SEA', market: 'Pass yds' }, { status: 'breakout', stat: 'all' }), false)
 })
 
+test('a backup back is not labeled the lead back when the role sheet says RB2', () => {
+  const games = [7, 8, 9, 10, 11, 12].map(week => ({
+    id: `g${week}`,
+    week,
+    away: { id: 'kc', abbr: 'KC', playerBox: { players: [{ id: 'ej', position: 'RB', carries: week >= 10 ? 18 : 4 }] } },
+    home: { id: 'opp', abbr: 'DEN' },
+  }))
+  const logs = [7, 8, 9, 10, 11, 12].map(week => ({
+    gameId: `g${week}`,
+    rushYds: week >= 10 ? 90 : 20,
+    rushTD: 0,
+    recTD: 0,
+    carries: week >= 10 ? 18 : 4,
+    rec: 1,
+    recYds: 8,
+    targets: 2,
+  }))
+  const profile = buildPilotProfile({
+    id: 'ej',
+    name: 'Emmett Johnson',
+    position: 'RB',
+    team: { id: 'kc', abbr: 'KC' },
+    logs,
+    stats: { rushYds: { projection: 29.3 }, rushTD: { projection: 0.3 }, recTD: { projection: 0.15 } },
+  }, games)
+  assert.equal(profile.yards.signal.label, 'ROLE SHIFT ↑ RB2')
+  assert.equal(profile.yards.signal.label.includes('LEAD BACK'), false)
+})
+
+test('an injured-reserve player is left off notable breakouts', () => {
+  const rows = selectNotableBreakouts([
+    { id: 'da', name: 'Davis Allen', team: 'LAR', position: 'TE', availabilityState: 'out', gamesPlayed: 10, yards: { signal: signal('REPEATABLE CEILING', 'repeatable', true), band: { breakoutAvg: 40 }, metric: 'recYds' }, tds: { signal: signal('STEADY ROLE', 'steady', false) } },
+  ])
+  assert.equal(rows.length, 0)
+})
+
 test('weeks 7–12 mark a team bye separately from a player who did not play', () => {
   const games = [7, 9, 10, 11, 12].map(week => ({
     id: `g${week}`,

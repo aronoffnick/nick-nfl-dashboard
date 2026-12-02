@@ -157,12 +157,72 @@ def merge_availability(*tables: dict) -> dict[str, dict[str, str]]:
     return merged
 
 
+def _injury_text(item: dict | None) -> str:
+    bits = []
+    for injury in (item or {}).get("injuries") or []:
+        bits.append(str(injury.get("status") or ""))
+        kind = injury.get("type") or {}
+        if isinstance(kind, dict):
+            bits.append(str(kind.get("description") or kind.get("abbreviation") or ""))
+    return " ".join(bit for bit in bits if bit).strip()
+
+
+def _soft_status(named: str) -> bool:
+    """Day-To-Day and Questionable are not Out, even inside the IR roster group."""
+    text = str(named or "").strip().lower()
+    return text in {"day-to-day", "day to day", "questionable", "probable"}
+
+
+def _group_name(group: dict) -> str:
+    position = group.get("position")
+    if isinstance(position, str):
+        return position
+    return ((position or {}).get("abbreviation") or "")
+
+
+def roster_reason(item: dict, group_name: str, *, long_term: bool = False) -> str | None:
+    """Out / IR / Doubtful for one roster row. Day-To-Day and Questionable stay available.
+
+    A blank name inside injuredReserveOrOut is still reserve. An injury array
+    that says Injured Reserve wins over a Day-To-Day status name. Weekly Out
+    is omitted when `long_term` is set.
+    """
+    named = ((item.get("status") or {}).get("name") or "")
+    injury = _injury_text(item)
+    injury_reason = unavailable_reason(injury)
+    named_reason = unavailable_reason(named)
+    if long_term:
+        if injury_reason == "Injured Reserve" or named_reason == "Injured Reserve":
+            return "Injured Reserve"
+        if _soft_status(named) or "questionable" in injury.lower():
+            return None
+        if named_reason in {"Out", "Doubtful", "Inactive"}:
+            return None
+        if group_name == "suspended" or "suspended" in named.lower():
+            return "Inactive"
+        if group_name == "injuredReserveOrOut":
+            return "Injured Reserve"
+        return None
+    reason = injury_reason or named_reason
+    if reason:
+        return reason
+    if _soft_status(named) or "questionable" in injury.lower():
+        return None
+    if group_name == "suspended":
+        return "Inactive"
+    if group_name == "injuredReserveOrOut":
+        return "Injured Reserve"
+    return None
+
+
 def parse_roster(payload) -> dict[str, dict[str, str]]:
     """Roster rows ESPN files under injured reserve, PUP, NFI, or suspension.
 
     Matches dashboard/api/statusCore.js parseRosterOut: the injured-reserve
-    and suspended groups count even when the status name is blank. An active
-    or questionable player in a normal group stays available.
+    and suspended groups count even when the status name is blank. Day-To-Day
+    and Questionable players in that group stay available unless an injury
+    row says otherwise. An active or questionable player in a normal group
+    stays available.
     """
     team = (payload or {}).get("team") or {}
     abbr = team_abbr(team)
@@ -170,17 +230,9 @@ def parse_roster(payload) -> dict[str, dict[str, str]]:
     if not abbr:
         return table
     for group in (payload or {}).get("athletes") or []:
-        group_name = group.get("position") if isinstance(group.get("position"), str) else ((group.get("position") or {}).get("abbreviation") or "")
-        forced_ir = group_name == "injuredReserveOrOut"
-        forced_susp = group_name == "suspended"
+        group_name = _group_name(group)
         for item in group.get("items") or []:
-            named = ((item.get("status") or {}).get("name") or "")
-            reason = unavailable_reason(named)
-            if forced_susp and reason is None:
-                reason = "Inactive"
-            elif forced_ir and reason is None:
-                reason = "Injured Reserve"
-            _put(table, abbr, item, reason)
+            _put(table, abbr, item, roster_reason(item, group_name))
     return table
 
 
@@ -238,7 +290,8 @@ def questionable_from_roster(payload) -> dict[str, dict[str, str]]:
     for group in (payload or {}).get("athletes") or []:
         for item in group.get("items") or []:
             named = ((item.get("status") or {}).get("name") or "")
-            _put(table, abbr, item, questionable_label(named))
+            injury = _injury_text(item)
+            _put(table, abbr, item, questionable_label(injury) or questionable_label(named))
     return table
 
 
@@ -256,16 +309,13 @@ def questionable_from_depth(payload) -> dict[str, dict[str, str]]:
     return table
 
 
-def _long_term_reason(named: str, forced_ir: bool, forced_susp: bool) -> str | None:
-    """Roster IR, PUP, NFI, or suspension. A weekly Out or Questionable stays off this list."""
-    reason = unavailable_reason(named)
-    if forced_susp and reason in (None, "Inactive"):
-        return "Inactive"
-    if reason == "Injured Reserve":
-        return "Injured Reserve"
-    if forced_ir and reason is None:
-        return "Injured Reserve"
-    return None
+def _long_term_reason(named: str, forced_ir: bool, forced_susp: bool, injury: str = "") -> str | None:
+    """Roster IR, PUP, NFI, or suspension. A weekly Out, Day-To-Day, or Questionable stays off this list."""
+    return roster_reason(
+        {"status": {"name": named}, "injuries": ([{"status": injury}] if injury else [])},
+        "suspended" if forced_susp else ("injuredReserveOrOut" if forced_ir else ""),
+        long_term=True,
+    )
 
 
 def parse_long_term_roster(payload) -> dict[str, dict[str, str]]:
@@ -276,13 +326,85 @@ def parse_long_term_roster(payload) -> dict[str, dict[str, str]]:
     if not abbr:
         return table
     for group in (payload or {}).get("athletes") or []:
-        group_name = group.get("position") if isinstance(group.get("position"), str) else ((group.get("position") or {}).get("abbreviation") or "")
-        forced_ir = group_name == "injuredReserveOrOut"
-        forced_susp = group_name == "suspended"
+        group_name = _group_name(group)
         for item in group.get("items") or []:
-            named = ((item.get("status") or {}).get("name") or "")
-            _put(table, abbr, item, _long_term_reason(named, forced_ir, forced_susp))
+            _put(table, abbr, item, roster_reason(item, group_name, long_term=True))
     return table
+
+
+_ACTIVE_GROUPS = {"offense", "defense", "specialTeam"}
+_SKILL_KEYS = {"qb": "QB", "rb": "RB", "te": "TE", "fb": "FB"}
+
+
+def parse_active_roster(payload) -> dict[str, set[str]]:
+    """Names and ESPN ids on the 53-man roster. Practice squad and true IR stay out.
+
+    Day-To-Day and Questionable players are active even when ESPN files them
+    in injuredReserveOrOut. A player whose injury row says Out, Doubtful, or
+    Injured Reserve is not active.
+    """
+    team = (payload or {}).get("team") or {}
+    abbr = team_abbr(team)
+    found: set[str] = set()
+    if not abbr:
+        return {}
+    for group in (payload or {}).get("athletes") or []:
+        group_name = _group_name(group)
+        for item in group.get("items") or []:
+            if group_name == "practiceSquad":
+                continue
+            if group_name not in _ACTIVE_GROUPS and roster_reason(item, group_name):
+                continue
+            if group_name in _ACTIVE_GROUPS and roster_reason(item, group_name) in {"Out", "Doubtful", "Injured Reserve", "Inactive"}:
+                continue
+            key = name_key(item.get("displayName"))
+            if key:
+                found.add(key)
+            if item.get("id") is not None and str(item.get("id")).strip():
+                found.add(str(item.get("id")).strip())
+    return {abbr: found}
+
+
+def parse_depth_roles(payload) -> dict[str, dict[str, str]]:
+    """ESPN skill-position order, WR1/WR2/WR3 from the slot lists and the rest by chart order."""
+    abbr = team_abbr((payload or {}).get("team") or {})
+    if not abbr:
+        return {}
+    chart = None
+    for block in (payload or {}).get("depthchart") or []:
+        name = str(block.get("name") or "")
+        positions = block.get("positions") or {}
+        if "wr1" in positions or "WR" in name:
+            chart = positions
+            break
+    if chart is None and (payload or {}).get("depthchart"):
+        chart = (payload.get("depthchart") or [{}])[0].get("positions") or {}
+    if not chart:
+        return {abbr: {}}
+    roles: dict[str, str] = {}
+
+    def put(athlete, role: str) -> None:
+        key = name_key((athlete or {}).get("displayName"))
+        if key and key not in roles:
+            roles[key] = role
+
+    for key, label in _SKILL_KEYS.items():
+        for index, athlete in enumerate((chart.get(key) or {}).get("athletes") or [], start=1):
+            put(athlete, f"{label}{index}")
+    primaries = []
+    backups = []
+    for slot in ("wr1", "wr2", "wr3"):
+        athletes = (chart.get(slot) or {}).get("athletes") or []
+        if athletes:
+            primaries.append((slot.upper(), athletes[0]))
+            backups.extend(athletes[1:])
+    for slot, athlete in primaries:
+        put(athlete, slot)
+    number = 4
+    for athlete in backups:
+        put(athlete, f"WR{number}")
+        number += 1
+    return {abbr: roles}
 
 
 def parse_long_term_depth(payload) -> dict[str, dict[str, str]]:
@@ -356,6 +478,8 @@ def fetch_availability(today: date, get_json=fetch_json, long_term: bool = False
         game_tables.append(parse_injuries(summary))
         questionable_tables.append(parse_questionable(summary))
     rosters = []
+    roster_payloads = []
+    depth_payloads = []
     for team_id in _team_ids(league_payload, board):
         roster = None
         depth = None
@@ -367,6 +491,10 @@ def fetch_availability(today: date, get_json=fetch_json, long_term: bool = False
             depth = get_json(DEPTH_URL.format(team_id=team_id))
         except Exception as exc:  # noqa: BLE001
             print(f"ESPN depth chart {team_id} could not be fetched ({exc}). Injury report still applies.")
+        if roster is not None:
+            roster_payloads.append(roster)
+        if depth is not None:
+            depth_payloads.append(depth)
         if long_term:
             if roster is not None:
                 rosters.append(parse_long_term_roster(roster))
@@ -379,7 +507,17 @@ def fetch_availability(today: date, get_json=fetch_json, long_term: bool = False
         if depth is not None:
             rosters.append(parse_depth(depth))
             questionable_tables.append(questionable_from_depth(depth))
+    active: dict[str, set[str]] = {}
+    for payload in roster_payloads:
+        active.update(parse_active_roster(payload))
+    depth_roles: dict[str, dict[str, str]] = {}
+    for payload in depth_payloads:
+        depth_roles.update(parse_depth_roles(payload))
     if long_term:
-        return Availability(merge_availability(*rosters), {})
-    unavailable = merge_availability(league, *game_tables, *rosters)
-    return Availability(unavailable, _without_ruled_out(merge_availability(*questionable_tables), unavailable))
+        result = Availability(merge_availability(*rosters), {})
+    else:
+        unavailable = merge_availability(league, *game_tables, *rosters)
+        result = Availability(unavailable, _without_ruled_out(merge_availability(*questionable_tables), unavailable))
+    result.active = active
+    result.depth_roles = depth_roles
+    return result

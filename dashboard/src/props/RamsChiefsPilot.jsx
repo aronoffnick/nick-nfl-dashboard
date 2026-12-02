@@ -179,7 +179,7 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
                   <button type="button" className="pilot-chevron" aria-expanded={open} aria-controls={drawerId} onClick={() => toggle(id)}>{open ? '▾' : '▸'}</button>
                   <div className="pilot-player-copy">
                     <strong>{player.name}<AvailTag tag={player.availabilityTag} /></strong>
-                    <small>{profile.team} · {profile.position} · {profile.gamesPlayed} GP</small>
+                    <small>{profile.team} · {profile.position} · {profile.gamesPlayed} GP{player.availabilityState === 'out' ? ` · ${player.injury || 'Out'}` : ''}</small>
                   </div>
                 </div>
               </td>
