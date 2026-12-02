@@ -1,3 +1,4 @@
+import json
 import math
 import sys
 import unittest
@@ -14,12 +15,15 @@ from nflboard.logic import (  # noqa: E402
     build_week,
     display_scale,
     game_has_price,
+    name_key,
     poisson_at_least,
     pooled_scale,
+    project_player,
     role_tables,
     score_week,
     select_weeks,
     shrink_factor,
+    touchdown_game,
 )
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -398,6 +402,163 @@ class LogicTest(unittest.TestCase):
         row = next(player for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Mason Rudolph")
         self.assertNotEqual(row.get("e"), "111")
         self.assertNotIn("e", row)
+
+    def test_momentum_hook_is_a_no_op_until_the_weight_is_set(self):
+        back = {"pos": "RB", "avg": {"rushYds": 100, "rec": 4, "recYds": 30, "td": 0.5, "attempts": 0, "carries": 20, "targets": 4}}
+        base = project_player(back, "MIA", {}, {})
+        self.assertEqual(base["rushYds"][1], 100.0)
+        self.assertEqual(project_player(back, "MIA", {}, {}, momentum=None), base)
+        self.assertEqual(project_player(back, "MIA", {}, {}, momentum={"weight": 0, "net": 1.5}), base)
+        moved = project_player(back, "MIA", {}, {}, momentum={"weight": 1, "net": 1.05, "primary": "recYds"})
+        self.assertEqual(moved["rushYds"][1], 105.0)
+        self.assertEqual(moved["recYds"], base["recYds"])
+        self.assertEqual(moved["td"], base["td"])
+        capped = project_player(back, "MIA", {}, {}, momentum={"weight": 1, "net": 1.5})
+        self.assertEqual(capped["rushYds"][1], 108.0)
+        passer = {"pos": "QB", "avg": {"passYds": 200, "rushYds": 20, "td": 0.2, "attempts": 30, "carries": 3, "targets": 0}}
+        qb_base = project_player(passer, "MIA", {}, {})
+        qb_moved = project_player(passer, "MIA", {}, {}, momentum={"weight": 1, "net": 1.05})
+        self.assertEqual(qb_moved["passYds"][1], 210.0)
+        self.assertEqual(qb_moved["rushYds"], qb_base["rushYds"])
+
+    def test_usage_trend_scales_touchdowns_only_when_the_weight_is_set(self):
+        from nflboard.features import DEFAULT_WEIGHTS, FeatureTable
+
+        alpha = _td_player("Alpha Back", "BUF", "RB", 0.8)
+        beta = _td_player("Beta Wide", "BUF", "WR", 0.4)
+        stats = pd.DataFrame(columns=["opponent_team", "game_id", "pos", "td", "team", "player_id", "targets"])
+        meta = {"kickoff": "Sun Oct 5, 1:00 PM ET", "kickoffUtc": "2026-10-05T17:00Z", "espn": "1"}
+
+        def probs(features=None):
+            game = touchdown_game("BUF", "MIA", meta, [alpha, beta], {}, {}, stats, {}, features=features)
+            found = {}
+            for side in game["sides"]:
+                for row in side["rows"]:
+                    for slot in ("confident", "relativelySafe"):
+                        pick = row.get(slot)
+                        if pick:
+                            found[(pick["player"], pick["prop"])] = pick["modelProb"]
+                    for pick in row.get("upside") or []:
+                        found[(pick["player"], pick["prop"], pick.get("flavor"))] = pick["modelProb"]
+            return game, found
+
+        plain_game, plain = probs(None)
+        zeros = FeatureTable(
+            {("BUF", "alpha back"): {"trend": {"usage": "up", "output": "up"}, "boost": 1.0}},
+            weights=dict(DEFAULT_WEIGHTS),
+            enabled=True,
+        )
+        zero_game, zero_probs = probs(zeros)
+        self.assertEqual(zero_game, plain_game)
+        self.assertEqual(zero_probs, plain)
+        disabled = FeatureTable(
+            {("BUF", "alpha back"): {"trend": {"usage": "up", "output": "up"}, "boost": 1.0}},
+            weights={**DEFAULT_WEIGHTS, "trendUsage": 1},
+            enabled=False,
+        )
+        self.assertEqual(probs(disabled)[0], plain_game)
+
+        up = FeatureTable(
+            {("BUF", "alpha back"): {"trend": {"usage": "up", "output": "down"}, "boost": 1.0}},
+            weights={**DEFAULT_WEIGHTS, "trendUsage": 1},
+            enabled=True,
+        )
+        down = FeatureTable(
+            {("BUF", "alpha back"): {"trend": {"usage": "down", "output": "up"}, "boost": 1.0}},
+            weights={**DEFAULT_WEIGHTS, "trendUsage": 1},
+            enabled=True,
+        )
+        _, up_probs = probs(up)
+        _, down_probs = probs(down)
+        self.assertGreater(up_probs[("Alpha Back", "Anytime TD")], plain[("Alpha Back", "Anytime TD")])
+        self.assertLess(down_probs[("Alpha Back", "Anytime TD")], plain[("Alpha Back", "Anytime TD")])
+        self.assertEqual(up_probs[("Beta Wide", "Anytime TD")], plain[("Beta Wide", "Anytime TD")])
+        self.assertEqual(down_probs[("Beta Wide", "Anytime TD")], plain[("Beta Wide", "Anytime TD")])
+
+    def test_zero_weights_keep_picks_lines_ids_and_probabilities(self):
+        from nflboard.features import DEFAULT_WEIGHTS, FeatureTable, build_features
+
+        stats, schedule = frames()
+        base = build_week(stats, schedule, None, 2026, 5, {})
+        for label, weights in (
+            ("file", None),
+            ("disabled", {"enabled": False, "weights": {key: 5 for key in DEFAULT_WEIGHTS}}),
+            ("zeros", {"enabled": True, "weights": dict(DEFAULT_WEIGHTS)}),
+        ):
+            features = build_features(stats, schedule, None, None, 2026, 5, weights=weights)
+            built = build_week(stats, schedule, None, 2026, 5, {}, features=features)
+            self.assertEqual(_board_signature(built), _board_signature(base), label)
+            self.assertTrue(all(row["boost"] == 1.0 for row in features.values()), label)
+            legs = built["parlays"]["games"]["BUF-MIA"]["legs"]
+            self.assertTrue(all(leg.get("boost") == 1.0 for leg in legs), label)
+            tagged = next(leg for leg in legs if leg.get("player") == "Alpha Back")
+            self.assertEqual(tagged["features"]["trend"]["usage"] in {"up", "down"}, True)
+        bare = next(leg for leg in base["parlays"]["games"]["BUF-MIA"]["legs"] if leg.get("player") == "Alpha Back")
+        self.assertNotIn("boost", bare)
+        self.assertNotIn("features", bare)
+
+        wired = FeatureTable(
+            {("BUF", name_key("Alpha Back")): {"trend": {"usage": "up", "output": "up"}, "boost": 1.0, "signal": 3}},
+            weights={**DEFAULT_WEIGHTS, "trendUsage": 1},
+            enabled=True,
+        )
+        moved = build_week(stats, schedule, None, 2026, 5, {}, features=wired)
+        base_sig = _board_signature(base)
+        moved_sig = _board_signature(moved)
+        self.assertEqual(moved_sig[0], base_sig[0])
+        self.assertEqual(moved_sig[2], base_sig[2])
+        self.assertEqual(moved_sig[3], base_sig[3])
+        self.assertNotEqual(moved_sig[1], base_sig[1])
+        base_td = _pick_prob(base, "Alpha Back", "Anytime TD")
+        moved_td = _pick_prob(moved, "Alpha Back", "Anytime TD")
+        self.assertGreater(moved_td, base_td)
+
+
+def _td_player(name, team, pos, td):
+    return {
+        "id": name, "name": name, "pos": pos, "team": team, "games": 4, "tds": td * 4,
+        "carries": 40, "targets": 16,
+        "avg": {"passYds": 0, "rushYds": 40, "rec": 3, "recYds": 25, "td": td, "attempts": 0, "carries": 10, "targets": 4},
+    }
+
+
+def _board_signature(bundle):
+    parlays = []
+    cards = []
+    for key, game in sorted((bundle["parlays"]["games"] or {}).items()):
+        for leg in game.get("legs") or []:
+            parlays.append((key, leg.get("id"), leg.get("line"), leg.get("p"), leg.get("side"), leg.get("market"), leg.get("player"), leg.get("team"), leg.get("center")))
+        for card in game.get("safe_overlap_cards") or []:
+            cards.append((key, card.get("label"), tuple(card.get("legs") or []), card.get("combined")))
+    picks = []
+    for game in bundle["td"]["games"]:
+        for side in game.get("sides") or []:
+            for row in side.get("rows") or []:
+                for slot in ("confident", "relativelySafe"):
+                    pick = row.get(slot)
+                    if pick:
+                        picks.append((game.get("key"), pick.get("player"), pick.get("prop"), pick.get("modelProb"), pick.get("role")))
+                for pick in row.get("upside") or []:
+                    picks.append((game.get("key"), pick.get("player"), pick.get("prop"), pick.get("modelProb"), pick.get("role"), pick.get("flavor")))
+    scatter = []
+    for key, game in sorted((bundle["scatter"]["games"] or {}).items()):
+        for player in game.get("players") or []:
+            scatter.append((key, player.get("n"), player.get("p"), json.dumps(player.get("s"), sort_keys=True)))
+    return parlays, picks, scatter, cards
+
+
+def _pick_prob(bundle, name, prop):
+    for game in bundle["td"]["games"]:
+        for side in game.get("sides") or []:
+            for row in side.get("rows") or []:
+                for slot in ("confident", "relativelySafe"):
+                    pick = row.get(slot)
+                    if pick and pick.get("player") == name and pick.get("prop") == prop:
+                        return pick["modelProb"]
+                for pick in row.get("upside") or []:
+                    if pick.get("player") == name and pick.get("prop") == prop:
+                        return pick["modelProb"]
+    raise AssertionError(f"{name} {prop} missing")
 
 
 if __name__ == "__main__":

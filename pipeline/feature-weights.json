@@ -1,0 +1,23 @@
+{
+  "enabled": false,
+  "caps": {
+    "perFeature": 0.05,
+    "combined": [0.9, 1.1],
+    "momentumNet": 0.08
+  },
+  "notes": [
+    "Each feature multiplier is 1 + weight * score, clamped to ±5% (0.95 to 1.05).",
+    "The combined boost is the product of those multipliers, clamped to [0.90, 1.10].",
+    "The momentum net multiple stays inside ±8% (0.92 to 1.08).",
+    "boost is exactly 1.0 when enabled is false or every weight is 0.",
+    "Wide receiver and tight end breakout flags are metadata and are not part of the boost."
+  ],
+  "weights": {
+    "signal": 0,
+    "trendUsage": 0,
+    "trendOutput": 0,
+    "momentum": 0,
+    "breakout": 0,
+    "stocks": 0
+  }
+}
