@@ -1,6 +1,8 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "source": "NFL Breakouts",
+  "criteria": "v3",
+  "criteriaLabel": "Tightened v3 criteria · role-shift & ceiling qualifiers only",
   "slate": {
     "date": "2026-11-30",
     "label": "Mon Nov 30, 2026",
@@ -15,91 +17,155 @@
     "note": "Props snapshot Nov 30, 6:01 PM ET. Static snapshot, not live."
   },
   "meta": "Mon Nov 30, 2026 · CAR @ TB · props snapshot 6:01 PM ET",
-  "selection": "Top 5 picks in board order, then the highest edge_pct call on the same slate that is not already a Top 5 pick. The dashboard shows the first 3 and can expand to the first 6.",
   "picks": [
     {
       "rank": 1,
-      "callId": "2026-11-30-02",
-      "player": "John Metchie III",
-      "team": "CAR",
-      "market": "Rec yds",
-      "bookLine": 8.5,
-      "direction": "over",
-      "prop": "Rec yds o8.5",
-      "bookOdds": "-110",
-      "book": "Hard Rock",
-      "edgePct": 14.8,
-      "top5": true
-    },
-    {
-      "rank": 2,
-      "callId": "2026-11-30-03",
-      "player": "Mitchell Evans",
-      "team": "CAR",
-      "market": "Rec yds",
-      "bookLine": 10.5,
-      "direction": "over",
-      "prop": "Rec yds o10.5",
-      "bookOdds": "-106",
-      "book": "DraftKings",
-      "edgePct": 11.9,
-      "top5": true
-    },
-    {
-      "rank": 3,
-      "callId": "2026-11-30-06",
-      "player": "Cade Otton",
-      "team": "TB",
-      "market": "Rec yds",
-      "bookLine": 25.5,
-      "direction": "under",
-      "prop": "Rec yds u25.5",
-      "bookOdds": "-113",
-      "book": "DraftKings",
-      "edgePct": 11.7,
-      "top5": true
-    },
-    {
-      "rank": 4,
-      "callId": "2026-11-30-05",
-      "player": "Kenny Gainwell",
-      "team": "TB",
-      "market": "Rush yds",
-      "bookLine": 21.5,
-      "direction": "over",
-      "prop": "Rush yds o21.5",
-      "bookOdds": "-110",
-      "book": "betPARX",
-      "edgePct": 10.0,
-      "top5": true
-    },
-    {
-      "rank": 5,
-      "callId": "2026-11-30-04",
-      "player": "Darren Waller",
-      "team": "CAR",
-      "market": "Rec yds",
-      "bookLine": 26.5,
-      "direction": "over",
-      "prop": "Rec yds o26.5",
-      "bookOdds": "-117",
-      "book": "betPARX",
-      "edgePct": 5.7,
-      "top5": true
-    },
-    {
-      "rank": 6,
-      "callId": "2026-11-30-09",
       "player": "Bucky Irving",
       "team": "TB",
-      "market": "2+ TDs",
-      "bookLine": 1.5,
-      "direction": "2+TD",
       "prop": "2+ TDs",
       "bookOdds": "+420",
       "book": "FanDuel",
       "edgePct": 26.0,
-      "top5": false
+      "note": "69% i10 share · 22 car/g",
+      "posted": true
+    },
+    {
+      "rank": 2,
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "prop": "2+ TDs",
+      "bookOdds": "+650",
+      "book": "DraftKings",
+      "edgePct": 19.8,
+      "note": "80% i10 share · sole lead",
+      "posted": true
+    },
+    {
+      "rank": 3,
+      "player": "Bucky Irving",
+      "team": "TB",
+      "prop": "Rush yds o82.5",
+      "bookOdds": "-111",
+      "book": "DraftKings",
+      "edgePct": 5.6,
+      "note": "proj 103.3",
+      "posted": true
     }
-  ]
+  ],
+  "longshots": {
+    "week": 13,
+    "title": "Longshots by Odds Tier (Week 13)",
+    "props": [
+      {
+        "tier": "+500",
+        "player": "Kenneth Walker III",
+        "team": "KC",
+        "game": "KC@LAR Thu 8:15",
+        "prop": "2+ TDs",
+        "odds": "+550",
+        "book": "FanDuel",
+        "posted": true,
+        "modelPct": 31.2,
+        "note": "77% i10 share · 5/8 games 2+ TD"
+      },
+      {
+        "tier": "+500",
+        "player": "Tony Pollard",
+        "team": "TEN",
+        "game": "WAS@TEN Sun 1:00",
+        "prop": "100+ Rush Yds",
+        "odds": "+515",
+        "book": null,
+        "posted": false,
+        "modelPct": 16.2,
+        "note": "Snaps +11 pts · 19 car/g"
+      },
+      {
+        "tier": "+500",
+        "player": "Harold Fannin Jr.",
+        "team": "CLE",
+        "game": "CIN@CLE Sun 1:00",
+        "prop": "100+ Rec Yds",
+        "odds": "+529",
+        "book": null,
+        "posted": false,
+        "modelPct": 15.9,
+        "note": "8 tgts/g · L3 1.76× season"
+      },
+      {
+        "tier": "+1000",
+        "player": "Jonah Coleman",
+        "team": "DEN",
+        "game": "MIA@DEN Sun 4:05",
+        "prop": "100+ Rush Yds",
+        "odds": "+1038",
+        "book": null,
+        "posted": false,
+        "modelPct": 8.8,
+        "note": "81% snaps (Harvey IR) · DEN -16.5"
+      },
+      {
+        "tier": "+1500",
+        "player": "KC Concepcion",
+        "team": "CLE",
+        "game": "CIN@CLE Sun 1:00",
+        "prop": "100+ Rec Yds",
+        "odds": "+1626",
+        "book": null,
+        "posted": false,
+        "modelPct": 5.8,
+        "note": "Snaps +12 pts · 7 tgts/g"
+      }
+    ]
+  },
+  "milestones": {
+    "asOf": "Dec 1, 6:37 PM ET",
+    "footnote": "*Model-only fair odds where sportsbook milestone lines are unposted (only KC@LAR Thu game posted as of Dec 1, 6:37 PM ET)",
+    "boards": [
+      {
+        "id": "td2",
+        "title": "2+ Touchdowns (Top 5)",
+        "rows": [
+          { "player": "Jahmyr Gibbs", "team": "DET", "modelPct": 56.2, "hit": "6/11", "odds": "-128*", "posted": false },
+          { "player": "Javonte Williams", "team": "DAL", "modelPct": 39.4, "hit": "4/12", "odds": "+154*", "posted": false },
+          { "player": "Bucky Irving", "team": "TB", "modelPct": 31.9, "hit": "3/10", "odds": "+213*", "posted": false },
+          { "player": "Kenneth Walker III", "team": "KC", "modelPct": 31.2, "hit": "5/8", "odds": "+550 FD", "posted": true },
+          { "player": "Chuba Hubbard", "team": "CAR", "modelPct": 29.4, "hit": "4/10", "odds": "+240*", "posted": false }
+        ]
+      },
+      {
+        "id": "rec100",
+        "title": "100+ Receiving Yards (Top 5)",
+        "rows": [
+          { "player": "Jaxon Smith-Njigba", "team": "SEA", "modelPct": 66.9, "hit": "8/10", "odds": "-202*", "posted": false },
+          { "player": "Chris Olave", "team": "NO", "modelPct": 32.4, "hit": "4/10", "odds": "+209*", "posted": false },
+          { "player": "DeVonta Smith", "team": "PHI", "availability": "Q", "modelPct": 31.7, "hit": "2/6", "odds": "+216*", "posted": false },
+          { "player": "Amon-Ra St. Brown", "team": "DET", "modelPct": 31.4, "hit": "3/11", "odds": "+218*", "posted": false },
+          { "player": "Drake London", "team": "ATL", "modelPct": 28.0, "hit": "3/10", "odds": "+258*", "posted": false }
+        ]
+      },
+      {
+        "id": "rush100",
+        "title": "100+ Rushing Yards (Top 5)",
+        "rows": [
+          { "player": "Jahmyr Gibbs", "team": "DET", "modelPct": 68.6, "hit": "6/11", "odds": "-218*", "posted": false },
+          { "player": "James Cook", "team": "BUF", "modelPct": 56.8, "hit": "6/11", "odds": "-132*", "posted": false },
+          { "player": "Bucky Irving", "team": "TB", "modelPct": 48.1, "hit": "3/10", "odds": "+108*", "posted": false },
+          { "player": "Chuba Hubbard", "team": "CAR", "modelPct": 46.9, "hit": "3/10", "odds": "+113*", "posted": false },
+          { "player": "Bijan Robinson", "team": "ATL", "modelPct": 33.7, "hit": "3/10", "odds": "+197*", "posted": false }
+        ]
+      },
+      {
+        "id": "pass300",
+        "title": "300+ Passing Yards (Top 5)",
+        "rows": [
+          { "player": "Jared Goff", "team": "DET", "modelPct": 36.1, "hit": "5/11", "odds": "+177*", "posted": false },
+          { "player": "C.J. Stroud", "team": "HOU", "modelPct": 33.7, "hit": "5/11", "odds": "+197*", "posted": false },
+          { "player": "Joe Burrow", "team": "CIN", "availability": "Q", "modelPct": 32.4, "hit": "4/11", "odds": "+209*", "posted": false },
+          { "player": "Jordan Love", "team": "GB", "modelPct": 31.5, "hit": "4/11", "odds": "+217*", "posted": false },
+          { "player": "Trevor Lawrence", "team": "JAX", "modelPct": 24.7, "hit": "4/11", "odds": "+305*", "posted": false }
+        ]
+      }
+    ]
+  }
 }
