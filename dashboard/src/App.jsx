@@ -504,7 +504,7 @@ export default function App() {
         if (view !== 'matchups') return <tr key={row.id}><td><Team team={row} /></td>{metrics.map(([k]) => <td key={k}><Rank value={row.ranks[k]} /><small>{fmt(row.display[k])} yd</small></td>)}<td>{fmt(row.ppg)}</td><td>{fmt(row.papg)}</td></tr>
         const frozen = frozenPick(boardFile, row)
         const pickClass = resultClass(gradeOfficialPick(row, frozen))
-        return <tr key={row.id}>
+        return <tr key={row.id} data-game-id={row.id} data-kickoff={row.date} data-pregame={row.started || row.final ? 'false' : 'true'} data-away={row.away.name} data-home={row.home.name} data-away-abbr={row.away.abbr} data-home-abbr={row.home.abbr}>
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.away.ranks[k]} /><small>{fmt(row.away.display[k])} yd</small></td>)}
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.away.ranks[k]} /><small>{fmt(row.away.display[k])} yd</small></td>)}
         <td><Team team={row.away} /></td>
