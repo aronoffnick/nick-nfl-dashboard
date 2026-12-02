@@ -939,7 +939,7 @@ def recompute_gaps(game: dict) -> None:
     game["gaps"] = ([_unpriced_gap(count)] if count else []) + rest
 
 
-def parlay_game(away, home, meta, players, scoring, margins=None):
+def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=None):
     legs = []
     for player in players:
         if player["team"] not in {away, home} or player["games"] < 4:
@@ -957,17 +957,27 @@ def parlay_game(away, home, meta, players, scoring, margins=None):
             if leg:
                 legs.append(leg)
     legs.sort(key=lambda leg: (-leg["p"], leg["team"], leg["player"]))
+    from nflboard.value import annotate_value, resolve_moneyline
+
     off = scoring.get(away, {})
     home_s = scoring.get(home, {})
     away_pts = implied_points(scoring, away, home)
     home_pts = implied_points(scoring, home, away)
-    margin = None if away_pts is None or home_pts is None else home_pts - away_pts
+    season_margin = None if away_pts is None or home_pts is None else home_pts - away_pts
+    resolved = resolve_moneyline(away, home, season_margin, board_margin)
     favorite = None
     win_prob = None
-    if margin is not None:
-        favorite = home if margin >= 0 else away
-        win_prob = 1 / (1 + math.exp(-abs(margin) / 3.5))
+    margin = None
+    margin_source = None
+    if resolved is not None:
+        favorite = resolved["favorite"]
+        win_prob = resolved["favoriteProb"]
+        margin = resolved["margin"]
+        margin_source = resolved["source"]
+        points = resolved.get("points") or {}
         for abbr, pts in ((away, away_pts), (home, home_pts)):
+            side_p = resolved["probs"][abbr]
+            center = pts if pts is not None else points.get(abbr)
             record = scoring.get(abbr, {}).get("record") or ""
             legs.append({
                 "id": f"ml:{abbr}",
@@ -980,8 +990,8 @@ def parlay_game(away, home, meta, players, scoring, margins=None):
                 "line": None,
                 "label": f"{nickname(abbr)} moneyline",
                 "card_label": f"{nickname(abbr)} moneyline",
-                "p": round_num(win_prob if abbr == favorite else 1 - win_prob, 3),
-                "center": round_num(pts, 1),
+                "p": round_num(side_p, 3),
+                "center": round_num(center, 1),
                 "center_kind": "implied points",
                 "season": record,
                 "price": None,
@@ -991,11 +1001,17 @@ def parlay_game(away, home, meta, players, scoring, margins=None):
                 "priced": False,
                 "market_p": None,
                 "direction": "over",
-                "rating": int(round((win_prob if abbr == favorite else 1 - win_prob) * 100)),
+                "rating": int(round(side_p * 100)),
                 "flags": "",
             })
+    for leg in legs:
+        annotate_value(leg)
     prop_legs = [leg for leg in legs if leg["kind"] == "prop"]
     corr, detail = build_corr(legs, players, margins)
+    if margin_source == "board":
+        margin_note = "Win chance is a logistic of the board margin, not a sportsbook price."
+    else:
+        margin_note = "Win chance is a logistic of the season-scoring margin, not a sportsbook price."
     return {
         "game": f"{away}-{home}",
         "away": away,
@@ -1005,10 +1021,12 @@ def parlay_game(away, home, meta, players, scoring, margins=None):
         "dashboard": {
             "favorite": favorite,
             "margin": round_num(abs(margin), 1) if margin is not None else None,
+            "marginSource": margin_source,
+            "boardMargin": round_num(abs(margin), 1) if margin_source == "board" and margin is not None else None,
             "win_prob_model": round_num(win_prob, 4) if win_prob is not None else None,
             "awayPoints": round_num(away_pts, 1),
             "homePoints": round_num(home_pts, 1),
-            "note": "Win chance is a logistic of the season-scoring margin, not a sportsbook price.",
+            "note": margin_note,
         },
         "market": None,
         "resolved": [],
@@ -1176,7 +1194,7 @@ def _stamp_leg_features(game, features):
         leg["boost"] = row.get("boost", 1.0)
 
 
-def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None, features=None):
+def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None, features=None, board_margins=None):
     adjustments = adjustments or {}
     stats, schedule, pbp = _season_slice(stats, schedule, pbp, season)
     stats, schedule, pbp = prepare(stats, schedule, pbp)
@@ -1299,6 +1317,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             [player for player in roster if not player.get("skipParlay")],
             scoring,
             margins=margins,
+            board_margin=None if not board_margins else board_margins.get(key),
         )
         _stamp_leg_features(parlay, features)
         if parlay_held:

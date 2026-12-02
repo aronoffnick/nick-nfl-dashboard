@@ -3,6 +3,7 @@
 // and the deduped prop list's hit chance `p`. Nothing here invents a price.
 import { americanImplied, valueParlayLegs } from '../matchupValue.js'
 import { coverProb } from '../teamParlayPick.js'
+import { annotateValue } from './annotateValue.js'
 import { americanToDecimal, correlatedHit, decimalToAmerican } from './betGenerator.js'
 import { legBoost, parlayBoost, resolveWeights } from './featureRank.js'
 import { filterGeneratorPools } from './generatorFilters.js'
@@ -11,7 +12,7 @@ import { valid, weightedShare } from './model.js'
 import { boardGame, filePropCandidates, legHit, normName } from './parlayBoard.js'
 import { scatterAbbrev, scatterGameKey } from './scatterCheck.js'
 import { nearestLineNote } from './lineLabel.js'
-import { classifyMismatch, mismatchRank } from './tdScorers.js'
+import { mismatchRank } from './tdScorers.js'
 
 const TYPE_ORDER = { outcome: 0, td: 1, prop: 2 }
 export function formatChance(value) {
@@ -581,6 +582,7 @@ export function propCandidates(parlayData, matchups) {
         priced: edge != null,
         price: edge == null ? null : leg.price,
         book: leg.book || '',
+        oppositePrice: leg.oppositePrice ?? null,
         kelly: null,
         edge,
         lineNote: nearestLineNote(leg),
@@ -686,6 +688,7 @@ export function legValue(probability, price) {
 
 function decorateLeg(leg) {
   const value = legValue(leg?.confidence, leg?.price)
+  const annotated = annotateValue(leg, leg?.confidence)
   return {
     ...leg,
     hasLine: value.hasLine,
@@ -695,7 +698,8 @@ function decorateLeg(leg) {
     ev: value.ev,
     valueTag: value.tag,
     valueScore: value.hasLine ? value.ev : null,
-    mismatch: classifyMismatch(leg?.confidence, leg?.price, leg?.oppositePrice),
+    valueAnnotation: annotated,
+    mismatch: annotated?.mismatch ? annotated.gap : null,
   }
 }
 
@@ -707,7 +711,7 @@ function decoratedLegs(pools) {
 
 /** A leg the model prices above the book by the active mismatch edge and ratio. */
 export function isPricedMismatch(leg) {
-  return Boolean(classifyMismatch(leg?.confidence, leg?.price, leg?.oppositePrice))
+  return annotateValue(leg, leg?.confidence ?? leg?.p)?.mismatch === true
 }
 
 /**

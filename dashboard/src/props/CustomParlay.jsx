@@ -477,7 +477,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
         Optimize for value
       </label>
       <label className="custom-parlay-value" title={`Keep only legs the model prices at least ${MISMATCH_POINTS} above the book.`}>
-        <input type="checkbox" checked={mismatchesOnly} onChange={event => { setMismatchesOnly(event.target.checked); setOption(0) }} />
+        <input type="checkbox" checked={mismatchesOnly} data-mismatch-toggle="true" aria-label="Mismatches only" onChange={event => { setMismatchesOnly(event.target.checked); setOption(0) }} />
         Mismatches only
       </label>
       <label className="custom-parlay-value" title="Show every leg of the parlay at once. Uncheck to reveal them one by one.">
@@ -496,7 +496,7 @@ export default function CustomParlay({ data, matchups, halfLife }) {
     </form>
     <p className="custom-parlay-mode">{valueMode
       ? 'Value ranks by expected profit per dollar: model probability times the decimal price, minus 1. A book −500 the model makes −220 is overvalued. A +150 the model makes +110 is undervalued. Mismatch touchdowns rank first. A touchdown with no line yet can still fill a leg.'
-      : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Same-game parlays rank by the correlation-adjusted hit chance from that game’s corr table. An empty table, or legs from different games, keeps the product of the leg probabilities. Mix and Value still put mismatch touchdowns first.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads.` : ''}{shippedFeatureWeights().enabled ? ' Feature weights are on, so boost and the selected trend rule can change the order.' : ' Feature weights are off, so boost stays at 1 and a trend rule does not drop or reorder legs.'}{built?.trendIgnored ? ' The trend control is waiting on a non-zero trend weight.' : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
+      : 'Confidence ranks the moneyline or spread model probability, the touchdown model, and each prop’s hit chance. Same-game parlays rank by the correlation-adjusted hit chance from that game’s corr table. An empty table, or legs from different games, keeps the product of the leg probabilities. Mix and Value still put mismatch touchdowns first.'}{mismatchesOnly ? ` Mismatches only keeps a leg when the model beats the book by at least ${MISMATCH_POINTS}, including moneylines and spreads. Two posted sides use the de-vigged price. A one-sided price is scored as posted, and a missing price is not filled in.` : ''}{shippedFeatureWeights().enabled ? ' Feature weights are on, so boost and the selected trend rule can change the order.' : ' Feature weights are off, so boost stays at 1 and a trend rule does not drop or reorder legs.'}{built?.trendIgnored ? ' The trend control is waiting on a non-zero trend weight.' : ''}{reduceMotion ? ' Legs stay expanded because this browser is set to reduce motion.' : ''}</p>
     <div id="parlay-result">
     {validation.note ? <p className="custom-parlay-note">{validation.note}</p> : null}
     {skippedNote ? <p className="custom-parlay-note">{skippedNote}</p> : null}

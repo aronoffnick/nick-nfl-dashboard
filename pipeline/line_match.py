@@ -65,6 +65,22 @@ def max_line_gap(model_line, market) -> float:
     return max(abs(float(model_line)) * NEAREST_RATIO, market_floor(market))
 
 
+def _opposite_american(row, side_key):
+    """The other side of this posted line, when the book actually quoted it."""
+    other = "under" if side_key == "over" else "over"
+    side_row = (row or {}).get(other) or {}
+    price = side_row.get("bestAmerican")
+    if price is None:
+        return None
+    try:
+        number = int(round(float(price)))
+    except (TypeError, ValueError):
+        return None
+    if number == 0:
+        return None
+    return number
+
+
 def _side_quote(row, side_key, books):
     point = row.get("point")
     side_row = row.get(side_key) or {}
@@ -73,7 +89,11 @@ def _side_quote(row, side_key, books):
     if point is None or price is None or not book:
         return None
     name = books.get(book, book) if books else book
-    return {"price": int(round(float(price))), "book": name, "bookLine": _number(point)}
+    quote = {"price": int(round(float(price))), "book": name, "bookLine": _number(point)}
+    opposite = _opposite_american(row, side_key)
+    if opposite is not None:
+        quote["oppositePrice"] = opposite
+    return quote
 
 
 def nearest_line_quote(rows, player, side, line, *, name_key, books=None, market=None):
@@ -163,7 +183,7 @@ def clear_nearest_line(leg, *, mismatch=None) -> bool:
     if not is_nearest_line(leg):
         return False
     flags = _without_nearest_flag(leg.get("flags"), mismatch)
-    for field in ("price", "book", "bookLine", "lineDiff", "priceSource", "source", "price_str", "asof"):
+    for field in ("price", "book", "bookLine", "lineDiff", "priceSource", "source", "price_str", "asof", "oppositePrice"):
         leg.pop(field, None)
     leg["price"] = None
     leg["priced"] = False
@@ -205,6 +225,8 @@ def stamp_nearest_line(leg, rows, *, name_key, books=None, asof=None, market=Non
     leg["book"] = quote["book"]
     leg["bookLine"] = quote["bookLine"]
     leg["lineDiff"] = quote["lineDiff"]
+    if quote.get("oppositePrice") is not None:
+        leg["oppositePrice"] = quote["oppositePrice"]
     leg["priceSource"] = "nearest-line"
     leg["source"] = "nearest-line"
     leg["price_str"] = price_text(quote, leg.get("line"))
