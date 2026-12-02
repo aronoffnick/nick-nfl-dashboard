@@ -70,15 +70,159 @@ def _merge_td(existing, generated):
     return merged
 
 
+MODEL_FIELDS = ("mu", "sigma", "modelP", "normalP", "sigmaSource", "sigmaN", "modelLine", "pLine")
+
+
+def _leg_identity(leg) -> tuple:
+    return (
+        leg.get("team"),
+        leg.get("player"),
+        leg.get("market"),
+        leg.get("side"),
+        leg.get("line"),
+    )
+
+
+def dangling_card_ids(game) -> list:
+    """Leg ids a card cites that are not on ``game.legs``."""
+    if not isinstance(game, dict):
+        return []
+    ids = {leg.get("id") for leg in game.get("legs") or [] if isinstance(leg, dict) and leg.get("id")}
+    missing = []
+    for card in game.get("safe_overlap_cards") or []:
+        if not isinstance(card, dict):
+            continue
+        for leg_id in card.get("legs") or []:
+            if leg_id not in ids:
+                missing.append(leg_id)
+    return missing
+
+
+def require_card_leg_ids(game) -> None:
+    """Fail when a parlay card points at a leg that was removed."""
+    missing = dangling_card_ids(game)
+    if missing:
+        label = game.get("game") or game.get("key") or "game"
+        sample = ", ".join(str(item) for item in missing[:5])
+        raise ValueError(f"{label} card cites leg ids missing from game.legs: {sample}")
+
+
+def attach_series_distribution(leg, values) -> None:
+    """Fill mu, sigma, and modelP from the player's own games at the saved line."""
+    from nflboard.distribution import hit_probability
+
+    if not isinstance(leg, dict):
+        return
+    if leg.get("kind") == "ml" or leg.get("market") in {None, "ML"}:
+        return
+    if leg.get("line") is None or not leg.get("side"):
+        return
+    center = leg.get("center")
+    if center is None:
+        center = leg.get("line")
+    priced = hit_probability(center, leg.get("line"), leg.get("side"), values or [], leg.get("pos"), leg.get("market"))
+    for field in MODEL_FIELDS:
+        if field in priced and priced[field] is not None:
+            leg[field] = priced[field]
+    leg["p"] = priced["p"]
+    leg["rating"] = int(round(float(priced["p"]) * 100))
+
+
+def _copy_model_fields(leg, source) -> None:
+    if not source:
+        return
+    for field in MODEL_FIELDS:
+        if source.get(field) is not None:
+            leg[field] = source[field]
+    if leg.get("oppositePrice") in (None, "") and source.get("oppositePrice") not in (None, ""):
+        leg["oppositePrice"] = source["oppositePrice"]
+
+
+def revalidate_cards(game) -> dict:
+    """Drop card leg ids that are not on the game, then rescore the copula.
+
+    A card that loses every paired leg is rebuilt from the legs that remain
+    so ``combined`` is the Gaussian copula and not a copy of ``independent``.
+    """
+    from nflboard.correlation import build_corr, rescore_parlay
+    from nflboard.logic import _cards
+
+    if not isinstance(game, dict):
+        return game
+    ids = {leg.get("id") for leg in game.get("legs") or [] if isinstance(leg, dict) and leg.get("id")}
+    kept_cards = []
+    for card in game.get("safe_overlap_cards") or []:
+        if not isinstance(card, dict):
+            continue
+        legs = [leg_id for leg_id in (card.get("legs") or []) if leg_id in ids]
+        if len(legs) < 2:
+            continue
+        updated = dict(card)
+        updated["legs"] = legs
+        kept_cards.append(updated)
+    if not kept_cards:
+        props = [
+            leg for leg in game.get("legs") or []
+            if isinstance(leg, dict) and leg.get("kind") != "ml" and leg.get("market") != "ML" and leg.get("id")
+        ]
+        corr = game.get("corr") if isinstance(game.get("corr"), dict) else {}
+        detail = game.get("corrDetail") if isinstance(game.get("corrDetail"), dict) else {}
+        kept_cards = _cards(props, corr, detail)
+    game["safe_overlap_cards"] = kept_cards
+    if not isinstance(game.get("corr"), dict) or not game.get("corr"):
+        corr, detail = build_corr(game.get("legs") or [])
+        game["corr"] = corr
+        game["corrDetail"] = detail
+    rescore_parlay(game)
+    return game
+
+
+def backfill_parlay_game(existing, generated=None) -> dict:
+    """Keep a priced game's quotes and fill model fields from the new build.
+
+    ``mu``, ``sigma``, ``modelP``, ``value``, and ``oppositePrice`` are written
+    onto the saved legs. Cards are revalidated so every cited id exists.
+    """
+    from nflboard.value import annotate_value, fill_sibling_opposite
+
+    if not isinstance(existing, dict):
+        return generated or existing
+    updated = json.loads(json.dumps(existing))
+    by_id = {}
+    by_key = {}
+    for leg in (generated or {}).get("legs") or []:
+        if not isinstance(leg, dict):
+            continue
+        if leg.get("id"):
+            by_id[leg["id"]] = leg
+        by_key.setdefault(_leg_identity(leg), leg)
+    for leg in updated.get("legs") or []:
+        if not isinstance(leg, dict):
+            continue
+        source = by_id.get(leg.get("id")) or by_key.get(_leg_identity(leg))
+        _copy_model_fields(leg, source)
+    fill_sibling_opposite(updated)
+    for leg in updated.get("legs") or []:
+        if isinstance(leg, dict):
+            annotate_value(leg)
+    if isinstance(generated, dict) and isinstance(generated.get("corr"), dict) and generated.get("corr"):
+        updated["corr"] = generated["corr"]
+        updated["corrDetail"] = generated.get("corrDetail") or {}
+    return revalidate_cards(updated)
+
+
 def _merge_parlays(existing, generated):
     if not existing or int(existing.get("version") or 0) < 2:
         return generated
     games = {}
+    generated_games = (generated or {}).get("games") or {}
     for key, game in (existing.get("games") or {}).items():
         if game_has_price(game):
-            games[key] = game
-    for key, game in (generated.get("games") or {}).items():
+            games[key] = backfill_parlay_game(game, generated_games.get(key))
+    for key, game in generated_games.items():
         games.setdefault(key, game)
+    for game in games.values():
+        require_card_leg_ids(game)
     merged = dict(existing)
     merged["games"] = games
     merged["pipeline"] = {"keptPricedGames": sorted(key for key, game in games.items() if game_has_price(game))}
@@ -212,6 +356,8 @@ def _copy_td_coverage(data: Path, week: int) -> None:
     payload = read_json(sources[-1])
     payload["week"] = week
     payload["copiedFrom"] = sources[-1].name
+    payload["stale"] = True
+    payload.pop("staleNote", None)
     payload["copyNote"] = "2025 man/zone touchdown indexes carried forward. Not refit, and not a 2026 coverage mix."
     write_json(target, payload)
 

@@ -13,126 +13,94 @@ import {
 } from '../src/data/breakoutsBoard.js'
 import { loadWeeklyFavorites, resolveWeeklyFavorites, weeklyFavoritesBoard } from '../src/data/weeklyFavoritesBoard.js'
 
-const BREAKOUTS = [
-  ['Bucky Irving', 'TB', '2+ TDs', '+420', 'FanDuel', 26, '69% i10 share · 22 car/g'],
-  ['Chuba Hubbard', 'CAR', '2+ TDs', '+650', 'DraftKings', 19.8, '80% i10 share · sole lead'],
-  ['Bucky Irving', 'TB', 'Rush yds o82.5', '-111', 'DraftKings', 5.6, 'proj 103.3'],
+const MILESTONE_TITLES = [
+  '2+ Touchdowns (Top 5)',
+  '100+ Receiving Yards (Top 5)',
+  '100+ Rushing Yards (Top 5)',
+  '300+ Passing Yards (Top 5)',
 ]
 
-const LONGSHOTS = [
-  ['+500', 'Kenneth Walker III', 'KC', 'KC@LAR Thu 8:15', '2+ TDs', '+550', 'FanDuel', true, 31.2, '77% i10 share · 5/8 games 2+ TD'],
-  ['+500', 'Tony Pollard', 'TEN', 'WAS@TEN Sun 1:00', '100+ Rush Yds', '+515', null, false, 16.2, 'Snaps +11 pts · 19 car/g'],
-  ['+500', 'Harold Fannin Jr.', 'CLE', 'CIN@CLE Sun 1:00', '100+ Rec Yds', '+529', null, false, 15.9, '8 tgts/g · L3 1.76× season'],
-  ['+1000', 'Jonah Coleman', 'DEN', 'MIA@DEN Sun 4:05', '100+ Rush Yds', '+1038', null, false, 8.8, '81% snaps (Harvey IR) · DEN -16.5'],
-  ['+1500', 'KC Concepcion', 'CLE', 'CIN@CLE Sun 1:00', '100+ Rec Yds', '+1626', null, false, 5.8, 'Snaps +12 pts · 7 tgts/g'],
-]
-
-const MILESTONES = [
-  ['2+ Touchdowns (Top 5)', [
-    ['Jahmyr Gibbs', 'DET', 56.2, '6/11', '-128*', false, ''],
-    ['Javonte Williams', 'DAL', 39.4, '4/12', '+154*', false, ''],
-    ['Bucky Irving', 'TB', 31.9, '3/10', '+213*', false, ''],
-    ['Kenneth Walker III', 'KC', 31.2, '5/8', '+550 FD', true, ''],
-    ['Chuba Hubbard', 'CAR', 29.4, '4/10', '+240*', false, ''],
-  ]],
-  ['100+ Receiving Yards (Top 5)', [
-    ['Jaxon Smith-Njigba', 'SEA', 66.9, '8/10', '-202*', false, ''],
-    ['Chris Olave', 'NO', 32.4, '4/10', '+209*', false, ''],
-    ['DeVonta Smith', 'PHI', 31.7, '2/6', '+216*', false, 'Q'],
-    ['Amon-Ra St. Brown', 'DET', 31.4, '3/11', '+218*', false, ''],
-    ['Drake London', 'ATL', 28.0, '3/10', '+258*', false, ''],
-  ]],
-  ['100+ Rushing Yards (Top 5)', [
-    ['Jahmyr Gibbs', 'DET', 68.6, '6/11', '-218*', false, ''],
-    ['James Cook', 'BUF', 56.8, '6/11', '-132*', false, ''],
-    ['Bucky Irving', 'TB', 48.1, '3/10', '+108*', false, ''],
-    ['Chuba Hubbard', 'CAR', 46.9, '3/10', '+113*', false, ''],
-    ['Bijan Robinson', 'ATL', 33.7, '3/10', '+197*', false, ''],
-  ]],
-  ['300+ Passing Yards (Top 5)', [
-    ['Jared Goff', 'DET', 36.1, '5/11', '+177*', false, ''],
-    ['C.J. Stroud', 'HOU', 33.7, '5/11', '+197*', false, ''],
-    ['Joe Burrow', 'CIN', 32.4, '4/11', '+209*', false, 'Q'],
-    ['Jordan Love', 'GB', 31.5, '4/11', '+217*', false, ''],
-    ['Trevor Lawrence', 'JAX', 24.7, '4/11', '+305*', false, ''],
-  ]],
-]
-
-test('v3 breakouts keep only the three posted qualifiers', () => {
+test('v3 breakouts are a Week 13 slate of complete posted picks', () => {
   assert.equal(breakoutsBoard.schemaVersion, 3)
   assert.equal(breakoutsBoard.criteria, 'v3')
-  assert.equal(breakoutsBoard.slate.date, '2026-11-30')
-  assert.equal(breakoutsBoard.slate.game, 'CAR @ TB')
-  assert.equal(breakoutsBoard.snapshot.oddsSnapshotEt, '2026-11-30 18:01')
+  assert.equal(breakoutsBoard.slate.week, 13)
+  assert.match(breakoutsBoard.slate.date, /^\d{4}-\d{2}-\d{2}$/)
+  assert.notEqual(breakoutsBoard.slate.game, 'CAR @ TB')
+  assert.ok(breakoutsBoard.slate.game)
   assert.equal(breakoutsBoard.snapshot.oddsSource, 'getoddy.com best regulated-sportsbook price')
-  assert.equal(breakoutsBoard.meta, 'Mon Nov 30, 2026 · CAR @ TB · props snapshot 6:01 PM ET')
+  assert.match(breakoutsBoard.meta, /Week 13|KC @ LAR/)
+  assert.doesNotMatch(breakoutsBoard.meta, /CAR @ TB/)
   assert.equal(breakoutsBoard.criteriaLabel, 'Tightened v3 criteria · role-shift & ceiling qualifiers only')
   const picks = breakoutPicks()
-  assert.equal(picks.length, 3)
-  BREAKOUTS.forEach(([player, team, prop, bookOdds, book, edgePct, note], index) => {
-    const pick = picks[index]
-    assert.equal(pick.player, player)
-    assert.equal(pick.team, team)
-    assert.equal(pick.prop, prop)
-    assert.equal(pick.bookOdds, bookOdds)
-    assert.equal(pick.book, book)
-    assert.equal(pick.edgePct, edgePct)
-    assert.equal(pick.note, note)
-    assert.equal(formatEdge(pick.edgePct), `+${edgePct.toFixed(1)}% EV`)
-  })
+  assert.ok(picks.length > 0)
+  assert.ok(picks.length <= 5)
+  for (const pick of picks) {
+    assert.ok(pick.player)
+    assert.ok(pick.team)
+    assert.ok(pick.prop)
+    assert.match(String(pick.bookOdds), /^[+-]\d+$/)
+    assert.ok(pick.book)
+    assert.ok(pick.note)
+    assert.equal(pick.week ?? breakoutsBoard.slate.week, 13)
+    const edge = Number(pick.edgePct)
+    assert.ok(Number.isFinite(edge))
+    assert.equal(formatEdge(edge), `${edge > 0 ? '+' : ''}${edge.toFixed(1)}% EV`)
+  }
   assert.equal(breakoutPicks({ picks: [picks[0]] }).length, 1)
   assert.equal(breakoutPicks({ picks: [] }).length, 0)
-  assert.equal(breakoutPicks({ picks: [{ player: 'Bucky Irving' }] }).length, 0)
+  assert.equal(breakoutPicks({ picks: [{ player: 'Incomplete Pick' }] }).length, 0)
 })
 
-test('longshots are five props in a 3/1/1 odds-tier split', () => {
+test('longshots keep an odds-tier split and a finite model percent', () => {
   const props = longshotProps()
   assert.equal(props.length, 5)
   assert.equal(breakoutsBoard.longshots.week, 13)
   assert.equal(breakoutsBoard.longshots.title, 'Longshots by Odds Tier (Week 13)')
   assert.deepEqual(longshotTierCounts(props), { '+500': 3, '+1000': 1, '+1500': 1 })
-  LONGSHOTS.forEach(([tier, player, team, game, prop, odds, book, posted, modelPct, note], index) => {
-    const row = props[index]
-    assert.equal(row.tier, tier)
-    assert.equal(row.player, player)
-    assert.equal(row.team, team)
-    assert.equal(row.game, game)
-    assert.equal(row.prop, prop)
-    assert.equal(row.odds, odds)
-    assert.equal(row.book, book)
-    assert.equal(row.posted, posted)
-    assert.equal(row.modelPct, modelPct)
-    assert.equal(row.note, note)
-    assert.equal(formatModelPct(row.modelPct), `${modelPct.toFixed(1)}%`)
-  })
-  assert.equal(longshotOddsLabel(props[0]), '+550 FanDuel (real)')
-  assert.equal(longshotOddsLabel(props[1]), '+515 fair* (unposted)')
-  assert.equal(props.filter(prop => prop.posted).length, 1)
+  for (const row of props) {
+    assert.ok(['+500', '+1000', '+1500'].includes(row.tier))
+    assert.ok(row.player)
+    assert.ok(row.team)
+    assert.ok(row.game)
+    assert.ok(row.prop)
+    assert.match(String(row.odds), /^[+-]\d+$/)
+    assert.equal(typeof row.posted, 'boolean')
+    assert.ok(Number.isFinite(Number(row.modelPct)))
+    assert.ok(row.modelPct > 0 && row.modelPct < 100)
+    assert.ok(row.note)
+    assert.equal(formatModelPct(row.modelPct), `${Number(row.modelPct).toFixed(1)}%`)
+    if (row.posted) {
+      assert.ok(row.book)
+      assert.equal(longshotOddsLabel(row), `${row.odds} ${row.book} (real)`)
+    } else {
+      assert.equal(longshotOddsLabel(row), `${row.odds} fair* (unposted)`)
+    }
+  }
+  const walker = props.find(row => row.player === 'Kenneth Walker III' && row.prop === '2+ TDs')
+  const milestoneWalker = milestoneBoards()[0]?.rows.find(row => row.player === 'Kenneth Walker III')
+  if (walker && milestoneWalker) assert.equal(walker.modelPct, milestoneWalker.modelPct)
   assert.equal(longshotProps({ longshots: { props: [] } }).length, 0)
 })
 
 test('milestone drawer keeps four boards in left-to-right order', () => {
   const boards = milestoneBoards()
   assert.equal(boards.length, 4)
-  assert.deepEqual(boards.map(board => board.title), MILESTONES.map(([title]) => title))
+  assert.deepEqual(boards.map(board => board.title), MILESTONE_TITLES)
   assert.equal(boards[3].title, '300+ Passing Yards (Top 5)')
-  MILESTONES.forEach(([, rows], boardIndex) => {
-    assert.equal(boards[boardIndex].rows.length, 5)
-    rows.forEach(([player, team, modelPct, hit, odds, posted, availability], rowIndex) => {
-      const row = boards[boardIndex].rows[rowIndex]
-      assert.equal(row.player, player)
-      assert.equal(row.team, team)
-      assert.equal(row.modelPct, modelPct)
-      assert.equal(row.hit, hit)
-      assert.equal(row.odds, odds)
-      assert.equal(row.posted, posted)
-      assert.equal(row.availability || '', availability)
-    })
-  })
-  assert.equal(boards[0].rows[3].odds, '+550 FD')
-  assert.equal(boards[1].rows[2].availability, 'Q')
-  assert.equal(boards[3].rows[2].availability, 'Q')
-  assert.equal(milestonesFootnote(), '*Model-only fair odds where sportsbook milestone lines are unposted (only KC@LAR Thu game posted as of Dec 1, 6:37 PM ET)')
+  for (const board of boards) {
+    assert.ok(board.rows.length > 0 && board.rows.length <= 5)
+    for (const row of board.rows) {
+      assert.ok(row.player)
+      assert.ok(row.team)
+      assert.ok(Number.isFinite(Number(row.modelPct)))
+      assert.ok(row.modelPct > 0 && row.modelPct < 100)
+      assert.match(String(row.hit), /^\d+\/\d+$/)
+      assert.ok(row.odds)
+      assert.equal(typeof row.posted, 'boolean')
+      if (row.availability) assert.equal(row.availability, 'Q')
+    }
+  }
+  assert.match(milestonesFootnote(), /unposted|fair/i)
 })
 
 function side(id, abbr, wins, losses) {

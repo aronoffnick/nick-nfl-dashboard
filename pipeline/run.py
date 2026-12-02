@@ -140,9 +140,9 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
         try:
             availability = fetch_availability(datetime.now(ET).date(), long_term=True)
         except (Exception, SystemExit) as exc:  # noqa: BLE001 — keep today's board when ESPN is down
-            print(f"ESPN availability could not be fetched ({exc}). Weekly build will not drop players.")
+            print(f"ESPN availability could not be fetched ({exc}). Weekly build will not drop injured players. Backup quarterbacks still come off the board.")
             availability = None
-            drop_backup_qbs = False
+            drop_backup_qbs = True
     from nflboard.features import build_features, write_features
     from nflboard.qb_starters import DASHBOARD_FILE
 

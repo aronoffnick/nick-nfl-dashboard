@@ -11,6 +11,7 @@ from nflboard.board import (  # noqa: E402
     board_document,
     merge_games,
     odds_for,
+    scale_board_pick,
     slate_from_week,
     week_needs_freeze,
 )
@@ -93,6 +94,31 @@ class BoardMergeTest(unittest.TestCase):
             self.assertTrue(week_needs_freeze(root, 12, now))
             self.assertEqual(slate_from_week(root, 12)[0]["away"], "GB")
             self.assertEqual(slate_from_week(root, 12)[0]["kickoff"], "2026-11-24T01:15:00Z")
+
+    def test_quarterback_scales_move_the_unadjusted_pick(self):
+        base = {
+            "winnerAbbr": "NO", "winnerId": "18", "margin": 0.5, "tie": False,
+            "awayPoints": 21, "homePoints": 21.5, "pWin": 0.52, "source": "pre-kickoff",
+        }
+        saints = scale_board_pick(base, away_scale=1, home_scale=0.8263, away_abbr="GB", home_abbr="NO", away_id="9", home_id="18")
+        self.assertEqual(saints["winnerAbbr"], "GB")
+        self.assertGreater(saints["margin"], 0.5)
+        self.assertEqual(saints["awayPoints"], 21)
+        self.assertLess(saints["homePoints"], 21.5)
+
+        steelers = scale_board_pick(
+            {"winnerAbbr": "PIT", "winnerId": "23", "margin": 1.5, "tie": False, "awayPoints": 21, "homePoints": 22.5, "source": "pre-kickoff"},
+            home_scale=0.946, away_abbr="HOU", home_abbr="PIT", away_id="34", home_id="23",
+        )
+        self.assertLess(steelers["margin"], 1.0)
+
+        bills = scale_board_pick(
+            {"winnerAbbr": "BUF", "winnerId": "2", "margin": 3, "tie": False, "awayPoints": 24, "homePoints": 21, "source": "pre-kickoff"},
+            home_scale=0.803, away_abbr="BUF", home_abbr="NE", away_id="2", home_id="17",
+        )
+        self.assertEqual(bills["winnerAbbr"], "BUF")
+        self.assertGreater(bills["margin"], 4.5)
+        self.assertLess(bills["homePoints"], 21)
 
 
 if __name__ == "__main__":

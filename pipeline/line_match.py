@@ -225,8 +225,12 @@ def stamp_nearest_line(leg, rows, *, name_key, books=None, asof=None, market=Non
     leg["book"] = quote["book"]
     leg["bookLine"] = quote["bookLine"]
     leg["lineDiff"] = quote["lineDiff"]
+    # A new quote replaces the opposite price. A one-sided quote must not keep
+    # the previous book's other side.
     if quote.get("oppositePrice") is not None:
         leg["oppositePrice"] = quote["oppositePrice"]
+    else:
+        leg.pop("oppositePrice", None)
     leg["priceSource"] = "nearest-line"
     leg["source"] = "nearest-line"
     leg["price_str"] = price_text(quote, leg.get("line"))

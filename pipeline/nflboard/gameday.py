@@ -92,13 +92,25 @@ def carry_parlay_prices(old: dict | None, new: dict) -> dict:
         saved[(leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))] = leg
     for leg in updated.get("legs") or []:
         key = (leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("team"))
-        _copy_price(leg, saved.get(key), ("price", "book", "price_str", "asof", "asOf", "priced", "source", "priceSource"))
+        _copy_price(leg, saved.get(key), ("price", "book", "price_str", "asof", "asOf", "priced", "source", "priceSource", "oppositePrice"))
     old_snap = old.get("snapshot") or {}
     new_snap = updated.get("snapshot") or {}
     if (old_snap.get("props_asof") or old_snap.get("game_asof")) and not (new_snap.get("props_asof") or new_snap.get("game_asof")):
         updated["snapshot"] = old_snap
+    from nflboard.value import annotate_value, fill_sibling_opposite
+
+    fill_sibling_opposite(updated)
+    for leg in updated.get("legs") or []:
+        if isinstance(leg, dict):
+            annotate_value(leg)
     recompute_gaps(updated)
     return updated
+
+
+def _board_margins(root, week):
+    from nflboard.value import load_board_margins
+
+    return load_board_margins(root, week)
 
 
 def merge_touchdowns(existing, generated) -> dict:
@@ -244,6 +256,7 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             parlay_skip=parlay_skip,
             espn_ids=espn_ids,
             features=load_features(saved_features),
+            board_margins=_board_margins(root, week_number),
         )
         from team_odds import apply_saved_team_odds
 

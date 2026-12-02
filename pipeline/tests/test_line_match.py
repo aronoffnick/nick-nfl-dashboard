@@ -231,6 +231,16 @@ class LineMatchTest(unittest.TestCase):
         self.assertEqual(bijan["book"], "DraftKings")
         self.assertTrue(bijan["priced"])
 
+    def test_a_one_sided_nearest_line_clears_a_stale_opposite_price(self):
+        rows = [row("Christian McCaffrey", 56.5, over=(-110, "fanduel"))]
+        leg = {
+            "player": "Christian McCaffrey", "market": "Rush yds", "side": "Over", "line": 50.5,
+            "price": None, "oppositePrice": -130, "market_p": 0.55,
+        }
+        self.assertEqual(stamp_nearest_line(leg, rows, name_key=name_key, books=BOOKS), "wrote")
+        self.assertEqual(leg["price"], -110)
+        self.assertNotIn("oppositePrice", leg)
+
 
 if __name__ == "__main__":
     unittest.main()

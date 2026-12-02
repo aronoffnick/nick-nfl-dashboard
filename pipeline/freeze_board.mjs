@@ -14,7 +14,10 @@ for (const game of history.games || []) {
     if (team.abbr) byAbbr[team.abbr] = team
   }
 }
-const data = { year: request.season, week: request.week, teams, games: history.games || [] }
+// Week is applied later in Python from qb-starters.json. Passing it here would
+// scale points only by the pass share inside the blended team model, which left
+// NO +0.5 with Shough out, PIT +1 with Rudolph, and BUF +4.5 with DeVito.
+const data = { year: request.season, week: null, teams, games: history.games || [] }
 const picks = (request.games || []).map(game => {
   const away = byAbbr[game.away]
   const home = byAbbr[game.home]

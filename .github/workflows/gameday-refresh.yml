@@ -116,7 +116,7 @@ jobs:
       - name: Test the pipeline
         if: steps.slot.outputs.skip != 'true'
         working-directory: pipeline
-        run: python -m unittest discover -s tests
+        run: python -m pytest tests -q
       - name: Test the dashboard
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
         run: |

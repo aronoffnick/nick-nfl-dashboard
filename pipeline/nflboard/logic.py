@@ -112,7 +112,8 @@ def poisson_at_least(lam: float, count: int) -> float:
 
 
 def bounded_scale(ratio, n, prior=20, lo=SCALE_LO, hi=SCALE_HI) -> float:
-    if n is None or n <= 0 or ratio is None or not math.isfinite(ratio) or ratio <= 0:
+    # A ratio of 0 is a real miss (nothing landed), not a missing sample.
+    if n is None or n <= 0 or ratio is None or not math.isfinite(ratio) or ratio < 0:
         return 1.0
     weight = n / (n + prior)
     return max(lo, min(hi, 1 + weight * (ratio - 1)))
@@ -702,17 +703,18 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
         rows = []
         skipped = []
         for pos in POSITIONS:
-            group = [(player, lam) for player, lam in tuned if player["pos"] == pos and lam > 0]
             starter_name = (starters or {}).get(offense) if pos == "QB" else None
-            if starter_name and not any(player.get("name") == starter_name for player, _lam in group):
-                for player, lam in tuned:
-                    if player.get("pos") == "QB" and player.get("name") == starter_name:
-                        group.append((player, lam))
-                        break
-            if starter_name:
-                group.sort(key=lambda item: (item[0].get("name") != starter_name, -item[1]))
+            if pos == "QB" and starter_name:
+                # Only the starting quarterback can be an anytime-touchdown pick.
+                # A backup such as Case Keenum or Jameis Winston stays off this row.
+                group = [
+                    (player, lam)
+                    for player, lam in tuned
+                    if player.get("pos") == "QB" and player.get("name") == starter_name
+                ]
             else:
-                group.sort(key=lambda item: -item[1])
+                group = [(player, lam) for player, lam in tuned if player["pos"] == pos and lam > 0]
+            group.sort(key=lambda item: -item[1])
             if not group:
                 skipped.append(pos)
                 continue

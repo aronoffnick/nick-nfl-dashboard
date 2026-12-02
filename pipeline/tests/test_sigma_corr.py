@@ -375,3 +375,13 @@ def test_nearest_line_recomputes_p_without_moving_the_leg_id_or_carry_key():
     assert leg["pLine"] == original["modelLine"]
     assert leg["id"] == original["id"]
     assert "bookLine" not in leg
+
+
+def test_opposing_moneylines_are_clamped_to_zero_in_corr_and_the_joint():
+    left = _leg("ml:BUF", "Bills moneyline", "BUF", "TEAM", "ML", "Yes", 0.62)
+    right = _leg("ml:MIA", "Dolphins moneyline", "MIA", "TEAM", "ML", "Yes", 0.38)
+    corr, detail = build_corr([left, right])
+    key = pair_key(left["id"], right["id"])
+    assert corr[key] == 0
+    assert detail[key]["r"] == 0
+    assert joint_probability([left, right], corr) == 0
