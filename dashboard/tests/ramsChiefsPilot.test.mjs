@@ -2,10 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  isRamsChiefsMatchup,
+  NFL_TEAMS,
+  canonTeam,
   isRepeatableCeiling,
   legMatchesPilotFilters,
   legStatFamily,
+  profileForLeg,
   quantile,
   recentWeekRows,
   selectNotableBreakouts,
@@ -18,13 +20,45 @@ import {
   touchdownSignalsFromGames,
 } from '../src/props/ramsChiefsPilot.js'
 
-test('Rams–Chiefs matchup accepts LA, LAR, and KC only as a pair', () => {
-  assert.equal(isRamsChiefsMatchup('LAR', 'KC'), true)
-  assert.equal(isRamsChiefsMatchup('KC', 'LA'), true)
-  assert.equal(isRamsChiefsMatchup('la', 'kc'), true)
-  assert.equal(isRamsChiefsMatchup('LAR', 'SEA'), false)
-  assert.equal(isRamsChiefsMatchup('KC', 'BUF'), false)
-  assert.equal(isRamsChiefsMatchup('SF', 'DAL'), false)
+test('every club abbreviation resolves, including LA/LAR, WAS/WSH, and JAC/JAX', () => {
+  assert.equal(NFL_TEAMS.length, 32)
+  assert.equal(new Set(NFL_TEAMS).size, 32)
+  for (const abbr of NFL_TEAMS) {
+    assert.equal(canonTeam(abbr), abbr)
+    assert.equal(canonTeam(` ${abbr.toLowerCase()} `), abbr)
+  }
+  assert.equal(canonTeam('LA'), 'LAR')
+  assert.equal(canonTeam('lar'), 'LAR')
+  assert.equal(canonTeam('WAS'), 'WSH')
+  assert.equal(canonTeam('wsh'), 'WSH')
+  assert.equal(canonTeam('JAC'), 'JAX')
+  assert.equal(canonTeam('jax'), 'JAX')
+  assert.equal(canonTeam(''), '')
+  assert.equal(canonTeam(null), '')
+  const lions = selectView({
+    team: 'DET',
+    position: 'WR',
+    yards: { metric: 'recYds', signal: { breakout: true, label: 'REPEATABLE CEILING' }, qualifies: true },
+    tds: { qualifies: false, signal: { breakout: false } },
+  }, { mode: 'yards', stat: 'recYds', status: 'all' })
+  assert.equal(lions.visible, true)
+  const falcons = selectView({
+    team: 'ATL',
+    position: 'WR',
+    yards: { metric: 'recYds', signal: { breakout: false } },
+    tds: {},
+  }, { mode: 'yards', stat: 'passYds' })
+  assert.equal(falcons.visible, false)
+  const sheet = profileForLeg(
+    [{ name: 'Terry McLaurin', team: 'WSH', yards: { signal: { breakout: true } }, tds: { signal: { breakout: false } } }],
+    { player: 'Terry McLaurin', team: 'WAS', market: 'Rec yds' },
+  )
+  assert.equal(sheet?.name, 'Terry McLaurin')
+  const jags = profileForLeg(
+    [{ name: 'Trevor Lawrence', team: 'JAX', yards: {}, tds: {} }],
+    { player: 'Trevor Lawrence', team: 'JAC', market: 'Pass yds' },
+  )
+  assert.equal(jags?.name, 'Trevor Lawrence')
 })
 
 test('percentile band uses an inclusive rank', () => {
@@ -46,9 +80,10 @@ test('notable breakouts keep only the green Repeatable Ceiling tag', () => {
     { id: 'd', name: 'Other', team: 'SEA', position: 'WR', gamesPlayed: 11, yards: { signal: signal('REPEATABLE CEILING', 'repeatable', true) }, tds: { signal: signal('STEADY ROLE', 'steady', false) } },
   ]
   const rows = selectNotableBreakouts(profiles)
-  assert.deepEqual(rows.map(row => row.profile.name), ['Ceiling', 'Shift'])
+  assert.deepEqual(rows.map(row => row.profile.name), ['Ceiling', 'Shift', 'Other'])
   assert.equal(rows[0].tabs, 'Projections')
   assert.equal(rows[1].tabs, 'Touchdowns')
+  assert.equal(rows[2].profile.team, 'SEA')
   assert.equal(isRepeatableCeiling(profiles[1].yards.signal), false)
 })
 
@@ -78,6 +113,16 @@ test('notable flyers cap at 3 and never pad', () => {
   })
   assert.equal(many.qualifying, 4)
   assert.equal(many.shown.length, 3)
+  const out = selectNotableFlyers({
+    flyers: [flyer('Hurt Back', 'DET', 0.99), flyer('Healthy', 'ATL', 0.7)],
+    profiles: [
+      { name: 'Hurt Back', team: 'DET', availabilityState: 'out', yards: { signal: { kind: 'repeatable', breakout: true }, band: { breakoutAvg: 200 } }, tds: { signal: { kind: 'steady' }, qualifies: false } },
+      { name: 'Healthy', team: 'ATL', yards: { signal: { kind: 'elite', breakout: true }, band: { breakoutAvg: 40 } }, tds: { signal: { kind: 'steady' }, qualifies: false } },
+    ],
+    scorers: [],
+  })
+  assert.equal(out.qualifying, 1)
+  assert.equal(out.shown[0].flyer.name, 'Healthy')
 })
 
 test('parlay leg filters use the leg market and the matching signal', () => {
@@ -256,30 +301,27 @@ test('touchdown risk-scale cards take the touchdown signal and its flag color', 
   assert.notEqual(explosion.label, yards.yards.signal.label)
 })
 
-test('touchdown risk-scale flags stay on the Rams–Chiefs cards and skip thin samples', () => {
+test('touchdown cards skip thin samples on every matchup', () => {
   const games = slate('KC', 'kc', [{
     id: 'short',
     name: 'Noah Gray',
     position: 'TE',
     weeks: [{ week: 10, td: 1 }, { week: 11, td: 0 }, { week: 12, td: 0 }],
   }])
-  const ramsChiefs = touchdownSignalsFromGames(games, 'LAR', 'KC')
-  assert.equal(signalForTouchdownCard(ramsChiefs, { player: 'Noah Gray', team: 'KC' }), null)
-  assert.equal(touchdownSignalsFromGames(games, 'KC', 'BUF').size, 0)
-  assert.equal(signalForTouchdownCard(ramsChiefs, { player: 'Noah Gray', team: 'BUF' }), null)
+  const bills = touchdownSignalsFromGames(games, 'KC', 'BUF')
+  assert.equal(bills.size, 1)
+  assert.equal(signalForTouchdownCard(bills, { player: 'Noah Gray', team: 'KC' }), null)
+  assert.equal(signalForTouchdownCard(bills, { player: 'Noah Gray', team: 'BUF' }), null)
+  assert.equal(touchdownSignalsFromGames(games, 'DET', 'ATL').size, 0)
   assert.equal(signalForTouchdownCard(null, { player: 'Noah Gray', team: 'KC' }), null)
   assert.equal(touchdownFlagClass(null), '')
   assert.equal(touchdownFlagClass({ tone: 'limited', label: 'LIMITED SAMPLE' }), '')
 })
 
-test('week 13 Rams–Chiefs touchdown cards resolve a saved-game flag', () => {
-  const history = JSON.parse(readFileSync(new URL('../src/data/history-2026.json', import.meta.url)))
-  const board = JSON.parse(readFileSync(new URL('../src/data/td-riskscale-wk13.json', import.meta.url)))
-  const game = board.games.find(row => row.key === 'KC@LAR')
-  const flags = touchdownSignalsFromGames(history.games, 'KC', 'LAR')
+function anytimePicks(game) {
   const picks = []
-  for (const side of game.sides) {
-    for (const row of side.rows) {
+  for (const side of game?.sides || []) {
+    for (const row of side.rows || []) {
       for (const slot of ['confident', 'relativelySafe', 'upside']) {
         const value = row[slot]
         const list = Array.isArray(value) ? value : value ? [value] : []
@@ -287,19 +329,81 @@ test('week 13 Rams–Chiefs touchdown cards resolve a saved-game flag', () => {
       }
     }
   }
-  const flagged = picks.map(pick => ({ player: pick.player, team: pick.team, signal: signalForTouchdownCard(flags, pick) })).filter(row => row.signal)
-  assert.ok(flagged.length >= 8, `expected most KC @ LAR anytime cards to carry a flag, got ${flagged.length}`)
-  for (const row of flagged) {
-    assert.match(touchdownFlagClass(row.signal), /^pilot-flag pilot-flag-(up|green|down|steady)$/)
-    assert.match(row.signal.label, /ROLE SHIFT|ELITE|REPEATABLE|TD DROUGHT|TD DIP|STEADY ROLE/)
+  return picks
+}
+
+function flaggedPicks(flags, picks) {
+  return picks
+    .map(pick => ({ player: pick.player, team: pick.team, signal: signalForTouchdownCard(flags, pick) }))
+    .filter(row => row.signal)
+}
+
+test('week 13 touchdown cards resolve a saved-game flag for every matchup', () => {
+  const history = JSON.parse(readFileSync(new URL('../src/data/history-2026.json', import.meta.url)))
+  const board = JSON.parse(readFileSync(new URL('../src/data/td-riskscale-wk13.json', import.meta.url)))
+  const expectFlags = (key, minimum) => {
+    const [away, home] = key.split('@')
+    const game = board.games.find(row => row.key === key)
+    assert.ok(game, key)
+    const flags = touchdownSignalsFromGames(history.games, away, home)
+    const teams = new Set([...flags.keys()].map(item => item.split(':')[0]))
+    assert.ok(teams.has(canonTeam(away)) && teams.has(canonTeam(home)), `${key} teams ${[...teams].join(',')}`)
+    const flagged = flaggedPicks(flags, anytimePicks(game))
+    assert.ok(flagged.length >= minimum, `expected ${key} anytime cards to carry a flag, got ${flagged.length}`)
+    for (const row of flagged) {
+      assert.notEqual(row.signal.kind, 'limited')
+      assert.match(touchdownFlagClass(row.signal), /^pilot-flag pilot-flag-(up|green|down|steady)$/)
+      assert.match(row.signal.label, /ROLE SHIFT|ELITE|REPEATABLE|TD DROUGHT|TD DIP|STEADY ROLE/)
+    }
+    return flagged
   }
-  const tones = new Set(flagged.map(row => row.signal.tone))
+  const chiefs = expectFlags('KC@LAR', 8)
+  const tones = new Set(chiefs.map(row => row.signal.tone))
   assert.ok(tones.has('up') && tones.has('down') && tones.has('steady'))
-  const labels = new Set(flagged.map(row => row.signal.label))
+  const labels = new Set(chiefs.map(row => row.signal.label))
   assert.ok([...labels].some(label => label.startsWith('ROLE SHIFT ↑')))
   assert.ok([...labels].some(label => label === 'TD DROUGHT' || label.startsWith('TD DIP') || label.startsWith('ROLE SHIFT ↓')))
-  const kyren = flagged.find(row => row.player === 'Kyren Williams')
-  const kelce = flagged.find(row => row.player === 'Travis Kelce')
-  assert.ok(kyren?.signal?.label)
-  assert.ok(kelce?.signal?.label)
+  assert.ok(chiefs.find(row => row.player === 'Kyren Williams')?.signal?.label)
+  assert.ok(chiefs.find(row => row.player === 'Travis Kelce')?.signal?.label)
+  expectFlags('DET@ATL', 4)
+  expectFlags('HOU@PIT', 4)
+  expectFlags('JAX@CHI', 4)
+  expectFlags('WAS@TEN', 4)
+
+  const kcBuf = touchdownSignalsFromGames(history.games, 'KC', 'BUF')
+  const kcBufTeams = new Set([...kcBuf.keys()].map(item => item.split(':')[0]))
+  assert.ok(kcBufTeams.has('KC') && kcBufTeams.has('BUF'))
+  assert.equal(signalForTouchdownCard(kcBuf, { player: 'Sam LaPorta', team: 'DET' }), null)
+  const shown = [...kcBuf.values()].filter(signal => signal?.label && signal.kind !== 'limited')
+  assert.ok(shown.length > 0)
+  for (const signal of shown) assert.match(signal.label, /ROLE SHIFT|ELITE|REPEATABLE|TD DROUGHT|TD DIP|STEADY ROLE/)
+
+  const was = touchdownSignalsFromGames(history.games, 'WAS', 'TEN')
+  const wsh = touchdownSignalsFromGames(history.games, 'WSH', 'TEN')
+  assert.equal(was.size, wsh.size)
+  assert.ok(was.size > 0)
+  const jax = touchdownSignalsFromGames(history.games, 'JAX', 'CHI')
+  const jac = touchdownSignalsFromGames(history.games, 'JAC', 'CHI')
+  assert.equal(jax.size, jac.size)
+  const la = touchdownSignalsFromGames(history.games, 'LA', 'KC')
+  const lar = touchdownSignalsFromGames(history.games, 'LAR', 'KC')
+  assert.equal(la.size, lar.size)
+  assert.equal(la.size, touchdownSignalsFromGames(history.games, 'KC', 'LAR').size)
+})
+
+test('a bye week still resolves when the log uses a different team abbreviation', () => {
+  const games = [{ id: 'g8', week: 8, away: { id: 'wsh', abbr: 'WSH' }, home: { id: 'nyg', abbr: 'NYG' } }]
+  const profile = {
+    team: 'WAS',
+    teamId: null,
+    position: 'WR',
+    logs: [],
+  }
+  const rows = recentWeekRows(profile, games)
+  assert.equal(rows.find(row => row.week === 8).label, 'DNP')
+  assert.equal(rows.find(row => row.week === 7).label, 'BYE')
+  const jags = recentWeekRows({ team: 'JAC', teamId: null, position: 'QB', logs: [] }, [
+    { id: 'g9', week: 9, away: { id: 'jax', abbr: 'JAX' }, home: { id: 'chi', abbr: 'CHI' } },
+  ])
+  assert.equal(jags.find(row => row.week === 9).label, 'DNP')
 })

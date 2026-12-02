@@ -10,7 +10,7 @@ import {fileForWeek,roleBookForWeek} from '../data/weekFiles.js'
 import {roleDecision} from './roleEligibility.js'
 import {decorateProjection} from '../availability.js'
 import {NotableBreakouts,NotableFlyers,PilotFilters,PilotLegContext} from './RamsChiefsPilot.jsx'
-import {flyerEntries,isRamsChiefsMatchup,isRamsOrChiefs,legMatchesPilotFilters,legView,pilotProfiles,playerTeam,profileForLeg,touchdownScorers} from './ramsChiefsPilot.js'
+import {flyerEntries,legMatchesPilotFilters,legView,pilotProfiles,profileForLeg,touchdownScorers} from './ramsChiefsPilot.js'
 import {decideScatterLine,scatterAbbrev,scatterProjection} from './scatterCheck.js'
 import {labeledPrice} from './lineLabel.js'
 import {boardGame,filePropCandidates,legHit,uniqueProps} from './parlayBoard.js'
@@ -120,26 +120,21 @@ export default function Parlays({data,matchup,roster,halfLife,window}){
   const removedNote=removedLabel([...(game?filtered.removed:[]), ...themes.flatMap(theme=>theme.removed||[]), ...reviewed.filter(item=>isOutPlayer(outPerson(item),book)).map(item=>({name:outPerson(item).name}))])
   const gameLabel=`${matchup.away.abbr} at ${matchup.home.abbr}`
   const scope=isSeasonWindow(window)?'season':'recent'
-  const pilotGame=isRamsChiefsMatchup(matchup?.away?.abbr,matchup?.home?.abbr)
   const profiles=useMemo(()=>{
-    if(!pilotGame)return []
     const roleBook=roleBookForWeek(data.week)
     const players=boardFor(data,matchup,roster,halfLife,window).players
       .map(player=>decorateProjection(player,book))
       .map(player=>({...player,gate:roleDecision(player,{book:roleBook})}))
-      .filter(player=>isRamsOrChiefs(playerTeam(player)))
       .filter(player=>player.availabilityState==='out'||player.gate?.eligible)
     return pilotProfiles(players,data.games)
-  },[pilotGame,data,matchup,roster,halfLife,window,book])
+  },[data,matchup,roster,halfLife,window,book])
   const flyerHits=useMemo(()=>{
-    if(!pilotGame)return []
     const viewed=themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
     return flyerEntries(selectFlyerRows(viewed).shown)
-  },[pilotGame,themes,matchup])
+  },[themes,matchup])
   const scorers=useMemo(()=>{
-    if(!pilotGame)return []
     return touchdownScorers(findTdGame(fileForWeek('tdRisk',data.week).data,matchup.away.abbr,matchup.home.abbr))
-  },[pilotGame,data.week,matchup.away.abbr,matchup.home.abbr])
+  },[data.week,matchup.away.abbr,matchup.home.abbr])
   const [legStatus,setLegStatus]=useState('all')
   const [legStat,setLegStat]=useState('all')
   const scatterGroups={
@@ -150,42 +145,30 @@ export default function Parlays({data,matchup,roster,halfLife,window}){
     skipped:screened.filter(item=>item.decision.kind==='skipped'),
     'no-data':screened.filter(item=>item.decision.kind==='no-data'),
   }
-  if(!pilotGame) return <><section className="parlays-section" aria-label="Candidate props ranked by hit chance">
-    <p className="prop-help">The bet generator is on the <a href="#parlay-generator">home page</a>.</p>
-    <div className="prop-section-title"><h3>Props · ranked by hit chance</h3><span>{game?`Week ${data.week} matchup model lines${game.snapshot?.props_asof?` · snapshot ${game.snapshot.props_asof}`:''}`:'Bets signals + FLYERS Safe history'}</span></div>
-    <p className="prop-help">{game
-      ? `Each player, stat, and line from the Week ${data.week} file is listed once, highest model hit chance first. That chance is the shrunk rate of recent games on this side of the line, the same number the parlay builder stored as the leg rating. If both sides of one line are present, the higher chance is kept. Prices are a saved snapshot, not live odds.`
-      : `Each Safe-overlap leg is listed once. The bar is the overlap score: 40% opponent hit rate at the line, 30% Bets strength, 15% projection coverage, and 15% the player’s half-life-weighted ${scope} hit rate. It measures model agreement, not a guaranteed win probability.`}</p>
-    <details className="scatter-check">
-      <summary className="prop-section-title"><span><h3>Scatter cross-check</h3><span>Week {data.week} projection vs the Safe line</span></span><span className="scatter-chevron" aria-hidden="true"/></summary>
-      {[['pass','Passed'],['bump','Bumped'],['changed','Lowered'],['removed','Removed'],['skipped','Skipped'],['no-data','No scatter data']].map(([kind,title])=><div key={kind}><h4>{title}</h4>{scatterGroups[kind].length?<ul>{scatterGroups[kind].map(item=><li key={item.leg?.id||item.label}>{item.leg?`${item.leg.player.name} · ${item.leg.line}+ ${item.leg.theme.spec.title.toLowerCase()}`:item.label} — {item.decision.mark}{item.leg?` · player ${item.prior.playerHits}/${item.prior.playerN} -> ${item.leg.playerHits}/${item.leg.playerN} · defense ${item.priorDefense.hits}/${item.priorDefense.n} -> ${item.leg.theme.hits}/${item.leg.theme.n} · ${item.leg.concentration}/100`:''}</li>)}</ul>:<p>None</p>}</div>)}
-    </details>
-    {game&&!!game.dropped?.length&&<details className="scatter-check"><summary className="prop-section-title"><span><h3>Legs left out</h3><span>Same-player conflicts, missing prices and line rules</span></span><span className="scatter-chevron" aria-hidden="true"/></summary><ul>{game.dropped.map(item=><li key={item.label+item.reason}>{item.label} — {item.reason}</li>)}</ul></details>}
-    {!game&&<p className="prop-warning">No saved odds snapshot for this game yet, so the list uses the live Safe-overlap legs, ranked by overlap score.</p>}
-    {removedNote&&<p className="removed-out">{removedNote}</p>}
-    {candidates.length?<ol className="parlay-leg-list">{candidates.map(leg=><PropRow key={leg.id} leg={leg} matchup={matchup} gameLabel={gameLabel} scope={scope}/>)}</ol>:<p className="prop-warning">{game?'No player props are in the week file for this game.':`No individual legs currently satisfy the Bets signal, FLYERS Safe screen, Player Projection target, and ${scope} hit requirements.`}</p>}
-    <small className="parlay-disclaimer">Suggested milestones only · confirm player status, line availability, and odds with your sportsbook</small>
-    <details className="prop-method"><summary>Parlay rules and limitations</summary><p>When a week file is saved, this list is every player prop in that file. Each player, stat, and line appears once, ordered by the model hit chance already stored on the leg. That chance is the player’s games on this side of the line, shrunk toward one half. The grouped parlays used the same chance as each leg’s rating. When no file is saved, FLYERS Safe results are only a position, stat, and opponent-history screen. Player projections are read from the same projectTeam output displayed in Player Projections. A candidate needs at least three valid observations in the selected games, one or more personal hits at the Safe target, a projection at or above that target, and a positive Bets signal. The player hit rate in the overlap score is half-life weighted across those games. FLYERS Breakout candidates do not enter this calculation. The model does not fetch live sportsbook prices or estimate expected value.</p></details>
-  </section>
-  </>
   const shownLegs=candidates.filter(leg=>legMatchesPilotFilters(profileForLeg(profiles,leg),leg,{status:legStatus,stat:legStat}))
-  return <><section className="parlays-section pilot-parlay-stack" aria-label="Rams–Chiefs parlays">
+  const emptyLegs=candidates.length
+    ? 'No parlay legs match these filters.'
+    : game
+      ? 'No player props are in the week file for this game.'
+      : `No individual legs currently satisfy the Bets signal, FLYERS Safe screen, Player Projection target, and ${scope} hit requirements.`
+  return <><section className="parlays-section pilot-parlay-stack" aria-label="Parlays">
     <p className="prop-help">The bet generator is on the <a href="#parlay-generator">home page</a>.</p>
     <NotableBreakouts profiles={profiles}/>
     <NotableFlyers flyers={flyerHits} profiles={profiles} scorers={scorers}/>
     <section className="pilot-board" aria-label="Core parlay legs">
       <div className="pilot-head">
         <div>
-          <span className="pilot-pill">Rams–Chiefs Pilot</span>
+          <span className="pilot-pill">Pilot</span>
           <h3>Core Parlay Legs</h3>
-          <p>Green is a repeatable ceiling. Blue is a role shift up. The filters below narrow only these Rams–Chiefs legs.</p>
+          <p>Green is a repeatable ceiling. Blue is a role shift up. The filters below narrow these legs. {game?`Week ${data.week} matchup model lines${game.snapshot?.props_asof?` · snapshot ${game.snapshot.props_asof}`:''}.`:'Bets signals + FLYERS Safe history.'}</p>
         </div>
       </div>
       <PilotFilters status={legStatus} stat={legStat} onStatus={setLegStatus} onStat={setLegStat} shown={shownLegs.length} total={candidates.length} noun="parlay legs"/>
+      {!game&&<p className="prop-warning">No saved odds snapshot for this game yet, so the list uses the live Safe-overlap legs, ranked by overlap score.</p>}
       {shownLegs.length?<ol className="parlay-leg-list">{shownLegs.map(leg=>{
         const profile=profileForLeg(profiles,leg)
         return <PropRow key={leg.id} leg={leg} matchup={matchup} gameLabel={gameLabel} scope={scope} pilotProfile={profile} pilotView={legView(profile,leg)}/>
-      })}</ol>:<p className="pilot-empty">No Rams–Chiefs parlay legs match these filters.</p>}
+      })}</ol>:<p className="pilot-empty">{emptyLegs}</p>}
       <small className="parlay-disclaimer">Suggested milestones only · confirm player status, line availability, and odds with your sportsbook</small>
     </section>
     <details className="scatter-check">
@@ -194,7 +177,7 @@ export default function Parlays({data,matchup,roster,halfLife,window}){
     </details>
     {game&&!!game.dropped?.length&&<details className="scatter-check"><summary className="prop-section-title"><span><h3>Legs left out</h3><span>Same-player conflicts, missing prices and line rules</span></span><span className="scatter-chevron" aria-hidden="true"/></summary><ul>{game.dropped.map(item=><li key={item.label+item.reason}>{item.label} — {item.reason}</li>)}</ul></details>}
     {removedNote&&<p className="removed-out">{removedNote}</p>}
-    <details className="prop-method"><summary>Parlay rules and limitations</summary><p>When a week file is saved, this list is every player prop in that file. Each player, stat, and line appears once, ordered by the model hit chance already stored on the leg. The Rams–Chiefs pilot adds the breakout band and signal beside those legs and does not change which legs qualify. FLYERS Breakout candidates do not enter the leg calculation. The model does not fetch live sportsbook prices or estimate expected value.</p></details>
+    <details className="prop-method"><summary>Parlay rules and limitations</summary><p>When a week file is saved, this list is every player prop in that file. Each player, stat, and line appears once, ordered by the model hit chance already stored on the leg. That chance is the player’s games on this side of the line, shrunk toward one half. The pilot adds the breakout band and signal beside those legs and does not change which legs qualify. When no file is saved, FLYERS Safe results are only a position, stat, and opponent-history screen. FLYERS Breakout candidates do not enter the leg calculation. The model does not fetch live sportsbook prices or estimate expected value.</p></details>
   </section>
   </>
 }

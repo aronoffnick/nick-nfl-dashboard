@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { calibrationBefore } from '../data/accuracy.js'
 import { fileForWeek } from '../data/weekFiles.js'
-import { isRamsChiefsMatchup, signalForTouchdownCard, touchdownFlagClass, touchdownFlagDetail, touchdownSignalsFromGames } from './ramsChiefsPilot.js'
+import { signalForTouchdownCard, touchdownFlagClass, touchdownFlagDetail, touchdownSignalsFromGames } from './ramsChiefsPilot.js'
 import { scatterAbbrev } from './scatterCheck.js'
 import { applyCoverage, DEFAULT_TOUCHDOWN_VIEW, mergeTouchdownSides } from './tdCoverage.js'
 import { removedLabel, stripTouchdownGame, tagTouchdownGame } from './availability.js'
@@ -102,10 +102,9 @@ function RiskRow({ row, ids, showTeam, signals }) {
 
 export default function Touchdowns({ away, home, week, roster, data }) {
   const book = useAvailability()
-  const pilotGame = isRamsChiefsMatchup(away?.abbr, home?.abbr)
   const signals = useMemo(
-    () => (pilotGame ? touchdownSignalsFromGames(data?.games, away?.abbr, home?.abbr) : null),
-    [pilotGame, data?.games, away?.abbr, home?.abbr],
+    () => touchdownSignalsFromGames(data?.games, away?.abbr, home?.abbr),
+    [data?.games, away?.abbr, home?.abbr],
   )
   const file = fileForWeek('tdRisk', week)
   const coverage = fileForWeek('coverage', week)
