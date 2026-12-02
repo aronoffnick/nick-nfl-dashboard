@@ -11,6 +11,7 @@ import Flyers from './Flyers.jsx'
 import Parlays from './Parlays.jsx'
 import PlayerProjections, {projectionGroups} from './PlayerProjections.jsx'
 import ScatterTab from './ScatterTab.js'
+import CoverageTab from './CoverageTab.jsx'
 import Touchdowns from './Touchdowns.jsx'
 import Stocks from './Stocks.jsx'
 import { injuryFeedLabel } from './statusFeed.js'
@@ -66,6 +67,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
   const [tab,setTab]=useState(opened.tab)
   const [betsView,setBetsView]=useState(opened.tab==='bets'&&BET_VIEWS.includes(opened.view)?opened.view:'parlays')
   const [statsView,setStatsView]=useState(opened.tab==='stats'?opened.view:'scatter')
+  const [includeBackups,setIncludeBackups]=useState(false)
   const [offenseId,setOffenseId]=useState(matchup.away.id)
   const [historyPositions,setHistoryPositions]=useState(['QB','RB','WR','TE'])
   const [recentGames,setRecentGames]=useState(18)
@@ -133,8 +135,10 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     {matchup.qbOverride && <p className="prop-help">{matchup.qbOverride.note}</p>}
     <nav className="prop-tabs" aria-label="Matchup analytics">{[['bets','Bets'],['stats','Stats']].map(([id,name])=><button key={id} aria-pressed={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{name}</button>)}</nav>
     {tab==='bets'&&<nav className="prop-tabs prop-subtabs" aria-label="Bets views">{[['parlays','Parlays'],['projections','Player Projections'],['touchdowns','Touchdowns'],['flyers','Flyers']].map(([id,name])=><button key={id} aria-pressed={betsView===id} className={betsView===id?'active':''} onClick={()=>setBetsView(id)}>{name}</button>)}</nav>}
-    {tab==='stats'&&<nav className="prop-tabs prop-subtabs" aria-label="Stats views">{[['scatter','Scatter Plot'],['stocks','Stat Metrics'],['history','Opponents']].map(([id,name])=><button key={id} aria-pressed={statsView===id} className={statsView===id?'active':''} onClick={()=>setStatsView(id)}>{name}</button>)}</nav>}
-      {tab==='stats'&&statsView==='scatter'&&<ScatterTab away={matchup.away} home={matchup.home} week={data.week}/>}
+    {tab==='stats'&&<nav className="prop-tabs prop-subtabs" aria-label="Stats views">{[['scatter','Scatter Plot'],['coverage','Coverage Breakdown'],['stocks','Stat Metrics'],['history','Opponents']].map(([id,name])=><button key={id} aria-pressed={statsView===id} className={statsView===id?'active':''} onClick={()=>setStatsView(id)}>{name}</button>)}</nav>}
+    {(tab==='bets'||(tab==='stats'&&statsView==='scatter'))&&<label className="include-backups"><input type="checkbox" checked={includeBackups} onChange={event=>setIncludeBackups(event.target.checked)}/> Include backups <small>Off keeps starters, plus a backup whose usage overlaps a listed starter. Out, Doubtful, unavailable, and stale players stay hidden.</small></label>}
+      {tab==='stats'&&statsView==='scatter'&&<ScatterTab away={matchup.away} home={matchup.home} week={data.week} includeBackups={includeBackups}/>}
+      {tab==='stats'&&statsView==='coverage'&&<CoverageTab away={matchup.away} home={matchup.home} week={data.week}/>}
       {tab==='bets'&&betsView==='touchdowns'&&<Touchdowns away={matchup.away} home={matchup.home} week={data.week} roster={rosters?.roster} data={data} halfLife={halfLife} window={recentGames} matchup={matchup}/>}
       {tab==='stats'&&statsView==='stocks'&&<Stocks week={data.week} away={matchup.away.abbr} home={matchup.home.abbr}/>}
     {tab==='bets'&&betsView==='projections'&&<div className="projection-filters" aria-label="Player projection filters">
@@ -152,9 +156,9 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     {error&&<p role="alert" className="prop-warning">{error} <button onClick={()=>load(true)}>Retry</button></p>}
     {rosters&&<>
       {rosters.failed.length>0&&<p className="prop-warning">{rosters.failed.length} team rosters unavailable. Unknown positions are labeled; incomplete position groups are excluded from adjustments. <button onClick={()=>load(true)}>Retry rosters</button></p>}
-      {tab==='bets'&&betsView==='projections'&&<PlayerProjections matchup={matchup} saveProp={saveProp} data={data} teams={projectionTeamsList} roster={rosters.roster} halfLife={halfLife} window={recentGames} positions={projectionPositions} categories={projectionCategories}/>}
-      {tab==='bets'&&betsView==='flyers'&&<Flyers data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} window={recentGames}/>}
-      {tab==='bets'&&betsView==='parlays'&&<Parlays data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} window={recentGames}/>}
+      {tab==='bets'&&betsView==='projections'&&<PlayerProjections matchup={matchup} saveProp={saveProp} data={data} teams={projectionTeamsList} roster={rosters.roster} halfLife={halfLife} window={recentGames} positions={projectionPositions} categories={projectionCategories} includeBackups={includeBackups}/>}
+      {tab==='bets'&&betsView==='flyers'&&<Flyers data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} window={recentGames} includeBackups={includeBackups}/>}
+      {tab==='bets'&&betsView==='parlays'&&<Parlays data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} window={recentGames} includeBackups={includeBackups}/>}
       {tab==='stats'&&statsView==='history'&&<Historical data={data} defense={defense} roster={rosters.roster} window={recentGames} selectedPositions={historyPositions}/>}
     </>}
     <details className="prop-method"><summary>Team offense vs defense estimates</summary><div className="table-wrap"><table><thead><tr><th>Offense</th><th>Expected net pass yards</th><th>Expected rush yards</th></tr></thead><tbody>{[[matchup.away,matchup.home],[matchup.home,matchup.away]].map(([o,d])=><tr key={o.id}><td>{o.abbr} vs {d.abbr}</td><td>{format((o.recent.passO+d.recent.passD)/2)}</td><td>{format((o.recent.rushO+d.recent.rushD)/2)}</td></tr>)}</tbody></table></div></details>
