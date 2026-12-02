@@ -1,19 +1,26 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
   allMatchupsSelected,
   applyGameScript,
   bookQuote,
   buildCustomParlays,
+  classifyKickoff,
   combineLegs,
   combinedAmerican,
   fairAmerican,
   filterByMatchups,
   filterMismatchPools,
   filterPools,
+  formatSpreadLine,
   GENERATOR_FIELDS,
+  groupMatchupsByKickoff,
+  kickoffWindowNotes,
   legValue,
   MATCHUP_LABEL,
+  matchupLabel,
+  matchupSelectionState,
   oddsDirection,
   outcomeCandidates,
   planMatchupSlip,
@@ -23,8 +30,12 @@ import {
   runningAmerican,
   seasonTdShare,
   selectAllMatchupIds,
+  setWindowMatchups,
+  shortTeamName,
+  teamSpreadLabel,
   toggleMatchupId,
   validateCustomParlay,
+  windowSelectionState,
 } from '../src/props/customParlay.js'
 import { mismatchRank } from '../src/props/tdScorers.js'
 import { selectionFromChoices, scriptSummary } from '../src/props/gameScript.js'
@@ -642,4 +653,159 @@ test('checked matchups select the slip, including select all and a leg cap', () 
   assert.equal(cappedSlip.legs.length, 3)
   for (const gameId of ['a', 'b']) assert.ok(cappedSlip.legs.filter(item => item.gameId === gameId).length <= 2)
   assert.equal(new Set(cappedSlip.legs.map(item => item.gameId)).size, 2)
+})
+
+function timedGame(id, iso, away = 'A', home = 'B') {
+  return {
+    id,
+    date: iso,
+    started: false,
+    final: null,
+    away: { abbr: away, name: away },
+    home: { abbr: home, name: home },
+  }
+}
+
+test('kickoff windows bucket the Sunday slate and standalone nights', () => {
+  const morning = timedGame('morning', '2026-12-06T14:30:00Z')
+  const early = timedGame('early', '2026-12-06T18:00:00Z')
+  const beforeFour = timedGame('before-four', '2026-12-06T20:59:00Z')
+  const four = timedGame('four', '2026-12-06T21:00:00Z')
+  const fourOhFive = timedGame('405', '2026-12-06T21:05:00Z')
+  const fourTwentyFive = timedGame('425', '2026-12-06T21:25:00Z')
+  const beforeSix = timedGame('before-six', '2026-12-06T22:59:00Z')
+  const six = timedGame('six', '2026-12-06T23:00:00Z')
+  const sundayNight = timedGame('snf', '2026-12-07T01:20:00Z')
+  const thursdayNight = timedGame('tnf', '2026-12-04T01:15:00Z')
+  const mondayNight = timedGame('mnf', '2026-12-08T01:15:00Z')
+  const thanksgiving = timedGame('thanks', '2026-11-26T17:30:00Z')
+  const saturday = timedGame('saturday', '2026-12-19T21:30:00Z')
+  const missing = timedGame('missing', '')
+  const invalid = timedGame('invalid', 'not-a-date')
+
+  assert.equal(classifyKickoff(morning).id, 'early')
+  assert.equal(classifyKickoff(morning).edge, 'sunday-morning')
+  assert.equal(classifyKickoff(early).id, 'early')
+  assert.equal(classifyKickoff(early).edge, null)
+  assert.equal(classifyKickoff(beforeFour).id, 'early')
+  assert.equal(classifyKickoff(four).id, 'late')
+  assert.equal(classifyKickoff(fourOhFive).id, 'late')
+  assert.equal(classifyKickoff(fourTwentyFive).id, 'late')
+  assert.equal(classifyKickoff(beforeSix).id, 'late')
+  assert.equal(classifyKickoff(six).id, 'prime')
+  assert.equal(classifyKickoff(sundayNight).id, 'prime')
+  assert.equal(classifyKickoff(thursdayNight).id, 'prime')
+  assert.equal(classifyKickoff(thursdayNight).edge, null)
+  assert.equal(classifyKickoff(mondayNight).id, 'prime')
+  assert.equal(classifyKickoff(thanksgiving).id, 'prime')
+  assert.equal(classifyKickoff(thanksgiving).edge, 'standalone-daytime')
+  assert.equal(classifyKickoff(saturday).id, 'prime')
+  assert.equal(classifyKickoff(saturday).edge, 'standalone-daytime')
+  assert.equal(classifyKickoff(missing).edge, 'missing')
+  assert.equal(classifyKickoff(invalid).id, 'prime')
+  assert.deepEqual(classifyKickoff({ id: 'kick', kickoff: '2026-12-06T18:00:00Z' }).id, 'early')
+
+  const grouped = groupMatchupsByKickoff([
+    sundayNight, early, missing, thanksgiving, morning, fourOhFive,
+  ])
+  assert.deepEqual(grouped.map(window => window.label), ['1 PM', '4 PM', 'Prime Time'])
+  assert.deepEqual(grouped[0].games.map(game => game.id), ['morning', 'early'])
+  assert.deepEqual(grouped[1].games.map(game => game.id), ['405'])
+  assert.deepEqual(grouped[2].games.map(game => game.id), ['thanks', 'snf', 'missing'])
+  assert.deepEqual(groupMatchupsByKickoff([thursdayNight, mondayNight]).map(window => window.id), ['prime'])
+  assert.deepEqual(kickoffWindowNotes([morning, thanksgiving, missing]), [
+    'Earlier Sunday kickoffs, including morning international games, stay in 1 PM.',
+    'Daytime games outside the Sunday slate stay in Prime Time.',
+    'A game with no kickoff time is listed under Prime Time.',
+  ])
+  assert.deepEqual(kickoffWindowNotes([early, fourOhFive, sundayNight]), [])
+})
+
+test('window checkboxes and select all share checked, indeterminate, and unchecked', () => {
+  const games = [
+    timedGame('e1', '2026-12-06T18:00:00Z', 'CIN', 'CLE'),
+    timedGame('e2', '2026-12-06T18:00:00Z', 'GB', 'NO'),
+    timedGame('l1', '2026-12-06T21:05:00Z', 'MIA', 'DEN'),
+    timedGame('p1', '2026-12-07T01:20:00Z', 'HOU', 'PIT'),
+  ]
+  const grouped = groupMatchupsByKickoff(games)
+  const early = grouped.find(window => window.id === 'early').games
+  const late = grouped.find(window => window.id === 'late').games
+  const prime = grouped.find(window => window.id === 'prime').games
+  let selected = selectAllMatchupIds(games)
+  assert.equal(matchupSelectionState(games, selected), 'checked')
+  assert.equal(allMatchupsSelected(games, selected), true)
+  assert.equal(windowSelectionState(early, selected), 'checked')
+  assert.equal(windowSelectionState(late, selected), 'checked')
+
+  selected = setWindowMatchups(selected, early, false)
+  assert.deepEqual(selected, ['l1', 'p1'])
+  assert.equal(windowSelectionState(early, selected), 'unchecked')
+  assert.equal(windowSelectionState(late, selected), 'checked')
+  assert.equal(windowSelectionState(prime, selected), 'checked')
+  assert.equal(matchupSelectionState(games, selected), 'indeterminate')
+  assert.equal(allMatchupsSelected(games, selected), false)
+
+  selected = toggleMatchupId(selected, 'e1')
+  assert.equal(windowSelectionState(early, selected), 'indeterminate')
+  assert.equal(windowSelectionState(late, selected), 'checked')
+  assert.equal(matchupSelectionState(games, selected), 'indeterminate')
+
+  selected = setWindowMatchups(selected, early, true)
+  assert.equal(windowSelectionState(early, selected), 'checked')
+  assert.equal(matchupSelectionState(games, selected), 'checked')
+  assert.equal(allMatchupsSelected(games, selected), true)
+
+  selected = []
+  assert.equal(matchupSelectionState(games, selected), 'unchecked')
+  assert.equal(windowSelectionState(early, selected), 'unchecked')
+  selected = setWindowMatchups(selected, late, true)
+  assert.deepEqual(selected, ['l1'])
+  assert.equal(windowSelectionState(late, selected), 'checked')
+  assert.equal(matchupSelectionState(games, selected), 'indeterminate')
+})
+
+test('week 13 kickoffs and spreads fill 1 PM, 4 PM, and Prime Time', () => {
+  const board = JSON.parse(readFileSync(new URL('../src/data/board-wk13.json', import.meta.url)))
+  const odds = JSON.parse(readFileSync(new URL('../src/data/team-odds-wk13.json', import.meta.url)))
+  const games = board.games.map(row => ({
+    id: row.id,
+    date: row.kickoff,
+    started: false,
+    final: null,
+    away: { abbr: row.away, name: row.away },
+    home: { abbr: row.home, name: row.home },
+  }))
+  const labels = Object.fromEntries(groupMatchupsByKickoff(games).map(window => [
+    window.label,
+    window.games.map(matchupLabel),
+  ]))
+  assert.deepEqual(labels['1 PM'], [
+    'CIN at CLE', 'DET at ATL', 'GB at NO', 'JAX at CHI', 'LAC at TB', 'SF at NYG', 'WSH at TEN',
+  ])
+  assert.deepEqual(labels['4 PM'], ['MIA at DEN', 'PHI at ARI', 'BUF at NE', 'CAR at MIN'])
+  assert.deepEqual(labels['Prime Time'], ['KC at LAR', 'HOU at PIT', 'DAL at SEA'])
+  assert.deepEqual(kickoffWindowNotes(games), [])
+
+  const chiefs = games.find(game => game.away.abbr === 'KC')
+  assert.equal(teamSpreadLabel(chiefs, odds, 'away'), '-2.5')
+  assert.equal(teamSpreadLabel(chiefs, odds, 'home'), '+2.5')
+  const washington = {
+    away: { abbr: 'WSH', name: 'Washington Commanders' },
+    home: { abbr: 'TEN', name: 'Tennessee Titans' },
+  }
+  assert.equal(teamSpreadLabel(washington, odds, 'away'), '-5.5')
+  assert.equal(teamSpreadLabel(washington, odds, 'home'), '+5.5')
+  assert.equal(shortTeamName(washington.away), 'Commanders')
+  assert.equal(shortTeamName({ name: 'Kansas City Chiefs', abbr: 'KC' }), 'Chiefs')
+  assert.equal(shortTeamName({ name: 'Los Angeles Rams', abbr: 'LAR' }), 'Rams')
+  assert.equal(shortTeamName({ name: 'Buffalo Bills', abbr: 'BUF' }), 'Bills')
+  assert.equal(shortTeamName({ name: 'New England Patriots', abbr: 'NE' }), 'Patriots')
+  assert.equal(formatSpreadLine(-3.5), '-3.5')
+  assert.equal(formatSpreadLine(3.5), '+3.5')
+  assert.equal(formatSpreadLine(7), '+7')
+  assert.equal(formatSpreadLine(0), 'PK')
+  assert.equal(formatSpreadLine(null), null)
+  assert.equal(teamSpreadLabel({ away: { abbr: 'A' }, home: { abbr: 'B' }, spread: { awayLine: 0, homeLine: 0 } }, null, 'away'), 'PK')
+  assert.equal(teamSpreadLabel({ away: { abbr: 'A' }, home: { abbr: 'B' } }, null, 'home'), '—')
 })
