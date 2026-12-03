@@ -22,9 +22,9 @@
       "priceSnapshot": {
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/chiefs-rams-2026-12-03/props",
-        "asOf": "Dec 1, 6:25 AM ET",
-        "playersPriced": 16,
-        "note": "Saved when the weekly job ran. Not a live price."
+        "asOf": "Dec 3, 6:27 PM ET",
+        "playersPriced": 19,
+        "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "sides": [
         {
@@ -53,12 +53,13 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.595,
-                "price": "-115",
+                "modelProb": 0.648,
+                "price": "-120",
                 "book": "theScore Bet",
                 "estimate": false,
-                "reason": "11 rushing plus receiving TDs in 8 games (0.90 expected this week). LAR allowed 7 RB TDs in 11 games.",
-                "status": null
+                "reason": "11 rushing plus receiving TDs in 8 games (1.20 expected this week). LAR allowed 7 RB TDs in 11 games.",
+                "status": null,
+                "espnId": "4567048"
               },
               "relativelySafe": {
                 "player": "Emmett Johnson",
@@ -66,12 +67,13 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.302,
-                "price": "+280",
-                "book": "FanDuel",
+                "modelProb": 0.341,
+                "price": "+360",
+                "book": "Fanatics",
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 11 games (0.36 expected this week). LAR allowed 7 RB TDs in 11 games.",
-                "status": null
+                "reason": "6 rushing plus receiving TDs in 11 games (0.48 expected this week). LAR allowed 7 RB TDs in 11 games.",
+                "status": null,
+                "espnId": "4832955"
               },
               "upside": [
                 {
@@ -80,12 +82,13 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.229,
-                  "price": "+550",
+                  "modelProb": 0.312,
+                  "price": "+500",
                   "book": "FanDuel",
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
+                  "espnId": "4567048",
                   "flavor": "safer_2plus"
                 },
                 {
@@ -94,12 +97,13 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.063,
+                  "modelProb": 0.124,
                   "price": null,
                   "book": null,
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of three or more.",
                   "status": null,
+                  "espnId": "4567048",
                   "flavor": "safer_3plus"
                 }
               ]
@@ -117,27 +121,44 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.258,
-                "price": "+210",
-                "book": "DraftKings",
+                "modelProb": 0.25,
+                "price": "+240",
+                "book": "Polymarket",
                 "estimate": false,
-                "reason": "5 rushing plus receiving TDs in 11 games (0.30 expected this week). LAR allowed 5 TE TDs in 11 games.",
-                "status": null
+                "reason": "5 rushing plus receiving TDs in 11 games (0.32 expected this week). LAR allowed 5 TE TDs in 11 games.",
+                "status": null,
+                "espnId": "15847"
               },
               "relativelySafe": null,
               "upside": [
+                {
+                  "player": "Travis Kelce",
+                  "team": "KC",
+                  "position": "TE",
+                  "role": "TE1",
+                  "prop": "2+ TDs",
+                  "modelProb": 0.046,
+                  "price": "+2000",
+                  "book": "FanDuel",
+                  "estimate": false,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": null,
+                  "espnId": "15847",
+                  "flavor": "long_shot"
+                },
                 {
                   "player": "Noah Gray",
                   "team": "KC",
                   "position": "TE",
                   "role": "TE2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.06,
-                  "price": "+750",
-                  "book": "DraftKings",
+                  "modelProb": 0.066,
+                  "price": "+841",
+                  "book": "Polymarket",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 11 games (0.06 expected this week). LAR allowed 5 TE TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 11 games (0.07 expected this week). LAR allowed 5 TE TDs in 11 games.",
                   "status": null,
+                  "espnId": "4240472",
                   "flavor": "backup_1td"
                 }
               ]
@@ -155,27 +176,44 @@
                 "position": "WR",
                 "role": "WR3",
                 "prop": "Anytime TD",
-                "modelProb": 0.258,
-                "price": "+300",
-                "book": "BetMGM",
+                "modelProb": 0.25,
+                "price": "+320",
+                "book": "FanDuel",
                 "estimate": true,
-                "reason": "1 rushing plus receiving TDs in 3 games (0.30 expected this week). LAR allowed 3 WR TDs in 11 games.",
-                "status": null
+                "reason": "1 rushing plus receiving TDs in 3 games (0.32 expected this week). LAR allowed 3 WR TDs in 11 games.",
+                "status": null,
+                "espnId": "4688813"
               },
               "relativelySafe": null,
               "upside": [
+                {
+                  "player": "Josh Downs",
+                  "team": "KC",
+                  "position": "WR",
+                  "role": "WR3",
+                  "prop": "2+ TDs",
+                  "modelProb": 0.046,
+                  "price": "+3500",
+                  "book": "FanDuel",
+                  "estimate": true,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": null,
+                  "espnId": "4688813",
+                  "flavor": "long_shot"
+                },
                 {
                   "player": "Rashee Rice",
                   "team": "KC",
                   "position": "WR",
                   "role": "WR1",
                   "prop": "Anytime TD",
-                  "modelProb": 0.197,
-                  "price": "+250",
-                  "book": "Fanatics",
+                  "modelProb": 0.196,
+                  "price": "+275",
+                  "book": "BetMGM",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 8 games (0.22 expected this week). LAR allowed 3 WR TDs in 11 games.",
+                  "reason": "2 rushing plus receiving TDs in 8 games (0.24 expected this week). LAR allowed 3 WR TDs in 11 games.",
                   "status": null,
+                  "espnId": "4428331",
                   "flavor": "backup_1td"
                 },
                 {
@@ -184,12 +222,13 @@
                   "position": "WR",
                   "role": "WR2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.146,
-                  "price": "+500",
-                  "book": "Fanatics",
+                  "modelProb": 0.163,
+                  "price": "+550",
+                  "book": "DraftKings",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 11 games (0.16 expected this week). LAR allowed 3 WR TDs in 11 games.",
+                  "reason": "2 rushing plus receiving TDs in 11 games (0.17 expected this week). LAR allowed 3 WR TDs in 11 games.",
                   "status": null,
+                  "espnId": "4683062",
                   "flavor": "backup_1td"
                 }
               ]
@@ -204,12 +243,13 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.076,
+                "modelProb": 0.1,
                 "price": "+750",
-                "book": "DraftKings",
+                "book": "FanDuel",
                 "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 11 games (0.08 expected this week). LAR allowed 0 QB TDs in 11 games.",
-                "status": null
+                "reason": "1 rushing plus receiving TDs in 11 games (0.10 expected this week). LAR allowed 0 QB TDs in 11 games.",
+                "status": null,
+                "espnId": "3139477"
               },
               "relativelySafe": null,
               "upside": []
@@ -227,9 +267,7 @@
             "WR": 10,
             "TE": 1
           },
-          "positionsSkipped": [
-            "QB"
-          ],
+          "positionsSkipped": [],
           "rows": [
             {
               "position": "WR",
@@ -244,12 +282,13 @@
                 "position": "WR",
                 "role": "WR3",
                 "prop": "Anytime TD",
-                "modelProb": 0.126,
-                "price": "+750",
+                "modelProb": 0.157,
+                "price": "+900",
                 "book": "betparx",
                 "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 5 games (0.13 expected this week). KC allowed 10 WR TDs in 11 games.",
-                "status": null
+                "reason": "1 rushing plus receiving TDs in 5 games (0.17 expected this week). KC allowed 10 WR TDs in 11 games.",
+                "status": null,
+                "espnId": "4386544"
               },
               "relativelySafe": null,
               "upside": [
@@ -259,12 +298,13 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "Anytime TD",
-                  "modelProb": 0.069,
-                  "price": "+300",
-                  "book": "BetMGM",
+                  "modelProb": 0.089,
+                  "price": "+360",
+                  "book": "Fanatics",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 10 games (0.07 expected this week). KC allowed 10 WR TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 10 games (0.09 expected this week). KC allowed 10 WR TDs in 11 games.",
                   "status": null,
+                  "espnId": "4710855",
                   "flavor": "backup_1td"
                 }
               ]
@@ -282,12 +322,13 @@
                 "position": "RB",
                 "role": "RB2",
                 "prop": "Anytime TD",
-                "modelProb": 0.395,
-                "price": "+145",
-                "book": "DraftKings",
+                "modelProb": 0.483,
+                "price": "+146",
+                "book": "Polymarket",
                 "estimate": false,
-                "reason": "8 rushing plus receiving TDs in 11 games (0.50 expected this week). KC allowed 3 RB TDs in 11 games.",
-                "status": null
+                "reason": "8 rushing plus receiving TDs in 11 games (0.77 expected this week). KC allowed 3 RB TDs in 11 games.",
+                "status": null,
+                "espnId": "4430737"
               },
               "relativelySafe": {
                 "player": "Blake Corum",
@@ -295,12 +336,13 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.355,
-                "price": "-110",
-                "book": "theScore Bet",
+                "modelProb": 0.441,
+                "price": "-115",
+                "book": "BetMGM",
                 "estimate": false,
-                "reason": "7 rushing plus receiving TDs in 11 games (0.44 expected this week). KC allowed 3 RB TDs in 11 games.",
-                "status": null
+                "reason": "7 rushing plus receiving TDs in 11 games (0.67 expected this week). KC allowed 3 RB TDs in 11 games.",
+                "status": null,
+                "espnId": "4429096"
               },
               "upside": [
                 {
@@ -309,15 +351,54 @@
                   "position": "RB",
                   "role": "RB2",
                   "prop": "2+ TDs",
-                  "modelProb": 0.091,
+                  "modelProb": 0.187,
                   "price": "+1000",
-                  "book": "DraftKings",
+                  "book": "FanDuel",
+                  "estimate": false,
+                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "status": null,
+                  "espnId": "4430737",
+                  "flavor": "safer_2plus"
+                },
+                {
+                  "player": "Kyren Williams",
+                  "team": "LAR",
+                  "position": "RB",
+                  "role": "RB2",
+                  "prop": "3+ TDs",
+                  "modelProb": 0.047,
+                  "price": null,
+                  "book": null,
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
+                  "espnId": "4430737",
                   "flavor": "long_shot"
                 }
               ]
+            },
+            {
+              "position": "QB",
+              "tdsAllowed": 2,
+              "byRole": {
+                "QB1": 2
+              },
+              "confident": {
+                "player": "Matthew Stafford",
+                "team": "LAR",
+                "position": "QB",
+                "role": "QB1",
+                "prop": "Anytime TD",
+                "modelProb": 0.01,
+                "price": "+2250",
+                "book": "Hard Rock",
+                "estimate": false,
+                "reason": "0 rushing plus receiving TDs in 11 games (0.00 expected this week). KC allowed 2 QB TDs in 11 games.",
+                "status": null,
+                "espnId": "12483"
+              },
+              "relativelySafe": null,
+              "upside": []
             },
             {
               "position": "TE",
@@ -331,12 +412,13 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.164,
-                "price": "+360",
-                "book": "BetMGM",
+                "modelProb": 0.182,
+                "price": "+380",
+                "book": "Fanatics",
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 10 games (0.18 expected this week). KC allowed 1 TE TDs in 11 games.",
-                "status": null
+                "reason": "2 rushing plus receiving TDs in 10 games (0.23 expected this week). KC allowed 1 TE TDs in 11 games.",
+                "status": null,
+                "espnId": "2573401"
               },
               "relativelySafe": null,
               "upside": [
@@ -346,17 +428,74 @@
                   "position": "TE",
                   "role": "TE2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.094,
-                  "price": "+340",
-                  "book": "Fanatics",
+                  "modelProb": 0.12,
+                  "price": "+425",
+                  "book": "DraftKings",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 9 games (0.10 expected this week). KC allowed 1 TE TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 9 games (0.12 expected this week). KC allowed 1 TE TDs in 11 games.",
                   "status": null,
+                  "espnId": "4242557",
                   "flavor": "backup_1td"
                 }
               ]
             }
           ]
+        }
+      ],
+      "dropped": [
+        {
+          "player": "Davante Adams",
+          "team": "LAR",
+          "reason": "not on the active roster",
+          "label": "Davante Adams"
+        },
+        {
+          "player": "Tyquan Thornton",
+          "team": "KC",
+          "reason": "not on the active roster",
+          "label": "Tyquan Thornton"
+        },
+        {
+          "player": "Davis Allen",
+          "team": "LAR",
+          "reason": "not on the active roster",
+          "label": "Davis Allen"
+        },
+        {
+          "player": "Puka Nacua",
+          "team": "LAR",
+          "reason": "not on the active roster",
+          "label": "Puka Nacua"
+        },
+        {
+          "player": "Jordan Whittington",
+          "team": "LAR",
+          "reason": "not on the active roster",
+          "label": "Jordan Whittington"
+        },
+        {
+          "player": "Jalen Royals",
+          "team": "KC",
+          "reason": "not on the active roster",
+          "label": "Jalen Royals"
+        },
+        {
+          "player": "Terrance Ferguson",
+          "team": "LAR",
+          "reason": "not on the active roster",
+          "label": "Terrance Ferguson"
+        },
+        {
+          "player": "Justin Fields",
+          "team": "KC",
+          "reason": "not the starting quarterback",
+          "label": "Justin Fields"
+        },
+        {
+          "player": "Nate Carter",
+          "team": "KC",
+          "reason": "not on the active roster",
+          "label": "Nate Carter"
         }
       ]
     },
