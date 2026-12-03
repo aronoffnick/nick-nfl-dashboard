@@ -1,0 +1,5203 @@
+{
+  "season": 2026,
+  "week": 14,
+  "label": "Model estimates. Running-back rule only. Receiver flags are not a ranking.",
+  "prices": "blank",
+  "weights": {
+    "rb": {
+      "redZoneShare": {
+        "min": 0.2,
+        "points": 2
+      },
+      "inside10Share": {
+        "min": 0.25,
+        "points": 1
+      },
+      "snapShareRising": {
+        "points": 1
+      },
+      "opportunitiesRising": {
+        "points": 1
+      },
+      "minScore": 3,
+      "minPriorGames": 3,
+      "minOpportunitiesPerGame": 3
+    },
+    "negative": {
+      "underdogBy3": 0.76,
+      "priorSpike": 0.63,
+      "qbChange": 0.82
+    },
+    "noEffect": [
+      "adot",
+      "airYardsShare",
+      "targetShare"
+    ]
+  },
+  "study": {
+    "sample": "2026 nflverse weeks 4-12. Train weeks 1-8. Test weeks 9-12.",
+    "definition": "A breakout is receiving yards at least the larger of double the prior average and 60, or rush plus receiving yards at least the larger of double and 80, or touchdowns at least the larger of double and 2. Minimum 3 prior games and 3 targets plus carries per game.",
+    "baseRate": 0.13,
+    "baseByPosition": {
+      "RB": 0.145,
+      "WR": 0.126,
+      "TE": 0.113
+    },
+    "rbHitRate": 0.247,
+    "rbComparisonRate": 0.077,
+    "auc": 0.675,
+    "testBreakouts": 57,
+    "wrAuc": 0.51,
+    "teAuc": 0.47,
+    "notes": [
+      "Running backs at 3 or more broke out 24.7% of the time against 7.7% otherwise, out of sample. That check is 57 breakouts.",
+      "There is no route data. Snap share is the proxy.",
+      "Books may already price goal-line roles.",
+      "The wide-receiver and tight-end environment rules failed out of sample (AUC 0.51 and 0.47). They are flags, not a ranking.",
+      "Air yards, target share, and aDOT had no effect and are not scored.",
+      "Prices are blank. No sportsbook snapshot is used."
+    ]
+  },
+  "candidates": [
+    {
+      "name": "Chuba Hubbard",
+      "team": "CAR",
+      "position": "RB",
+      "opponent": "NO",
+      "games": 11,
+      "score": 5,
+      "implied": 25.82,
+      "signals": {
+        "redZoneShare": 0.425,
+        "inside10Share": 0.484,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Bucky Irving",
+      "team": "TB",
+      "position": "RB",
+      "opponent": "BAL",
+      "games": 11,
+      "score": 5,
+      "implied": 24.38,
+      "signals": {
+        "redZoneShare": 0.469,
+        "inside10Share": 0.477,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Jonah Coleman",
+      "team": "DEN",
+      "position": "RB",
+      "opponent": "NYJ",
+      "games": 7,
+      "score": 5,
+      "implied": 23.04,
+      "signals": {
+        "redZoneShare": 0.2,
+        "inside10Share": 0.259,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Omarion Hampton",
+      "team": "LAC",
+      "position": "RB",
+      "opponent": "LV",
+      "games": 11,
+      "score": 5,
+      "implied": 22.26,
+      "signals": {
+        "redZoneShare": 0.361,
+        "inside10Share": 0.372,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Tony Pollard",
+      "team": "TEN",
+      "position": "RB",
+      "opponent": "DET",
+      "games": 11,
+      "score": 5,
+      "implied": 21.64,
+      "signals": {
+        "redZoneShare": 0.372,
+        "inside10Share": 0.467,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Bijan Robinson",
+      "team": "ATL",
+      "position": "RB",
+      "opponent": "CLE",
+      "games": 11,
+      "score": 5,
+      "implied": 20.5,
+      "signals": {
+        "redZoneShare": 0.414,
+        "inside10Share": 0.425,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Ollie Gordon II",
+      "team": "MIA",
+      "position": "RB",
+      "opponent": "CHI",
+      "games": 10,
+      "score": 5,
+      "implied": 18.23,
+      "signals": {
+        "redZoneShare": 0.372,
+        "inside10Share": 0.289,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jahmyr Gibbs",
+      "team": "DET",
+      "position": "RB",
+      "opponent": "TEN",
+      "games": 11,
+      "score": 4,
+      "implied": 29.55,
+      "signals": {
+        "redZoneShare": 0.519,
+        "inside10Share": 0.522,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "James Cook",
+      "team": "BUF",
+      "position": "RB",
+      "opponent": "GB",
+      "games": 11,
+      "score": 4,
+      "implied": 26.05,
+      "signals": {
+        "redZoneShare": 0.402,
+        "inside10Share": 0.38,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Ashton Jeanty",
+      "team": "LV",
+      "position": "RB",
+      "opponent": "LAC",
+      "games": 12,
+      "score": 4,
+      "implied": 25.81,
+      "signals": {
+        "redZoneShare": 0.348,
+        "inside10Share": 0.319,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Woody Marks",
+      "team": "HOU",
+      "position": "RB",
+      "opponent": "WAS",
+      "games": 10,
+      "score": 4,
+      "implied": 24.77,
+      "signals": {
+        "redZoneShare": 0.287,
+        "inside10Share": 0.303,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Christian McCaffrey",
+      "team": "SF",
+      "position": "RB",
+      "opponent": "LAR",
+      "games": 11,
+      "score": 4,
+      "implied": 24.36,
+      "signals": {
+        "redZoneShare": 0.398,
+        "inside10Share": 0.429,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Blake Corum",
+      "team": "LAR",
+      "position": "RB",
+      "opponent": "SF",
+      "games": 11,
+      "score": 4,
+      "implied": 22.59,
+      "signals": {
+        "redZoneShare": 0.217,
+        "inside10Share": 0.2,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Cam Skattebo",
+      "team": "NYG",
+      "position": "RB",
+      "opponent": "SEA",
+      "games": 9,
+      "score": 4,
+      "implied": 20.68,
+      "signals": {
+        "redZoneShare": 0.258,
+        "inside10Share": 0.222,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "D'Andre Swift",
+      "team": "CHI",
+      "position": "RB",
+      "opponent": "MIA",
+      "games": 11,
+      "score": 3,
+      "implied": 26.09,
+      "signals": {
+        "redZoneShare": 0.306,
+        "inside10Share": 0.403,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Bhayshul Tuten",
+      "team": "JAX",
+      "position": "RB",
+      "opponent": "PIT",
+      "games": 10,
+      "score": 3,
+      "implied": 24.09,
+      "signals": {
+        "redZoneShare": 0.28,
+        "inside10Share": 0.239,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kenneth Walker III",
+      "team": "KC",
+      "position": "RB",
+      "opponent": "CIN",
+      "games": 8,
+      "score": 3,
+      "implied": 22.95,
+      "signals": {
+        "redZoneShare": 0.411,
+        "inside10Share": 0.56,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Kyren Williams",
+      "team": "LAR",
+      "position": "RB",
+      "opponent": "SF",
+      "games": 11,
+      "score": 3,
+      "implied": 22.59,
+      "signals": {
+        "redZoneShare": 0.308,
+        "inside10Share": 0.418,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Jonathan Taylor",
+      "team": "IND",
+      "position": "RB",
+      "opponent": "PHI",
+      "games": 12,
+      "score": 3,
+      "implied": 22.54,
+      "signals": {
+        "redZoneShare": 0.46,
+        "inside10Share": 0.489,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike",
+        "qbChange"
+      ],
+      "negative": {
+        "priorSpike": 0.63,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Derrick Henry",
+      "team": "BAL",
+      "position": "RB",
+      "opponent": "TB",
+      "games": 12,
+      "score": 3,
+      "implied": 22.27,
+      "signals": {
+        "redZoneShare": 0.505,
+        "inside10Share": 0.593,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Quinshon Judkins",
+      "team": "CLE",
+      "position": "RB",
+      "opponent": "ATL",
+      "games": 10,
+      "score": 3,
+      "implied": 22.14,
+      "signals": {
+        "redZoneShare": 0.361,
+        "inside10Share": 0.421,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Emanuel Wilson",
+      "team": "SEA",
+      "position": "RB",
+      "opponent": "NYG",
+      "games": 7,
+      "score": 3,
+      "implied": 22.0,
+      "signals": {
+        "redZoneShare": 0.198,
+        "inside10Share": 0.25,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Aaron Jones",
+      "team": "MIN",
+      "position": "RB",
+      "opponent": "NE",
+      "games": 11,
+      "score": 3,
+      "implied": 21.18,
+      "signals": {
+        "redZoneShare": 0.321,
+        "inside10Share": 0.306,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Breece Hall",
+      "team": "NYJ",
+      "position": "RB",
+      "opponent": "DEN",
+      "games": 7,
+      "score": 3,
+      "implied": 20.94,
+      "signals": {
+        "redZoneShare": 0.22,
+        "inside10Share": 0.333,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Rhamondre Stevenson",
+      "team": "NE",
+      "position": "RB",
+      "opponent": "MIN",
+      "games": 11,
+      "score": 3,
+      "implied": 19.59,
+      "signals": {
+        "redZoneShare": 0.269,
+        "inside10Share": 0.325,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike",
+        "qbChange"
+      ],
+      "negative": {
+        "priorSpike": 0.63,
+        "qbChange": 0.82
+      }
+    }
+  ],
+  "players": [
+    {
+      "name": "Chuba Hubbard",
+      "team": "CAR",
+      "position": "RB",
+      "opponent": "NO",
+      "games": 11,
+      "score": 5,
+      "implied": 25.82,
+      "signals": {
+        "redZoneShare": 0.425,
+        "inside10Share": 0.484,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Bucky Irving",
+      "team": "TB",
+      "position": "RB",
+      "opponent": "BAL",
+      "games": 11,
+      "score": 5,
+      "implied": 24.38,
+      "signals": {
+        "redZoneShare": 0.469,
+        "inside10Share": 0.477,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Jonah Coleman",
+      "team": "DEN",
+      "position": "RB",
+      "opponent": "NYJ",
+      "games": 7,
+      "score": 5,
+      "implied": 23.04,
+      "signals": {
+        "redZoneShare": 0.2,
+        "inside10Share": 0.259,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Omarion Hampton",
+      "team": "LAC",
+      "position": "RB",
+      "opponent": "LV",
+      "games": 11,
+      "score": 5,
+      "implied": 22.26,
+      "signals": {
+        "redZoneShare": 0.361,
+        "inside10Share": 0.372,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Tony Pollard",
+      "team": "TEN",
+      "position": "RB",
+      "opponent": "DET",
+      "games": 11,
+      "score": 5,
+      "implied": 21.64,
+      "signals": {
+        "redZoneShare": 0.372,
+        "inside10Share": 0.467,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Bijan Robinson",
+      "team": "ATL",
+      "position": "RB",
+      "opponent": "CLE",
+      "games": 11,
+      "score": 5,
+      "implied": 20.5,
+      "signals": {
+        "redZoneShare": 0.414,
+        "inside10Share": 0.425,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Ollie Gordon II",
+      "team": "MIA",
+      "position": "RB",
+      "opponent": "CHI",
+      "games": 10,
+      "score": 5,
+      "implied": 18.23,
+      "signals": {
+        "redZoneShare": 0.372,
+        "inside10Share": 0.289,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jahmyr Gibbs",
+      "team": "DET",
+      "position": "RB",
+      "opponent": "TEN",
+      "games": 11,
+      "score": 4,
+      "implied": 29.55,
+      "signals": {
+        "redZoneShare": 0.519,
+        "inside10Share": 0.522,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "James Cook",
+      "team": "BUF",
+      "position": "RB",
+      "opponent": "GB",
+      "games": 11,
+      "score": 4,
+      "implied": 26.05,
+      "signals": {
+        "redZoneShare": 0.402,
+        "inside10Share": 0.38,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Ashton Jeanty",
+      "team": "LV",
+      "position": "RB",
+      "opponent": "LAC",
+      "games": 12,
+      "score": 4,
+      "implied": 25.81,
+      "signals": {
+        "redZoneShare": 0.348,
+        "inside10Share": 0.319,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Woody Marks",
+      "team": "HOU",
+      "position": "RB",
+      "opponent": "WAS",
+      "games": 10,
+      "score": 4,
+      "implied": 24.77,
+      "signals": {
+        "redZoneShare": 0.287,
+        "inside10Share": 0.303,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Christian McCaffrey",
+      "team": "SF",
+      "position": "RB",
+      "opponent": "LAR",
+      "games": 11,
+      "score": 4,
+      "implied": 24.36,
+      "signals": {
+        "redZoneShare": 0.398,
+        "inside10Share": 0.429,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Blake Corum",
+      "team": "LAR",
+      "position": "RB",
+      "opponent": "SF",
+      "games": 11,
+      "score": 4,
+      "implied": 22.59,
+      "signals": {
+        "redZoneShare": 0.217,
+        "inside10Share": 0.2,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Cam Skattebo",
+      "team": "NYG",
+      "position": "RB",
+      "opponent": "SEA",
+      "games": 9,
+      "score": 4,
+      "implied": 20.68,
+      "signals": {
+        "redZoneShare": 0.258,
+        "inside10Share": 0.222,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "D'Andre Swift",
+      "team": "CHI",
+      "position": "RB",
+      "opponent": "MIA",
+      "games": 11,
+      "score": 3,
+      "implied": 26.09,
+      "signals": {
+        "redZoneShare": 0.306,
+        "inside10Share": 0.403,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Bhayshul Tuten",
+      "team": "JAX",
+      "position": "RB",
+      "opponent": "PIT",
+      "games": 10,
+      "score": 3,
+      "implied": 24.09,
+      "signals": {
+        "redZoneShare": 0.28,
+        "inside10Share": 0.239,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kenneth Walker III",
+      "team": "KC",
+      "position": "RB",
+      "opponent": "CIN",
+      "games": 8,
+      "score": 3,
+      "implied": 22.95,
+      "signals": {
+        "redZoneShare": 0.411,
+        "inside10Share": 0.56,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Kyren Williams",
+      "team": "LAR",
+      "position": "RB",
+      "opponent": "SF",
+      "games": 11,
+      "score": 3,
+      "implied": 22.59,
+      "signals": {
+        "redZoneShare": 0.308,
+        "inside10Share": 0.418,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Jonathan Taylor",
+      "team": "IND",
+      "position": "RB",
+      "opponent": "PHI",
+      "games": 12,
+      "score": 3,
+      "implied": 22.54,
+      "signals": {
+        "redZoneShare": 0.46,
+        "inside10Share": 0.489,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike",
+        "qbChange"
+      ],
+      "negative": {
+        "priorSpike": 0.63,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Derrick Henry",
+      "team": "BAL",
+      "position": "RB",
+      "opponent": "TB",
+      "games": 12,
+      "score": 3,
+      "implied": 22.27,
+      "signals": {
+        "redZoneShare": 0.505,
+        "inside10Share": 0.593,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Quinshon Judkins",
+      "team": "CLE",
+      "position": "RB",
+      "opponent": "ATL",
+      "games": 10,
+      "score": 3,
+      "implied": 22.14,
+      "signals": {
+        "redZoneShare": 0.361,
+        "inside10Share": 0.421,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Emanuel Wilson",
+      "team": "SEA",
+      "position": "RB",
+      "opponent": "NYG",
+      "games": 7,
+      "score": 3,
+      "implied": 22.0,
+      "signals": {
+        "redZoneShare": 0.198,
+        "inside10Share": 0.25,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Aaron Jones",
+      "team": "MIN",
+      "position": "RB",
+      "opponent": "NE",
+      "games": 11,
+      "score": 3,
+      "implied": 21.18,
+      "signals": {
+        "redZoneShare": 0.321,
+        "inside10Share": 0.306,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Breece Hall",
+      "team": "NYJ",
+      "position": "RB",
+      "opponent": "DEN",
+      "games": 7,
+      "score": 3,
+      "implied": 20.94,
+      "signals": {
+        "redZoneShare": 0.22,
+        "inside10Share": 0.333,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Rhamondre Stevenson",
+      "team": "NE",
+      "position": "RB",
+      "opponent": "MIN",
+      "games": 11,
+      "score": 3,
+      "implied": 19.59,
+      "signals": {
+        "redZoneShare": 0.269,
+        "inside10Share": 0.325,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike",
+        "qbChange"
+      ],
+      "negative": {
+        "priorSpike": 0.63,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Kyle Monangai",
+      "team": "CHI",
+      "position": "RB",
+      "opponent": "MIA",
+      "games": 6,
+      "score": 2,
+      "implied": 26.09,
+      "signals": {
+        "redZoneShare": 0.136,
+        "inside10Share": 0.195,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Trevor Etienne",
+      "team": "CAR",
+      "position": "RB",
+      "opponent": "NO",
+      "games": 7,
+      "score": 2,
+      "implied": 25.82,
+      "signals": {
+        "redZoneShare": 0.042,
+        "inside10Share": 0.047,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Mike Washington Jr.",
+      "team": "LV",
+      "position": "RB",
+      "opponent": "LAC",
+      "games": 12,
+      "score": 2,
+      "implied": 25.81,
+      "signals": {
+        "redZoneShare": 0.161,
+        "inside10Share": 0.213,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Ameer Abdullah",
+      "team": "JAX",
+      "position": "RB",
+      "opponent": "PIT",
+      "games": 10,
+      "score": 2,
+      "implied": 24.09,
+      "signals": {
+        "redZoneShare": 0.064,
+        "inside10Share": 0.045,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "CJ Donaldson",
+      "team": "NO",
+      "position": "RB",
+      "opponent": "CAR",
+      "games": 7,
+      "score": 2,
+      "implied": 23.32,
+      "signals": {
+        "redZoneShare": 0.018,
+        "inside10Share": 0.031,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kendre Miller",
+      "team": "NO",
+      "position": "RB",
+      "opponent": "CAR",
+      "games": 6,
+      "score": 2,
+      "implied": 23.32,
+      "signals": {
+        "redZoneShare": 0.119,
+        "inside10Share": 0.138,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Saquon Barkley",
+      "team": "PHI",
+      "position": "RB",
+      "opponent": "IND",
+      "games": 9,
+      "score": 2,
+      "implied": 23.16,
+      "signals": {
+        "redZoneShare": 0.191,
+        "inside10Share": 0.231,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Tank Bigsby",
+      "team": "PHI",
+      "position": "RB",
+      "opponent": "IND",
+      "games": 4,
+      "score": 2,
+      "implied": 23.16,
+      "signals": {
+        "redZoneShare": 0.074,
+        "inside10Share": 0.077,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Will Shipley",
+      "team": "PHI",
+      "position": "RB",
+      "opponent": "IND",
+      "games": 7,
+      "score": 2,
+      "implied": 23.16,
+      "signals": {
+        "redZoneShare": 0.132,
+        "inside10Share": 0.103,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Emmett Johnson",
+      "team": "KC",
+      "position": "RB",
+      "opponent": "CIN",
+      "games": 11,
+      "score": 2,
+      "implied": 22.95,
+      "signals": {
+        "redZoneShare": 0.15,
+        "inside10Share": 0.1,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Seth McGowan",
+      "team": "IND",
+      "position": "RB",
+      "opponent": "PHI",
+      "games": 11,
+      "score": 2,
+      "implied": 22.54,
+      "signals": {
+        "redZoneShare": 0.103,
+        "inside10Share": 0.085,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Chase Brown",
+      "team": "CIN",
+      "position": "RB",
+      "opponent": "KC",
+      "games": 11,
+      "score": 2,
+      "implied": 22.41,
+      "signals": {
+        "redZoneShare": 0.202,
+        "inside10Share": 0.236,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Samaje Perine",
+      "team": "CIN",
+      "position": "RB",
+      "opponent": "KC",
+      "games": 11,
+      "score": 2,
+      "implied": 22.41,
+      "signals": {
+        "redZoneShare": 0.183,
+        "inside10Share": 0.164,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Austin Ekeler",
+      "team": "WAS",
+      "position": "RB",
+      "opponent": "HOU",
+      "games": 8,
+      "score": 2,
+      "implied": 22.27,
+      "signals": {
+        "redZoneShare": 0.089,
+        "inside10Share": 0.073,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Justice Hill",
+      "team": "BAL",
+      "position": "RB",
+      "opponent": "TB",
+      "games": 12,
+      "score": 2,
+      "implied": 22.27,
+      "signals": {
+        "redZoneShare": 0.072,
+        "inside10Share": 0.037,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Dylan Sampson",
+      "team": "CLE",
+      "position": "RB",
+      "opponent": "ATL",
+      "games": 6,
+      "score": 2,
+      "implied": 22.14,
+      "signals": {
+        "redZoneShare": 0.042,
+        "inside10Share": 0.0,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Jaleel McLaughlin",
+      "team": "CLE",
+      "position": "RB",
+      "opponent": "ATL",
+      "games": 5,
+      "score": 2,
+      "implied": 22.14,
+      "signals": {
+        "redZoneShare": 0.014,
+        "inside10Share": 0.0,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Zach Charbonnet",
+      "team": "SEA",
+      "position": "RB",
+      "opponent": "NYG",
+      "games": 4,
+      "score": 2,
+      "implied": 22.0,
+      "signals": {
+        "redZoneShare": 0.055,
+        "inside10Share": 0.042,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jordan Mason",
+      "team": "MIN",
+      "position": "RB",
+      "opponent": "NE",
+      "games": 7,
+      "score": 2,
+      "implied": 21.18,
+      "signals": {
+        "redZoneShare": 0.148,
+        "inside10Share": 0.194,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Braelon Allen",
+      "team": "NYJ",
+      "position": "RB",
+      "opponent": "DEN",
+      "games": 12,
+      "score": 2,
+      "implied": 20.94,
+      "signals": {
+        "redZoneShare": 0.28,
+        "inside10Share": 0.152,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kaleb Johnson",
+      "team": "GB",
+      "position": "RB",
+      "opponent": "BUF",
+      "games": 9,
+      "score": 2,
+      "implied": 20.77,
+      "signals": {
+        "redZoneShare": 0.047,
+        "inside10Share": 0.077,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Tyrone Tracy Jr.",
+      "team": "NYG",
+      "position": "RB",
+      "opponent": "SEA",
+      "games": 7,
+      "score": 2,
+      "implied": 20.68,
+      "signals": {
+        "redZoneShare": 0.056,
+        "inside10Share": 0.083,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Khalil Herbert",
+      "team": "ATL",
+      "position": "RB",
+      "opponent": "CLE",
+      "games": 4,
+      "score": 2,
+      "implied": 20.5,
+      "signals": {
+        "redZoneShare": 0.02,
+        "inside10Share": 0.0,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Corey Kiner",
+      "team": "NE",
+      "position": "RB",
+      "opponent": "MIN",
+      "games": 11,
+      "score": 2,
+      "implied": 19.59,
+      "signals": {
+        "redZoneShare": 0.115,
+        "inside10Share": 0.075,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jaylen Warren",
+      "team": "PIT",
+      "position": "RB",
+      "opponent": "JAX",
+      "games": 11,
+      "score": 2,
+      "implied": 19.45,
+      "signals": {
+        "redZoneShare": 0.218,
+        "inside10Share": 0.207,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jaylen Wright",
+      "team": "MIA",
+      "position": "RB",
+      "opponent": "CHI",
+      "games": 9,
+      "score": 2,
+      "implied": 18.23,
+      "signals": {
+        "redZoneShare": 0.064,
+        "inside10Share": 0.053,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Sione Vaki",
+      "team": "DET",
+      "position": "RB",
+      "opponent": "TEN",
+      "games": 11,
+      "score": 1,
+      "implied": 29.55,
+      "signals": {
+        "redZoneShare": 0.022,
+        "inside10Share": 0.014,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Ty Johnson",
+      "team": "BUF",
+      "position": "RB",
+      "opponent": "GB",
+      "games": 9,
+      "score": 1,
+      "implied": 26.05,
+      "signals": {
+        "redZoneShare": 0.063,
+        "inside10Share": 0.042,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "AJ Dillon",
+      "team": "CAR",
+      "position": "RB",
+      "opponent": "NO",
+      "games": 4,
+      "score": 1,
+      "implied": 25.82,
+      "signals": {
+        "redZoneShare": 0.008,
+        "inside10Share": 0.0,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "David Montgomery",
+      "team": "HOU",
+      "position": "RB",
+      "opponent": "WAS",
+      "games": 7,
+      "score": 1,
+      "implied": 24.77,
+      "signals": {
+        "redZoneShare": 0.161,
+        "inside10Share": 0.212,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Chris Rodriguez Jr.",
+      "team": "JAX",
+      "position": "RB",
+      "opponent": "PIT",
+      "games": 11,
+      "score": 1,
+      "implied": 24.09,
+      "signals": {
+        "redZoneShare": 0.144,
+        "inside10Share": 0.194,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Travis Etienne",
+      "team": "NO",
+      "position": "RB",
+      "opponent": "CAR",
+      "games": 6,
+      "score": 1,
+      "implied": 23.32,
+      "signals": {
+        "redZoneShare": 0.156,
+        "inside10Share": 0.154,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kimani Vidal",
+      "team": "LAC",
+      "position": "RB",
+      "opponent": "LV",
+      "games": 10,
+      "score": 1,
+      "implied": 22.26,
+      "signals": {
+        "redZoneShare": 0.06,
+        "inside10Share": 0.047,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Tyjae Spears",
+      "team": "TEN",
+      "position": "RB",
+      "opponent": "DET",
+      "games": 7,
+      "score": 1,
+      "implied": 21.64,
+      "signals": {
+        "redZoneShare": 0.021,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Pierre Strong",
+      "team": "GB",
+      "position": "RB",
+      "opponent": "BUF",
+      "games": 4,
+      "score": 1,
+      "implied": 20.77,
+      "signals": {
+        "redZoneShare": 0.075,
+        "inside10Share": 0.038,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Roschon Johnson",
+      "team": "CHI",
+      "position": "RB",
+      "opponent": "MIA",
+      "games": 7,
+      "score": 0,
+      "implied": 26.09,
+      "signals": {
+        "redZoneShare": 0.088,
+        "inside10Share": 0.065,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Salvon Ahmed",
+      "team": "CHI",
+      "position": "RB",
+      "opponent": "MIA",
+      "games": 3,
+      "score": 0,
+      "implied": 26.09,
+      "signals": {
+        "redZoneShare": 0.014,
+        "inside10Share": 0.013,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Emari Demercado",
+      "team": "HOU",
+      "position": "RB",
+      "opponent": "WAS",
+      "games": 4,
+      "score": 0,
+      "implied": 24.77,
+      "signals": {
+        "redZoneShare": 0.023,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kenny Gainwell",
+      "team": "TB",
+      "position": "RB",
+      "opponent": "BAL",
+      "games": 11,
+      "score": 0,
+      "implied": 24.38,
+      "signals": {
+        "redZoneShare": 0.088,
+        "inside10Share": 0.091,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Kaelon Black",
+      "team": "SF",
+      "position": "RB",
+      "opponent": "LAR",
+      "games": 11,
+      "score": 0,
+      "implied": 24.36,
+      "signals": {
+        "redZoneShare": 0.115,
+        "inside10Share": 0.089,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Alvin Kamara",
+      "team": "NO",
+      "position": "RB",
+      "opponent": "CAR",
+      "games": 10,
+      "score": 0,
+      "implied": 23.32,
+      "signals": {
+        "redZoneShare": 0.119,
+        "inside10Share": 0.092,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Audric Estime",
+      "team": "NO",
+      "position": "RB",
+      "opponent": "CAR",
+      "games": 3,
+      "score": 0,
+      "implied": 23.32,
+      "signals": {
+        "redZoneShare": 0.037,
+        "inside10Share": 0.031,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Dameon Pierce",
+      "team": "PHI",
+      "position": "RB",
+      "opponent": "IND",
+      "games": 3,
+      "score": 0,
+      "implied": 23.16,
+      "signals": {
+        "redZoneShare": 0.118,
+        "inside10Share": 0.154,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Elijah Mitchell",
+      "team": "PHI",
+      "position": "RB",
+      "opponent": "IND",
+      "games": 3,
+      "score": 0,
+      "implied": 23.16,
+      "signals": {
+        "redZoneShare": 0.029,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "J.K. Dobbins",
+      "team": "DEN",
+      "position": "RB",
+      "opponent": "NYJ",
+      "games": 10,
+      "score": 0,
+      "implied": 23.04,
+      "signals": {
+        "redZoneShare": 0.167,
+        "inside10Share": 0.185,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "RJ Harvey",
+      "team": "DEN",
+      "position": "RB",
+      "opponent": "NYJ",
+      "games": 6,
+      "score": 0,
+      "implied": 23.04,
+      "signals": {
+        "redZoneShare": 0.056,
+        "inside10Share": 0.037,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Ronnie Rivers",
+      "team": "LAR",
+      "position": "RB",
+      "opponent": "SF",
+      "games": 4,
+      "score": 0,
+      "implied": 22.59,
+      "signals": {
+        "redZoneShare": 0.017,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "DJ Giddens",
+      "team": "IND",
+      "position": "RB",
+      "opponent": "PHI",
+      "games": 3,
+      "score": 0,
+      "implied": 22.54,
+      "signals": {
+        "redZoneShare": 0.0,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jacory Croskey-Merritt",
+      "team": "WAS",
+      "position": "RB",
+      "opponent": "HOU",
+      "games": 7,
+      "score": 0,
+      "implied": 22.27,
+      "signals": {
+        "redZoneShare": 0.177,
+        "inside10Share": 0.146,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
+      "name": "Rachaad White",
+      "team": "WAS",
+      "position": "RB",
+      "opponent": "HOU",
+      "games": 10,
+      "score": 0,
+      "implied": 22.27,
+      "signals": {
+        "redZoneShare": 0.165,
+        "inside10Share": 0.195,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Keaton Mitchell",
+      "team": "LAC",
+      "position": "RB",
+      "opponent": "LV",
+      "games": 10,
+      "score": 0,
+      "implied": 22.26,
+      "signals": {
+        "redZoneShare": 0.084,
+        "inside10Share": 0.047,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Raheim Sanders",
+      "team": "CLE",
+      "position": "RB",
+      "opponent": "ATL",
+      "games": 6,
+      "score": 0,
+      "implied": 22.14,
+      "signals": {
+        "redZoneShare": 0.0,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "George Holani",
+      "team": "SEA",
+      "position": "RB",
+      "opponent": "NYG",
+      "games": 9,
+      "score": 0,
+      "implied": 22.0,
+      "signals": {
+        "redZoneShare": 0.121,
+        "inside10Share": 0.104,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jadarian Price",
+      "team": "SEA",
+      "position": "RB",
+      "opponent": "NYG",
+      "games": 7,
+      "score": 0,
+      "implied": 22.0,
+      "signals": {
+        "redZoneShare": 0.099,
+        "inside10Share": 0.062,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Velus Jones Jr.",
+      "team": "SEA",
+      "position": "RB",
+      "opponent": "NYG",
+      "games": 3,
+      "score": 0,
+      "implied": 22.0,
+      "signals": {
+        "redZoneShare": 0.022,
+        "inside10Share": 0.021,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Chris Brooks",
+      "team": "GB",
+      "position": "RB",
+      "opponent": "BUF",
+      "games": 6,
+      "score": 0,
+      "implied": 20.77,
+      "signals": {
+        "redZoneShare": 0.075,
+        "inside10Share": 0.077,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Josh Jacobs",
+      "team": "GB",
+      "position": "RB",
+      "opponent": "BUF",
+      "games": 3,
+      "score": 0,
+      "implied": 20.77,
+      "signals": {
+        "redZoneShare": 0.159,
+        "inside10Share": 0.173,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "MarShawn Lloyd",
+      "team": "GB",
+      "position": "RB",
+      "opponent": "BUF",
+      "games": 10,
+      "score": 0,
+      "implied": 20.77,
+      "signals": {
+        "redZoneShare": 0.15,
+        "inside10Share": 0.173,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Devin Singletary",
+      "team": "NYG",
+      "position": "RB",
+      "opponent": "SEA",
+      "games": 8,
+      "score": 0,
+      "implied": 20.68,
+      "signals": {
+        "redZoneShare": 0.09,
+        "inside10Share": 0.083,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Najee Harris",
+      "team": "NYG",
+      "position": "RB",
+      "opponent": "SEA",
+      "games": 5,
+      "score": 0,
+      "implied": 20.68,
+      "signals": {
+        "redZoneShare": 0.09,
+        "inside10Share": 0.111,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Brian Robinson",
+      "team": "ATL",
+      "position": "RB",
+      "opponent": "CLE",
+      "games": 6,
+      "score": 0,
+      "implied": 20.5,
+      "signals": {
+        "redZoneShare": 0.081,
+        "inside10Share": 0.1,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "TreVeyon Henderson",
+      "team": "NE",
+      "position": "RB",
+      "opponent": "MIN",
+      "games": 6,
+      "score": 0,
+      "implied": 19.59,
+      "signals": {
+        "redZoneShare": 0.038,
+        "inside10Share": 0.025,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
+      "name": "Rico Dowdle",
+      "team": "PIT",
+      "position": "RB",
+      "opponent": "JAX",
+      "games": 8,
+      "score": 0,
+      "implied": 19.45,
+      "signals": {
+        "redZoneShare": 0.154,
+        "inside10Share": 0.138,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "De'Von Achane",
+      "team": "MIA",
+      "position": "RB",
+      "opponent": "CHI",
+      "games": 3,
+      "score": 0,
+      "implied": 18.23,
+      "signals": {
+        "redZoneShare": 0.09,
+        "inside10Share": 0.079,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    }
+  ],
+  "unvalidated": [
+    {
+      "name": "Austin Hooper",
+      "team": "ATL",
+      "position": "TE",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Charlie Woerner",
+      "team": "ATL",
+      "position": "TE",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Chris Blair",
+      "team": "ATL",
+      "position": "WR",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Kyle Pitts",
+      "team": "ATL",
+      "position": "TE",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline",
+        "snap share"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Nick Muse",
+      "team": "ATL",
+      "position": "TE",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Olamide Zaccheaus",
+      "team": "ATL",
+      "position": "WR",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Zachariah Branch",
+      "team": "ATL",
+      "position": "WR",
+      "opponent": "CLE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Chris Moore",
+      "team": "BAL",
+      "position": "WR",
+      "opponent": "TB",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Devontez Walker",
+      "team": "BAL",
+      "position": "WR",
+      "opponent": "TB",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Durham Smythe",
+      "team": "BAL",
+      "position": "TE",
+      "opponent": "TB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ja'Kobi Lane",
+      "team": "BAL",
+      "position": "WR",
+      "opponent": "TB",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Josh Cuevas",
+      "team": "BAL",
+      "position": "TE",
+      "opponent": "TB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "LaJohntay Wester",
+      "team": "BAL",
+      "position": "WR",
+      "opponent": "TB",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mark Andrews",
+      "team": "BAL",
+      "position": "TE",
+      "opponent": "TB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Matthew Hibner",
+      "team": "BAL",
+      "position": "TE",
+      "opponent": "TB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Rashod Bateman",
+      "team": "BAL",
+      "position": "WR",
+      "opponent": "TB",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Zay Flowers",
+      "team": "BAL",
+      "position": "WR",
+      "opponent": "TB",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "DJ Moore",
+      "team": "BUF",
+      "position": "WR",
+      "opponent": "GB",
+      "flags": [
+        "implied total",
+        "favorite"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Dawson Knox",
+      "team": "BUF",
+      "position": "TE",
+      "opponent": "GB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Greg Dortch",
+      "team": "BUF",
+      "position": "WR",
+      "opponent": "GB",
+      "flags": [
+        "implied total",
+        "favorite",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Jackson Hawes",
+      "team": "BUF",
+      "position": "TE",
+      "opponent": "GB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Josh Palmer",
+      "team": "BUF",
+      "position": "WR",
+      "opponent": "GB",
+      "flags": [
+        "implied total",
+        "favorite",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Keleki Latu",
+      "team": "BUF",
+      "position": "TE",
+      "opponent": "GB",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Keon Coleman",
+      "team": "BUF",
+      "position": "WR",
+      "opponent": "GB",
+      "flags": [
+        "implied total",
+        "favorite"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Khalil Shakir",
+      "team": "BUF",
+      "position": "WR",
+      "opponent": "GB",
+      "flags": [
+        "implied total",
+        "favorite"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Brycen Tremayne",
+      "team": "CAR",
+      "position": "WR",
+      "opponent": "NO",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Darren Waller",
+      "team": "CAR",
+      "position": "TE",
+      "opponent": "NO",
+      "flags": [
+        "game total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "David Moore",
+      "team": "CAR",
+      "position": "WR",
+      "opponent": "NO",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Feleipe Franks",
+      "team": "CAR",
+      "position": "TE",
+      "opponent": "NO",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Jalen Coker",
+      "team": "CAR",
+      "position": "WR",
+      "opponent": "NO",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "John Metchie III",
+      "team": "CAR",
+      "position": "WR",
+      "opponent": "NO",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Mitchell Evans",
+      "team": "CAR",
+      "position": "TE",
+      "opponent": "NO",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Tetairoa McMillan",
+      "team": "CAR",
+      "position": "WR",
+      "opponent": "NO",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "position": "TE",
+      "opponent": "NO",
+      "flags": [
+        "low baseline",
+        "snap share",
+        "game total"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Xavier Legette",
+      "team": "CAR",
+      "position": "WR",
+      "opponent": "NO",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Cole Kmet",
+      "team": "CHI",
+      "position": "TE",
+      "opponent": "MIA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jahdae Walker",
+      "team": "CHI",
+      "position": "WR",
+      "opponent": "MIA",
+      "flags": [
+        "implied total",
+        "favorite",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Kalif Raymond",
+      "team": "CHI",
+      "position": "WR",
+      "opponent": "MIA",
+      "flags": [
+        "implied total",
+        "favorite",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Luther Burden III",
+      "team": "CHI",
+      "position": "WR",
+      "opponent": "MIA",
+      "flags": [
+        "implied total",
+        "favorite"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Rome Odunze",
+      "team": "CHI",
+      "position": "WR",
+      "opponent": "MIA",
+      "flags": [
+        "implied total",
+        "favorite"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Sam Roush",
+      "team": "CHI",
+      "position": "TE",
+      "opponent": "MIA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Zavion Thomas",
+      "team": "CHI",
+      "position": "WR",
+      "opponent": "MIA",
+      "flags": [
+        "implied total",
+        "favorite",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Andrei Iosivas",
+      "team": "CIN",
+      "position": "WR",
+      "opponent": "KC",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Colbie Young",
+      "team": "CIN",
+      "position": "WR",
+      "opponent": "KC",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Dohnte Meyers",
+      "team": "CIN",
+      "position": "WR",
+      "opponent": "KC",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Drew Sample",
+      "team": "CIN",
+      "position": "TE",
+      "opponent": "KC",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Erick All",
+      "team": "CIN",
+      "position": "TE",
+      "opponent": "KC",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ja'Marr Chase",
+      "team": "CIN",
+      "position": "WR",
+      "opponent": "KC",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Jack Endries",
+      "team": "CIN",
+      "position": "TE",
+      "opponent": "KC",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mitchell Tinsley",
+      "team": "CIN",
+      "position": "WR",
+      "opponent": "KC",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tanner Hudson",
+      "team": "CIN",
+      "position": "TE",
+      "opponent": "KC",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tee Higgins",
+      "team": "CIN",
+      "position": "WR",
+      "opponent": "KC",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Blake Whiteheart",
+      "team": "CLE",
+      "position": "TE",
+      "opponent": "ATL",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Denzel Boston",
+      "team": "CLE",
+      "position": "WR",
+      "opponent": "ATL",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Harold Fannin Jr.",
+      "team": "CLE",
+      "position": "TE",
+      "opponent": "ATL",
+      "flags": [
+        "snap share"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Isaiah Bond",
+      "team": "CLE",
+      "position": "WR",
+      "opponent": "ATL",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jerry Jeudy",
+      "team": "CLE",
+      "position": "WR",
+      "opponent": "ATL",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "KC Concepcion",
+      "team": "CLE",
+      "position": "WR",
+      "opponent": "ATL",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Malachi Corley",
+      "team": "CLE",
+      "position": "WR",
+      "opponent": "ATL",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tylan Wallace",
+      "team": "CLE",
+      "position": "WR",
+      "opponent": "ATL",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Adam Trautman",
+      "team": "DEN",
+      "position": "TE",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Courtland Sutton",
+      "team": "DEN",
+      "position": "WR",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Evan Engram",
+      "team": "DEN",
+      "position": "TE",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Lil'Jordan Humphrey",
+      "team": "DEN",
+      "position": "WR",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Marvin Mims Jr.",
+      "team": "DEN",
+      "position": "WR",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Nate Adkins",
+      "team": "DEN",
+      "position": "TE",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Troy Franklin",
+      "team": "DEN",
+      "position": "WR",
+      "opponent": "NYJ",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Amon-Ra St. Brown",
+      "team": "DET",
+      "position": "WR",
+      "opponent": "TEN",
+      "flags": [
+        "implied total",
+        "favorite",
+        "soft defense",
+        "home"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Brock Wright",
+      "team": "DET",
+      "position": "TE",
+      "opponent": "TEN",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "DeAndre Carter",
+      "team": "DET",
+      "position": "WR",
+      "opponent": "TEN",
+      "flags": [
+        "implied total",
+        "favorite",
+        "soft defense",
+        "home",
+        "low baseline"
+      ],
+      "points": 5,
+      "ranked": false
+    },
+    {
+      "name": "Isaac TeSlaa",
+      "team": "DET",
+      "position": "WR",
+      "opponent": "TEN",
+      "flags": [
+        "implied total",
+        "favorite",
+        "soft defense",
+        "home",
+        "low baseline"
+      ],
+      "points": 5,
+      "ranked": false
+    },
+    {
+      "name": "Jameson Williams",
+      "team": "DET",
+      "position": "WR",
+      "opponent": "TEN",
+      "flags": [
+        "implied total",
+        "favorite",
+        "soft defense",
+        "home"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Sam LaPorta",
+      "team": "DET",
+      "position": "TE",
+      "opponent": "TEN",
+      "flags": [
+        "snap share",
+        "game total"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tay Martin",
+      "team": "DET",
+      "position": "WR",
+      "opponent": "TEN",
+      "flags": [
+        "implied total",
+        "favorite",
+        "soft defense",
+        "home",
+        "low baseline"
+      ],
+      "points": 5,
+      "ranked": false
+    },
+    {
+      "name": "Tom Kennedy",
+      "team": "DET",
+      "position": "WR",
+      "opponent": "TEN",
+      "flags": [
+        "implied total",
+        "favorite",
+        "soft defense",
+        "home",
+        "low baseline"
+      ],
+      "points": 5,
+      "ranked": false
+    },
+    {
+      "name": "Tyler Conklin",
+      "team": "DET",
+      "position": "TE",
+      "opponent": "TEN",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Bo Melton",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Christian Watson",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Coleman Owen",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "J. Michael Sturdivant",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jonnu Smith",
+      "team": "GB",
+      "position": "TE",
+      "opponent": "BUF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mark Redman",
+      "team": "GB",
+      "position": "TE",
+      "opponent": "BUF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Matthew Golden",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Savion Williams",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Skyy Moore",
+      "team": "GB",
+      "position": "WR",
+      "opponent": "BUF",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tucker Kraft",
+      "team": "GB",
+      "position": "TE",
+      "opponent": "BUF",
+      "flags": [
+        "snap share"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Brevin Jordan",
+      "team": "HOU",
+      "position": "TE",
+      "opponent": "WAS",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Cade Stover",
+      "team": "HOU",
+      "position": "TE",
+      "opponent": "WAS",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Dalton Schultz",
+      "team": "HOU",
+      "position": "TE",
+      "opponent": "WAS",
+      "flags": [
+        "game total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Foster Moreau",
+      "team": "HOU",
+      "position": "TE",
+      "opponent": "WAS",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Jaylin Noel",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Kayshon Boutte",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Marlin Klein",
+      "team": "HOU",
+      "position": "TE",
+      "opponent": "WAS",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Marvin Harrison Jr.",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Nico Collins",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Nikko Remigio",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tank Dell",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Xavier Hutchinson",
+      "team": "HOU",
+      "position": "WR",
+      "opponent": "WAS",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Andrew Ogletree",
+      "team": "IND",
+      "position": "TE",
+      "opponent": "PHI",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Anthony Gould",
+      "team": "IND",
+      "position": "WR",
+      "opponent": "PHI",
+      "flags": [
+        "soft defense",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ashton Dulin",
+      "team": "IND",
+      "position": "WR",
+      "opponent": "PHI",
+      "flags": [
+        "soft defense",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Deion Burks",
+      "team": "IND",
+      "position": "WR",
+      "opponent": "PHI",
+      "flags": [
+        "soft defense",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Laquon Treadwell",
+      "team": "IND",
+      "position": "WR",
+      "opponent": "PHI",
+      "flags": [
+        "soft defense",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mo Alie-Cox",
+      "team": "IND",
+      "position": "TE",
+      "opponent": "PHI",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Nick Westbrook-Ikhine",
+      "team": "IND",
+      "position": "WR",
+      "opponent": "PHI",
+      "flags": [
+        "soft defense",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tyler Warren",
+      "team": "IND",
+      "position": "TE",
+      "opponent": "PHI",
+      "flags": [
+        "snap share"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Brenton Strange",
+      "team": "JAX",
+      "position": "TE",
+      "opponent": "PIT",
+      "flags": [
+        "snap share"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Brian Thomas Jr.",
+      "team": "JAX",
+      "position": "WR",
+      "opponent": "PIT",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Jakobi Meyers",
+      "team": "JAX",
+      "position": "WR",
+      "opponent": "PIT",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Josh Cameron",
+      "team": "JAX",
+      "position": "WR",
+      "opponent": "PIT",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Nate Boerkircher",
+      "team": "JAX",
+      "position": "TE",
+      "opponent": "PIT",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Parker Washington",
+      "team": "JAX",
+      "position": "WR",
+      "opponent": "PIT",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Quintin Morris",
+      "team": "JAX",
+      "position": "TE",
+      "opponent": "PIT",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tanner Koziol",
+      "team": "JAX",
+      "position": "TE",
+      "opponent": "PIT",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Andrew Armstrong",
+      "team": "KC",
+      "position": "WR",
+      "opponent": "CIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Cyrus Allen",
+      "team": "KC",
+      "position": "WR",
+      "opponent": "CIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Jake Briningstool",
+      "team": "KC",
+      "position": "TE",
+      "opponent": "CIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jalen Royals",
+      "team": "KC",
+      "position": "WR",
+      "opponent": "CIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Noah Gray",
+      "team": "KC",
+      "position": "TE",
+      "opponent": "CIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Xavier Worthy",
+      "team": "KC",
+      "position": "WR",
+      "opponent": "CIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Charlie Kolar",
+      "team": "LAC",
+      "position": "TE",
+      "opponent": "LV",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "David Njoku",
+      "team": "LAC",
+      "position": "TE",
+      "opponent": "LV",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Derius Davis",
+      "team": "LAC",
+      "position": "WR",
+      "opponent": "LV",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Hayden Rucci",
+      "team": "LAC",
+      "position": "TE",
+      "opponent": "LV",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "KeAndre Lambert-Smith",
+      "team": "LAC",
+      "position": "WR",
+      "opponent": "LV",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Marquez Valdes-Scantling",
+      "team": "LAC",
+      "position": "WR",
+      "opponent": "LV",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Oronde Gadsden II",
+      "team": "LAC",
+      "position": "TE",
+      "opponent": "LV",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Quentin Johnston",
+      "team": "LAC",
+      "position": "WR",
+      "opponent": "LV",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Theo Wease Jr.",
+      "team": "LAC",
+      "position": "WR",
+      "opponent": "LV",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Alex Bachman",
+      "team": "LAR",
+      "position": "WR",
+      "opponent": "SF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Colby Parkinson",
+      "team": "LAR",
+      "position": "TE",
+      "opponent": "SF",
+      "flags": [
+        "low baseline",
+        "snap share"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Davis Allen",
+      "team": "LAR",
+      "position": "TE",
+      "opponent": "SF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jordan Whittington",
+      "team": "LAR",
+      "position": "WR",
+      "opponent": "SF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Terrance Ferguson",
+      "team": "LAR",
+      "position": "TE",
+      "opponent": "SF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tutu Atwell",
+      "team": "LAR",
+      "position": "WR",
+      "opponent": "SF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Xavier Smith",
+      "team": "LAR",
+      "position": "WR",
+      "opponent": "SF",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Brock Bowers",
+      "team": "LV",
+      "position": "TE",
+      "opponent": "LAC",
+      "flags": [
+        "game total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Cody White",
+      "team": "LV",
+      "position": "WR",
+      "opponent": "LAC",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Dareke Young",
+      "team": "LV",
+      "position": "WR",
+      "opponent": "LAC",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Ian Thomas",
+      "team": "LV",
+      "position": "TE",
+      "opponent": "LAC",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Jack Bech",
+      "team": "LV",
+      "position": "WR",
+      "opponent": "LAC",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Jalen Nailor",
+      "team": "LV",
+      "position": "WR",
+      "opponent": "LAC",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Malik Benson",
+      "team": "LV",
+      "position": "WR",
+      "opponent": "LAC",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home",
+        "low baseline"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Michael Mayer",
+      "team": "LV",
+      "position": "TE",
+      "opponent": "LAC",
+      "flags": [
+        "snap share",
+        "game total"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tre Tucker",
+      "team": "LV",
+      "position": "WR",
+      "opponent": "LAC",
+      "flags": [
+        "implied total",
+        "favorite",
+        "home"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Caleb Douglas",
+      "team": "MIA",
+      "position": "WR",
+      "opponent": "CHI",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Chris Bell",
+      "team": "MIA",
+      "position": "WR",
+      "opponent": "CHI",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jalen Tolbert",
+      "team": "MIA",
+      "position": "WR",
+      "opponent": "CHI",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Kevin Coleman Jr.",
+      "team": "MIA",
+      "position": "WR",
+      "opponent": "CHI",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Malik Washington",
+      "team": "MIA",
+      "position": "WR",
+      "opponent": "CHI",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Ryan Miller",
+      "team": "MIA",
+      "position": "WR",
+      "opponent": "CHI",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Seydou Traore",
+      "team": "MIA",
+      "position": "TE",
+      "opponent": "CHI",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Will Kacmarek",
+      "team": "MIA",
+      "position": "TE",
+      "opponent": "CHI",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ben Yurosek",
+      "team": "MIN",
+      "position": "TE",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Gavin Bartholomew",
+      "team": "MIN",
+      "position": "TE",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jauan Jennings",
+      "team": "MIN",
+      "position": "WR",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Jeshaun Jones",
+      "team": "MIN",
+      "position": "WR",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Josh Oliver",
+      "team": "MIN",
+      "position": "TE",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Myles Price",
+      "team": "MIN",
+      "position": "WR",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Tai Felton",
+      "team": "MIN",
+      "position": "WR",
+      "opponent": "NE",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "A.J. Brown",
+      "team": "NE",
+      "position": "WR",
+      "opponent": "MIN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Cameron Latu",
+      "team": "NE",
+      "position": "TE",
+      "opponent": "MIN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "DeMario Douglas",
+      "team": "NE",
+      "position": "WR",
+      "opponent": "MIN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Efton Chism III",
+      "team": "NE",
+      "position": "WR",
+      "opponent": "MIN",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Kyle Williams",
+      "team": "NE",
+      "position": "WR",
+      "opponent": "MIN",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mack Hollins",
+      "team": "NE",
+      "position": "WR",
+      "opponent": "MIN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Romeo Doubs",
+      "team": "NE",
+      "position": "WR",
+      "opponent": "MIN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Barion Brown",
+      "team": "NO",
+      "position": "WR",
+      "opponent": "CAR",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Bryce Lance",
+      "team": "NO",
+      "position": "WR",
+      "opponent": "CAR",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Juwan Johnson",
+      "team": "NO",
+      "position": "TE",
+      "opponent": "CAR",
+      "flags": [
+        "game total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Noah Fant",
+      "team": "NO",
+      "position": "TE",
+      "opponent": "CAR",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Oscar Delp",
+      "team": "NO",
+      "position": "TE",
+      "opponent": "CAR",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Braxton Berrios",
+      "team": "NYG",
+      "position": "WR",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Charlie Jones",
+      "team": "NYG",
+      "position": "WR",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Chris Manhertz",
+      "team": "NYG",
+      "position": "TE",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Darnell Mooney",
+      "team": "NYG",
+      "position": "WR",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Isaiah Likely",
+      "team": "NYG",
+      "position": "TE",
+      "opponent": "SEA",
+      "flags": [
+        "snap share"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Jalin Hyatt",
+      "team": "NYG",
+      "position": "WR",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Theo Johnson",
+      "team": "NYG",
+      "position": "TE",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Thomas Fidone II",
+      "team": "NYG",
+      "position": "TE",
+      "opponent": "SEA",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Adonai Mitchell",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Garrett Wilson",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Isaiah Williams",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jelani Woods",
+      "team": "NYJ",
+      "position": "TE",
+      "opponent": "DEN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jeremy Ruckert",
+      "team": "NYJ",
+      "position": "TE",
+      "opponent": "DEN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Kenyon Sadiq",
+      "team": "NYJ",
+      "position": "TE",
+      "opponent": "DEN",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Malik McClain",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mason Taylor",
+      "team": "NYJ",
+      "position": "TE",
+      "opponent": "DEN",
+      "flags": [
+        "low baseline",
+        "snap share"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Omar Cooper Jr.",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Sterling Shepard",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tim Patrick",
+      "team": "NYJ",
+      "position": "WR",
+      "opponent": "DEN",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Britain Covey",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Darius Cooper",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "DeVonta Smith",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Dontayvion Wicks",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "E.J. Jenkins",
+      "team": "PHI",
+      "position": "TE",
+      "opponent": "IND",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Eli Stowers",
+      "team": "PHI",
+      "position": "TE",
+      "opponent": "IND",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Elijah Moore",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Johnny Mundt",
+      "team": "PHI",
+      "position": "TE",
+      "opponent": "IND",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Makai Lemon",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Marquise Brown",
+      "team": "PHI",
+      "position": "WR",
+      "opponent": "IND",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Zach Ertz",
+      "team": "PHI",
+      "position": "TE",
+      "opponent": "IND",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ben Skowronek",
+      "team": "PIT",
+      "position": "WR",
+      "opponent": "JAX",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Brandon Smith",
+      "team": "PIT",
+      "position": "WR",
+      "opponent": "JAX",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Darnell Washington",
+      "team": "PIT",
+      "position": "TE",
+      "opponent": "JAX",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Kaden Wetjen",
+      "team": "PIT",
+      "position": "WR",
+      "opponent": "JAX",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Michael Pittman",
+      "team": "PIT",
+      "position": "WR",
+      "opponent": "JAX",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Pat Freiermuth",
+      "team": "PIT",
+      "position": "TE",
+      "opponent": "JAX",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "AJ Barner",
+      "team": "SEA",
+      "position": "TE",
+      "opponent": "NYG",
+      "flags": [
+        "low baseline",
+        "snap share"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Cooper Kupp",
+      "team": "SEA",
+      "position": "WR",
+      "opponent": "NYG",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Eric Saubert",
+      "team": "SEA",
+      "position": "TE",
+      "opponent": "NYG",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Irvin Charles",
+      "team": "SEA",
+      "position": "WR",
+      "opponent": "NYG",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jaxon Smith-Njigba",
+      "team": "SEA",
+      "position": "WR",
+      "opponent": "NYG",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Rashid Shaheed",
+      "team": "SEA",
+      "position": "WR",
+      "opponent": "NYG",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tory Horton",
+      "team": "SEA",
+      "position": "WR",
+      "opponent": "NYG",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Brandin Cooks",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Brayden Willis",
+      "team": "SF",
+      "position": "TE",
+      "opponent": "LAR",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Deebo Samuel Sr.",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Demarcus Robinson",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "George Kittle",
+      "team": "SF",
+      "position": "TE",
+      "opponent": "LAR",
+      "flags": [
+        "snap share"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Jacob Cowing",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Jordan Watkins",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Keenan Allen",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "KhaDarel Hodge",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home",
+        "low baseline"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Luke Farrell",
+      "team": "SF",
+      "position": "TE",
+      "opponent": "LAR",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Mike Evans",
+      "team": "SF",
+      "position": "WR",
+      "opponent": "LAR",
+      "flags": [
+        "implied total",
+        "home"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Bauer Sharp",
+      "team": "TB",
+      "position": "TE",
+      "opponent": "BAL",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Cade Otton",
+      "team": "TB",
+      "position": "TE",
+      "opponent": "BAL",
+      "flags": [
+        "low baseline",
+        "snap share"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Chris Godwin Jr.",
+      "team": "TB",
+      "position": "WR",
+      "opponent": "BAL",
+      "flags": [
+        "implied total",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Emeka Egbuka",
+      "team": "TB",
+      "position": "WR",
+      "opponent": "BAL",
+      "flags": [
+        "implied total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Kameron Johnson",
+      "team": "TB",
+      "position": "WR",
+      "opponent": "BAL",
+      "flags": [
+        "implied total",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ko Kieft",
+      "team": "TB",
+      "position": "TE",
+      "opponent": "BAL",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Payne Durham",
+      "team": "TB",
+      "position": "TE",
+      "opponent": "BAL",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Ted Hurst III",
+      "team": "TB",
+      "position": "WR",
+      "opponent": "BAL",
+      "flags": [
+        "implied total",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Tez Johnson",
+      "team": "TB",
+      "position": "WR",
+      "opponent": "BAL",
+      "flags": [
+        "implied total",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Calvin Ridley",
+      "team": "TEN",
+      "position": "WR",
+      "opponent": "DET",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Chimere Dike",
+      "team": "TEN",
+      "position": "WR",
+      "opponent": "DET",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Daniel Bellinger",
+      "team": "TEN",
+      "position": "TE",
+      "opponent": "DET",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Gunnar Helm",
+      "team": "TEN",
+      "position": "TE",
+      "opponent": "DET",
+      "flags": [
+        "low baseline",
+        "snap share",
+        "game total"
+      ],
+      "points": 4,
+      "ranked": false
+    },
+    {
+      "name": "Xavier Restrepo",
+      "team": "TEN",
+      "position": "WR",
+      "opponent": "DET",
+      "flags": [
+        "low baseline"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Antonio Williams",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Ben Sinnott",
+      "team": "WAS",
+      "position": "TE",
+      "opponent": "HOU",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Chig Okonkwo",
+      "team": "WAS",
+      "position": "TE",
+      "opponent": "HOU",
+      "flags": [
+        "game total"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Colson Yankoff",
+      "team": "WAS",
+      "position": "TE",
+      "opponent": "HOU",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Dyami Brown",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Jaylin Lane",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "John Bates",
+      "team": "WAS",
+      "position": "TE",
+      "opponent": "HOU",
+      "flags": [
+        "low baseline",
+        "game total"
+      ],
+      "points": 3,
+      "ranked": false
+    },
+    {
+      "name": "Luke McCaffrey",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    },
+    {
+      "name": "Stefon Diggs",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Terry McLaurin",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Treylon Burks",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home"
+      ],
+      "points": 1,
+      "ranked": false
+    },
+    {
+      "name": "Van Jefferson",
+      "team": "WAS",
+      "position": "WR",
+      "opponent": "HOU",
+      "flags": [
+        "home",
+        "low baseline"
+      ],
+      "points": 2,
+      "ranked": false
+    }
+  ]
+}
