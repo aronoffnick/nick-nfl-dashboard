@@ -11,6 +11,7 @@ from nflboard.store import (  # noqa: E402
     _merge_parlays,
     backfill_parlay_game,
     dangling_card_ids,
+    drop_ruled_out_legs,
     require_card_leg_ids,
 )
 from nflboard.value import MARKET_SHRINK, shrink_prob_to_market  # noqa: E402
@@ -80,6 +81,41 @@ class ParlayIntegrityTest(unittest.TestCase):
         for card in game["safe_overlap_cards"]:
             self.assertTrue(set(card["legs"]) <= {leg["id"] for leg in game["legs"]})
             self.assertGreaterEqual(len(card["legs"]), 2)
+
+    def test_a_fill_drops_out_and_roster_players_and_keeps_questionable(self):
+        existing = {
+            "game": "LAC-TB",
+            "legs": [
+                {"id": "prop:gainwell", "kind": "prop", "player": "Kenny Gainwell", "team": "TB", "market": "Rec yds", "side": "Under", "line": 14.5, "p": 0.55, "rating": 55, "price": -110, "priced": True},
+                {"id": "prop:mayfield", "kind": "prop", "player": "Baker Mayfield", "team": "TB", "market": "Pass yds", "side": "Over", "line": 158.5, "p": 0.54, "rating": 54, "price": -115, "priced": True},
+                {"id": "prop:q", "kind": "prop", "player": "Questionable Back", "team": "TB", "market": "Rush yds", "side": "Over", "line": 40.5, "p": 0.52, "rating": 52, "price": -110, "priced": True},
+            ],
+            "safe_overlap_cards": [{"label": "2-LEG", "legs": ["prop:gainwell", "prop:mayfield"], "combined": 0.3, "independent": 0.3}],
+            "corr": {"prop:gainwell|prop:mayfield": 0.2},
+            "dashboard": {"favorite": "TB", "awayPoints": 21.9, "homePoints": 20.5, "marginSource": "season"},
+        }
+        generated = {
+            "dropped": [
+                {"player": "Kenny Gainwell", "team": "TB", "reason": "not on the active roster"},
+                {"player": "Questionable Back", "team": "TB", "reason": "Questionable"},
+            ],
+            "legs": [
+                {"id": "prop:mayfield", "player": "Baker Mayfield", "team": "TB", "market": "Pass yds", "side": "Over", "line": 158.5, "mu": 170.0},
+            ],
+            "dashboard": {"favorite": "TB", "marginSource": "board", "awayPoints": 18.0, "homePoints": 24.0, "margin": 6, "boardMargin": 6, "win_prob_model": 0.7, "note": "board"},
+            "corr": {},
+        }
+        filled = backfill_parlay_game(existing, generated)
+        names = [leg["player"] for leg in filled["legs"]]
+        self.assertNotIn("Kenny Gainwell", names)
+        self.assertIn("Baker Mayfield", names)
+        self.assertIn("Questionable Back", names)
+        self.assertIn(("Kenny Gainwell", "not on the active roster"), {(row["player"], row["reason"]) for row in filled["dropped"]})
+        self.assertEqual(dangling_card_ids(filled), [])
+        self.assertEqual(filled["dashboard"]["awayPoints"], 18.0)
+        self.assertEqual(filled["dashboard"]["marginSource"], "board")
+        held = drop_ruled_out_legs({"legs": existing["legs"]}, {"dropped": [{"player": "Dallas Goedert", "team": "PHI", "reason": "Injured Reserve"}]})
+        self.assertEqual(len(held["legs"]), 3)
 
     def test_backfill_without_a_generated_game_still_scores_cards(self):
         game = {

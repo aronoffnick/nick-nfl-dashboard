@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import PickTracker from './PickTracker.jsx'
-import MatchupStrip from './Breakouts.jsx'
 import { loadBundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek, preloadWeek, subscribeWeekFiles, weeksOnDisk } from './data/weekFiles.js'
@@ -9,7 +8,6 @@ import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
 import { boardSnapshot, compute, gradePick, preKickoffPick, usableSnapshot } from './boardModel.js'
 import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
 import { ValueHelp } from './MatchupValue.jsx'
-import CustomParlay from './props/CustomParlay.jsx'
 import PositionRankings from './PositionRankings.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import { parsePlayers } from './props/model.js'
@@ -350,16 +348,6 @@ export default function App() {
     void weekFilesTick
     return fileForWeek('board', data?.week)
   }, [data?.week, weekFilesTick])
-  useEffect(() => {
-    function scrollToGenerator() {
-      if (window.location.hash.replace(/^#/, '') !== 'parlay-generator') return
-      setSelected(null)
-      requestAnimationFrame(() => document.getElementById('parlay-generator')?.scrollIntoView({ block: 'start' }))
-    }
-    scrollToGenerator()
-    window.addEventListener('hashchange', scrollToGenerator)
-    return () => window.removeEventListener('hashchange', scrollToGenerator)
-  }, [result])
   const [snapshots, setSnapshots] = useState({})
   useEffect(() => {
     if (!result || !data) return
@@ -480,7 +468,6 @@ export default function App() {
       <div><strong>{halfLife} games</strong><span>Weight half-life</span></div>
       <div><strong>+{advantage.toFixed(1)} pts</strong><span>Home advantage · neutral = 0</span></div>
     </section>
-    {result && <CustomParlay data={data} matchups={result.matchups} halfLife={halfLife} />}
     <section className="controls">
       <div className="tabs">
         <button className={view === 'matchups' ? 'active' : ''} onClick={() => { setView('matchups'); setSort({ key: 'date', ascending: true }) }}>Matchups</button>
@@ -499,7 +486,6 @@ export default function App() {
     <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · Pre-kickoff card ${card.wins}–${card.losses}` : ''}
       {view === 'matchups' && result && <ValueHelp meta={values.meta} matchups={result.matchups} byId={values.byId} />}
     </div>
-    {view === 'matchups' && result && <MatchupStrip matchups={result.matchups} onOpen={setSelected} />}
     {result && <div className="table-wrap"><table>
       <thead>{view === 'matchups' ? <tr>
         <th>{header('Away pass O', 'away.passO')}</th><th>{header('Away rush O', 'away.rushO')}</th>

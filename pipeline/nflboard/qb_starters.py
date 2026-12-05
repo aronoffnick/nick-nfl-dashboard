@@ -162,6 +162,8 @@ def scale_projection(player: dict, projected: dict, spec: dict, starter_weeks: s
     share = starter_weight_share(player.get("weeks") or [], starter_weeks)
     ratio = passing_scale(float(spec["efficiency"]), share)
     if player.get("pos") == "QB" and player.get("name") == spec.get("qb"):
+        if spec.get("passYdsBeforeDefense") is None and spec.get("passYds") is None:
+            return updated
         base = float(spec["passYdsBeforeDefense"])
         triple = updated.get("passYds") or [None, None, None]
         factor = triple[2] if len(triple) > 2 and triple[2] is not None else spec.get("defenseFactor")

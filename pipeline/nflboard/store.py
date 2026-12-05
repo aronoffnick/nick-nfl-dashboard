@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from nflboard.logic import game_has_price
+from nflboard.logic import game_has_price, name_key
 
 
 def data_dir(root: Path) -> Path:
@@ -177,6 +177,90 @@ def revalidate_cards(game) -> dict:
     return game
 
 
+# Reasons a fresh build uses when it refuses to write a leg. Questionable is
+# not in this set: those players are held, not ruled out. "not on the active
+# roster" is how an Out or IR player is dropped when the active roster omits them.
+RULED_OUT_REASONS = {
+    "out",
+    "inactive",
+    "injured reserve",
+    "doubtful",
+    "not on the active roster",
+}
+
+
+def ruled_out_keys(generated) -> set:
+    """(team, name key) pairs the fresh build dropped as out, IR, or off the roster."""
+    keys = set()
+    if not isinstance(generated, dict):
+        return keys
+    for row in generated.get("dropped") or []:
+        if not isinstance(row, dict):
+            continue
+        reason = str(row.get("reason") or "").strip().lower()
+        if reason not in RULED_OUT_REASONS:
+            continue
+        name = name_key(row.get("player") or row.get("label") or "")
+        if name:
+            keys.add((str(row.get("team") or ""), name))
+    return keys
+
+
+def drop_ruled_out_legs(game, generated) -> dict:
+    """Remove saved prop legs the fresh build dropped for out, IR, or roster status.
+
+    Priced weeks used to keep every saved leg. A player ruled out after that
+    snapshot came back the next time the week was filled in. Moneyline legs
+    stay. Questionable players stay.
+    """
+    banned = ruled_out_keys(generated)
+    if not banned or not isinstance(game, dict):
+        return game
+    kept = []
+    removed_ids = set()
+    removed = []
+    for leg in game.get("legs") or []:
+        if not isinstance(leg, dict):
+            kept.append(leg)
+            continue
+        if leg.get("kind") == "ml" or leg.get("market") == "ML":
+            kept.append(leg)
+            continue
+        key = (str(leg.get("team") or ""), name_key(leg.get("player") or ""))
+        if key in banned:
+            if leg.get("id"):
+                removed_ids.add(leg["id"])
+            removed.append(leg)
+            continue
+        kept.append(leg)
+    if not removed:
+        return game
+    game["legs"] = kept
+    dropped = list(game.get("dropped") or [])
+    seen = {(str(row.get("team") or ""), name_key(row.get("player") or "")) for row in dropped if isinstance(row, dict)}
+    for row in generated.get("dropped") or []:
+        if not isinstance(row, dict):
+            continue
+        key = (str(row.get("team") or ""), name_key(row.get("player") or row.get("label") or ""))
+        if key in banned and key not in seen and any(
+            name_key(leg.get("player") or "") == key[1] and str(leg.get("team") or "") == key[0] for leg in removed
+        ):
+            dropped.append(row)
+            seen.add(key)
+    game["dropped"] = dropped
+    if removed_ids:
+        for field in ("corr", "corrDetail"):
+            table = game.get(field)
+            if not isinstance(table, dict):
+                continue
+            game[field] = {
+                pair: value
+                for pair, value in table.items()
+                if removed_ids.isdisjoint(str(pair).split("|"))
+            }
+    return game
+
+
 def backfill_parlay_game(existing, generated=None) -> dict:
     """Keep a priced game's quotes and fill model fields from the new build.
 
@@ -188,6 +272,7 @@ def backfill_parlay_game(existing, generated=None) -> dict:
     if not isinstance(existing, dict):
         return generated or existing
     updated = json.loads(json.dumps(existing))
+    drop_ruled_out_legs(updated, generated)
     by_id = {}
     by_key = {}
     for leg in (generated or {}).get("legs") or []:
@@ -201,6 +286,8 @@ def backfill_parlay_game(existing, generated=None) -> dict:
             continue
         source = by_id.get(leg.get("id")) or by_key.get(_leg_identity(leg))
         _copy_model_fields(leg, source)
+        if source and (leg.get("kind") == "ml" or leg.get("market") == "ML") and source.get("center") is not None:
+            leg["center"] = source["center"]
     fill_sibling_opposite(updated)
     for leg in updated.get("legs") or []:
         if isinstance(leg, dict):
@@ -208,6 +295,13 @@ def backfill_parlay_game(existing, generated=None) -> dict:
     if isinstance(generated, dict) and isinstance(generated.get("corr"), dict) and generated.get("corr"):
         updated["corr"] = generated["corr"]
         updated["corrDetail"] = generated.get("corrDetail") or {}
+    gen_dash = (generated or {}).get("dashboard") if isinstance(generated, dict) else None
+    if isinstance(gen_dash, dict) and gen_dash.get("marginSource") == "board":
+        dash = dict(updated.get("dashboard") or {})
+        for key in ("favorite", "margin", "marginSource", "boardMargin", "win_prob_model", "awayPoints", "homePoints", "note"):
+            if key in gen_dash:
+                dash[key] = gen_dash[key]
+        updated["dashboard"] = dash
     return revalidate_cards(updated)
 
 

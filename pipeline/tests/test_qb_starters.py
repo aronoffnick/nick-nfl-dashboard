@@ -45,6 +45,12 @@ class QbStarterTest(unittest.TestCase):
             spec,
         )
         self.assertEqual(updated["passYds"], [242.9, 255.0, 1.05])
+        named_only = scale_projection(
+            {"team": "ARI", "pos": "QB", "name": "Kedon Slovis"},
+            {"passYds": [180.0, 190.0, 1.02]},
+            {"team": "ARI", "qb": "Kedon Slovis", "efficiency": 1.0},
+        )
+        self.assertEqual(named_only["passYds"], [180.0, 190.0, 1.02])
         catcher = scale_projection(
             {"team": "PIT", "pos": "WR", "name": "DK Metcalf"},
             {"recYds": [43.4, 47.5, 1.11], "td": [0.2, 0.2, 0.99]},

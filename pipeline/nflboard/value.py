@@ -142,8 +142,11 @@ def parse_board_margin(board_margin, away, home, season_margin=None):
         favorite = away_abbr
         margin = abs(margin)
     points = {}
+    nested = board_margin.get("points") if isinstance(board_margin.get("points"), dict) else {}
     for abbr, key in ((away_abbr, "awayPoints"), (home_abbr, "homePoints")):
         number = _finite(board_margin.get(key))
+        if number is None:
+            number = _finite(nested.get(abbr))
         if number is not None:
             points[abbr] = number
     magnitude = abs(margin)

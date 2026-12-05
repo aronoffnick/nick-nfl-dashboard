@@ -25,12 +25,19 @@ test('sunday night eastern stays a game-day refresh through 11:59 PM', () => {
   assert.equal(refreshPlan(new Date('2026-11-30T05:30:00Z')), null)
 })
 
-test('vercel sunday schedule runs every half hour from 9 AM through 11 PM eastern', () => {
+test('vercel keeps two once-a-day crons, including the one before Sunday 1 AM eastern', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
-  const sunday = config.schedules['refresh-sunday']
-  assert.equal(sunday.schedule, '23,53 9-23 * * 0')
-  assert.equal(sunday.timezone, 'America/New_York')
-  assert.equal(config.schedules['refresh-primetime'].schedule, '23,53 13,16,18-23 * * 1,4')
+  const schedules = Object.values(config.schedules)
+  assert.equal(schedules.length, 2)
+  for (const job of schedules) {
+    assert.equal(job.path, '/api/cron/refresh')
+    assert.equal((job.schedule.match(/\d/g) || []).length > 0, true)
+    assert.equal(job.schedule.includes(','), false)
+    assert.equal(job.schedule.includes('-'), false)
+    assert.equal(job.timezone, undefined)
+  }
+  assert.equal(config.schedules['refresh-before-sunday'].schedule, '23 4 * * 0')
+  assert.equal(config.schedules['refresh-weekly-fri'].schedule, '23 15 * * 5')
 })
 
 test('weekly hours stay on the utc morning slots in both seasons', () => {
@@ -39,26 +46,39 @@ test('weekly hours stay on the utc morning slots in both seasons', () => {
   assert.equal(refreshPlan(new Date('2026-12-03T11:23:00Z')).mode, 'weekly')
   assert.equal(refreshPlan(new Date('2026-12-04T15:23:00Z')).mode, 'weekly')
   assert.equal(refreshPlan(new Date('2026-07-05T13:00:00Z')).mode, 'gameday')
+  // Saturday 11:23 PM EST and Sunday 12:23 AM EDT are both before Sunday 1:00 AM.
+  assert.equal(refreshPlan(new Date('2026-12-06T04:23:00Z')).mode, 'weekly')
+  assert.equal(refreshPlan(new Date('2026-09-06T04:23:00Z')).mode, 'weekly')
+  assert.equal(refreshPlan(new Date('2026-09-06T03:23:00Z')).mode, 'weekly')
 })
 
 test('monday and thursday night stay on eastern time', () => {
   assert.equal(refreshPlan(new Date('2026-12-01T04:00:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-11-27T04:00:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-12-01T16:00:00Z')), null)
-  assert.equal(refreshPlan(new Date('2026-11-28T18:00:00Z')), null)
+  // Saturday Nov 28 1:00 PM EST is a weekend game-day tick. 10:00 AM EST is not.
+  assert.equal(refreshPlan(new Date('2026-11-28T18:00:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-28T15:00:00Z')), null)
 })
 
-test('monday afternoon has two eastern ticks and thursday afternoon does not', () => {
+test('monday and thursday afternoon each have two eastern ticks', () => {
   // Mon Nov 30 2026 1:23 PM EST and 4:23 PM EST.
   assert.equal(refreshPlan(new Date('2026-11-30T18:23:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-11-30T21:23:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-11-30T18:53:00Z')), null)
   assert.equal(refreshPlan(new Date('2026-11-30T21:53:00Z')), null)
-  // Thu Dec 3 1:23 PM EST, and Monday 11:00 AM EST.
-  assert.equal(refreshPlan(new Date('2026-12-03T18:23:00Z')), null)
+  // Thu Dec 3 1:23 PM EST and 4:23 PM EST. Monday 11:00 AM EST stays outside.
+  assert.equal(refreshPlan(new Date('2026-12-03T18:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-12-03T21:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-12-03T18:53:00Z')), null)
   assert.equal(refreshPlan(new Date('2026-11-30T16:00:00Z')), null)
-  // Mon Sep 14 2026 1:23 PM EDT.
+  // Mon Sep 14 2026 1:23 PM EDT and Thu Sep 17 2026 1:23 PM EDT.
   assert.equal(refreshPlan(new Date('2026-09-14T17:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-09-17T17:23:00Z')).mode, 'gameday')
+  // Saturday Dec 5 1:23 PM EST and 4:23 PM EST are weekend game-day ticks.
+  assert.equal(refreshPlan(new Date('2026-12-05T18:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-12-05T21:23:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-12-05T15:00:00Z')), null)
 })
 
 function jsonResponse(status, body) {
@@ -241,10 +261,13 @@ test('a missing or wrong cron secret never calls github', async () => {
   assert.equal(called, false)
 })
 
-test('github workflow has no schedule and keeps both dispatch triggers', () => {
+test('github workflow schedules the refresh and keeps both dispatch triggers', () => {
   const yml = readFileSync(new URL('../../.github/workflows/gameday-refresh.yml', import.meta.url), 'utf8')
-  assert.equal(/^\s*schedule:/m.test(yml), false)
-  assert.equal(/cron: "/.test(yml), false)
+  assert.match(yml, /^  schedule:/m)
+  assert.match(yml, /cron: '23 3,4 \* \* 0'/)
+  assert.match(yml, /cron: '23 17,18 \* \* 4'/)
+  assert.match(yml, /cron: '23 16,21 \* \* 6'/)
+  assert.match(yml, /refreshPlan/)
   assert.match(yml, /^  workflow_dispatch:/m)
   assert.match(yml, /^  repository_dispatch:/m)
   assert.match(yml, /types: \[gameday-refresh\]/)
@@ -254,7 +277,11 @@ test('github workflow has no schedule and keeps both dispatch triggers', () => {
   assert.match(yml, /pipeline\/state\/last_refresh_slot\.json/)
   assert.match(yml, /github\.event\.client_payload\.slot/)
   assert.match(yml, /steps\.slot\.outputs\.skip != 'true'/)
+  assert.match(yml, /steps\.mode\.outputs\.skip != 'true'/)
   assert.match(yml, /cancel-in-progress: false/)
+  const archive = readFileSync(new URL('../../.github/workflows/bets-archive.yml', import.meta.url), 'utf8')
+  assert.match(archive, /cron: '37 4 \* \* 0'/)
+  assert.equal(archive.includes('7,22,37,52 0-5,12-23'), false)
 })
 
 test('game-day refreshes stop once main has used the deploy budget', async () => {

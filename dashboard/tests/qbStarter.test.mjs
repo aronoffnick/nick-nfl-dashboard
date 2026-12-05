@@ -5,6 +5,26 @@ import { applyQbStarter, applyTeamStarter, DEFAULT_BACKUP_EFFICIENCY, passingSca
 
 const spec = JSON.parse(fs.readFileSync(new URL('../src/data/qb-starters.json', import.meta.url))).weeks['12'].PIT
 
+test('week 13 Arizona starts Slovis and does not keep Beck pass yards', () => {
+  const arizona = JSON.parse(fs.readFileSync(new URL('../src/data/qb-starters.json', import.meta.url))).weeks['13'].ARI
+  const override = JSON.parse(fs.readFileSync(new URL('../../pipeline/overrides/qb_starters.json', import.meta.url))).weeks['13'].ARI
+  assert.equal(arizona.qb, 'Kedon Slovis')
+  assert.equal(arizona.out, 'Carson Beck')
+  assert.equal(override.qb, 'Kedon Slovis')
+  assert.equal(override.out, 'Carson Beck')
+  assert.equal(arizona.passYds, undefined)
+  assert.equal(starterFor('ARI', 13).qb, 'Kedon Slovis')
+  const team = { abbr: 'ARI', pf: 22, recent: { passO: 200, rushO: 80 } }
+  const adjusted = applyTeamStarter(team, 13)
+  assert.equal(adjusted.pf, 22)
+  assert.equal(adjusted.recent.passO, 200)
+  const players = applyQbStarter([
+    { name: 'Kedon Slovis', position: 'QB', team: { abbr: 'ARI', id: '22' }, offense: { abbr: 'ARI', id: '22' }, stats: { passYds: { projection: 210, baseline: 200 } } },
+  ], 13)
+  assert.equal(players[0].stats.passYds.projection, 210)
+  assert.equal(players.find(player => player.name === 'Carson Beck'), undefined)
+})
+
 test('week 12 Pittsburgh starts Rudolph and the note is the one on the card', () => {
   assert.equal(spec.qb, 'Mason Rudolph')
   assert.equal(spec.out, 'Aaron Rodgers')

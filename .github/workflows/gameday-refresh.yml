@@ -1,12 +1,40 @@
 name: Game-day refresh
 
-# The Vercel cron in dashboard/vercel.json triggers this through
-# repository_dispatch. Morning ticks rebuild the week. Game-day ticks refresh
-# only today's games. A commit to main is what deploys the site, and Vercel
-# Hobby allows 100 deploys a day, so main gets a commit only when board data
-# really changed. The slot record, the Odds API ledger, and the pick tracker
-# file live on the data-sync branch, which never deploys.
+# Vercel Hobby only runs a cron once a day, and only a couple of them, so the
+# frequent game-day ticks live here. Two once-a-day Vercel crons in
+# dashboard/vercel.json remain as a backup for Friday morning and the
+# Saturday 11:23 PM Eastern rebuild, which is before Sunday 1:00 AM Eastern.
+# A schedule tick asks refreshPlan, in Eastern time, whether this instant is
+# a weekly rebuild or a game-day refresh. Outside those windows the job exits
+# before it installs anything. Morning ticks rebuild the week. Game-day ticks
+# refresh only today's games. A commit to main is what deploys the site, and
+# Vercel Hobby allows 100 deploys a day, so main gets a commit only when board
+# data really changed. The slot record, the Odds API ledger, and the pick
+# tracker file live on the data-sync branch, which never deploys.
 on:
+  schedule:
+    # Weekly rebuilds. 04:23 and 03:23 UTC Sunday are 11:23 PM Saturday EST
+    # and 11:23 PM Saturday EDT, both before Sunday 1:00 AM Eastern.
+    - cron: '8 11 * * 2'
+    - cron: '8 11 * * 4'
+    - cron: '8 15 * * 5'
+    - cron: '8 11 * * 0'
+    - cron: '23 3,4 * * 0'
+    # Thursday daytime, 1:23 PM and 4:23 PM Eastern. Both UTC hours are listed
+    # so standard time and daylight time each hit the half-hour window.
+    - cron: '23 17,18 * * 4'
+    - cron: '23 20,21 * * 4'
+    # Monday afternoon, same two hours.
+    - cron: '23 17,18 * * 1'
+    - cron: '23 20,21 * * 1'
+    # Monday and Thursday evening, from 6:23 PM Eastern.
+    - cron: '23,53 22-23 * * 1,4'
+    - cron: '23,53 0-4 * * 2,5'
+    # Saturday afternoon and early evening.
+    - cron: '23 16,21 * * 6'
+    # Sunday 9:23 AM through 11:53 PM Eastern.
+    - cron: '23,53 13-23 * * 0'
+    - cron: '23,53 0-4 * * 1'
   workflow_dispatch:
     inputs:
       mode:
@@ -81,15 +109,19 @@ jobs:
             raw_mode="${{ github.event.client_payload.mode }}"
             raw_season="${{ github.event.client_payload.season }}"
             raw_week="${{ github.event.client_payload.week }}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            node --input-type=module <<'JS'
+            import { appendFileSync } from 'node:fs'
+            import { refreshPlan } from './dashboard/api/refreshCron.js'
+            const plan = refreshPlan(new Date())
+            const lines = plan
+              ? [`skip=false`, `mode=${plan.mode}`, `season=${plan.season}`, `week=${plan.week || ''}`]
+              : ['skip=true', 'mode=', 'season=2026', 'week=']
+            appendFileSync(process.env.GITHUB_OUTPUT, lines.join('\n') + '\n')
+            JS
+            exit 0
           else
-            case "${{ github.event.schedule }}" in
-              "8 11 * * 2"|"8 11 * * 4"|"8 15 * * 5"|"8 11 * * 0")
-                raw_mode="weekly"
-                ;;
-              *)
-                raw_mode="gameday"
-                ;;
-            esac
+            raw_mode="gameday"
             raw_season="2026"
           fi
           case "$raw_mode" in
@@ -104,26 +136,27 @@ jobs:
             [0-9]|[0-9][0-9]) week="$raw_week" ;;
             *) week="" ;;
           esac
+          echo "skip=false" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "season=$season" >> "$GITHUB_OUTPUT"
           echo "week=$week" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
         with:
           node-version: "22"
-      - if: steps.slot.outputs.skip != 'true'
+      - if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         run: pip install -r pipeline/requirements.txt
       - name: Test the pipeline
-        if: steps.slot.outputs.skip != 'true'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         working-directory: pipeline
         run: python -m pytest tests -q
       - name: Test the dashboard
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
         run: |
           npm ci --prefix dashboard
           node --test dashboard/tests/*.mjs
       - name: Rebuild the week
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
         env:
           SEASON: ${{ steps.mode.outputs.season }}
           WEEK: ${{ steps.mode.outputs.week }}
@@ -144,7 +177,7 @@ jobs:
           run_py pipeline/momentum.py
           python pipeline/mismatch_learning.py --season "$SEASON"
       - name: Rebuild backup quarterback overrides
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -155,7 +188,7 @@ jobs:
             https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv
           python pipeline/compute_backup_qb_overrides.py
       - name: Refresh today's games
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
         env:
           SEASON: ${{ steps.mode.outputs.season }}
           WEEK: ${{ steps.mode.outputs.week }}
@@ -174,7 +207,7 @@ jobs:
             python pipeline/prices.py --game-day --season "$SEASON"
           fi
       - name: Fill blank props from The Odds API
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
         env:
           SEASON: ${{ steps.mode.outputs.season }}
           WEEK: ${{ steps.mode.outputs.week }}
@@ -187,11 +220,11 @@ jobs:
             python pipeline/odds_api.py --game-day --season "$SEASON"
           fi
       - uses: actions/setup-node@v4
-        if: steps.slot.outputs.skip != 'true'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         with:
           node-version: "22"
       - name: Freeze pre-kickoff board picks
-        if: steps.slot.outputs.skip != 'true'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         env:
           SEASON: ${{ steps.mode.outputs.season }}
           WEEK: ${{ steps.mode.outputs.week }}
@@ -203,7 +236,7 @@ jobs:
             python pipeline/board.py --season "$SEASON" --auto
           fi
       - name: Commit to main when board data changed
-        if: steps.slot.outputs.skip != 'true'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         env:
           MODE: ${{ steps.mode.outputs.mode }}
           REFRESH_SLOT: ${{ steps.slot.outputs.slot }}
@@ -231,7 +264,7 @@ jobs:
             echo "Only stamps or state changed. Not committing to main."
           fi
       - name: Save state to data-sync
-        if: always() && steps.slot.outputs.skip != 'true'
+        if: always() && steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
