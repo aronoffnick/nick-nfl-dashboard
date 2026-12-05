@@ -37,6 +37,19 @@ test('week 12 and week 13 boards cover every scatter game', () => {
 
 const SNAPSHOT_AS_OF = /^[A-Z][a-z]{2} \d{1,2}, \d{1,2}:\d{2} [AP]M ET$/
 
+function pricedProps(game) {
+  return (game.legs || []).filter(leg => leg.market !== 'ML')
+}
+
+// Finished games keep their earlier price stamps. An upcoming game still has
+// to match the snapshot on every priced leg.
+function asofAgrees(game, finished) {
+  if (finished) return true
+  const stamp = game.snapshot?.props_asof
+  if (!stamp) return true
+  return pricedProps(game).filter(leg => leg.priced).every(leg => leg.asof === stamp)
+}
+
 test('pipeline games leave prices blank and the saved snapshot prices stay', () => {
   const week12 = read('../src/data/td-riskscale-wk12.json')
   const lions = week12.games.find(game => game.key === 'CHI@DET').sides[1].rows[0].confident
@@ -62,17 +75,36 @@ test('pipeline games leave prices blank and the saved snapshot prices stay', () 
   }
 
   const parlays = read('../src/data/parlays-wk13.json')
+  const board = read('../src/data/board-wk13.json')
+  // A locked board row has already kicked off. KC-LAR is final, and its priced
+  // legs still carry the earlier stamp from before the last snapshot.
+  const finished = new Set((board.games || []).filter(game => game.locked).map(game => `${game.away}-${game.home}`))
+  assert.ok(finished.has('KC-LAR'))
+  assert.equal(finished.size, 1)
+  const stale = {
+    snapshot: { props_asof: 'Dec 3, 8:06 PM ET' },
+    legs: [{ market: 'Receptions', priced: true, asof: 'Dec 1, 6:25 AM ET', price: -110, book: 'DraftKings' }],
+  }
+  const fresh = {
+    snapshot: { props_asof: 'Dec 3, 8:06 PM ET' },
+    legs: [{ market: 'Receptions', priced: true, asof: 'Dec 3, 8:06 PM ET', price: -110, book: 'DraftKings' }],
+  }
+  assert.equal(asofAgrees(stale, true), true)
+  assert.equal(asofAgrees(stale, false), false)
+  assert.equal(asofAgrees(fresh, false), true)
   assert.ok(Object.keys(parlays.games).length > 0)
   for (const [key, game] of Object.entries(parlays.games)) {
-    const props = game.legs.filter(leg => leg.market !== 'ML')
+    const props = pricedProps(game)
     const priced = props.filter(leg => leg.priced)
     if (priced.length && game.snapshot?.props_asof) assert.match(game.snapshot.props_asof, SNAPSHOT_AS_OF, key)
+    const started = finished.has(key)
+    assert.equal(asofAgrees(game, started), true, key)
     for (const leg of props) {
       if (leg.priced) {
         assert.equal(typeof leg.price, 'number', leg.id)
         assert.ok(Number.isFinite(leg.price) && leg.price !== 0, leg.id)
         assert.ok(leg.book, leg.id)
-        if (game.snapshot?.props_asof) assert.equal(leg.asof, game.snapshot.props_asof, leg.id)
+        if (!started && game.snapshot?.props_asof) assert.equal(leg.asof, game.snapshot.props_asof, leg.id)
       } else {
         assert.equal(leg.price, null, leg.id)
         assert.equal(leg.priced, false, leg.id)
