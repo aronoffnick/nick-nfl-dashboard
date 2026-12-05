@@ -1237,10 +1237,21 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     qb_starter = {}
     if drop_backup_qbs or starters_path or depth_roles:
         from nflboard.qb_starters import starting_quarterbacks
+        from nflboard.qb_starters import starter_for as named_starter
+        overridden = set()
         if drop_backup_qbs or starters_path:
             qb_starter = starting_quarterbacks(players, season, week, starters_path, unavailable)
+            for team in {player.get("team") for player in players if player.get("team")}:
+                spec = named_starter(season, week, team, starters_path)
+                if spec and spec.get("qb"):
+                    overridden.add(team)
         if depth_roles:
             for player in players:
+                # A week entry in qb-starters.json names the starter. The depth
+                # chart must not replace him, or the named starter is dropped
+                # as "not the starting quarterback".
+                if player.get("team") in overridden:
+                    continue
                 table = depth_roles.get(player.get("team")) or {}
                 if player.get("pos") != "QB" or table.get(name_key(player.get("name"))) != "QB1":
                     continue

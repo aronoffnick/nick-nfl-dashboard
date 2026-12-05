@@ -402,6 +402,36 @@ class GameDayTest(unittest.TestCase):
         self.assertTrue(any(name == "Anthony Richardson" for name, _status in buf))
         self.assertTrue(any(name == "Sam Darnold" for name, _status in mia))
 
+    def test_a_named_starter_beats_the_depth_chart_qb1(self):
+        stats, schedule = frames()
+        extra = []
+        for pid, name, team, opp, attempts, yards in (
+            ("jones", "Daniel Jones", "BUF", "MIA", 50, 350),
+            ("richardson", "Anthony Richardson", "BUF", "MIA", 30, 210),
+        ):
+            extra.extend(_row(pid, name, "QB", team, opp, week, attempts=attempts, pass_yds=yards, rush_td=1) for week in (1, 2, 3, 4))
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+        class Feed(dict):
+            pass
+        feed = Feed()
+        feed.active = None
+        feed.depth_roles = {"BUF": {"daniel jones": "QB1", "anthony richardson": "QB2"}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"BUF": {
+                "season": 2026, "team": "BUF", "qb": "Anthony Richardson", "out": "Daniel Jones",
+                "efficiency": 1.0,
+            }}}}))
+            built = build_week(
+                stats, schedule, None, 2026, 5, {},
+                unavailable=feed, drop_backup_qbs=True, starters_path=path,
+            )
+        legs = [leg["player"] for leg in built["parlays"]["games"]["BUF-MIA"]["legs"]]
+        reasons = {(row["player"], row["reason"]) for row in built["parlays"]["games"]["BUF-MIA"]["dropped"]}
+        self.assertIn("Anthony Richardson", legs)
+        self.assertNotIn(("Anthony Richardson", "not the starting quarterback"), reasons)
+        self.assertIn(("Daniel Jones", "not the starting quarterback"), reasons)
+
     def test_live_questionable_text_holds_parlays_only_and_an_out_player_leaves_every_board(self):
         stats, schedule = frames()
         feed = "Questionable (Hamstring)"
