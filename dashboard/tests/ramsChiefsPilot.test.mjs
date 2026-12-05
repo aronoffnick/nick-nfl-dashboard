@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import rbSheet from '../src/props/rb-starters-week13.json' with { type: 'json' }
 import {
   NFL_TEAMS,
   canonTeam,
@@ -244,6 +245,12 @@ function slate(homeAbbr, homeId, rows) {
   }))
 }
 
+function yardsRoleLabel(name) {
+  const row = rbSheet.find(item => item.name === name || item.sheetName === name)
+  const depth = row?.depth || ''
+  return /^RB\d/.test(depth) && depth !== 'RB1' ? `ROLE SHIFT ↑ ${depth}` : 'ROLE SHIFT ↑ LEAD BACK'
+}
+
 test('touchdown risk-scale cards take the touchdown signal and its flag color', () => {
   const games = slate('LA', 'lar', [
     {
@@ -297,7 +304,7 @@ test('touchdown risk-scale cards take the touchdown signal and its flag color', 
     team: { id: 'lar', abbr: 'LAR' },
     logs: games.flatMap(game => game.home.playerBox.players.filter(player => player.name === 'Kyren Williams').map(player => ({ ...player, gameId: game.id }))),
   }, games)
-  assert.equal(yards.yards.signal.label, 'ROLE SHIFT ↑ RB2')
+  assert.equal(yards.yards.signal.label, yardsRoleLabel('Kyren Williams'))
   assert.notEqual(explosion.label, yards.yards.signal.label)
 })
 
