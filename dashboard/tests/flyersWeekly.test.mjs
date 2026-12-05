@@ -11,6 +11,7 @@ import {
   parseFlyerQuery,
   priceScore,
   snapTrendScore,
+  rowsForMatchup,
   sortRows,
   totalScore,
   validateBoard,
@@ -200,6 +201,20 @@ test('default sort is score, then EV, then name, and filters rebuild rank', () =
   assert.equal(parsed.pos, 'WR')
   assert.equal(parsed.minOdds, '400')
   assert.match(flyerQuery(parsed), /^#flyers\?/)
+})
+
+test('a game flyers list is the weekly ranking limited to those two teams', () => {
+  const rows = [
+    { id: 'kc', team: 'KC', name: 'Kelce' },
+    { id: 'lar', team: 'LAR', name: 'Nacua' },
+    { id: 'was', team: 'WAS', name: 'McLaurin' },
+    { id: 'wsh', team: 'WSH', name: 'Dotson' },
+    { id: 'det', team: 'DET', name: 'Gibbs' },
+  ]
+  assert.deepEqual(rowsForMatchup(rows, 'KC', 'LAR').map(row => row.id), ['kc', 'lar'])
+  assert.deepEqual(rowsForMatchup(rows, 'WSH', 'DET').map(row => row.id), ['was', 'wsh', 'det'])
+  assert.deepEqual(rowsForMatchup([], 'KC', 'LAR'), [])
+  assert.deepEqual(rowsForMatchup(null, 'KC', 'LAR'), [])
 })
 
 test('flyers modules do not read private picks or the breakouts board', () => {
