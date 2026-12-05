@@ -235,6 +235,22 @@ jobs:
           else
             python pipeline/board.py --season "$SEASON" --auto
           fi
+      - name: Build weekly Flyers
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
+        env:
+          SEASON: ${{ steps.mode.outputs.season }}
+          WEEK: ${{ steps.mode.outputs.week }}
+        run: |
+          set -euo pipefail
+          if [ -n "$WEEK" ]; then
+            python pipeline/flyers_inputs.py --season "$SEASON" --week "$WEEK"
+            python pipeline/flyers_results.py --season "$SEASON" --week "$WEEK"
+            node dashboard/scripts/build-flyers.mjs --season "$SEASON" --week "$WEEK"
+          else
+            python pipeline/flyers_inputs.py --season "$SEASON" --auto
+            python pipeline/flyers_results.py --season "$SEASON" --auto
+            node dashboard/scripts/build-flyers.mjs --season "$SEASON" --auto
+          fi
       - name: Commit to main when board data changed
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         env:

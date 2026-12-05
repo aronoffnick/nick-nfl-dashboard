@@ -178,8 +178,9 @@ export default function Flyers({data,matchup,roster,halfLife,window,includeBacku
   const {shown:items,scoped}=selectFlyerRows(viewed,{teamFilter,positionFilter})
   const emptyNote=flyersEmptyNote({shown:items,matchupRows:viewed,scoped,teamFilter,positionFilter})
 
-  return <section className="flyers-section" aria-label="Flyers threshold themes">
-    <div className="prop-section-title"><h3>Flyers · most common opponent themes</h3><span>Position + stat + threshold · ranked by {isSeasonWindow(window)?'season':'recent'} hit rate</span></div>
+  return <section className="flyers-section" aria-label="Matchup themes">
+    <p className="prop-help"><button type="button" onClick={() => { window.location.hash = '#flyers' }}>See weekly ranking</button></p>
+    <div className="prop-section-title"><h3>Matchup themes</h3><span>Position + stat + threshold · ranked by {isSeasonWindow(window)?'season':'recent'} hit rate</span></div>
     <p className="prop-help">Each row shows how often a player at that position crossed the <b>Breakout</b> line in the defense’s selected games (the season, unless Last 4 or Last 6 is on), then identifies the closest-role player on the upcoming offense. This board keeps rows at a {Math.round(FLYER_MIN_HIT_RATE*100)}% hit rate or higher. A theme whose closest role match is under {Math.round(MIN_SIMILARITY*100)}% is left off. Safe thresholds are retained as background support for the PARLAYS overlap range. The hit rate is historical evidence, not a forecast probability. QB “TDs” means rushing TDs; other positions’ TDs combine rushing and receiving.</p>
     <div className="flyers-filters" aria-label="Filter Flyers themes">
       <label>Team<select value={teamFilter} onChange={event=>setTeamFilter(event.target.value)}><option value="all">All teams</option>{teams.map(team=><option key={team.id} value={team.id}>{team.name}</option>)}</select></label>

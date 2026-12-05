@@ -519,6 +519,41 @@ def best_quote(quotes: list[dict], target: dict):
     return found
 
 
+def save_anytime_quotes(root: Path, week: int, quotes: list[dict]) -> None:
+    """Keep every allowlisted anytime-TD quote the request already paid for."""
+    from flyers_books import book_key
+
+    kept = []
+    for quote in quotes or []:
+        if quote.get("market") != "player_anytime_td" or quote.get("side") not in {"yes", "over"}:
+            continue
+        key = book_key(quote.get("book"))
+        if not key or quote.get("price") is None:
+            continue
+        kept.append({
+            "player": quote.get("player"),
+            "market": "atd",
+            "threshold": None,
+            "lineType": "plus",
+            "side": "over",
+            "price": quote.get("price"),
+            "book": quote.get("book"),
+            "bookKey": key,
+            "asOf": quote.get("asOf"),
+            "source": "odds-api",
+        })
+    if not kept:
+        return
+    path = data_dir(root) / f"anytime-td-wk{week}.json"
+    existing = read_json(path) or {"schemaVersion": 1, "week": week, "quotes": []}
+    merged = {(row.get("player"), row.get("bookKey")): row for row in existing.get("quotes") or []}
+    for row in kept:
+        merged[(row["player"], row["bookKey"])] = row
+    existing["quotes"] = list(merged.values())
+    existing["asOf"] = kept[0].get("asOf")
+    write_json(path, existing)
+
+
 def _better(quote: dict, found: dict) -> bool:
     """Higher American price is the better number. An equal price keeps the earlier book title."""
     if quote["price"] != found["price"]:
@@ -903,6 +938,7 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
         record = events_log.get(plan["key"])
         if record is not None and (td_filled or parlay_filled):
             record["filled"] = td_filled + parlay_filled
+        save_anytime_quotes(root, plan["week"], plan.get("quotes") or [])
     for week, kinds in touched.items():
         bundle = loaded[week]
         if "td" in kinds:

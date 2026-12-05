@@ -16,6 +16,7 @@ const ALIAS = {
   generator: ['bets', 'parlays'],
   'bets/generator': ['bets', 'parlays'],
   flyers: ['bets', 'flyers'],
+  'flyers-weekly': ['bets', 'flyers'],
   parlays: ['bets', 'parlays'],
   script: ['bets', 'parlays'],
   'bets/script': ['bets', 'parlays'],

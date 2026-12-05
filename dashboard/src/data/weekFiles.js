@@ -23,6 +23,8 @@ const groups = {
   breakout: import.meta.glob('./breakout-wk*.json'),
   momentum: import.meta.glob('./momentum-wk*.json'),
   board: import.meta.glob('./board-wk*.json'),
+  flyers: import.meta.glob('./flyers-wk*.json'),
+  flyersGrades: import.meta.glob('./flyers-grades-*.json'),
 }
 
 const cache = new Map()

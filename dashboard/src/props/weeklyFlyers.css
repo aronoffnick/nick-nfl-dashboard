@@ -1,0 +1,24 @@
+.weekly-flyers{display:grid;gap:14px}
+.weekly-flyers-disclaimer{margin:0;padding:12px 14px;border:1px solid #8a6a2f;border-radius:8px;background:#2a2214;color:#f3e2b8;font-size:.84rem;line-height:1.45}
+.weekly-flyers-switch{display:flex;gap:8px}
+.weekly-flyers-switch button,.weekly-flyers button{font:inherit;cursor:pointer}
+.weekly-flyers-switch button{border:1px solid #48616d;background:#13222c;color:#d5e4ea;border-radius:999px;padding:7px 12px}
+.weekly-flyers-switch button[aria-pressed="true"]{background:#1d4a3a;border-color:#3c684d;color:#e7fff2}
+.weekly-flyers-strip{display:flex;flex-wrap:wrap;gap:10px 18px;color:#c5d5dc;font-size:.82rem}
+.weekly-flyers-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.weekly-flyers-filters label{display:grid;gap:4px;color:#9fb1ba;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.weekly-flyers-filters select,.weekly-flyers-filters input{background:#0e1b23;color:#edf7f5;border:1px solid #48616d;border-radius:7px;padding:7px 8px;font:inherit;font-size:.8rem;text-transform:none}
+.weekly-flyers-table{overflow:auto;border:1px solid #344b58;border-radius:10px}
+.weekly-flyers-table table{width:max-content;min-width:100%;border-collapse:collapse;font-size:.78rem}
+.weekly-flyers-table th,.weekly-flyers-table td{padding:7px 8px;border-bottom:1px solid #243844;vertical-align:top}
+.weekly-flyers-table th{position:sticky;top:0;background:#101c24;text-align:left}
+.weekly-flyers-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.weekly-flyers-table button.sort{background:none;border:0;color:inherit;font:inherit;padding:0}
+.weekly-flyers-table a,.weekly-flyers-table .linkish{color:#9fe2b4;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.weekly-flag{display:inline-block;margin:0 4px 2px 0;padding:1px 6px;border-radius:999px;background:#24323c;color:#efbd79;font-size:.66rem;font-weight:800}
+.weekly-bars{display:flex;gap:3px}
+.weekly-bars i{display:block;width:8px;background:#1d4a3a;border-radius:2px;min-height:4px}
+.weekly-stale{color:#efbd79}
+.weekly-empty{padding:14px;border:1px dashed #48616d;border-radius:8px;color:#d5e4ea}
+.weekly-more{margin-top:4px}
+@media(max-width:760px){.weekly-flyers-filters{align-items:stretch}.weekly-flyers-filters label{flex:1 1 120px}}

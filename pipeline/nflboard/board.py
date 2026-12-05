@@ -35,12 +35,13 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from nflboard.game_predict import apply_pick
 from nflboard.logic import name_key, norm_team
 from nflboard.qb_starters import passing_scale, starter_for
 from nflboard.store import data_dir, read_json, write_json
 
 SCHEMA_VERSION = 1
-DEFAULTS = {"halfLife": 3, "homeAdvantage": 2.0, "mode": "recent"}
+DEFAULTS = {"halfLife": 3, "homeAdvantage": 2.0, "mode": "recent", "rulesVersion": "v3-2026-12-04", "pickHfa": 1.0}
 
 
 def espn_abbr(abbr: str | None) -> str:
@@ -336,7 +337,11 @@ def scale_board_pick(pick, away_scale=1.0, home_scale=1.0, away_abbr=None, home_
 
 
 def apply_quarterback_margins(games: list[dict], history: dict, season: int, week: int, starters_path=None) -> list[dict]:
-    """Scale each open pick by the backup quarterback's point factor."""
+    """Apply the v3 QB1-out downgrade and DraftKings blend to each open pick.
+
+    The flat 0.90 backup efficiency is not applied here. It remains on player
+    props. A measured file efficiency is also not used to rescale these points.
+    """
     played = (history or {}).get("games") or []
     adjusted = []
     for game in games or []:
@@ -345,16 +350,16 @@ def apply_quarterback_margins(games: list[dict], history: dict, season: int, wee
         if not isinstance(pick, dict):
             adjusted.append(row)
             continue
-        away_scale = team_point_scale(played, row.get("away"), season, week, starters_path)
-        home_scale = team_point_scale(played, row.get("home"), season, week, starters_path)
-        row["pick"] = scale_board_pick(
+        row["pick"] = apply_pick(
             pick,
-            away_scale,
-            home_scale,
-            away_abbr=row.get("away"),
-            home_abbr=row.get("home"),
-            away_id=row.get("awayId") or pick.get("awayId"),
-            home_id=row.get("homeId") or pick.get("homeId"),
+            row.get("away"),
+            row.get("home"),
+            week,
+            played,
+            row.get("odds"),
+            starters_path,
+            away_id=row.get("awayId"),
+            home_id=row.get("homeId"),
         )
         adjusted.append(row)
     return adjusted
