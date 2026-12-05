@@ -21,6 +21,8 @@ from nflboard.value import annotate_value  # noqa: E402
 
 API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
 ET = ZoneInfo("America/New_York")
+# ESPN now sends "Draft Kings"; the saved files and the dashboard use one spelling.
+PROVIDER_NAMES = {"draft kings": "DraftKings", "draftkings": "DraftKings"}
 
 
 def norm(abbr: str) -> str:
@@ -69,6 +71,7 @@ def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
             home_line = None
         provider_row = odds.get("provider") or {}
         provider = provider_row.get("displayName") or provider_row.get("name") or "ESPN"
+        provider = PROVIDER_NAMES.get(provider.strip().lower(), provider)
         ml_away = close_odds(odds.get("moneyline"), "away")
         ml_home = close_odds(odds.get("moneyline"), "home")
         sp_away = close_odds(odds.get("pointSpread"), "away")

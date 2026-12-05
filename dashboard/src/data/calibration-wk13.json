@@ -1,0 +1,3565 @@
+{
+  "season": 2026,
+  "week": 13,
+  "partial": true,
+  "gamesScored": 1,
+  "gamesOnSlate": 14,
+  "matchedPlayers": 19,
+  "byStat": {
+    "QB:passYds": {
+      "n": 2,
+      "mae": 93.65,
+      "bias": -5.65,
+      "meanPred": 226.15,
+      "meanActual": 220.5,
+      "clearedProjection": 0.5
+    },
+    "QB:rushYds": {
+      "n": 2,
+      "mae": 12.7,
+      "bias": 12.7,
+      "meanPred": 6.3,
+      "meanActual": 19.0,
+      "clearedProjection": 1.0
+    },
+    "RB:rec": {
+      "n": 4,
+      "mae": 1.02,
+      "bias": -0.62,
+      "meanPred": 2.88,
+      "meanActual": 2.25,
+      "clearedProjection": 0.5
+    },
+    "RB:recYds": {
+      "n": 4,
+      "mae": 14.43,
+      "bias": -6.92,
+      "meanPred": 25.93,
+      "meanActual": 19.0,
+      "clearedProjection": 0.25
+    },
+    "RB:rushYds": {
+      "n": 4,
+      "mae": 37.23,
+      "bias": -13.28,
+      "meanPred": 58.02,
+      "meanActual": 44.75,
+      "clearedProjection": 0.25
+    },
+    "TE:rec": {
+      "n": 5,
+      "mae": 0.8,
+      "bias": -0.16,
+      "meanPred": 2.36,
+      "meanActual": 2.2,
+      "clearedProjection": 0.4
+    },
+    "TE:recYds": {
+      "n": 5,
+      "mae": 11.7,
+      "bias": -3.34,
+      "meanPred": 22.74,
+      "meanActual": 19.4,
+      "clearedProjection": 0.6
+    },
+    "TE:rushYds": {
+      "n": 5,
+      "mae": 0.02,
+      "bias": -0.02,
+      "meanPred": 0.02,
+      "meanActual": 0.0,
+      "clearedProjection": 0.8
+    },
+    "WR:rec": {
+      "n": 8,
+      "mae": 1.3,
+      "bias": 1.1,
+      "meanPred": 1.52,
+      "meanActual": 2.62,
+      "clearedProjection": 0.75
+    },
+    "WR:recYds": {
+      "n": 8,
+      "mae": 15.38,
+      "bias": 10.53,
+      "meanPred": 20.97,
+      "meanActual": 31.5,
+      "clearedProjection": 0.625
+    },
+    "WR:rushYds": {
+      "n": 8,
+      "mae": 0.1,
+      "bias": 0.1,
+      "meanPred": 0.28,
+      "meanActual": 0.38,
+      "clearedProjection": 1.0
+    }
+  },
+  "touchdowns": {
+    "anytime": {
+      "n": 19,
+      "predictedRate": 0.194,
+      "actualRate": 0.053,
+      "brier": 0.0495,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 0.2,
+          "n": 12,
+          "hits": 0,
+          "sumPred": 1.0110757815212001,
+          "predicted": 0.084,
+          "actual": 0.0
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 4,
+          "hits": 0,
+          "sumPred": 1.116147994013693,
+          "predicted": 0.279,
+          "actual": 0.0
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 2,
+          "hits": 0,
+          "sumPred": 0.8793073100313359,
+          "predicted": 0.44,
+          "actual": 0.0
+        },
+        {
+          "lo": 0.6,
+          "hi": 1,
+          "n": 1,
+          "hits": 1,
+          "sumPred": 0.6769667435777471,
+          "predicted": 0.677,
+          "actual": 1.0
+        }
+      ]
+    },
+    "byTier": {
+      "confident": {
+        "n": 8,
+        "hits": 1,
+        "predicted": 0.26
+      },
+      "relativelySafe": {
+        "n": 2,
+        "hits": 0,
+        "predicted": 0.391
+      },
+      "upside": {
+        "n": 5,
+        "hits": 0,
+        "predicted": 0.127
+      }
+    },
+    "bySlot": {
+      "slot": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "boundary": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "unknown": {
+        "n": 8,
+        "hits": 0,
+        "predicted": 0.136
+      }
+    }
+  },
+  "coverage": {
+    "compared": 13,
+    "brierBase": 0.0594,
+    "brierAdjusted": 0.0592,
+    "helped": true,
+    "damp": 1.0
+  },
+  "adjustments": {
+    "projection": {
+      "QB": {
+        "passYds": 0.974,
+        "rushYds": 1.069
+      },
+      "RB": {
+        "rushYds": 1.023,
+        "recYds": 0.906,
+        "rec": 0.915
+      },
+      "WR": {
+        "rushYds": 1.1,
+        "recYds": 0.966,
+        "rec": 0.9
+      },
+      "TE": {
+        "rushYds": 1.0,
+        "recYds": 0.9,
+        "rec": 0.9
+      }
+    },
+    "tdLambda": {
+      "QB": 1.1,
+      "RB": 1.097,
+      "WR": 0.9,
+      "TE": 0.9
+    },
+    "tiers": {
+      "upside": 0.911,
+      "relativelySafe": 0.9,
+      "confident": 0.909
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "scale": 1.034
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "scale": 0.955
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "scale": 0.908
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "scale": 1.017
+      }
+    ],
+    "coverageDamp": 1.0
+  },
+  "rollup": {
+    "weeks": [
+      12,
+      13
+    ],
+    "byStat": {
+      "QB:passYds": {
+        "n": 32,
+        "sumPred": 7534.9000000000015,
+        "sumActual": 7096.0,
+        "sumAbs": 2143.1
+      },
+      "QB:rushYds": {
+        "n": 32,
+        "sumPred": 417.6,
+        "sumActual": 482.0,
+        "sumAbs": 357.79999999999995
+      },
+      "QB:td": {
+        "n": 32,
+        "sumPred": 4.58,
+        "sumActual": 7.0,
+        "sumAbs": 9.520000000000003
+      },
+      "RB:rushYds": {
+        "n": 64,
+        "sumPred": 3166.999999999999,
+        "sumActual": 3287.0,
+        "sumAbs": 1716.5999999999997
+      },
+      "RB:recYds": {
+        "n": 64,
+        "sumPred": 1182.0000000000002,
+        "sumActual": 1002.0,
+        "sumAbs": 719.8
+      },
+      "RB:rec": {
+        "n": 64,
+        "sumPred": 153.1,
+        "sumActual": 132.0,
+        "sumAbs": 88.69999999999997
+      },
+      "RB:td": {
+        "n": 64,
+        "sumPred": 31.940000000000005,
+        "sumActual": 37.0,
+        "sumAbs": 38.900000000000006
+      },
+      "WR:rushYds": {
+        "n": 92,
+        "sumPred": 2.2,
+        "sumActual": 76.0,
+        "sumAbs": 73.8
+      },
+      "WR:recYds": {
+        "n": 92,
+        "sumPred": 4413.200000000003,
+        "sumActual": 4200.0,
+        "sumAbs": 2332.0
+      },
+      "WR:rec": {
+        "n": 92,
+        "sumPred": 339.49999999999994,
+        "sumActual": 288.0,
+        "sumAbs": 158.89999999999998
+      },
+      "WR:td": {
+        "n": 92,
+        "sumPred": 22.809999999999995,
+        "sumActual": 18.0,
+        "sumAbs": 31.689999999999994
+      },
+      "TE:rushYds": {
+        "n": 46,
+        "sumPred": 0.1,
+        "sumActual": -3.0,
+        "sumAbs": 3.1
+      },
+      "TE:recYds": {
+        "n": 46,
+        "sumPred": 1705.1,
+        "sumActual": 1253.0,
+        "sumAbs": 869.5000000000001
+      },
+      "TE:rec": {
+        "n": 46,
+        "sumPred": 170.69999999999996,
+        "sumActual": 121.0,
+        "sumAbs": 79.49999999999999
+      },
+      "TE:td": {
+        "n": 46,
+        "sumPred": 10.710000000000004,
+        "sumActual": 8.0,
+        "sumAbs": 13.370000000000003
+      }
+    },
+    "tiers": {
+      "upside": {
+        "n": 74,
+        "hits": 9,
+        "sumPred": 10.432999999999998
+      },
+      "relativelySafe": {
+        "n": 42,
+        "hits": 9,
+        "sumPred": 12.501999999999999
+      },
+      "confident": {
+        "n": 112,
+        "hits": 35,
+        "sumPred": 39.936
+      }
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "n": 108,
+        "hits": 14,
+        "sumPred": 13.378423545714872
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 90,
+        "hits": 23,
+        "sumPred": 24.583655595385856
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 29,
+        "hits": 11,
+        "sumPred": 14.074337678769128
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "n": 7,
+        "hits": 5,
+        "sumPred": 4.481066733057363
+      }
+    ]
+  },
+  "picks": {
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "hitRate": null,
+    "byKey": {},
+    "tiers": {},
+    "bands": [],
+    "winners": {
+      "n": 1,
+      "wins": 0,
+      "losses": 1,
+      "pushes": 0,
+      "hitRate": 0.0
+    },
+    "line": "Saved winners went 0\u20131. Winner picks are recorded and do not move projection scales."
+  },
+  "pickRollup": {
+    "weeks": [
+      13
+    ],
+    "byStat": {},
+    "tiers": {},
+    "bands": []
+  },
+  "lines": [
+    "Week 13 check (1 of 14 games final).",
+    "Anytime chance from expected touchdowns: predicted 19% versus actual 5% on 19 players (Brier 0.0495).",
+    "Touchdown-board tiers that scored: confident 1/8, relatively safe 0/2, upside 0/5.",
+    "Receiver touchdowns by listed slot: slot unknown 0/8.",
+    "Receiving yards: WR bias +10.5 (n=8). Bias is actual minus projection.",
+    "Receptions: WR bias +1.1 (n=8). Bias is actual minus projection.",
+    "Rushing yards: WR bias +0.1 (n=8). Bias is actual minus projection.",
+    "Poisson bins: 0\u201320% predicted 8% actual 0% (n=12); 20\u201340% predicted 28% actual 0% (n=4); 40\u201360% predicted 44% actual 0% (n=2); 60\u2013100% predicted 68% actual 100% (n=1).",
+    "Coverage multiplier Brier 0.0592 versus 0.0594 without it on 13 players.",
+    "Next week uses bounded scales: QB passYds \u00d70.97, QB rushYds \u00d71.07, RB rushYds \u00d71.02, RB recYds \u00d70.91, RB rec \u00d70.92, WR rushYds \u00d71.10, WR recYds \u00d70.97, WR rec \u00d70.90, TE recYds \u00d70.90, TE rec \u00d70.90, QB TDs \u00d71.10, RB TDs \u00d71.10, WR TDs \u00d70.90, TE TDs \u00d70.90.",
+    "Tier and probability-band scales use a small finished sample so far, including the Week 12 games. They stay inside 10% and carry forward when the next week is scored."
+  ],
+  "_feature_block": {
+    "version": 1,
+    "present": true,
+    "season": 2026,
+    "week": 13,
+    "rows": 74,
+    "attached": 74,
+    "missing": 0,
+    "skipped": 0,
+    "caps": {
+      "perFeature": 0.05,
+      "feature": [
+        0.95,
+        1.05
+      ],
+      "combined": [
+        0.9,
+        1.1
+      ],
+      "momentumNet": 0.08,
+      "momentumMultiple": [
+        0.92,
+        1.08
+      ]
+    },
+    "signals": {
+      "signal_score": {
+        "n": 74,
+        "missing": 0,
+        "mean": 2.284091,
+        "hitRate": 0.513514,
+        "baselineHitRate": 0.513514,
+        "lift": 0.138889,
+        "residualLift": 4.203935,
+        "brier": 0.246475,
+        "logLoss": 0.686071,
+        "baselineBrier": 0.249817,
+        "baselineLogLoss": 0.692782,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 27,
+            "hits": 12,
+            "hitRate": 0.444444,
+            "meanValue": 0.463696,
+            "meanResidual": -3.985185
+          },
+          {
+            "label": "mid",
+            "n": 23,
+            "hits": 12,
+            "hitRate": 0.521739,
+            "meanValue": 2.278306,
+            "meanResidual": 4.593913
+          },
+          {
+            "label": "high",
+            "n": 24,
+            "hits": 14,
+            "hitRate": 0.583333,
+            "meanValue": 4.337579,
+            "meanResidual": 0.21875
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 1,
+          "hitRate": 0.052632,
+          "baselineHitRate": 0.052632,
+          "lift": -0.142857,
+          "brier": 0.045113,
+          "logLoss": 0.151096,
+          "baselineBrier": 0.049861,
+          "baselineLogLoss": 0.206192,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 7,
+              "hits": 1,
+              "hitRate": 0.142857,
+              "meanValue": 0.447135,
+              "meanResidual": -0.257143
+            },
+            {
+              "label": "mid",
+              "n": 6,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 2.267635,
+              "meanResidual": -0.09
+            },
+            {
+              "label": "high",
+              "n": 6,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 4.337579,
+              "meanResidual": -0.225
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendUsage": {
+        "n": 74,
+        "missing": 0,
+        "mean": -0.054054,
+        "hitRate": 0.513514,
+        "baselineHitRate": 0.513514,
+        "lift": 0.10989,
+        "residualLift": -4.766117,
+        "brier": 0.246807,
+        "logLoss": 0.686744,
+        "baselineBrier": 0.249817,
+        "baselineLogLoss": 0.692782,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 39,
+            "hits": 18,
+            "hitRate": 0.461538,
+            "meanValue": -1.0,
+            "meanResidual": 2.298974
+          },
+          {
+            "label": "up",
+            "n": 35,
+            "hits": 20,
+            "hitRate": 0.571429,
+            "meanValue": 1.0,
+            "meanResidual": -2.467143
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 1,
+          "hitRate": 0.052632,
+          "baselineHitRate": 0.052632,
+          "lift": -0.1,
+          "brier": 0.047368,
+          "logLoss": 0.171097,
+          "baselineBrier": 0.049861,
+          "baselineLogLoss": 0.206192,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 10,
+              "hits": 1,
+              "hitRate": 0.1,
+              "meanValue": -1.0,
+              "meanResidual": -0.214
+            },
+            {
+              "label": "up",
+              "n": 9,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.0,
+              "meanResidual": -0.172222
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendOutput": {
+        "n": 74,
+        "missing": 0,
+        "mean": 0.027027,
+        "hitRate": 0.513514,
+        "baselineHitRate": 0.513514,
+        "lift": 0.026316,
+        "residualLift": -0.029737,
+        "brier": 0.249644,
+        "logLoss": 0.692436,
+        "baselineBrier": 0.249817,
+        "baselineLogLoss": 0.692782,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 36,
+            "hits": 18,
+            "hitRate": 0.5,
+            "meanValue": -1.0,
+            "meanResidual": 0.06
+          },
+          {
+            "label": "up",
+            "n": 38,
+            "hits": 20,
+            "hitRate": 0.526316,
+            "meanValue": 1.0,
+            "meanResidual": 0.030263
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 1,
+          "hitRate": 0.052632,
+          "baselineHitRate": 0.052632,
+          "lift": -0.111111,
+          "brier": 0.046784,
+          "logLoss": 0.165237,
+          "baselineBrier": 0.049861,
+          "baselineLogLoss": 0.206192,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 9,
+              "hits": 1,
+              "hitRate": 0.111111,
+              "meanValue": -1.0,
+              "meanResidual": -0.237778
+            },
+            {
+              "label": "up",
+              "n": 10,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.0,
+              "meanResidual": -0.155
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "momentum": {
+        "n": 74,
+        "missing": 0,
+        "mean": -0.016757,
+        "hitRate": 0.513514,
+        "baselineHitRate": 0.513514,
+        "lift": 0.267241,
+        "residualLift": 5.183621,
+        "brier": 0.245263,
+        "logLoss": 0.683347,
+        "baselineBrier": 0.249817,
+        "baselineLogLoss": 0.692782,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 58,
+            "hits": 28,
+            "hitRate": 0.482759,
+            "meanValue": -0.022069,
+            "meanResidual": -1.058621
+          },
+          {
+            "label": "mid",
+            "n": 12,
+            "hits": 7,
+            "hitRate": 0.583333,
+            "meanValue": -0.003333,
+            "meanResidual": 4.0175
+          },
+          {
+            "label": "high",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 0.02,
+            "meanResidual": 4.125
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 1,
+          "hitRate": 0.052632,
+          "baselineHitRate": 0.052632,
+          "lift": -0.066667,
+          "brier": 0.049123,
+          "logLoss": 0.193366,
+          "baselineBrier": 0.049861,
+          "baselineLogLoss": 0.206192,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 15,
+              "hits": 1,
+              "hitRate": 0.066667,
+              "meanValue": -0.022,
+              "meanResidual": -0.186667
+            },
+            {
+              "label": "mid",
+              "n": 3,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.003333,
+              "meanResidual": -0.263333
+            },
+            {
+              "label": "high",
+              "n": 1,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.02,
+              "meanResidual": -0.1
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "stocks": {
+        "n": 74,
+        "missing": 0,
+        "mean": 0.071635,
+        "hitRate": 0.513514,
+        "baselineHitRate": 0.513514,
+        "lift": 0.1875,
+        "residualLift": 3.5925,
+        "brier": 0.243525,
+        "logLoss": 0.679869,
+        "baselineBrier": 0.249817,
+        "baselineLogLoss": 0.692782,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 4,
+            "hits": 1,
+            "hitRate": 0.25,
+            "meanValue": -0.353,
+            "meanResidual": -3.9575
+          },
+          {
+            "label": "mid",
+            "n": 54,
+            "hits": 30,
+            "hitRate": 0.555556,
+            "meanValue": 0.002093,
+            "meanResidual": 0.462593
+          },
+          {
+            "label": "high",
+            "n": 16,
+            "hits": 7,
+            "hitRate": 0.4375,
+            "meanValue": 0.4125,
+            "meanResidual": -0.365
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 1,
+          "hitRate": 0.052632,
+          "baselineHitRate": 0.052632,
+          "lift": -1.0,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.049861,
+          "baselineLogLoss": 0.206192,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 1,
+              "hits": 1,
+              "hitRate": 1.0,
+              "meanValue": -0.353,
+              "meanResidual": -0.13
+            },
+            {
+              "label": "mid",
+              "n": 14,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.000214,
+              "meanResidual": -0.165714
+            },
+            {
+              "label": "high",
+              "n": 4,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.4125,
+              "meanResidual": -0.31
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "breakout": {
+        "n": 16,
+        "missing": 58,
+        "mean": 3.75,
+        "hitRate": 0.25,
+        "baselineHitRate": 0.25,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "high",
+            "n": 16,
+            "hits": 4,
+            "hitRate": 0.25,
+            "meanValue": 3.75,
+            "meanResidual": -5.315
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": null,
+          "brier": 0.1875,
+          "logLoss": 0.562335,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "high",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 3.75,
+              "meanResidual": -0.435
+            }
+          ],
+          "missing": 15
+        }
+      },
+      "boost": {
+        "n": 74,
+        "missing": 0,
+        "mean": 1.0,
+        "hitRate": 0.513514,
+        "baselineHitRate": 0.513514,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.249817,
+        "logLoss": 0.692782,
+        "baselineBrier": 0.249817,
+        "baselineLogLoss": 0.692782,
+        "buckets": [
+          {
+            "label": "mid",
+            "n": 74,
+            "hits": 38,
+            "hitRate": 0.513514,
+            "meanValue": 1.0,
+            "meanResidual": 0.04473
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 1,
+          "hitRate": 0.052632,
+          "baselineHitRate": 0.052632,
+          "lift": null,
+          "brier": 0.049861,
+          "logLoss": 0.206192,
+          "baselineBrier": 0.049861,
+          "baselineLogLoss": 0.206192,
+          "buckets": [
+            {
+              "label": "mid",
+              "n": 19,
+              "hits": 1,
+              "hitRate": 0.052632,
+              "meanValue": 1.0,
+              "meanResidual": -0.194211
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "rbNegative.underdogBy3": {
+        "n": 16,
+        "missing": 58,
+        "mean": 1.0,
+        "hitRate": 0.25,
+        "baselineHitRate": 0.25,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 16,
+            "hits": 4,
+            "hitRate": 0.25,
+            "meanValue": 1.0,
+            "meanResidual": -5.315
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": null,
+          "brier": 0.1875,
+          "logLoss": 0.562335,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 1.0,
+              "meanResidual": -0.435
+            }
+          ],
+          "missing": 15
+        }
+      },
+      "rbNegative.priorSpike": {
+        "n": 16,
+        "missing": 58,
+        "mean": 0.815,
+        "hitRate": 0.25,
+        "baselineHitRate": 0.25,
+        "lift": 0.25,
+        "residualLift": 16.1625,
+        "brier": 0.171875,
+        "logLoss": 0.519167,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 8,
+            "hits": 1,
+            "hitRate": 0.125,
+            "meanValue": 1.0,
+            "meanResidual": -13.39625
+          },
+          {
+            "label": "on",
+            "n": 8,
+            "hits": 3,
+            "hitRate": 0.375,
+            "meanValue": 0.63,
+            "meanResidual": 2.76625
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": 0.5,
+          "brier": 0.125,
+          "logLoss": 0.346574,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 2,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.0,
+              "meanResidual": -0.535
+            },
+            {
+              "label": "on",
+              "n": 2,
+              "hits": 1,
+              "hitRate": 0.5,
+              "meanValue": 0.63,
+              "meanResidual": -0.335
+            }
+          ],
+          "missing": 15
+        }
+      },
+      "rbNegative.qbChange": {
+        "n": 16,
+        "missing": 58,
+        "mean": 1.0,
+        "hitRate": 0.25,
+        "baselineHitRate": 0.25,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 16,
+            "hits": 4,
+            "hitRate": 0.25,
+            "meanValue": 1.0,
+            "meanResidual": -5.315
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": null,
+          "brier": 0.1875,
+          "logLoss": 0.562335,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 1.0,
+              "meanResidual": -0.435
+            }
+          ],
+          "missing": 15
+        }
+      },
+      "receiverFlags": {
+        "n": 36,
+        "missing": 38,
+        "mean": 1.333333,
+        "hitRate": 0.611111,
+        "baselineHitRate": 0.611111,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.237654,
+        "logLoss": 0.668248,
+        "baselineBrier": 0.237654,
+        "baselineLogLoss": 0.668248,
+        "buckets": [
+          {
+            "label": "on",
+            "n": 36,
+            "hits": 22,
+            "hitRate": 0.611111,
+            "meanValue": 1.333333,
+            "meanResidual": 1.15
+          }
+        ],
+        "touchdown": {
+          "n": 9,
+          "hits": 0,
+          "hitRate": 0.0,
+          "baselineHitRate": 0.0,
+          "lift": null,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.0,
+          "baselineLogLoss": 1e-06,
+          "buckets": [
+            {
+              "label": "on",
+              "n": 9,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.333333,
+              "meanResidual": -0.088889
+            }
+          ],
+          "missing": 10
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Matthew Stafford",
+        "team": "LAR",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 225.3,
+        "actual": 126.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -99.30000000000001,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.035,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.035,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Matthew Stafford",
+        "team": "LAR",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 1.7,
+        "actual": 12.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 10.3,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.035,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.035,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Matthew Stafford",
+        "team": "LAR",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": 0,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.035,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.035,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Travis Kelce",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 0.3529612612080517,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.007,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3529612612080517,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.007,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Travis Kelce",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 3.6,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.6000000000000001,
+        "attached": true,
+        "signal_score": 0.3529612612080517,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.007,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3529612612080517,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.007,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Travis Kelce",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 47.8,
+        "actual": 14.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -33.8,
+        "attached": true,
+        "signal_score": 0.3529612612080517,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.007,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3529612612080517,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.007,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Travis Kelce",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.31,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.31,
+        "attached": true,
+        "signal_score": 0.3529612612080517,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.007,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3529612612080517,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.007,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tyler Higbee",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.217842883694832,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.108,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.217842883694832,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.108,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tyler Higbee",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 3.4,
+        "actual": 2.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.4,
+        "attached": true,
+        "signal_score": 4.217842883694832,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.108,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.217842883694832,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.108,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tyler Higbee",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 31.3,
+        "actual": 33.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.6999999999999993,
+        "attached": true,
+        "signal_score": 4.217842883694832,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.108,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.217842883694832,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.108,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tyler Higbee",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.18,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.18,
+        "attached": true,
+        "signal_score": 4.217842883694832,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.108,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.217842883694832,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.108,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Patrick Mahomes",
+        "team": "KC",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 227.0,
+        "actual": 315.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 88.0,
+        "attached": true,
+        "signal_score": 2.022216977479011,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.16,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.022216977479011,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.16,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Patrick Mahomes",
+        "team": "KC",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 10.9,
+        "actual": 26.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 15.1,
+        "attached": true,
+        "signal_score": 2.022216977479011,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.16,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.022216977479011,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.16,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Patrick Mahomes",
+        "team": "KC",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 2.022216977479011,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.16,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.022216977479011,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.16,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Colby Parkinson",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.093565714878093,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.146,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "snap share"
+        ],
+        "scores": {
+          "signal": 2.093565714878093,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.146,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Colby Parkinson",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 2.6,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.4,
+        "attached": true,
+        "signal_score": 2.093565714878093,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.146,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "snap share"
+        ],
+        "scores": {
+          "signal": 2.093565714878093,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.146,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Colby Parkinson",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 13.8,
+        "actual": 29.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 15.2,
+        "attached": true,
+        "signal_score": 2.093565714878093,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.146,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "snap share"
+        ],
+        "scores": {
+          "signal": 2.093565714878093,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.146,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Colby Parkinson",
+        "team": "LAR",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 2.093565714878093,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.146,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "snap share"
+        ],
+        "scores": {
+          "signal": 2.093565714878093,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.146,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Noah Gray",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 3.088867909916043,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.237,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 3.088867909916043,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.237,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Noah Gray",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 1.8,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.19999999999999996,
+        "attached": true,
+        "signal_score": 3.088867909916043,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.237,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 3.088867909916043,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.237,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Noah Gray",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 17.0,
+        "actual": 21.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 4.0,
+        "attached": true,
+        "signal_score": 3.088867909916043,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.237,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 3.088867909916043,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.237,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Noah Gray",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.06,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.06,
+        "attached": true,
+        "signal_score": 3.088867909916043,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.237,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 3.088867909916043,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.237,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kyren Williams",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 53.5,
+        "actual": 14.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -39.5,
+        "attached": true,
+        "signal_score": 1.5753934062157655,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.243,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.5753934062157655,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.243,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kyren Williams",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 3.8,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.8,
+        "attached": true,
+        "signal_score": 1.5753934062157655,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.243,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.5753934062157655,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.243,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kyren Williams",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 26.7,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -25.7,
+        "attached": true,
+        "signal_score": 1.5753934062157655,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.243,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.5753934062157655,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.243,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kyren Williams",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.62,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.62,
+        "attached": true,
+        "signal_score": 1.5753934062157655,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.243,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.5753934062157655,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.243,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kenneth Walker III",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 90.2,
+        "actual": 60.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -30.200000000000003,
+        "attached": true,
+        "signal_score": 0.5901823737744918,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.353,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.5901823737744918,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.353,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kenneth Walker III",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 3.5,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.5,
+        "attached": true,
+        "signal_score": 0.5901823737744918,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.353,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.5901823737744918,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.353,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kenneth Walker III",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 25.0,
+        "actual": 40.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 15.0,
+        "attached": true,
+        "signal_score": 0.5901823737744918,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.353,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.5901823737744918,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.353,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Kenneth Walker III",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 1.13,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": 1,
+        "residual": -0.1299999999999999,
+        "attached": true,
+        "signal_score": 0.5901823737744918,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.353,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.5901823737744918,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.353,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Smith",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 2.2,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.7999999999999998,
+        "attached": true,
+        "signal_score": 2.2390296104867797,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.2390296104867797,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Smith",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 0.5,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.5,
+        "attached": true,
+        "signal_score": 2.2390296104867797,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.2390296104867797,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Smith",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 6.9,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -6.9,
+        "attached": true,
+        "signal_score": 2.2390296104867797,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.2390296104867797,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Smith",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.14,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.14,
+        "attached": true,
+        "signal_score": 2.2390296104867797,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.2390296104867797,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Josh Downs",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.25992104989487314,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.156,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.25992104989487314,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.156,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Josh Downs",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.2,
+        "actual": 8.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 5.8,
+        "attached": true,
+        "signal_score": 0.25992104989487314,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.156,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.25992104989487314,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.156,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Josh Downs",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 32.5,
+        "actual": 86.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 53.5,
+        "attached": true,
+        "signal_score": 0.25992104989487314,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.156,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.25992104989487314,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.156,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Josh Downs",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.32,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.32,
+        "attached": true,
+        "signal_score": 0.25992104989487314,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.156,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.25992104989487314,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.156,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Rashee Rice",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.1457609048043355,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.065,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.1457609048043355,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.065,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Rashee Rice",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.6,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.3999999999999999,
+        "attached": true,
+        "signal_score": 0.1457609048043355,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.065,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.1457609048043355,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.065,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Rashee Rice",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 43.5,
+        "actual": 52.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 8.5,
+        "attached": true,
+        "signal_score": 0.1457609048043355,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.065,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.1457609048043355,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.065,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Rashee Rice",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.24,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.24,
+        "attached": true,
+        "signal_score": 0.1457609048043355,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.065,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.1457609048043355,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.065,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Blake Corum",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 59.1,
+        "actual": 107.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 47.9,
+        "attached": true,
+        "signal_score": 4.870090176550386,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.604,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.870090176550386,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.604,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Blake Corum",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 1.4,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.6000000000000001,
+        "attached": true,
+        "signal_score": 4.870090176550386,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.604,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.870090176550386,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.604,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Blake Corum",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 13.0,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -10.0,
+        "attached": true,
+        "signal_score": 4.870090176550386,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.604,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.870090176550386,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.604,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Blake Corum",
+        "team": "LAR",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.54,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.54,
+        "attached": true,
+        "signal_score": 4.870090176550386,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.604,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "priorSpike": 0.63
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.870090176550386,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.604,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Worthy",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.2057274574229322,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": 0.016,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.2057274574229322,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": 0.016,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Worthy",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.4,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.6000000000000001,
+        "attached": true,
+        "signal_score": 0.2057274574229322,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": 0.016,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.2057274574229322,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": 0.016,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Worthy",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 22.4,
+        "actual": 55.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 32.6,
+        "attached": true,
+        "signal_score": 0.2057274574229322,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": 0.016,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.2057274574229322,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": 0.016,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Xavier Worthy",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.18,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.18,
+        "attached": true,
+        "signal_score": 0.2057274574229322,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": 0.016,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.2057274574229322,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": 0.016,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Jake Briningstool",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.083,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.083,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Jake Briningstool",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 0.4,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.4,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.083,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.083,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Jake Briningstool",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 3.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -3.8,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.083,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.083,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Jake Briningstool",
+        "team": "KC",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": 0,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.083,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.083,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Konata Mumpfield",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.045443573814013,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.167,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.045443573814013,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.167,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Konata Mumpfield",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.4,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.6,
+        "attached": true,
+        "signal_score": 4.045443573814013,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.167,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.045443573814013,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.167,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Konata Mumpfield",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 24.4,
+        "actual": 33.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 8.600000000000001,
+        "attached": true,
+        "signal_score": 4.045443573814013,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.167,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.045443573814013,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.167,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Konata Mumpfield",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.07,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.07,
+        "attached": true,
+        "signal_score": 4.045443573814013,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.99,
+        "stocks": 0.167,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.045443573814013,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": 0.167,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Cyrus Allen",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.148526314225641,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.351,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.148526314225641,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.351,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Cyrus Allen",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 0.8,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.2,
+        "attached": true,
+        "signal_score": 4.148526314225641,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.351,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.148526314225641,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.351,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Cyrus Allen",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 14.6,
+        "actual": 15.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.40000000000000036,
+        "attached": true,
+        "signal_score": 4.148526314225641,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.351,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.148526314225641,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.351,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Cyrus Allen",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.11,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.11,
+        "attached": true,
+        "signal_score": 4.148526314225641,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.351,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.148526314225641,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.351,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Emmett Johnson",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 29.3,
+        "actual": -2.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -31.3,
+        "attached": true,
+        "signal_score": 4.7435723945252235,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.434,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.7435723945252235,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.434,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Emmett Johnson",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 2.8,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.20000000000000018,
+        "attached": true,
+        "signal_score": 4.7435723945252235,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.434,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.7435723945252235,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.434,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Emmett Johnson",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 39.0,
+        "actual": 32.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -7.0,
+        "attached": true,
+        "signal_score": 4.7435723945252235,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.434,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.7435723945252235,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.434,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Emmett Johnson",
+        "team": "KC",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.45,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.45,
+        "attached": true,
+        "signal_score": 4.7435723945252235,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.434,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.7435723945252235,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.434,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tutu Atwell",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.137,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.137,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tutu Atwell",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.0,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.137,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.137,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tutu Atwell",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 16.9,
+        "actual": 11.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -5.899999999999999,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.137,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.137,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Tutu Atwell",
+        "team": "LAR",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": 0,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.137,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.137,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Andrew Armstrong",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.1621314864698657,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.067,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.1621314864698657,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.067,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Andrew Armstrong",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 0.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.3,
+        "attached": true,
+        "signal_score": 2.1621314864698657,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.067,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.1621314864698657,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.067,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Andrew Armstrong",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 6.6,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -6.6,
+        "attached": true,
+        "signal_score": 2.1621314864698657,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.067,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.1621314864698657,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.067,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 13,
+        "game": "KC-LAR",
+        "name": "Andrew Armstrong",
+        "team": "KC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.14,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.14,
+        "attached": true,
+        "signal_score": 2.1621314864698657,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.067,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.1621314864698657,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.067,
+          "breakout": null
+        }
+      }
+    ],
+    "note": "Diagnostic only. Scales, lines, leg ids, and hit probabilities ignore this block. A player with no feature row is counted in missing and left out of every signal."
+  },
+  "note": "Scored only where a final score and a player stat row both exist. The rollup adds this week to every earlier calibration. Scales shrink toward 1 and are clipped to 0.90\u20131.10. They feed the next week, not this one."
+}
