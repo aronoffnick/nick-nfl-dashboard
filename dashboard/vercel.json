@@ -17,6 +17,11 @@
       "schedule": "23 15 * * 5",
       "path": "/api/cron/refresh",
       "requestMethod": "GET"
+    },
+    "refresh-sunday-morning": {
+      "schedule": "30 14 * * 0",
+      "path": "/api/cron/refresh",
+      "requestMethod": "GET"
     }
   }
 }
