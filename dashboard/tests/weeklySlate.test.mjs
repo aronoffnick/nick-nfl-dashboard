@@ -41,8 +41,12 @@ function pricedProps(game) {
   return (game.legs || []).filter(leg => leg.market !== 'ML')
 }
 
-// Finished games keep their earlier price stamps. An upcoming game still has
-// to match the snapshot on every priced leg.
+// A locked board row has kicked off. Every locked game keeps its earlier
+// price stamps. Every unlocked game still has to match the snapshot.
+function finishedKeys(games) {
+  return new Set((games || []).filter(game => game.locked).map(game => `${game.away}-${game.home}`))
+}
+
 function asofAgrees(game, finished) {
   if (finished) return true
   const stamp = game.snapshot?.props_asof
@@ -76,11 +80,9 @@ test('pipeline games leave prices blank and the saved snapshot prices stay', () 
 
   const parlays = read('../src/data/parlays-wk13.json')
   const board = read('../src/data/board-wk13.json')
-  // A locked board row has already kicked off. KC-LAR is final, and its priced
-  // legs still carry the earlier stamp from before the last snapshot.
-  const finished = new Set((board.games || []).filter(game => game.locked).map(game => `${game.away}-${game.home}`))
+  // KC-LAR is already locked. Later kickoffs lock too, so the count is not fixed.
+  const finished = finishedKeys(board.games)
   assert.ok(finished.has('KC-LAR'))
-  assert.equal(finished.size, 1)
   const stale = {
     snapshot: { props_asof: 'Dec 3, 8:06 PM ET' },
     legs: [{ market: 'Receptions', priced: true, asof: 'Dec 1, 6:25 AM ET', price: -110, book: 'DraftKings' }],
@@ -111,6 +113,35 @@ test('pipeline games leave prices blank and the saved snapshot prices stay', () 
       }
     }
   }
+})
+
+test('every locked game skips the asof check and every unlocked game keeps it', () => {
+  const slate = [
+    { away: 'KC', home: 'LAR', locked: true },
+    { away: 'CIN', home: 'CLE', locked: true },
+    { away: 'DET', home: 'ATL', locked: true },
+    { away: 'GB', home: 'NO', locked: false },
+    { away: 'JAX', home: 'CHI', locked: false },
+  ]
+  const finished = finishedKeys(slate)
+  assert.deepEqual([...finished].sort(), ['CIN-CLE', 'DET-ATL', 'KC-LAR'])
+  const staleLegs = [
+    { id: 'old', market: 'Receptions', priced: true, asof: 'Dec 1, 6:25 AM ET', price: -110, book: 'DraftKings' },
+    { id: 'later', market: 'Rush yds', priced: true, asof: 'Dec 5, 4:23 PM ET', price: -105, book: 'DraftKings' },
+  ]
+  const stamp = 'Dec 6, 12:30 PM ET'
+  for (const row of slate) {
+    const key = `${row.away}-${row.home}`
+    const started = finished.has(key)
+    assert.equal(started, row.locked, key)
+    const game = { snapshot: { props_asof: stamp }, legs: staleLegs }
+    assert.equal(asofAgrees(game, started), started, key)
+    for (const leg of pricedProps(game).filter(item => item.priced)) {
+      if (!started) assert.notEqual(leg.asof, stamp, `${key} ${leg.id}`)
+    }
+  }
+  const open = { snapshot: { props_asof: stamp }, legs: [{ market: 'Receptions', priced: true, asof: stamp, price: -110, book: 'DraftKings' }] }
+  assert.equal(asofAgrees(open, false), true)
 })
 
 test('calibration summary is present and scales stay within 10 percent', () => {
