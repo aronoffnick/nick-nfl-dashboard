@@ -24,7 +24,7 @@ function posMatch(player,pos,roster){const actual=positionOf(player,roster);retu
 function boxValue(player,key){return key==='totalTD'?(valid(player.rushTD)&&valid(player.recTD)?player.rushTD+player.recTD:null):player[key]}
 function gameEligible(side,spec){return !!side.playerBox&&spec.group.every(group=>side.playerBox.available.includes(group))}
 function mean(values){const validValues=values.filter(valid);return validValues.length?validValues.reduce((a,b)=>a+b,0)/validValues.length:null}
-function recentDefenseGames(data,defense,window,matchup){return sampleRows(historyFor(data,defense.id).filter(g=>new Date(g.date)<new Date(matchup.date)),window)}
+function recentDefenseGames(data,defense,lookbackWindow,matchup){return sampleRows(historyFor(data,defense.id).filter(g=>new Date(g.date)<new Date(matchup.date)),lookbackWindow)}
 function rateForTheme(games,defense,pos,spec,threshold,roster){
   const outcomes=[]
   for(const game of games){
@@ -117,7 +117,7 @@ export function breakoutView(theme,matchup){
   }
   return {closest,decision,line,hits,n,rate,note}
 }
-function FlyerTheme({theme,index,window,view}){
+function FlyerTheme({theme,index,lookbackWindow,view}){
   const pos=theme.position
   const closest=view.closest
   return <article className={`flyer-theme flyer-${theme.tier.toLowerCase()} flyer-player-prop`}>
@@ -135,17 +135,17 @@ function FlyerTheme({theme,index,window,view}){
       <h4>{theme.spec.title} · {fmt(view.line)}+</h4>
       <strong className="flyer-rate">{view.rate==null?'—':`${Math.round(view.rate*100)}%`}</strong>
       <span className="flyer-count">{view.hits}/{view.n} recent opponent games</span>
-      <small>Defense: {theme.defense.name} · {isSeasonWindow(window)?'this season':'the most recent '+window+' games'} with this stat data</small>
+      <small>Defense: {theme.defense.name} · {isSeasonWindow(lookbackWindow)?'this season':'the most recent '+lookbackWindow+' games'} with this stat data</small>
       {view.note?<small className="flyer-line-note">{view.note}</small>:null}
     </div>
   </article>
 }
-export function buildFlyerThemes(data,matchup,roster,halfLife,window,book=null,includeBackups=false){
+export function buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,book=null,includeBackups=false){
   const offenses=[{offense:matchup.away,defense:matchup.home},{offense:matchup.home,defense:matchup.away}]
   const rows=[]
   for(const side of offenses){
-    const games=recentDefenseGames(data,side.defense,window,matchup)
-    const currentPlayers=boardFor(data,matchup,roster,halfLife,window).players.filter(player=>player.offense.id===side.offense.id).map(player=>decorateProjection(player,book))
+    const games=recentDefenseGames(data,side.defense,lookbackWindow,matchup)
+    const currentPlayers=boardFor(data,matchup,roster,halfLife,lookbackWindow).players.filter(player=>player.offense.id===side.offense.id).map(player=>decorateProjection(player,book))
     const teammates=currentPlayers.filter(player=>!player.unavailable&&!player.stale&&!playerIsOut(player,book))
     for(const position of Object.keys(THRESHOLDS))for(const spec of THRESHOLDS[position])for(const tier of ['Safe','Breakout']){
       const threshold=tier==='Safe'?spec.safe:spec.breakout
@@ -165,12 +165,12 @@ export function buildFlyerThemes(data,matchup,roster,halfLife,window,book=null,i
   }
   return rows.sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.hits-a.hits|| (a.tier==='Safe'?-1:1)||a.position.localeCompare(b.position)||a.spec.title.localeCompare(b.spec.title))
 }
-export default function Flyers({data,matchup,roster,halfLife,window,includeBackups=false}){
+export default function Flyers({data,matchup,roster,halfLife,lookbackWindow,includeBackups=false}){
   const book=useAvailability()
   const [teamFilter,setTeamFilter]=useState('all')
   const [positionFilter,setPositionFilter]=useState('all')
   const offenses=[{offense:matchup.away,defense:matchup.home},{offense:matchup.home,defense:matchup.away}]
-  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,window,book,includeBackups),[data,matchup,roster,halfLife,window,book,includeBackups])
+  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,book,includeBackups),[data,matchup,roster,halfLife,lookbackWindow,book,includeBackups])
   const removedNote=removedLabel(themes.flatMap(theme=>theme.removed||[]))
   const teams=[...new Map(offenses.map(side=>[side.offense.id,side.offense])).values()]
   const viewed=useMemo(()=>themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
@@ -180,7 +180,7 @@ export default function Flyers({data,matchup,roster,halfLife,window,includeBacku
 
   return <section className="flyers-section" aria-label="Matchup themes">
     <p className="prop-help"><button type="button" onClick={() => { window.location.hash = '#flyers' }}>See weekly ranking</button></p>
-    <div className="prop-section-title"><h3>Matchup themes</h3><span>Position + stat + threshold · ranked by {isSeasonWindow(window)?'season':'recent'} hit rate</span></div>
+    <div className="prop-section-title"><h3>Matchup themes</h3><span>Position + stat + threshold · ranked by {isSeasonWindow(lookbackWindow)?'season':'recent'} hit rate</span></div>
     <p className="prop-help">Each row shows how often a player at that position crossed the <b>Breakout</b> line in the defense’s selected games (the season, unless Last 4 or Last 6 is on), then identifies the closest-role player on the upcoming offense. This board keeps rows at a {Math.round(FLYER_MIN_HIT_RATE*100)}% hit rate or higher. A theme whose closest role match is under {Math.round(MIN_SIMILARITY*100)}% is left off. Safe thresholds are retained as background support for the PARLAYS overlap range. The hit rate is historical evidence, not a forecast probability. QB “TDs” means rushing TDs; other positions’ TDs combine rushing and receiving.</p>
     <div className="flyers-filters" aria-label="Filter Flyers themes">
       <label>Team<select value={teamFilter} onChange={event=>setTeamFilter(event.target.value)}><option value="all">All teams</option>{teams.map(team=><option key={team.id} value={team.id}>{team.name}</option>)}</select></label>
@@ -189,7 +189,7 @@ export default function Flyers({data,matchup,roster,halfLife,window,includeBacku
     </div>
     {removedNote&&<p className="removed-out">{removedNote}</p>}
     <div className="flyers-legend"><span className="flyer-breakout-swatch">Breakout · green</span><span>Safe thresholds remain as background support for PARLAYS overlap ranges. RB and WR lines use the higher of the sheet threshold and that player’s Week {data.week} scatter projection.</span></div>
-    {!items.length?<p className="prop-warning">{emptyNote}</p>:<div className="flyers-board">{items.map(({theme,view},index)=><FlyerTheme key={`${theme.defense.id}:${theme.position}:${theme.spec.key}:${theme.tier}`} theme={theme} view={view} index={index} window={window}/>)}</div>}
+    {!items.length?<p className="prop-warning">{emptyNote}</p>:<div className="flyers-board">{items.map(({theme,view},index)=><FlyerTheme key={`${theme.defense.id}:${theme.position}:${theme.spec.key}:${theme.tier}`} theme={theme} view={view} index={index} lookbackWindow={lookbackWindow}/>)}</div>}
     <details className="prop-method"><summary>Threshold rules and data sources</summary>
       <p>Thresholds come from your supplied reference: QB pass yards 260/300, pass TDs 2/3, rush yards 20/35, rushing TDs 1/2; RB rush yards 80/100, receptions 4/6, receiving yards 20/40, total TDs 1/2; WR receptions 6/8, receiving yards 80/100, total TDs 1/2; TE receptions 4/6, receiving yards 40/60, total TDs 1/2. “Safe” and “Breakout” list first and second values respectively.</p>
       <p>For each game, the position group counts as crossing when at least one player at that position reaches the threshold. Hit rates use the selected games (every prior game this season, unless Last 4 or Last 6 is on) with complete box-score categories and position data. A theme enters the shared ranking with at least two usable games and one crossing. This board then keeps Breakout rows at a {Math.round(FLYER_MIN_HIT_RATE*100)}% hit rate or higher, ordered by percentage and hit count. PARLAYS still reads every Safe theme from that ranking. Closest player selection uses current-team workload, weighted with a 3-game half-life, compared with the workloads of historical players who crossed the threshold. A match under {Math.round(MIN_SIMILARITY*100)}% similar is left off this board. WR role matching also consults the Week {data.week} starter sheet (slot/depth/alignment fields marked inferred in that source); it is a supplemental role hint, not tracking data.</p>
