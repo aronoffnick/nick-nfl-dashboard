@@ -6,7 +6,7 @@ import { getRosters } from './data.js'
 import Flyers from './Flyers.jsx'
 import { resultLabel } from './flyersGrade.js'
 import { DISCLAIMER, marketLabel } from './flyersWeeklyConfig.js'
-import { filterRows, flyerQuery, parseFlyerQuery, sortRows } from './flyersWeekly.js'
+import { filterRows, flyerQuery, isWeeklyRankingHash, parseFlyerQuery, sortRows } from './flyersWeekly.js'
 import RoleTags from './RoleTags.jsx'
 import './weeklyFlyers.css'
 
@@ -81,8 +81,15 @@ export default function WeeklyFlyers({ data, matchups, halfLife, onOpenGame }) {
   const gradedById = useMemo(() => new Map((grades?.rows || []).map(row => [row.id, row])), [grades])
 
   useEffect(() => {
+    function onHash() {
+      if (isWeeklyRankingHash(window.location.hash)) setSurface('weekly')
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  useEffect(() => {
     const next = flyerQuery({ ...filters, sort: sort.key, dir: sort.dir })
-    if (window.location.hash.split('?')[0] === '#flyers' || window.location.hash.startsWith('#flyers?') || window.location.hash === '' || window.location.hash === '#flyers') {
+    if (isWeeklyRankingHash(window.location.hash) || window.location.hash === '') {
       if (window.location.hash !== next) window.history.replaceState(null, '', next)
     }
   }, [filters, sort])
@@ -142,7 +149,7 @@ export default function WeeklyFlyers({ data, matchups, halfLife, onOpenGame }) {
       <button type="button" aria-pressed={surface === 'weekly'} onClick={() => setSurface('weekly')}>Weekly ranking</button>
       <button type="button" aria-pressed={surface === 'matchup'} onClick={() => setSurface('matchup')}>By matchup</button>
     </div>
-    {surface === 'matchup' ? <MatchupSurface data={data} matchup={selected} matchups={matchups} halfLife={halfLife} gameId={selected?.id || ''} setGameId={setGameId} rosters={rosters} onWeekly={() => setSurface('weekly')} /> : <>
+    {surface === 'matchup' ? <MatchupSurface data={data} matchup={selected} matchups={matchups} halfLife={halfLife} gameId={selected?.id || ''} setGameId={setGameId} rosters={rosters} onWeekly={() => { setSurface('weekly'); if (window.location.hash !== '#flyers') window.location.hash = '#flyers' }} /> : <>
       <div className="weekly-flyers-strip">
         <span>Week {data?.week ?? 'n/a'} · {board?.games?.length || matchups?.length || 0} games</span>
         <span>{board?.counts?.shown ?? ranked.length} priced rows</span>
