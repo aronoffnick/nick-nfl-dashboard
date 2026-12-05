@@ -207,7 +207,7 @@ function MatchupSurface({ data, matchup, matchups, halfLife, gameId, setGameId, 
     <p className="weekly-flyers-strip"><button type="button" onClick={onWeekly}>See weekly ranking</button></p>
     {!matchup ? <p className="weekly-empty">No matchup is on the slate.</p> : <>
       <label>Matchup<select value={gameId || ''} onChange={event => setGameId(event.target.value)}>{(matchups || []).map(game => <option key={game.id} value={game.id}>{game.away?.abbr} at {game.home?.abbr}</option>)}</select></label>
-      {rosters?.roster ? <Flyers data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} window={null} includeBackups={false} /> : <p className="notice">Loading the matchup board…</p>}
+      {rosters?.roster ? <Flyers data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} lookbackWindow={null} includeBackups={false} /> : <p className="notice">Loading the matchup board…</p>}
     </>}
   </div>
 }
