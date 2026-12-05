@@ -836,6 +836,12 @@ export function parseFlyerQuery(search) {
   }
 }
 
+/** Top-level weekly ranking. The matchup sub-tab is #bets/flyers, not this. */
+export function isWeeklyRankingHash(hash) {
+  const path = String(hash || '').replace(/^#/, '').split('?')[0].trim().toLowerCase()
+  return path === 'flyers'
+}
+
 export function flyerQuery(filters) {
   const params = new URLSearchParams()
   for (const key of ['pos', 'type', 'game', 'team', 'minOdds', 'minScore', 'sort', 'dir']) {

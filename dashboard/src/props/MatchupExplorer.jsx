@@ -16,6 +16,7 @@ import Touchdowns from './Touchdowns.jsx'
 import Stocks from './Stocks.jsx'
 import { injuryFeedLabel } from './statusFeed.js'
 import { useStatus } from './statusContext.js'
+import { isWeeklyRankingHash } from './flyersWeekly.js'
 import { BET_VIEWS, formatMatchupHash, parseMatchupHash } from './matchupTabs.js'
 import './props.css'
 const format=(n,key='')=>valid(n)?n.toFixed(key.endsWith('TD')?2:1):'—'
@@ -84,12 +85,14 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
   useEffect(()=>{load()},[data.year])
   useEffect(()=>{
     const previous=window.location.hash
+    if (isWeeklyRankingHash(window.location.hash)) { onClose(); return }
     const view=tab==='bets'?betsView:statsView
     const next=formatMatchupHash(tab,view)
     if(window.location.hash!==next) window.history.replaceState(null,'',next)
     function apply(){
-      if (window.location.hash.replace(/^#/, '') === 'parlay-generator') { onClose(); return }
-      const parsed=parseMatchupHash(window.location.hash)
+      const hash = window.location.hash
+      if (hash.replace(/^#/, '') === 'parlay-generator' || isWeeklyRankingHash(hash)) { onClose(); return }
+      const parsed=parseMatchupHash(hash)
       setTab(parsed.tab)
       if(parsed.tab==='bets') setBetsView(parsed.view)
       else setStatsView(parsed.view)
@@ -97,8 +100,9 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     window.addEventListener('hashchange',apply)
     return()=>{
       window.removeEventListener('hashchange',apply)
-      if (window.location.hash.replace(/^#/, '') === 'parlay-generator') return
-      if(window.location.hash!==previous) window.history.replaceState(null,'',previous||window.location.pathname+window.location.search)
+      const hash = window.location.hash
+      if (hash.replace(/^#/, '') === 'parlay-generator' || isWeeklyRankingHash(hash)) return
+      if(hash!==previous) window.history.replaceState(null,'',previous||window.location.pathname+window.location.search)
     }
   },[tab,betsView,statsView])
   if (rosters?.roster) bindHistoryPlayers(data, rosters.roster)

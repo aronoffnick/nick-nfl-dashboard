@@ -22,6 +22,7 @@ test('old tab names land on the Stats sub tabs', () => {
 
 test('bet views stay under Bets', () => {
   assert.deepEqual(parseMatchupHash('#bets/flyers'), { tab: 'bets', view: 'flyers' })
+  assert.notDeepEqual(parseMatchupHash('#flyers'), { tab: 'bets', view: 'flyers' })
   assert.deepEqual(parseMatchupHash('#flyers-weekly'), { tab: 'bets', view: 'flyers' })
   assert.deepEqual(parseMatchupHash('#bets/generator'), { tab: 'bets', view: 'parlays' })
   assert.deepEqual(parseMatchupHash('#generator'), { tab: 'bets', view: 'parlays' })

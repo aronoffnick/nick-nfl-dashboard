@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import PickTracker from './PickTracker.jsx'
 import { loadBundledHistory, remember } from './data/historyFile.js'
@@ -11,6 +11,7 @@ import { ValueHelp } from './MatchupValue.jsx'
 import PositionRankings from './PositionRankings.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import WeeklyFlyers from './props/WeeklyFlyers.jsx'
+import { isWeeklyRankingHash } from './props/flyersWeekly.js'
 import { parsePlayers } from './props/model.js'
 import { getRosters } from './props/data.js'
 import { AvailabilityContext, StatusContext } from './props/statusContext.js'
@@ -260,10 +261,8 @@ export default function App() {
   const [mode, setMode] = useState('season')
   const [halfLife, setHalfLife] = useState(3)
   const [advantage, setAdvantage] = useState(2)
-  const [view, setView] = useState(() => {
-    const raw = typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '')
-    return raw === 'flyers' || raw.startsWith('flyers?') ? 'flyers' : 'matchups'
-  })
+  const [view, setView] = useState(() => (typeof window !== 'undefined' && isWeeklyRankingHash(window.location.hash) ? 'flyers' : 'matchups'))
+  const gamePlace = useRef({ id: null, view: 'matchups' })
   const [sort, setSort] = useState({ key: 'date', ascending: true })
   const [selected, setSelected] = useState(null)
   const [props, setProps] = useState(() => {
@@ -274,6 +273,27 @@ export default function App() {
   const [rosterPack, setRosterPack] = useState(null)
   const [weekFilesTick, setWeekFilesTick] = useState(0)
   useEffect(() => subscribeWeekFiles(() => setWeekFilesTick(tick => tick + 1)), [])
+  useEffect(() => {
+    function onHash() {
+      const hash = window.location.hash
+      if (isWeeklyRankingHash(hash)) {
+        setView('flyers')
+        setSelected(null)
+        return
+      }
+      const path = hash.replace(/^#/, '').split('?')[0].toLowerCase()
+      if ((path.startsWith('bets/') || path.startsWith('stats/')) && gamePlace.current.id) {
+        setView(gamePlace.current.view || 'matchups')
+        setSelected(gamePlace.current.id)
+      }
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  function openGame(id) {
+    gamePlace.current = { id, view }
+    setSelected(id)
+  }
   function saveProp(key, record) {
     const next = { ...props, [key]: record }
     remember('nfl-tracked-props-v1', JSON.stringify(next))
@@ -481,7 +501,7 @@ export default function App() {
         <button className={view === 'matchups' ? 'active' : ''} onClick={() => { setView('matchups'); setSort({ key: 'date', ascending: true }) }}>Matchups</button>
         <button className={view === 'teams' ? 'active' : ''} onClick={() => { setView('teams'); setSort({ key: 'passO', ascending: true }) }}>Team Rankings</button>
         <button className={view === 'positions' ? 'active' : ''} onClick={() => setView('positions')}>Position Rankings</button>
-        <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!window.location.hash.startsWith('#flyers')) window.location.hash = '#flyers' }}>Flyers</button>
+        <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!isWeeklyRankingHash(window.location.hash)) window.location.hash = '#flyers' }}>Flyers</button>
       </div>
       {view !== 'flyers' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
       {view === 'matchups' && <label>Game day<select value={day} onChange={e => setDay(e.target.value)}><option value="all">All days</option>{days.map(d => <option key={d} value={d}>{new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}</option>)}</select></label>}
@@ -490,7 +510,7 @@ export default function App() {
       <button disabled={busy} onClick={refresh}>{busy ? 'Loading…' : 'Refresh data'}</button>
     </section>
     {view === 'flyers'
-      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} onOpenGame={id => { setSelected(id); window.location.hash = '#bets/flyers' }} />
+      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} onOpenGame={id => { openGame(id); window.location.hash = '#bets/flyers' }} />
       : view === 'positions'
       ? <PositionRankings week={data?.week} query={query} />
       : <>
@@ -520,7 +540,7 @@ export default function App() {
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         <td className={pickClass}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}</span></td>
-        <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => setSelected(row.id)}>Explore</button></td>
+        <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => openGame(row.id)}>Explore</button></td>
       </tr>})}</tbody>
     </table>{!rows.length && <p className="notice">No teams or games match these filters.</p>}</div>}
     </>}
