@@ -9,7 +9,7 @@ export const BET_VIEWS = [
   { id: 'parlays', name: 'Parlays', ready: 'section.parlays-section' },
   { id: 'projections', name: 'Player Projections', ready: '.projection-sort' },
   { id: 'touchdowns', name: 'Touchdowns', ready: 'section.td-board' },
-  { id: 'flyers', name: 'Matchup themes', ready: 'section.flyers-section' },
+  { id: 'flyers', name: 'Flyers', ready: 'section.flyers-section' },
 ]
 
 export const SELECTORS = {

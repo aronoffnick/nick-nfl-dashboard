@@ -28,6 +28,7 @@ import {
   marketMeta,
 } from './flyersWeeklyConfig.js'
 import { normalCdf } from './gamePredict.js'
+import { scatterAbbrev } from './scatterCheck.js'
 
 const C = value => Math.min(100, Math.max(0, Number.isFinite(value) ? value : 0))
 const r1 = value => Math.round(value * 10) / 10
@@ -804,6 +805,11 @@ function applyFreeze(rows, previous, now) {
   const locked = kept.filter(row => row.frozen)
   const open = rankRows(kept.filter(row => !row.frozen))
   return [...locked, ...open]
+}
+
+export function rowsForMatchup(rows, away, home) {
+  const teams = new Set([scatterAbbrev(away), scatterAbbrev(home)].filter(Boolean))
+  return (rows || []).filter(row => teams.has(scatterAbbrev(row.team)))
 }
 
 export function filterRows(rows, filters = {}) {

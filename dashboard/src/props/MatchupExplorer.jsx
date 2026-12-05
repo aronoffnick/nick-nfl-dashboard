@@ -7,7 +7,7 @@ import { fileForWeek } from '../data/weekFiles.js'
 import { frozenPick, officialPickText } from '../boardFile.js'
 import { valid, historyFor, sides, positionOf, sampleRows, isSeasonWindow } from './model.js'
 import AccuracyNote from './AccuracyNote.jsx'
-import Flyers from './Flyers.jsx'
+import GameFlyers from './GameFlyers.jsx'
 import Parlays from './Parlays.jsx'
 import PlayerProjections, {projectionGroups} from './PlayerProjections.jsx'
 import ScatterTab from './ScatterTab.js'
@@ -138,7 +138,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     <p className="injury-feed">{injuryFeedLabel(feed)}</p>
     {matchup.qbOverride && <p className="prop-help">{matchup.qbOverride.note}</p>}
     <nav className="prop-tabs" aria-label="Matchup analytics">{[['bets','Bets'],['stats','Stats']].map(([id,name])=><button key={id} aria-pressed={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{name}</button>)}</nav>
-    {tab==='bets'&&<nav className="prop-tabs prop-subtabs" aria-label="Bets views">{[['parlays','Parlays'],['projections','Player Projections'],['touchdowns','Touchdowns'],['flyers','Matchup themes']].map(([id,name])=><button key={id} aria-pressed={betsView===id} className={betsView===id?'active':''} onClick={()=>setBetsView(id)}>{name}</button>)}</nav>}
+    {tab==='bets'&&<nav className="prop-tabs prop-subtabs" aria-label="Bets views">{[['parlays','Parlays'],['projections','Player Projections'],['touchdowns','Touchdowns'],['flyers','Flyers']].map(([id,name])=><button key={id} aria-pressed={betsView===id} className={betsView===id?'active':''} onClick={()=>setBetsView(id)}>{name}</button>)}</nav>}
     {tab==='stats'&&<nav className="prop-tabs prop-subtabs" aria-label="Stats views">{[['scatter','Scatter Plot'],['coverage','Coverage Breakdown'],['stocks','Stat Metrics'],['history','Opponents']].map(([id,name])=><button key={id} aria-pressed={statsView===id} className={statsView===id?'active':''} onClick={()=>setStatsView(id)}>{name}</button>)}</nav>}
     {((tab==='bets'&&betsView!=='touchdowns')||(tab==='stats'&&statsView==='scatter'))&&<label className="include-backups"><input type="checkbox" checked={includeBackups} onChange={event=>setIncludeBackups(event.target.checked)}/> Include backups <small>Off keeps starters, plus a backup whose usage overlaps a listed starter. Out, Doubtful, unavailable, and stale players stay hidden.</small></label>}
       {tab==='stats'&&statsView==='scatter'&&<ScatterTab away={matchup.away} home={matchup.home} week={data.week} includeBackups={includeBackups}/>}
@@ -161,7 +161,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     {rosters&&<>
       {rosters.failed.length>0&&<p className="prop-warning">{rosters.failed.length} team rosters unavailable. Unknown positions are labeled; incomplete position groups are excluded from adjustments. <button onClick={()=>load(true)}>Retry rosters</button></p>}
       {tab==='bets'&&betsView==='projections'&&<PlayerProjections matchup={matchup} saveProp={saveProp} data={data} teams={projectionTeamsList} roster={rosters.roster} halfLife={halfLife} window={recentGames} positions={projectionPositions} categories={projectionCategories} includeBackups={includeBackups}/>}
-      {tab==='bets'&&betsView==='flyers'&&<Flyers data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} lookbackWindow={recentGames} includeBackups={includeBackups}/>}
+      {tab==='bets'&&betsView==='flyers'&&<GameFlyers data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} lookbackWindow={recentGames} includeBackups={includeBackups}/>}
       {tab==='bets'&&betsView==='parlays'&&<Parlays data={data} matchup={matchup} roster={rosters.roster} halfLife={halfLife} window={recentGames} includeBackups={includeBackups}/>}
       {tab==='stats'&&statsView==='history'&&<Historical data={data} defense={defense} roster={rosters.roster} window={recentGames} selectedPositions={historyPositions}/>}
     </>}
