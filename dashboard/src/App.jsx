@@ -10,6 +10,7 @@ import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupVa
 import { ValueHelp } from './MatchupValue.jsx'
 import PositionRankings from './PositionRankings.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
+import WeeklyFlyers from './props/WeeklyFlyers.jsx'
 import { parsePlayers } from './props/model.js'
 import { getRosters } from './props/data.js'
 import { AvailabilityContext, StatusContext } from './props/statusContext.js'
@@ -225,7 +226,7 @@ function backtest(data) {
       return [{ ...final, away: final.away.id, home: final.home.id }]
     })
     const estimates = compute({ ...data, games, matchups }, 3, 2, 'season')
-    return estimates.matchups.filter(game => Number.isFinite(game.margin)).map(game => {
+    return estimates.matchups.filter(game => Number.isFinite(game.margin) && game.winner && game.pickType !== 'no-pick').map(game => {
       const final = finals.get(game.id)
       const { away, home } = final
       const winner = away.points > home.points ? away : home
@@ -259,7 +260,10 @@ export default function App() {
   const [mode, setMode] = useState('season')
   const [halfLife, setHalfLife] = useState(3)
   const [advantage, setAdvantage] = useState(2)
-  const [view, setView] = useState('matchups')
+  const [view, setView] = useState(() => {
+    const raw = typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '')
+    return raw === 'flyers' || raw.startsWith('flyers?') ? 'flyers' : 'matchups'
+  })
   const [sort, setSort] = useState({ key: 'date', ascending: true })
   const [selected, setSelected] = useState(null)
   const [props, setProps] = useState(() => {
@@ -343,7 +347,11 @@ export default function App() {
     return () => { stop = true; clearTimeout(timer) }
   }, [gameDay, data?.matchups])
 
-  const result = useMemo(() => compute(data, halfLife, advantage, mode, feed), [data, halfLife, advantage, mode, feed])
+  const oddsFile = useMemo(() => {
+    void weekFilesTick
+    return fileForWeek('teamOdds', data?.week)
+  }, [data?.week, weekFilesTick])
+  const result = useMemo(() => compute(data, halfLife, advantage, mode, feed, oddsFile.data), [data, halfLife, advantage, mode, feed, oddsFile.data])
   const boardFile = useMemo(() => {
     void weekFilesTick
     return fileForWeek('board', data?.week)
@@ -407,7 +415,7 @@ export default function App() {
     })
   }, [data, result, snapshots, props, card])
   const historicalPicks = useMemo(() => backtest(data), [data])
-  const trackedPicks = useMemo(() => compute(data, 3, 2, 'season', feed)?.matchups, [data, feed])
+  const trackedPicks = useMemo(() => compute(data, 3, 2, 'season', feed, oddsFile.data)?.matchups, [data, feed, oddsFile.data])
   const days = [...new Set((data?.matchups || []).map(g => easternDay(g.date)))].sort()
   const values = useMemo(() => {
     void weekFilesTick
@@ -473,14 +481,17 @@ export default function App() {
         <button className={view === 'matchups' ? 'active' : ''} onClick={() => { setView('matchups'); setSort({ key: 'date', ascending: true }) }}>Matchups</button>
         <button className={view === 'teams' ? 'active' : ''} onClick={() => { setView('teams'); setSort({ key: 'passO', ascending: true }) }}>Team Rankings</button>
         <button className={view === 'positions' ? 'active' : ''} onClick={() => setView('positions')}>Position Rankings</button>
+        <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!window.location.hash.startsWith('#flyers')) window.location.hash = '#flyers' }}>Flyers</button>
       </div>
-      <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>
+      {view !== 'flyers' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
       {view === 'matchups' && <label>Game day<select value={day} onChange={e => setDay(e.target.value)}><option value="all">All days</option>{days.map(d => <option key={d} value={d}>{new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}</option>)}</select></label>}
       {view === 'matchups' && <label>Order<select value={sort.key === 'value' ? 'value' : 'kickoff'} onChange={e => setSort(e.target.value === 'value' ? { key: 'value', ascending: false } : { key: 'date', ascending: true })}><option value="kickoff">Kickoff</option><option value="value">Best value first</option></select></label>}
-      {view !== 'positions' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
+      {view !== 'positions' && view !== 'flyers' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
       <button disabled={busy} onClick={refresh}>{busy ? 'Loading…' : 'Refresh data'}</button>
     </section>
-    {view === 'positions'
+    {view === 'flyers'
+      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} onOpenGame={id => { setSelected(id); window.location.hash = '#bets/flyers' }} />
+      : view === 'positions'
       ? <PositionRankings week={data?.week} query={query} />
       : <>
     <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · Pre-kickoff card ${card.wins}–${card.losses}` : ''}
@@ -522,7 +533,7 @@ export default function App() {
         <p>Each game's weight is 2^(−games ago / half-life), normalized across available games. At a three-game half-life, a game three appearances ago counts half as much as the latest game. Byes do not count as games.</p>
         <p>We remove the configured venue advantage from historical scoring, blend each team's weighted points scored with its opponent's weighted points allowed (80%), and add a yardage-based scoring estimate (20%). The yardage estimate starts at league-average scoring and adds 0.06 points per expected yard above league average. Expected yards average the offense and opposing defense.</p>
         <p>The configured home advantage is split equally between projected scores; neutral games receive zero. Predictions always use weighted data, even when the table displays season averages.</p>
-        <p className="muted">This is a transparent, uncalibrated heuristic, not a backtested betting model. Weather is not included. A starting quarterback named for this week in qb-starters.json wins. Otherwise, when the injury feed's starter is not the depth-chart starter, passing is scaled by that file's efficiency, or by 0.90 when the file has no rate for that quarterback. Decimal margins express model output, not certainty.</p>
+        <p className="muted">The pick margin follows Game Predictor v3: 60% season and 40% last-4 point differential, home field +1.0 (0 at a neutral site), then a 3.0 point downgrade when the season passing leader is Out, IR, or Suspended. A named qb-starters.json starter still wins over the ESPN quarterback. The margin blends 25% model and 75% DraftKings when that spread is posted. Win probability is the normal curve of that margin over 12.5 points. A margin inside half a point is no pick. With no DraftKings spread the margin is model-only and not a pick. The projected score above still uses the yardage blend and, for player props, the quarterback efficiency scale (0.90 when the file has no rate). That 0.90 scale is not applied to the pick margin.</p>
       </div>
     </section>
     <details className="landing-more">

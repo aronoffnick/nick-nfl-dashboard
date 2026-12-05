@@ -1,5 +1,6 @@
 import { teamFeed } from './props/availability.js'
 import { applyTeamStarter } from './props/qbStarter.js'
+import { HFA, marketHomeMargin, pointDiffs, predictMargin, qb1Situation } from './props/gamePredict.js'
 
 const metrics = [
   ['passO', 'Pass offense', false],
@@ -8,7 +9,7 @@ const metrics = [
   ['rushD', 'Rush defense', true],
 ]
 
-export function compute(data, halfLife, advantage, mode, liveStatus = null) {
+export function compute(data, halfLife, advantage, mode, liveStatus = null, marketOdds = null) {
   if (!data) return null
   const all = Object.values(data.teams).map(team => {
     const history = data.games.filter(g => g.away.id === team.id || g.home.id === team.id)
@@ -61,22 +62,69 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null) {
     const awayPoints = halfPoint(Math.max(0, expected(awayScored, home) - hfa / 2))
     const homePoints = halfPoint(Math.max(0, expected(homeScored, away) + hfa / 2))
     const signedMargin = homePoints - awayPoints
+    const awayQb = qb1Situation(away?.abbr, data.week, data.games, teamFeed(liveStatus, away?.abbr))
+    const homeQb = qb1Situation(home?.abbr, data.week, data.games, teamFeed(liveStatus, home?.abbr))
+    const line = postedHomeLine(marketOdds, away?.abbr, home?.abbr)
+    const predicted = predictMargin({
+      awayDiffs: pointDiffs(data.games, away?.id),
+      homeDiffs: pointDiffs(data.games, home?.id),
+      neutral: g.neutral,
+      awayQbOut: awayQb.downgrade,
+      homeQbOut: homeQb.downgrade,
+      marketHomeMargin: marketHomeMargin(line?.homeLine),
+      homeLine: line?.homeLine,
+      homeAbbr: home?.abbr,
+      awayAbbr: away?.abbr,
+      homeId: home?.id,
+      awayId: away?.id,
+    })
+    const margin = predicted ? predicted.margin : halfPoint(Math.abs(signedMargin))
+    const winner = predicted?.winnerId
+      ? (String(predicted.winnerId) === String(home?.id) ? home : away)
+      : (signedMargin >= 0 ? home : away)
     return {
       ...g, away, home, awayPoints, homePoints,
-      margin: halfPoint(Math.abs(signedMargin)),
-      winner: signedMargin >= 0 ? home : away,
+      margin,
+      scoreMargin: halfPoint(Math.abs(signedMargin)),
+      winner: predicted?.pickType === 'no-pick' && !predicted.modelOnly ? null : winner,
+      pickType: predicted?.pickType || (margin < 0.5 ? 'no-pick' : 'pick'),
+      modelOnly: predicted?.modelOnly ?? true,
+      modelMargin: predicted?.modelMargin ?? null,
+      blendedMargin: predicted?.blendedMargin ?? null,
+      pWin: predicted?.pWin ?? null,
+      rulesVersion: predicted?.rulesVersion || null,
+      spreadAtPick: predicted?.spreadAtPick || null,
+      spreadSource: predicted?.spreadSource || null,
+      qb1Out: { away: awayQb.downgrade, home: homeQb.downgrade },
+      qbUncertain: awayQb.uncertain || homeQb.uncertain,
       qbOverride: awayScored.qbOverride || homeScored.qbOverride || null,
+      hfa: g.neutral ? 0 : HFA,
     }
   })
   return { teams: all, matchups }
 }
 
+function postedHomeLine(marketOdds, awayAbbr, homeAbbr) {
+  const games = marketOdds?.games || {}
+  const keys = [
+    `${awayAbbr}-${homeAbbr}`,
+    `${awayAbbr === 'WAS' ? 'WSH' : awayAbbr}-${homeAbbr === 'WAS' ? 'WSH' : homeAbbr}`,
+    `${awayAbbr === 'WSH' ? 'WAS' : awayAbbr}-${homeAbbr === 'WSH' ? 'WAS' : homeAbbr}`,
+  ]
+  for (const key of keys) {
+    const row = games[key]
+    if (row?.spread && row.spread.homeLine != null) return { homeLine: row.spread.homeLine, asOf: row.asOf || marketOdds.asOf || null }
+  }
+  return null
+}
+
 /**
- * The official pre-kickoff board at the default sliders (3-game half-life, +2 home).
- * pWin is the same margin curve the matchup page uses: 1 / (1 + e^(-margin / 7)).
- * Only games already played before kickoff are included.
+ * Official pre-kickoff pick. Projected points stay on the yardage model.
+ * The pick margin is Game Predictor v3 (point differential, HFA 1.0, Phi / 12.5).
+ * Quarterback downgrade and the DraftKings blend are applied when week and odds are present.
+ * Python applies those again for the frozen file, using modelMargin, when this call has no odds.
  */
-export function preKickoffBoard(data, matchup) {
+export function preKickoffBoard(data, matchup, marketOdds = null) {
   const kick = Date.parse(matchup.date)
   const games = (data.games || []).filter(game => Date.parse(game.date) < kick)
   const away = matchup.away?.id || matchup.away
@@ -84,19 +132,28 @@ export function preKickoffBoard(data, matchup) {
   const result = compute({
     ...data,
     games,
+    week: data.week,
     matchups: [{ id: matchup.id, date: matchup.date, away, home, neutral: matchup.neutral }],
-  }, 3, 2, 'recent')
+  }, 3, 2, 'recent', null, marketOdds)
   const game = result?.matchups?.[0]
-  if (!game?.winner) return null
-  const tie = game.margin < 0.05
+  if (!game) return null
+  const tossup = game.pickType === 'no-pick' && !game.modelOnly
   return {
-    winnerId: tie ? null : game.winner.id,
-    winnerAbbr: tie ? null : game.winner.abbr,
+    winnerId: tossup ? null : game.winner?.id ?? null,
+    winnerAbbr: tossup ? null : game.winner?.abbr ?? null,
     margin: game.margin,
-    tie,
+    tie: false,
+    pickType: game.pickType,
+    modelOnly: game.modelOnly,
+    modelMargin: game.modelMargin,
+    blendedMargin: game.blendedMargin,
     awayPoints: game.awayPoints,
     homePoints: game.homePoints,
-    pWin: tie ? 0.5 : 1 / (1 + Math.exp(-game.margin / 7)),
+    pWin: game.pWin,
+    rulesVersion: game.rulesVersion,
+    spreadAtPick: game.spreadAtPick,
+    spreadSource: game.spreadSource,
+    qb1Out: game.qb1Out,
     source: 'pre-kickoff',
   }
 }
@@ -115,12 +172,16 @@ export function preKickoffPick(data, matchup) {
 }
 
 export function boardSnapshot(game) {
-  const tie = game.margin < 0.05
+  const noPick = game.pickType === 'no-pick' || game.modelOnly || !(Number(game.margin) >= 0.5)
   return {
-    winnerId: tie ? null : game.winner?.id,
-    winnerAbbr: tie ? null : game.winner?.abbr,
+    winnerId: noPick ? null : game.winner?.id,
+    winnerAbbr: noPick ? null : game.winner?.abbr,
     margin: game.margin,
-    tie,
+    tie: false,
+    pickType: game.modelOnly || game.pickType === 'no-pick' ? 'no-pick' : 'pick',
+    modelOnly: Boolean(game.modelOnly),
+    spreadAtPick: game.spreadAtPick || null,
+    rulesVersion: game.rulesVersion || null,
     source: 'board',
     savedAt: new Date().toISOString(),
   }
@@ -128,6 +189,7 @@ export function boardSnapshot(game) {
 
 export function gradePick(pick, final) {
   if (!final) return null
+  if (pick?.pickType === 'no-pick' || pick?.modelOnly) return 'no-pick'
   if (!pick || pick.tie || pick.winnerId == null) return '–'
   const awayPoints = final.away.points
   const homePoints = final.home.points

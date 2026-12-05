@@ -30,10 +30,12 @@ export function frozenPick(file, game) {
 export function officialPickText(game, frozen, format = value => (Number.isFinite(Number(value)) ? Number(value).toFixed(1) : '—')) {
   const pick = frozen?.pick
   if (pick) {
-    if (pick.tie || !(Number(pick.margin) >= 0.05) || !pick.winnerAbbr) return 'Toss-up'
+    if (pick.modelOnly) return 'Model only'
+    if (pick.pickType === 'no-pick' || pick.tie || !(Number(pick.margin) >= 0.5) || !pick.winnerAbbr) return 'Toss-up'
     return `${pick.winnerAbbr} by ${format(pick.margin)}`
   }
-  if (!game?.winner?.abbr || !(Number(game.margin) >= 0.05)) return game ? 'Toss-up' : '—'
+  if (game?.modelOnly) return 'Model only'
+  if (game?.pickType === 'no-pick' || !game?.winner?.abbr || !(Number(game.margin) >= 0.5)) return game ? 'Toss-up' : '—'
   return `${game.winner.abbr} by ${format(game.margin)}`
 }
 
@@ -42,6 +44,7 @@ export function gradeOfficialPick(game, frozen) {
     const mark = gradePick(frozen.pick, game?.final)
     if (mark === 'W') return 'win'
     if (mark === 'L') return 'loss'
+    if (mark === 'no-pick') return null
     if (mark === '–') return 'push'
     return null
   }

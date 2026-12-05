@@ -75,6 +75,11 @@ def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
         sp_home = close_odds(odds.get("pointSpread"), "home")
         if ml_away is None and ml_home is None and home_line is None:
             continue
+        total = odds.get("overUnder")
+        try:
+            total = float(total) if total is not None and total != "" else None
+        except (TypeError, ValueError):
+            total = None
         games[f"{away}-{home}"] = {
             "away": away,
             "home": home,
@@ -93,6 +98,8 @@ def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
                 home: None if sp_home is None else {"line": home_line, "price": sp_home, "book": provider},
             },
         }
+        if total is not None:
+            games[f"{away}-{home}"]["total"] = {"line": total, "book": provider, "asOf": fetched}
     return {
         "season": season,
         "week": week,
