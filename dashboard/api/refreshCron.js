@@ -18,6 +18,9 @@ const WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
 // Same UTC hours as the weekly GitHub crons. Those instants are morning
 // in both Eastern Standard Time and Eastern Daylight Time.
 const WEEKLY_UTC = [
+  // Sunday 04:00 UTC is 11:00 PM Saturday EST and 12:00 AM Sunday EDT.
+  // Both are before Sunday 1:00 AM Eastern.
+  { day: 0, hour: 4 },
   { day: 0, hour: 11 },
   { day: 2, hour: 11 },
   { day: 4, hour: 11 },
@@ -52,13 +55,20 @@ export function refreshPlan(now) {
 
   const et = easternParts(date)
   const minute = et.hour * 60 + et.minute
+  // Saturday 11:15 PM–11:59 PM Eastern rebuilds the week before Sunday 1:00 AM.
+  // In summer that instant is Sunday 03:00 UTC, which is not the 04:00 UTC slot.
+  if (et.day === 6 && minute >= 23 * 60 + 15) return plan('weekly')
   // Sunday 9:00 AM–11:59 PM Eastern, so Sunday Night Football gets refreshed.
   // The last tick is 11:53 PM.
   if (et.day === 0 && minute >= 9 * 60) return plan('gameday')
-  // Monday 1:23 PM and 4:23 PM Eastern. The window covers the :23 tick and
-  // Vercel jitter. Thursday afternoon and the Monday :53 ticks stay outside.
-  if (et.day === 1 && ((minute >= 13 * 60 + 15 && minute < 13 * 60 + 45) || (minute >= 16 * 60 + 15 && minute < 16 * 60 + 45))) return plan('gameday')
-  // Monday and Thursday 6:00–11:30 PM Eastern. Through 11:59 PM covers jitter.
+  // Saturday 11:00 AM–11:14 PM Eastern. Week 13 and later have Saturday games.
+  if (et.day === 6 && minute >= 11 * 60) return plan('gameday')
+  // Monday and Thursday 1:23 PM and 4:23 PM Eastern. The window covers the
+  // :23 tick and jitter. The :53 ticks stay outside so the afternoon is one
+  // dispatch per hour. Thursday afternoon used to return null, so those
+  // daytime ticks never dispatched.
+  if ((et.day === 1 || et.day === 4) && ((minute >= 13 * 60 + 15 && minute < 13 * 60 + 45) || (minute >= 16 * 60 + 15 && minute < 16 * 60 + 45))) return plan('gameday')
+  // Monday and Thursday 6:00–11:59 PM Eastern.
   if ((et.day === 1 || et.day === 4) && minute >= 18 * 60) return plan('gameday')
   return null
 }

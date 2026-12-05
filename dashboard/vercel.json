@@ -8,35 +8,13 @@
     }
   },
   "schedules": {
-    "refresh-sunday": {
-      "schedule": "23,53 9-23 * * 0",
-      "timezone": "America/New_York",
-      "path": "/api/cron/refresh",
-      "requestMethod": "GET"
-    },
-    "refresh-primetime": {
-      "schedule": "23,53 13,16,18-23 * * 1,4",
-      "timezone": "America/New_York",
-      "path": "/api/cron/refresh",
-      "requestMethod": "GET"
-    },
-    "refresh-weekly-tue": {
-      "schedule": "23 11 * * 2",
-      "path": "/api/cron/refresh",
-      "requestMethod": "GET"
-    },
-    "refresh-weekly-thu": {
-      "schedule": "23 11 * * 4",
+    "refresh-before-sunday": {
+      "schedule": "23 4 * * 0",
       "path": "/api/cron/refresh",
       "requestMethod": "GET"
     },
     "refresh-weekly-fri": {
       "schedule": "23 15 * * 5",
-      "path": "/api/cron/refresh",
-      "requestMethod": "GET"
-    },
-    "refresh-weekly-sun": {
-      "schedule": "23 11 * * 0",
       "path": "/api/cron/refresh",
       "requestMethod": "GET"
     }

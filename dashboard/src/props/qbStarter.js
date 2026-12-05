@@ -189,7 +189,9 @@ export function applyQbStarter(players, week, games = null) {
       continue
     }
     if (player.position === 'QB' && sameQb(player.name, spec.qb)) {
-      player.stats.passYds = { ...(player.stats.passYds || {}), projection: spec.passYds, baseline: spec.passYdsBeforeDefense, sample: spec.careerAttempts }
+      if (spec.passYds != null) {
+        player.stats.passYds = { ...(player.stats.passYds || {}), projection: spec.passYds, baseline: spec.passYdsBeforeDefense, sample: spec.careerAttempts }
+      }
       continue
     }
     if (['WR', 'TE', 'RB'].includes(player.position) && !player.stats.recYds?.pipeline && player.stats.recYds) {

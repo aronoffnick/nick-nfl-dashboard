@@ -267,21 +267,11 @@
       "ARI": {
         "season": 2026,
         "team": "ARI",
-        "qb": "Carson Beck",
-        "out": "Josh Johnson",
-        "note": "QB override: Beck starting (Johnson not starting)",
-        "careerAttempts": 18,
-        "attemptsPerGame": 36.17,
-        "yardsPerAttempt": 6.628,
-        "defenseFactor": 1.03,
-        "passYdsBeforeDefense": 239.7,
-        "passYds": 246.9,
+        "qb": "Kedon Slovis",
+        "out": "Carson Beck",
+        "note": "QB override: Slovis starting (Beck out)",
         "efficiency": 1.0,
-        "outYardsPerAttempt": 4.702,
-        "backupYardsPerAttempt": 6.684,
-        "sample2026Attempts": 18,
-        "detail": "Career 18 attempts, 108 yards, 0 TD, 2 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (1843 attempts) with a 200-attempt prior. 2026 alone is 18 attempts and 108 yards. Efficiency is points per attempt versus Josh Johnson's 2026 (47 attempts, 4.70 yards per attempt). Week 13 pass yards use the PHI pass-defense factor already on the Josh Johnson scatter projection (1.03). ESPN's depth chart lists Beck ahead of Slovis. Beck is questionable, not out. Johnson's week-12 starter tag does not carry into week 13. The formula gives 1.4282 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
-        "uncappedEfficiency": 1.4282
+        "detail": "Week 13 starter is Kedon Slovis. Carson Beck is out. This entry names the starter only and does not reuse Beck's pass-yard fit. Efficiency stays at 1.0, so Arizona's team score is not scaled."
       },
       "NO": {
         "season": 2026,

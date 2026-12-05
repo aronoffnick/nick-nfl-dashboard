@@ -154,7 +154,7 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
       : `No individual legs currently satisfy the Bets signal, FLYERS Safe screen, Player Projection target, and ${scope} hit requirements.`
   return <><section className="parlays-section pilot-parlay-stack" aria-label="Parlays">
     <FavoritePosition data={data} matchup={matchup} roster={roster} halfLife={halfLife} lookback={window}/>
-    <p className="prop-help">The bet generator is on the <a href="#parlay-generator">home page</a>.</p>
+    <p className="prop-help">The bet generator is kept in the app and is not mounted on the matchups page.</p>
     <NotableBreakouts profiles={profiles}/>
     <NotableFlyers flyers={flyerHits} profiles={profiles} scorers={scorers}/>
     <section className="pilot-board" aria-label="Core parlay legs">

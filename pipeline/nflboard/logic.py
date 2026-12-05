@@ -977,9 +977,21 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
         margin = resolved["margin"]
         margin_source = resolved["source"]
         points = resolved.get("points") or {}
+
+        def shown_points(abbr, season_pts):
+            """Board points win when the favorite came from the board.
+
+            Season scoring stays in place only when the board did not carry a
+            total for that side. Mixing the two is how a board favorite can
+            sit next to projected points that name the other team.
+            """
+            if margin_source == "board" and points.get(abbr) is not None:
+                return points[abbr]
+            return season_pts
+
         for abbr, pts in ((away, away_pts), (home, home_pts)):
             side_p = resolved["probs"][abbr]
-            center = pts if pts is not None else points.get(abbr)
+            center = shown_points(abbr, pts)
             record = scoring.get(abbr, {}).get("record") or ""
             legs.append({
                 "id": f"ml:{abbr}",
@@ -1026,8 +1038,8 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
             "marginSource": margin_source,
             "boardMargin": round_num(abs(margin), 1) if margin_source == "board" and margin is not None else None,
             "win_prob_model": round_num(win_prob, 4) if win_prob is not None else None,
-            "awayPoints": round_num(away_pts, 1),
-            "homePoints": round_num(home_pts, 1),
+            "awayPoints": round_num(shown_points(away, away_pts) if resolved is not None else away_pts, 1),
+            "homePoints": round_num(shown_points(home, home_pts) if resolved is not None else home_pts, 1),
             "note": margin_note,
         },
         "market": None,

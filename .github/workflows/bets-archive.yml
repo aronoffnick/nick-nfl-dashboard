@@ -3,10 +3,18 @@ name: Pregame Bets archive
 # Captures the public Matchups homepage and each upcoming game's four Bets
 # tabs in the half hour before kickoff. Scheduled runs commit to bets-archive,
 # which does not deploy. A manual run uploads one game as an artifact.
-# Thursday 8:15 PM ET is 01:15 UTC. Hours 0-5 cover that window (00:52 and 01:07).
+# GitHub drops schedules that fire every 15 minutes, which is why this
+# workflow had only run once. These ticks sit inside the 30 minutes before
+# the usual kickoff windows, off the top of the hour. 04:37 UTC Sunday is
+# 11:37 PM Saturday EST and 12:37 AM Sunday EDT, both before Sunday 1:00 AM ET.
+# A run still captures only when a kickoff is inside that half hour.
 on:
   schedule:
-    - cron: '7,22,37,52 0-5,12-23 * * *'
+    - cron: '37 4 * * 0'
+    - cron: '7,37 17 * * 0,6'
+    - cron: '7,37 21 * * 0,6'
+    - cron: '52 0 * * 1,2,5'
+    - cron: '7 1 * * 1,2,5'
   workflow_dispatch:
 
 permissions:
