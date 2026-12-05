@@ -2,11 +2,13 @@
   "schemaVersion": 1,
   "season": 2026,
   "week": 14,
-  "generatedAt": "2026-12-04T04:34:08Z",
+  "generatedAt": "2026-12-05T06:38:46Z",
   "defaults": {
     "halfLife": 3,
     "homeAdvantage": 2.0,
-    "mode": "recent"
+    "mode": "recent",
+    "rulesVersion": "v3-2026-12-04",
+    "pickHfa": 1.0
   },
   "games": [
     {
@@ -16,17 +18,17 @@
       "kickoff": "2026-12-11T01:15:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": -294,
-          "home": 240
+          "away": -281,
+          "home": 230
         },
         "spread": {
-          "homeLine": 6.5,
-          "awayLine": -6.5,
-          "awayPrice": -106,
-          "homePrice": -113
+          "homeLine": 6.0,
+          "awayLine": -6.0,
+          "awayPrice": -110,
+          "homePrice": -109
         }
       },
       "awayId": "16",
@@ -34,12 +36,25 @@
       "pick": {
         "winnerId": "16",
         "winnerAbbr": "MIN",
-        "margin": 2.5,
+        "margin": 5.602,
         "tie": false,
-        "awayPoints": 21.0,
-        "homePoints": 18.5,
-        "pWin": 0.5883486248147178,
-        "source": "pre-kickoff"
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -4.409,
+        "blendedMargin": -5.602,
+        "awayPoints": 21,
+        "homePoints": 23,
+        "pWin": 0.673,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "NE +6",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 3.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 67.3,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -50,11 +65,11 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": -102,
-          "home": -116
+          "home": -115
         },
         "spread": {
           "homeLine": -1.5,
@@ -68,12 +83,25 @@
       "pick": {
         "winnerId": "5",
         "winnerAbbr": "CLE",
-        "margin": 5.5,
+        "margin": 2.291,
         "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 4.664,
+        "blendedMargin": 2.291,
         "awayPoints": 18.5,
         "homePoints": 24,
-        "pWin": 0.6869103646603125,
-        "source": "pre-kickoff"
+        "pWin": 0.5727,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "CLE -1.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 3.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 57.3,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -84,11 +112,11 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": -1280,
-          "home": 780
+          "away": -1300,
+          "home": 790
         },
         "spread": {
           "homeLine": 15.5,
@@ -102,12 +130,25 @@
       "pick": {
         "winnerId": "3",
         "winnerAbbr": "CHI",
-        "margin": 5.0,
+        "margin": 15.534,
         "tie": false,
-        "awayPoints": 25.0,
-        "homePoints": 20.0,
-        "pWin": 0.6713474534827301,
-        "source": "pre-kickoff"
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -15.636,
+        "blendedMargin": -15.534,
+        "awayPoints": 25,
+        "homePoints": 20.5,
+        "pWin": 0.893,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "MIA +15.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 89.3,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -118,8 +159,8 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": -176,
           "home": 148
@@ -134,14 +175,27 @@
       "awayId": "7",
       "homeId": "20",
       "pick": {
-        "winnerId": "20",
-        "winnerAbbr": "NYJ",
-        "margin": 1,
+        "winnerId": "7",
+        "winnerAbbr": "DEN",
+        "margin": 3.729,
         "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -4.418,
+        "blendedMargin": -3.729,
         "awayPoints": 22,
         "homePoints": 23,
-        "pWin": 0.5356536708339716,
-        "source": "pre-kickoff"
+        "pWin": 0.6173,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "NYJ +3.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 61.7,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -152,30 +206,43 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": -138,
-          "home": 116
+          "home": 117
         },
         "spread": {
           "homeLine": 2.5,
           "awayLine": -2.5,
-          "awayPrice": -109,
-          "homePrice": -110
+          "awayPrice": -110,
+          "homePrice": -109
         }
       },
       "awayId": "34",
       "homeId": "28",
       "pick": {
-        "winnerId": null,
-        "winnerAbbr": null,
-        "margin": 0,
-        "tie": true,
+        "winnerId": "34",
+        "winnerAbbr": "HOU",
+        "margin": 3.3,
+        "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -5.7,
+        "blendedMargin": -3.3,
         "awayPoints": 23,
         "homePoints": 23,
-        "pWin": 0.5,
-        "source": "pre-kickoff"
+        "pWin": 0.6041,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "WSH +2.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 60.4,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -186,8 +253,8 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": 155,
           "home": -185
@@ -204,12 +271,25 @@
       "pick": {
         "winnerId": "21",
         "winnerAbbr": "PHI",
-        "margin": 3.0,
+        "margin": 2.509,
         "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -0.464,
+        "blendedMargin": 2.509,
         "awayPoints": 21.5,
-        "homePoints": 24.5,
-        "pWin": 0.6055324872205857,
-        "source": "pre-kickoff"
+        "homePoints": 25,
+        "pWin": 0.5795,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "PHI -3.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 3.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 58.0,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -220,30 +300,43 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": 105,
-          "home": -124
+          "away": -110,
+          "home": -108
         },
         "spread": {
-          "homeLine": -1.5,
-          "awayLine": 1.5,
-          "awayPrice": -110,
-          "homePrice": -110
+          "homeLine": 1.5,
+          "awayLine": -1.5,
+          "awayPrice": 103,
+          "homePrice": -123
         }
       },
       "awayId": "12",
       "homeId": "4",
       "pick": {
-        "winnerId": "4",
-        "winnerAbbr": "CIN",
-        "margin": 1,
+        "winnerId": "12",
+        "winnerAbbr": "KC",
+        "margin": 1.207,
         "tie": false,
-        "awayPoints": 21,
-        "homePoints": 22,
-        "pWin": 0.5356536708339716,
-        "source": "pre-kickoff"
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -0.327,
+        "blendedMargin": -1.207,
+        "awayPoints": 20.5,
+        "homePoints": 21.5,
+        "pWin": 0.5385,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "CIN +1.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 53.8,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -254,8 +347,8 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": 240,
           "home": -294
@@ -272,12 +365,25 @@
       "pick": {
         "winnerId": "29",
         "winnerAbbr": "CAR",
-        "margin": 9.0,
+        "margin": 7.575,
         "tie": false,
-        "awayPoints": 17.0,
-        "homePoints": 26.0,
-        "pWin": 0.7834209042318241,
-        "source": "pre-kickoff"
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 10.8,
+        "blendedMargin": 7.575,
+        "awayPoints": 20.5,
+        "homePoints": 26,
+        "pWin": 0.7277,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "CAR -6.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 3.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 72.8,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -288,8 +394,8 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": 109,
           "home": -128
@@ -304,14 +410,27 @@
       "awayId": "27",
       "homeId": "33",
       "pick": {
-        "winnerId": "27",
-        "winnerAbbr": "TB",
-        "margin": 1.0,
+        "winnerId": null,
+        "winnerAbbr": null,
+        "margin": 0.342,
         "tie": false,
-        "awayPoints": 24.0,
-        "homePoints": 23.0,
-        "pWin": 0.5356536708339716,
-        "source": "pre-kickoff"
+        "pickType": "no-pick",
+        "modelOnly": false,
+        "modelMargin": -3.132,
+        "blendedMargin": 0.342,
+        "awayPoints": 24,
+        "homePoints": 24,
+        "pWin": 0.5109,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "BAL -1.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 51.1,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -322,11 +441,11 @@
       "kickoff": "2026-12-13T18:00:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": 571,
-          "home": -820
+          "away": 566,
+          "home": -810
         },
         "spread": {
           "homeLine": -12.5,
@@ -340,12 +459,25 @@
       "pick": {
         "winnerId": "8",
         "winnerAbbr": "DET",
-        "margin": 10.5,
+        "margin": 14.573,
         "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 20.791,
+        "blendedMargin": 14.573,
         "awayPoints": 22,
         "homePoints": 32.5,
-        "pWin": 0.8175744761936437,
-        "source": "pre-kickoff"
+        "pWin": 0.8782,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "DET -12.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 87.8,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -356,11 +488,11 @@
       "kickoff": "2026-12-13T21:05:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": 141,
-          "home": -167
+          "away": 138,
+          "home": -164
         },
         "spread": {
           "homeLine": -3.0,
@@ -374,12 +506,25 @@
       "pick": {
         "winnerId": "13",
         "winnerAbbr": "LV",
-        "margin": 4.5,
+        "margin": 3.74,
         "tie": false,
-        "awayPoints": 21.5,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 5.959,
+        "blendedMargin": 3.74,
+        "awayPoints": 21,
         "homePoints": 26,
-        "pWin": 0.6553990357712653,
-        "source": "pre-kickoff"
+        "pWin": 0.6176,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "LV -3",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 61.8,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -390,17 +535,17 @@
       "kickoff": "2026-12-13T21:25:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": 151,
-          "home": -180
+          "away": null,
+          "home": null
         },
         "spread": {
           "homeLine": -3.5,
           "awayLine": 3.5,
-          "awayPrice": -115,
-          "homePrice": -104
+          "awayPrice": null,
+          "homePrice": null
         }
       },
       "awayId": "14",
@@ -408,12 +553,25 @@
       "pick": {
         "winnerId": "25",
         "winnerAbbr": "SF",
-        "margin": 1,
+        "margin": 3.929,
         "tie": false,
-        "awayPoints": 22.5,
-        "homePoints": 23.5,
-        "pWin": 0.5356536708339716,
-        "source": "pre-kickoff"
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 5.214,
+        "blendedMargin": 3.929,
+        "awayPoints": 21,
+        "homePoints": 24,
+        "pWin": 0.6233,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "SF -3.5",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 62.3,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -424,11 +582,11 @@
       "kickoff": "2026-12-13T21:25:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": 263,
-          "home": -326
+          "away": 257,
+          "home": -318
         },
         "spread": {
           "homeLine": -7.0,
@@ -442,12 +600,25 @@
       "pick": {
         "winnerId": "26",
         "winnerAbbr": "SEA",
-        "margin": 2.5,
+        "margin": 5.596,
         "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 1.382,
+        "blendedMargin": 5.596,
         "awayPoints": 20,
         "homePoints": 22.5,
-        "pWin": 0.5883486248147178,
-        "source": "pre-kickoff"
+        "pWin": 0.6728,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "SEA -7",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 67.3,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -458,8 +629,8 @@
       "kickoff": "2026-12-14T01:20:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
           "away": -152,
           "home": 128
@@ -476,12 +647,25 @@
       "pick": {
         "winnerId": "2",
         "winnerAbbr": "BUF",
-        "margin": 4,
+        "margin": 5.157,
         "tie": false,
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": -11.627,
+        "blendedMargin": -5.157,
         "awayPoints": 23.5,
         "homePoints": 19.5,
-        "pWin": 0.6390927451628512,
-        "source": "pre-kickoff"
+        "pWin": 0.66,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "GB +3",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 0.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 66.0,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     },
@@ -492,11 +676,11 @@
       "kickoff": "2026-12-15T01:15:00Z",
       "neutral": false,
       "odds": {
-        "asOf": "Dec 3, 6:38 AM ET",
-        "book": "Draft Kings",
+        "asOf": "Dec 5, 1:38 AM ET",
+        "book": "DraftKings",
         "moneyline": {
-          "away": 261,
-          "home": -322
+          "away": 251,
+          "home": -310
         },
         "spread": {
           "homeLine": -7.0,
@@ -510,12 +694,25 @@
       "pick": {
         "winnerId": "30",
         "winnerAbbr": "JAX",
-        "margin": 6.5,
+        "margin": 8.441,
         "tie": false,
-        "awayPoints": 18.5,
-        "homePoints": 25.0,
-        "pWin": 0.7167853694650885,
-        "source": "pre-kickoff"
+        "pickType": "pick",
+        "modelOnly": false,
+        "modelMargin": 12.764,
+        "blendedMargin": 8.441,
+        "awayPoints": 19.5,
+        "homePoints": 25,
+        "pWin": 0.7503,
+        "rulesVersion": "v3-2026-12-04",
+        "spreadAtPick": "JAX -7",
+        "spreadSource": "ESPN scoreboard API (DraftKings lines)",
+        "qb1Out": {
+          "away": 3.0,
+          "home": 0.0
+        },
+        "source": "pre-kickoff",
+        "winProbPct": 75.0,
+        "asOf": "Dec 5, 1:38 AM ET"
       },
       "locked": false
     }

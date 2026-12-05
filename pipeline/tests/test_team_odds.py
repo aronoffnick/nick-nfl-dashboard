@@ -9,6 +9,21 @@ from team_odds import LIVE_URL, apply_saved_team_odds, close_odds, current_and_n
 
 
 class TeamOddsTest(unittest.TestCase):
+    def test_draft_kings_spelling_is_one_word(self):
+        board = {"events": [{"competitions": [{
+            "status": {"type": {"state": "pre"}},
+            "competitors": [
+                {"homeAway": "away", "team": {"abbreviation": "GB"}},
+                {"homeAway": "home", "team": {"abbreviation": "NO"}},
+            ],
+            "odds": [{"spread": -3.5, "provider": {"displayName": "Draft Kings"},
+                      "moneyline": {"away": {"close": {"odds": "-170"}}, "home": {"close": {"odds": "+150"}}},
+                      "pointSpread": {"away": {"close": {"odds": "-110"}}, "home": {"close": {"odds": "-110"}}}}],
+        }]}]}
+        parsed = parse_board(board, 2026, 13, "Dec 5, 1:30 AM ET")
+        self.assertEqual(parsed["games"]["GB-NO"]["book"], "DraftKings")
+        self.assertEqual(parsed["games"]["GB-NO"]["moneyline"]["GB"]["book"], "DraftKings")
+
     def test_close_odds_and_unstarted_games_only(self):
         self.assertEqual(close_odds({"away": {"close": {"odds": "-110"}}}, "away"), -110)
         self.assertIsNone(close_odds({}, "home"))
