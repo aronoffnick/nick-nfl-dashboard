@@ -16758,9 +16758,15 @@
       },
       "resolved": [],
       "gaps": [
-        "4 legs had no book price"
+        "3 legs had no book price"
       ],
       "dropped": [
+        {
+          "player": "Jahmyr Gibbs",
+          "team": "DET",
+          "reason": "Questionable",
+          "label": "Jahmyr Gibbs"
+        },
         {
           "player": "Austin Hooper",
           "team": "ATL",
@@ -17832,121 +17838,6 @@
           "market_p": 0.4877
         },
         {
-          "id": "prop:jahmyr gibbs:Receptions:Over:4.5",
-          "kind": "prop",
-          "player": "Jahmyr Gibbs",
-          "team": "DET",
-          "pos": "RB",
-          "market": "Receptions",
-          "side": "Over",
-          "line": 4.5,
-          "label": "Jahmyr Gibbs over 4.5 Receptions",
-          "card_label": "Jahmyr Gibbs \u00b7 over 4.5 Receptions",
-          "p": 0.558,
-          "modelP": 0.558,
-          "normalP": 0.5,
-          "mu": 4.7884,
-          "sigma": 1.98,
-          "sigmaSource": "player",
-          "sigmaN": 11,
-          "modelLine": 4.5,
-          "pLine": 4.5,
-          "center": 4.5,
-          "center_kind": "mean",
-          "season": "Over in 7 of 11",
-          "price": 133,
-          "book": "Novig",
-          "price_str": "+133 Novig",
-          "asof": "Dec 6, 1:02 PM ET",
-          "priced": true,
-          "direction": "over",
-          "rating": 56,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 0.0,
-          "defense": "ATL",
-          "espnId": "4429795",
-          "value": {
-            "implied": 0.4292,
-            "devig": 0.4261,
-            "edge": 0.1319,
-            "ev": 0.3001,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": true,
-            "tag": "big",
-            "gap": {
-              "edge": 0.13190194351054463,
-              "ratio": 1.3095577215189875,
-              "bookProb": 0.4260980564894554,
-              "vigRemoved": true,
-              "likely": true,
-              "big": true
-            }
-          },
-          "features": {
-            "signal": 4.929465493156529,
-            "signalParts": {
-              "rising": false,
-              "outputRising": true,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.9294654931565292
-            },
-            "trend": {
-              "usage": "down",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.03,
-              "offense": 1.01,
-              "defense": 1.02,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 0.291,
-              "volatility": 13.236,
-              "sharpe": 0.022,
-              "upsideCapture": 1.352,
-              "downsideCapture": 0.961,
-              "beta": 0.747,
-              "skew": 0.13,
-              "tailRate": 0.053,
-              "qbCorrelation": 0.207
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 4,
-              "signals": {
-                "redZoneShare": 0.87,
-                "inside10Share": 0.919,
-                "snapShareRising": false,
-                "opportunitiesRising": true
-              },
-              "flags": [
-                "priorSpike"
-              ],
-              "negative": {
-                "priorSpike": 0.63
-              },
-              "opponent": "ATL"
-            },
-            "scores": {
-              "signal": 4.929465493156529,
-              "trendUsage": -1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.030000000000000027,
-              "stocks": 0.022,
-              "breakout": 4.0
-            }
-          },
-          "boost": 1.0,
-          "oppositePrice": -137,
-          "market_p": 0.4261
-        },
-        {
           "id": "prop:drake london:Receptions:Under:5.5",
           "kind": "prop",
           "player": "Drake London",
@@ -18566,118 +18457,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:jahmyr gibbs:Rec yds:Under:38.5",
-          "kind": "prop",
-          "player": "Jahmyr Gibbs",
-          "team": "DET",
-          "pos": "RB",
-          "market": "Rec yds",
-          "side": "Under",
-          "line": 38.5,
-          "label": "Jahmyr Gibbs under 38.5 Rec yds",
-          "card_label": "Jahmyr Gibbs \u00b7 under 38.5 receiving yards",
-          "p": 0.413,
-          "modelP": 0.521,
-          "normalP": 0.505,
-          "mu": 37.1308,
-          "sigma": 25.68,
-          "sigmaSource": "player",
-          "sigmaN": 11,
-          "modelLine": 38.5,
-          "pLine": 31.5,
-          "center": 38.2,
-          "center_kind": "mean",
-          "season": "Under in 6 of 11",
-          "price": -105,
-          "book": "Hard Rock",
-          "price_str": "-105 Hard Rock \u00b7 nearest line 31.5 (model 38.5, -7)",
-          "asof": "Dec 6, 1:02 PM ET",
-          "priced": true,
-          "direction": "under",
-          "rating": 41,
-          "flags": "nearest line, not the model line",
-          "confidence": "",
-          "model_edge_pct": -0.8,
-          "defense": "ATL",
-          "espnId": "4429795",
-          "value": {
-            "implied": 0.5122,
-            "devig": 0.4944,
-            "edge": -0.0814,
-            "ev": -0.1937,
-            "vigRemoved": true,
-            "value": false,
-            "mismatch": false,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 4.929465493156529,
-            "signalParts": {
-              "rising": false,
-              "outputRising": true,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.9294654931565292
-            },
-            "trend": {
-              "usage": "down",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.03,
-              "offense": 1.01,
-              "defense": 1.02,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 0.291,
-              "volatility": 13.236,
-              "sharpe": 0.022,
-              "upsideCapture": 1.352,
-              "downsideCapture": 0.961,
-              "beta": 0.747,
-              "skew": 0.13,
-              "tailRate": 0.053,
-              "qbCorrelation": 0.207
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 4,
-              "signals": {
-                "redZoneShare": 0.87,
-                "inside10Share": 0.919,
-                "snapShareRising": false,
-                "opportunitiesRising": true
-              },
-              "flags": [
-                "priorSpike"
-              ],
-              "negative": {
-                "priorSpike": 0.63
-              },
-              "opponent": "ATL"
-            },
-            "scores": {
-              "signal": 4.929465493156529,
-              "trendUsage": -1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.030000000000000027,
-              "stocks": 0.022,
-              "breakout": 4.0
-            }
-          },
-          "boost": 1.0,
-          "bookLine": 31.5,
-          "lineDiff": -7,
-          "oppositePrice": -110,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.4944
-        },
-        {
           "id": "prop:jameson williams:Rec yds:Under:61.5",
           "kind": "prop",
           "player": "Jameson Williams",
@@ -18881,112 +18660,6 @@
           "priceSource": "nearest-line",
           "source": "nearest-line",
           "market_p": 0.5038
-        },
-        {
-          "id": "prop:jahmyr gibbs:Rush yds:Under:137.5",
-          "kind": "prop",
-          "player": "Jahmyr Gibbs",
-          "team": "DET",
-          "pos": "RB",
-          "market": "Rush yds",
-          "side": "Under",
-          "line": 137.5,
-          "label": "Jahmyr Gibbs under 137.5 Rush yds",
-          "card_label": "Jahmyr Gibbs \u00b7 under 137.5 rushing yards",
-          "p": 0.52,
-          "modelP": 0.52,
-          "normalP": 0.501,
-          "mu": 135.2449,
-          "sigma": 45.73,
-          "sigmaSource": "player",
-          "sigmaN": 11,
-          "modelLine": 137.5,
-          "pLine": 137.5,
-          "center": 137.4,
-          "center_kind": "mean",
-          "season": "Under in 6 of 11",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "under",
-          "rating": 52,
-          "flags": "getoddy snapshot line is 106.5",
-          "confidence": "",
-          "model_edge_pct": -0.1,
-          "defense": "ATL",
-          "espnId": "4429795",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 4.929465493156529,
-            "signalParts": {
-              "rising": false,
-              "outputRising": true,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.9294654931565292
-            },
-            "trend": {
-              "usage": "down",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.03,
-              "offense": 1.01,
-              "defense": 1.02,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 0.291,
-              "volatility": 13.236,
-              "sharpe": 0.022,
-              "upsideCapture": 1.352,
-              "downsideCapture": 0.961,
-              "beta": 0.747,
-              "skew": 0.13,
-              "tailRate": 0.053,
-              "qbCorrelation": 0.207
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 4,
-              "signals": {
-                "redZoneShare": 0.87,
-                "inside10Share": 0.919,
-                "snapShareRising": false,
-                "opportunitiesRising": true
-              },
-              "flags": [
-                "priorSpike"
-              ],
-              "negative": {
-                "priorSpike": 0.63
-              },
-              "opponent": "ATL"
-            },
-            "scores": {
-              "signal": 4.929465493156529,
-              "trendUsage": -1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.030000000000000027,
-              "stocks": 0.022,
-              "breakout": 4.0
-            }
-          },
-          "boost": 1.0
         },
         {
           "id": "prop:amon ra st brown:Rec yds:Over:84.5",
@@ -19576,7 +19249,6 @@
         "prop:amon ra st brown:Receptions:Over:6.5|prop:kyle pitts:Receptions:Under:3.5": 0.12,
         "prop:isaac teslaa:Receptions:Under:1.5|prop:kyle pitts:Receptions:Under:3.5": -0.12,
         "prop:kyle pitts:Rec yds:Under:30.5|prop:kyle pitts:Receptions:Under:3.5": 0.6609,
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:kyle pitts:Receptions:Under:3.5": 0.12,
         "prop:drake london:Receptions:Under:5.5|prop:kyle pitts:Receptions:Under:3.5": 0.1512,
         "prop:kyle pitts:Receptions:Under:3.5|prop:zachariah branch:Receptions:Under:1.5": 0.1951,
         "prop:kyle pitts:Receptions:Under:3.5|prop:sam laporta:Receptions:Over:3.5": 0.12,
@@ -19591,7 +19263,6 @@
         "prop:isaac teslaa:Rec yds:Under:22.5|prop:isaac teslaa:Receptions:Under:1.5": 0.7497,
         "prop:isaac teslaa:Rec yds:Under:22.5|prop:kyle pitts:Rec yds:Under:30.5": -0.18,
         "prop:bijan robinson:Rec yds:Under:28.5|prop:isaac teslaa:Rec yds:Under:22.5": -0.18,
-        "prop:isaac teslaa:Rec yds:Under:22.5|prop:jahmyr gibbs:Rec yds:Under:38.5": 0.0431,
         "prop:isaac teslaa:Rec yds:Under:22.5|prop:jameson williams:Rec yds:Under:61.5": 0.0911,
         "prop:drake london:Rec yds:Under:79.5|prop:isaac teslaa:Rec yds:Under:22.5": -0.18,
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:isaac teslaa:Rec yds:Under:22.5": 0.2296,
@@ -19608,19 +19279,11 @@
         "prop:bijan robinson:Rec yds:Under:28.5|prop:bijan robinson:Rush yds:Under:89.5": 0.014,
         "ml:DET|prop:bijan robinson:Rush yds:Under:89.5": 0.22,
         "ml:ATL|prop:bijan robinson:Rush yds:Under:89.5": -0.456,
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:kyle pitts:Rec yds:Under:30.5": -0.18,
         "prop:jameson williams:Rec yds:Under:61.5|prop:kyle pitts:Rec yds:Under:30.5": -0.18,
         "prop:drake london:Rec yds:Under:79.5|prop:kyle pitts:Rec yds:Under:30.5": 0.0484,
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:kyle pitts:Rec yds:Under:30.5": 0.18,
         "prop:kyle pitts:Rec yds:Under:30.5|prop:sam laporta:Rec yds:Under:43.5": -0.18,
         "ml:ATL|prop:kyle pitts:Rec yds:Under:30.5": -0.0528,
-        "prop:drake london:Receptions:Under:5.5|prop:jahmyr gibbs:Receptions:Over:4.5": 0.12,
-        "prop:bijan robinson:Receptions:Under:3.5|prop:jahmyr gibbs:Receptions:Over:4.5": 0.12,
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:zachariah branch:Receptions:Under:1.5": 0.12,
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:khalil herbert:Receptions:Under:1.5": 0.12,
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jahmyr gibbs:Receptions:Over:4.5": -0.7094,
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:jahmyr gibbs:Rush yds:Under:137.5": -0.1407,
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:jared goff:Pass yds:Under:276.5": -0.3502,
         "prop:drake london:Receptions:Under:5.5|prop:zachariah branch:Receptions:Under:1.5": 0.1267,
         "prop:drake london:Receptions:Under:5.5|prop:sam laporta:Receptions:Over:3.5": 0.12,
         "prop:drake london:Rec yds:Under:79.5|prop:drake london:Receptions:Under:5.5": 0.7317,
@@ -19630,16 +19293,10 @@
         "prop:khalil herbert:Receptions:Under:1.5|prop:sam laporta:Receptions:Over:3.5": 0.12,
         "prop:jared goff:Pass yds:Under:276.5|prop:sam laporta:Receptions:Over:3.5": -0.2864,
         "prop:sam laporta:Rec yds:Under:43.5|prop:sam laporta:Receptions:Over:3.5": -0.6645,
-        "prop:bijan robinson:Rec yds:Under:28.5|prop:jahmyr gibbs:Rec yds:Under:38.5": -0.18,
         "prop:bijan robinson:Rec yds:Under:28.5|prop:jameson williams:Rec yds:Under:61.5": -0.18,
         "prop:bijan robinson:Rec yds:Under:28.5|prop:drake london:Rec yds:Under:79.5": -0.1251,
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:bijan robinson:Rec yds:Under:28.5": 0.18,
         "prop:bijan robinson:Rec yds:Under:28.5|prop:sam laporta:Rec yds:Under:43.5": -0.18,
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jameson williams:Rec yds:Under:61.5": -0.1996,
-        "prop:drake london:Rec yds:Under:79.5|prop:jahmyr gibbs:Rec yds:Under:38.5": -0.18,
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jahmyr gibbs:Rush yds:Under:137.5": 0.1718,
-        "prop:amon ra st brown:Rec yds:Over:84.5|prop:jahmyr gibbs:Rec yds:Under:38.5": -0.0467,
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jared goff:Pass yds:Under:276.5": 0.307,
         "prop:drake london:Rec yds:Under:79.5|prop:jameson williams:Rec yds:Under:61.5": -0.18,
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:jameson williams:Rec yds:Under:61.5": 0.0827,
         "prop:jameson williams:Rec yds:Under:61.5|prop:jared goff:Pass yds:Under:276.5": 0.4516,
@@ -19648,9 +19305,6 @@
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:drake london:Rec yds:Under:79.5": 0.18,
         "prop:drake london:Rec yds:Under:79.5|prop:sam laporta:Rec yds:Under:43.5": -0.18,
         "ml:ATL|prop:drake london:Rec yds:Under:79.5": -0.3389,
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:jared goff:Pass yds:Under:276.5": -0.2251,
-        "ml:DET|prop:jahmyr gibbs:Rush yds:Under:137.5": -0.3027,
-        "ml:ATL|prop:jahmyr gibbs:Rush yds:Under:137.5": 0.22,
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:jared goff:Pass yds:Under:276.5": -0.3745,
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:sam laporta:Rec yds:Under:43.5": 0.2213,
         "ml:DET|prop:amon ra st brown:Rec yds:Over:84.5": -0.1466,
@@ -19715,12 +19369,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:sione vaki:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:sione vaki:Receptions:Under:1.5": {
           "r": -0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -19757,12 +19405,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:sione vaki:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:sione vaki:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
@@ -19774,12 +19416,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:sione vaki:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:sione vaki:Receptions:Under:1.5": {
           "r": 0.0,
@@ -19863,12 +19499,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:brock wright:Receptions:Under:1.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:brock wright:Receptions:Under:1.5|prop:drake london:Receptions:Under:5.5": {
           "r": -0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -19905,12 +19535,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:brock wright:Receptions:Under:1.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:brock wright:Receptions:Under:1.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0,
           "rule": null,
@@ -19922,12 +19546,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:brock wright:Receptions:Under:1.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:brock wright:Receptions:Under:1.5": {
           "r": 0.0,
@@ -20004,12 +19622,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:jameson williams:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:jameson williams:Receptions:Over:3.5": {
           "r": 0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -20047,12 +19659,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jameson williams:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:jameson williams:Receptions:Over:3.5": {
           "r": -0.6508,
           "rule": "same_player_rec_yards_receptions",
@@ -20065,12 +19671,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:jameson williams:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:jameson williams:Receptions:Over:3.5": {
           "r": 0.0,
@@ -20139,12 +19739,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:sione vaki:Rush yds:Under:19.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:sione vaki:Rush yds:Under:19.5": {
           "r": 0.0,
           "rule": null,
@@ -20181,12 +19775,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:sione vaki:Rush yds:Under:19.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:sione vaki:Rush yds:Under:19.5": {
           "r": 0.0,
           "rule": null,
@@ -20198,12 +19786,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:sione vaki:Rush yds:Under:19.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:sione vaki:Rush yds:Under:19.5": {
           "r": 0.0,
@@ -20268,12 +19850,6 @@
           "scope": "same-player",
           "empirical": 0.7779
         },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:kyle pitts:Receptions:Under:3.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:kyle pitts:Receptions:Under:3.5": {
           "r": 0.1512,
           "rule": "te_wr_receptions",
@@ -20312,12 +19888,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:kyle pitts:Receptions:Under:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:kyle pitts:Receptions:Under:3.5": {
           "r": 0.0,
           "rule": null,
@@ -20329,12 +19899,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:kyle pitts:Receptions:Under:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:kyle pitts:Receptions:Under:3.5": {
           "r": 0.0,
@@ -20391,12 +19955,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:amon ra st brown:Receptions:Over:6.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:amon ra st brown:Receptions:Over:6.5|prop:drake london:Receptions:Under:5.5": {
           "r": 0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -20434,12 +19992,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:amon ra st brown:Receptions:Over:6.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:amon ra st brown:Receptions:Over:6.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0,
           "rule": null,
@@ -20451,12 +20003,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:amon ra st brown:Receptions:Over:6.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:amon ra st brown:Receptions:Over:6.5": {
           "r": 0.4954,
@@ -20509,12 +20055,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:isaac teslaa:Rec yds:Under:22.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:isaac teslaa:Rec yds:Under:22.5": {
           "r": 0.0,
           "rule": null,
@@ -20551,13 +20091,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:isaac teslaa:Rec yds:Under:22.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0431,
-          "rule": "rb_wr_rec_yards",
-          "n": 10,
-          "scope": "same-team",
-          "empirical": 0.1415
-        },
         "prop:isaac teslaa:Rec yds:Under:22.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0911,
           "rule": "wr_wr_rec_yards",
@@ -20570,12 +20103,6 @@
           "rule": "opposing_pass_catcher_yards",
           "n": "structural",
           "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:22.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:isaac teslaa:Rec yds:Under:22.5": {
           "r": 0.2296,
@@ -20623,12 +20150,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:isaac teslaa:Receptions:Under:1.5": {
           "r": -0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -20666,12 +20187,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:isaac teslaa:Receptions:Under:1.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0,
           "rule": null,
@@ -20683,12 +20198,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:isaac teslaa:Receptions:Under:1.5": {
           "r": 0.0,
@@ -20726,12 +20235,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:bijan robinson:Rush yds:Under:89.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:bijan robinson:Rush yds:Under:89.5|prop:drake london:Receptions:Under:5.5": {
           "r": 0.0,
@@ -20771,12 +20274,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:bijan robinson:Rush yds:Under:89.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:bijan robinson:Rush yds:Under:89.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0,
           "rule": null,
@@ -20788,12 +20285,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:bijan robinson:Rush yds:Under:89.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:bijan robinson:Rush yds:Under:89.5": {
           "r": 0.0,
@@ -20825,12 +20316,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": 0.584
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:kyle pitts:Rec yds:Under:30.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:drake london:Receptions:Under:5.5|prop:kyle pitts:Rec yds:Under:30.5": {
           "r": 0.0,
@@ -20868,12 +20353,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:kyle pitts:Rec yds:Under:30.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:kyle pitts:Rec yds:Under:30.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -20886,12 +20365,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": 0.1563
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:kyle pitts:Rec yds:Under:30.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:kyle pitts:Rec yds:Under:30.5": {
           "r": 0.18,
@@ -20924,99 +20397,6 @@
           "scope": "same-team",
           "empirical": 0.0184
         },
-        "prop:drake london:Receptions:Under:5.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:bijan robinson:Receptions:Under:3.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:zachariah branch:Receptions:Under:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:sam laporta:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:bijan robinson:Rec yds:Under:28.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:khalil herbert:Receptions:Under:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": -0.7094,
-          "rule": "same_player_rec_yards_receptions",
-          "n": 11,
-          "scope": "same-player",
-          "empirical": 0.8618
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:jameson williams:Rec yds:Under:61.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:drake london:Rec yds:Under:79.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": -0.1407,
-          "rule": "same_player_rush_receptions",
-          "n": 11,
-          "scope": "same-player",
-          "empirical": 0.1703
-        },
-        "prop:amon ra st brown:Rec yds:Over:84.5|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:jared goff:Pass yds:Under:276.5": {
-          "r": -0.3502,
-          "rule": "qb_pass_rb_receptions",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.5321
-        },
-        "prop:jahmyr gibbs:Receptions:Over:4.5|prop:sam laporta:Rec yds:Under:43.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:DET|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:ATL|prop:jahmyr gibbs:Receptions:Over:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:bijan robinson:Receptions:Under:3.5|prop:drake london:Receptions:Under:5.5": {
           "r": 0.0,
           "rule": null,
@@ -21048,12 +20428,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:drake london:Receptions:Under:5.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:drake london:Receptions:Under:5.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0,
           "rule": null,
@@ -21066,12 +20440,6 @@
           "n": 11,
           "scope": "same-player",
           "empirical": 0.9002
-        },
-        "prop:drake london:Receptions:Under:5.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:drake london:Receptions:Under:5.5": {
           "r": 0.0,
@@ -21128,12 +20496,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:bijan robinson:Receptions:Under:3.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:bijan robinson:Receptions:Under:3.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0,
           "rule": null,
@@ -21145,12 +20507,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:bijan robinson:Receptions:Under:3.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:bijan robinson:Receptions:Under:3.5": {
           "r": 0.0,
@@ -21200,12 +20556,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:zachariah branch:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:zachariah branch:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
@@ -21217,12 +20567,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:zachariah branch:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:zachariah branch:Receptions:Under:1.5": {
           "r": 0.0,
@@ -21266,12 +20610,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:sam laporta:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:sam laporta:Receptions:Over:3.5": {
           "r": 0.0,
           "rule": null,
@@ -21283,12 +20621,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:sam laporta:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:sam laporta:Receptions:Over:3.5": {
           "r": 0.0,
@@ -21328,12 +20660,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:bijan robinson:Rec yds:Under:28.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:bijan robinson:Rec yds:Under:28.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -21346,12 +20672,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": -0.1579
-        },
-        "prop:bijan robinson:Rec yds:Under:28.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:bijan robinson:Rec yds:Under:28.5": {
           "r": 0.18,
@@ -21383,12 +20703,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:khalil herbert:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:jameson williams:Rec yds:Under:61.5|prop:khalil herbert:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
@@ -21400,12 +20714,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:khalil herbert:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:khalil herbert:Receptions:Under:1.5": {
           "r": 0.0,
@@ -21437,69 +20745,11 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jameson williams:Rec yds:Under:61.5": {
-          "r": -0.1996,
-          "rule": "rb_wr_rec_yards",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": -0.2866
-        },
-        "prop:drake london:Rec yds:Under:79.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.1718,
-          "rule": "same_player_rush_rec_yards",
-          "n": 11,
-          "scope": "same-player",
-          "empirical": 0.2094
-        },
-        "prop:amon ra st brown:Rec yds:Over:84.5|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": -0.0467,
-          "rule": "rb_wr_rec_yards",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.1389
-        },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:jared goff:Pass yds:Under:276.5": {
-          "r": 0.307,
-          "rule": "qb_pass_rb_rec_yards",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.4284
-        },
-        "prop:jahmyr gibbs:Rec yds:Under:38.5|prop:sam laporta:Rec yds:Under:43.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:DET|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:ATL|prop:jahmyr gibbs:Rec yds:Under:38.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:drake london:Rec yds:Under:79.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
           "n": "structural",
           "scope": "opposing"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:jameson williams:Rec yds:Under:61.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:jameson williams:Rec yds:Under:61.5": {
           "r": 0.0827,
@@ -21535,12 +20785,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:drake london:Rec yds:Under:79.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:drake london:Rec yds:Under:79.5": {
           "r": 0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -21571,38 +20815,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": 0.4981
-        },
-        "prop:amon ra st brown:Rec yds:Over:84.5|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:jared goff:Pass yds:Under:276.5": {
-          "r": -0.2251,
-          "rule": "rb_rush_qb_pass",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": -0.3016
-        },
-        "prop:jahmyr gibbs:Rush yds:Under:137.5|prop:sam laporta:Rec yds:Under:43.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:DET|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": -0.3027,
-          "rule": "rb_rush_team_margin",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.3192
-        },
-        "ml:ATL|prop:jahmyr gibbs:Rush yds:Under:137.5": {
-          "r": 0.22,
-          "rule": "opposing_rb_rush_margin",
-          "n": "structural",
-          "scope": "opposing"
         },
         "prop:amon ra st brown:Rec yds:Over:84.5|prop:jared goff:Pass yds:Under:276.5": {
           "r": -0.3745,
@@ -48215,7 +47427,7 @@
         {
           "player": "Jayden Daniels",
           "team": "WAS",
-          "reason": "not on the active roster",
+          "reason": "not the starting quarterback",
           "label": "Jayden Daniels"
         },
         {
@@ -55378,9 +54590,9 @@
       "home": "DEN",
       "kickoff": "Sun Dec 6, 4:05 PM ET",
       "snapshot": {
-        "props_asof": "Dec 6, 3:21 PM ET",
+        "props_asof": "Dec 6, 4:08 PM ET",
         "game_asof": "Dec 6, 3:21 PM ET",
-        "fetched_at": "Dec 6, 3:21 PM ET",
+        "fetched_at": "Dec 6, 4:08 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -55408,7 +54620,7 @@
       },
       "resolved": [],
       "gaps": [
-        "14 legs had no book price"
+        "15 legs had no book price"
       ],
       "dropped": [
         {
@@ -56055,7 +55267,7 @@
           "price": -104,
           "book": "Novig",
           "price_str": "-104 Novig \u00b7 nearest line 14.5 (model 12.5, +2)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 63,
@@ -56066,8 +55278,8 @@
           "espnId": "4711533",
           "value": {
             "implied": 0.5098,
-            "devig": 0.5049,
-            "edge": 0.1221,
+            "devig": 0.5024,
+            "edge": 0.1246,
             "ev": 0.2299,
             "vigRemoved": true,
             "value": true,
@@ -56138,10 +55350,10 @@
           "boost": 1.0,
           "bookLine": 14.5,
           "lineDiff": 2,
-          "oppositePrice": 100,
+          "oppositePrice": -102,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5049
+          "market_p": 0.5024
         },
         {
           "id": "prop:jaylen waddle:Receptions:Over:2.5",
@@ -56256,7 +55468,7 @@
           "line": 32.5,
           "label": "Pat Bryant over 32.5 Rec yds",
           "card_label": "Pat Bryant \u00b7 over 32.5 receiving yards",
-          "p": 0.671,
+          "p": 0.564,
           "modelP": 0.564,
           "normalP": 0.502,
           "mu": 36.5669,
@@ -56264,39 +55476,32 @@
           "sigmaSource": "shrunk",
           "sigmaN": 7,
           "modelLine": 32.5,
-          "pLine": 25.5,
+          "pLine": 32.5,
           "center": 32.6,
           "center_kind": "mean",
           "season": "Over in 5 of 7",
-          "price": -102,
-          "book": "Novig",
-          "price_str": "-102 Novig \u00b7 nearest line 25.5 (model 32.5, -7)",
-          "asof": "Dec 6, 3:21 PM ET",
-          "priced": true,
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
           "direction": "over",
-          "rating": 67,
-          "flags": "nearest line, not the model line",
+          "rating": 56,
+          "flags": "getoddy snapshot line is 24.5",
           "confidence": "",
           "model_edge_pct": 0.3,
           "defense": "MIA",
           "espnId": "4600981",
           "value": {
-            "implied": 0.505,
-            "devig": 0.493,
-            "edge": 0.178,
-            "ev": 0.3288,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": true,
-            "tag": "big",
-            "gap": {
-              "edge": 0.17797155605131065,
-              "ratio": 1.3609762443438913,
-              "bookProb": 0.4930284439486894,
-              "vigRemoved": true,
-              "likely": true,
-              "big": true
-            }
+            "implied": null,
+            "devig": null,
+            "edge": null,
+            "ev": null,
+            "vigRemoved": false,
+            "value": null,
+            "mismatch": null,
+            "tag": null,
+            "gap": null
           },
           "features": {
             "signal": 4.264267922796931,
@@ -56347,13 +55552,7 @@
               "stocks": 0.139
             }
           },
-          "boost": 1.0,
-          "bookLine": 25.5,
-          "lineDiff": -7,
-          "oppositePrice": -108,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.493
+          "boost": 1.0
         },
         {
           "id": "prop:marvin mims:Rec yds:Under:12.5",
@@ -56476,10 +55675,10 @@
           "center": 21.3,
           "center_kind": "mean",
           "season": "Under in 7 of 11",
-          "price": -104,
-          "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 16.5 (model 21.5, -5)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -114,
+          "book": "williamhill_us",
+          "price_str": "-114 williamhill_us \u00b7 nearest line 16.5 (model 21.5, -5)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 48,
@@ -56489,10 +55688,10 @@
           "defense": "MIA",
           "espnId": "3051876",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5049,
-            "edge": -0.0249,
-            "ev": -0.0585,
+            "implied": 0.5327,
+            "devig": 0.5042,
+            "edge": -0.0242,
+            "ev": -0.0989,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -56550,10 +55749,10 @@
           "boost": 1.0,
           "bookLine": 16.5,
           "lineDiff": -5,
-          "oppositePrice": 100,
+          "oppositePrice": -110,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5049
+          "market_p": 0.5042
         },
         {
           "id": "prop:bo nix:Pass yds:Over:179.5",
@@ -56670,31 +55869,31 @@
           "center": 1.4,
           "center_kind": "mean",
           "season": "Under in 6 of 10",
-          "price": 145,
-          "book": "betparx",
-          "price_str": "+145 betparx",
-          "asof": "Dec 6, 11:21 AM ET",
+          "price": 147,
+          "book": "Novig",
+          "price_str": "+147 Novig",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 55,
-          "flags": "getoddy snapshot line is 2.5",
+          "flags": "",
           "confidence": "",
           "model_edge_pct": -6.7,
           "defense": "DEN",
           "espnId": "4869961",
           "value": {
-            "implied": 0.4082,
-            "devig": 0.4011,
-            "edge": 0.1479,
-            "ev": 0.3451,
+            "implied": 0.4049,
+            "devig": 0.3951,
+            "edge": 0.1539,
+            "ev": 0.356,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.14787182701347545,
-              "ratio": 1.3686398437500003,
-              "bookProb": 0.4011281729865246,
+              "edge": 0.15387372485389345,
+              "ratio": 1.3894292395437262,
+              "bookProb": 0.3951262751461066,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -56749,8 +55948,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -156,
-          "market_p": 0.4011
+          "oppositePrice": -163,
+          "market_p": 0.3951
         },
         {
           "id": "prop:ollie gordon:Receptions:Over:1.5",
@@ -56888,10 +56087,10 @@
           "center": 3.9,
           "center_kind": "mean",
           "season": "Over in 3 of 6",
-          "price": -115,
-          "book": "Novig",
-          "price_str": "-115 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -120,
+          "book": "BetMGM",
+          "price_str": "-120 BetMGM \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 66,
@@ -56901,15 +56100,22 @@
           "defense": "MIA",
           "espnId": "4568490",
           "value": {
-            "implied": 0.5349,
-            "devig": 0.5326,
-            "edge": 0.1304,
-            "ev": 0.2395,
+            "implied": 0.5455,
+            "devig": 0.5217,
+            "edge": 0.1413,
+            "ev": 0.2155,
             "vigRemoved": true,
             "value": true,
-            "mismatch": false,
-            "tag": null,
-            "gap": null
+            "mismatch": true,
+            "tag": "big",
+            "gap": {
+              "edge": 0.14126086956521744,
+              "ratio": 1.27075,
+              "bookProb": 0.5217391304347826,
+              "vigRemoved": true,
+              "likely": true,
+              "big": true
+            }
           },
           "features": {
             "signal": 3.493385966736751,
@@ -56968,10 +56174,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": 113,
+          "oppositePrice": 100,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5326
+          "market_p": 0.5217
         },
         {
           "id": "prop:dj herman:Rec yds:Under:12.5",
@@ -57377,10 +56583,10 @@
           "center": 21.3,
           "center_kind": "mean",
           "season": "Under in 6 of 11",
-          "price": -104,
+          "price": -113,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 24.5 (model 21.5, +3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-113 Novig \u00b7 nearest line 24.5 (model 21.5, +3)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 57,
@@ -57390,10 +56596,10 @@
           "defense": "MIA",
           "espnId": "3128429",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5073,
-            "edge": 0.0627,
-            "ev": 0.1181,
+            "implied": 0.5305,
+            "devig": 0.5173,
+            "edge": 0.0527,
+            "ev": 0.0744,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -57456,7 +56662,7 @@
           "oppositePrice": 102,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5073
+          "market_p": 0.5173
         },
         {
           "id": "prop:greg dulcich:Receptions:Under:3.5",
@@ -57765,7 +56971,7 @@
           "price": -110,
           "book": "williamhill_us",
           "price_str": "-110 williamhill_us \u00b7 nearest line 18.5 (model 15.5, +3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 55,
@@ -57776,8 +56982,8 @@
           "espnId": "4869961",
           "value": {
             "implied": 0.5238,
-            "devig": 0.519,
-            "edge": 0.03,
+            "devig": 0.5,
+            "edge": 0.049,
             "ev": 0.0481,
             "vigRemoved": true,
             "value": true,
@@ -57836,10 +57042,10 @@
           "boost": 1.0,
           "bookLine": 18.5,
           "lineDiff": 3,
-          "oppositePrice": 106,
+          "oppositePrice": -110,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.519
+          "market_p": 0.5
         },
         {
           "id": "prop:greg dulcich:Rec yds:Under:33.5",
@@ -58047,10 +57253,10 @@
           "center": 16.6,
           "center_kind": "mean",
           "season": "Over in 3 of 6",
-          "price": -106,
-          "book": "Novig",
-          "price_str": "-106 Novig \u00b7 nearest line 15.5 (model 16.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -114,
+          "book": "williamhill_us",
+          "price_str": "-114 williamhill_us \u00b7 nearest line 15.5 (model 16.5, -1)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 52,
@@ -58060,10 +57266,10 @@
           "defense": "MIA",
           "espnId": "4568490",
           "value": {
-            "implied": 0.5146,
-            "devig": 0.5072,
-            "edge": 0.0128,
-            "ev": 0.0106,
+            "implied": 0.5327,
+            "devig": 0.5158,
+            "edge": 0.0042,
+            "ev": -0.0239,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -58130,7 +57336,7 @@
           "oppositePrice": 100,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5072
+          "market_p": 0.5158
         },
         {
           "id": "prop:jonah coleman:Receptions:Under:3.5",
@@ -58155,10 +57361,10 @@
           "center": 3.4,
           "center_kind": "mean",
           "season": "Under in 3 of 7",
-          "price": 104,
+          "price": -103,
           "book": "betparx",
-          "price_str": "+104 betparx \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-103 betparx \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 31,
@@ -58168,10 +57374,10 @@
           "defense": "MIA",
           "espnId": "4702555",
           "value": {
-            "implied": 0.4902,
-            "devig": 0.4926,
-            "edge": -0.1786,
-            "ev": -0.3594,
+            "implied": 0.5074,
+            "devig": 0.492,
+            "edge": -0.178,
+            "ev": -0.3811,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -58235,10 +57441,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": -102,
+          "oppositePrice": -110,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4926
+          "market_p": 0.492
         },
         {
           "id": "prop:jaylen waddle:Rec yds:Over:35.5",
@@ -58372,7 +57578,7 @@
           "priced": false,
           "direction": "over",
           "rating": 48,
-          "flags": "getoddy snapshot line is 79.5",
+          "flags": "getoddy snapshot line is 82.5",
           "confidence": "",
           "model_edge_pct": 0.0,
           "defense": "MIA",
@@ -58474,7 +57680,7 @@
           "priced": true,
           "direction": "over",
           "rating": 46,
-          "flags": "getoddy snapshot line is 52.5",
+          "flags": "getoddy snapshot line is 51.5",
           "confidence": "",
           "model_edge_pct": 0.4,
           "defense": "DEN",
@@ -58586,10 +57792,10 @@
           "center": 2.3,
           "center_kind": "mean",
           "season": "Under in 2 of 7",
-          "price": -141,
-          "book": "Novig",
-          "price_str": "-141 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -149,
+          "book": "ProphetX",
+          "price_str": "-149 ProphetX",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 46,
@@ -58599,10 +57805,10 @@
           "defense": "MIA",
           "espnId": "4600981",
           "value": {
-            "implied": 0.5851,
-            "devig": 0.582,
-            "edge": -0.122,
-            "ev": -0.2138,
+            "implied": 0.5984,
+            "devig": 0.5905,
+            "edge": -0.1305,
+            "ev": -0.2313,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -58659,8 +57865,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 138,
-          "market_p": 0.582
+          "oppositePrice": 141,
+          "market_p": 0.5905
         },
         {
           "id": "prop:caleb douglas:Rec yds:Under:47.5",
@@ -58774,8 +57980,8 @@
           "flags": "",
           "value": {
             "implied": 0.0909,
-            "devig": 0.0895,
-            "edge": 0.0135,
+            "devig": 0.0899,
+            "edge": 0.0131,
             "ev": 0.133,
             "vigRemoved": true,
             "value": true,
@@ -58785,9 +57991,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": -1225,
+          "oppositePrice": -1150,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.0895
+          "market_p": 0.0899
         },
         {
           "id": "ml:DEN",
@@ -62905,9 +62111,9 @@
       "home": "ARI",
       "kickoff": "Sun Dec 6, 4:05 PM ET",
       "snapshot": {
-        "props_asof": "Dec 6, 3:21 PM ET",
+        "props_asof": "Dec 6, 4:08 PM ET",
         "game_asof": "Dec 6, 3:21 PM ET",
-        "fetched_at": "Dec 6, 3:21 PM ET",
+        "fetched_at": "Dec 6, 4:08 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -62935,7 +62141,7 @@
       },
       "resolved": [],
       "gaps": [
-        "2 legs had no book price"
+        "4 legs had no book price"
       ],
       "dropped": [
         {
@@ -63084,7 +62290,7 @@
           "priced": false,
           "direction": "under",
           "rating": 62,
-          "flags": "getoddy snapshot line is 62.5",
+          "flags": "getoddy snapshot line is 63.5",
           "confidence": "",
           "model_edge_pct": -1.1,
           "defense": "PHI",
@@ -63183,10 +62389,10 @@
           "center": 1.5,
           "center_kind": "mean",
           "season": "Over in 7 of 10",
-          "price": 144,
-          "book": "Novig",
-          "price_str": "+144 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": 155,
+          "book": "Hard Rock",
+          "price_str": "+155 Hard Rock",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 58,
@@ -63196,18 +62402,18 @@
           "defense": "PHI",
           "espnId": "4426844",
           "value": {
-            "implied": 0.4098,
-            "devig": 0.4021,
-            "edge": 0.1769,
-            "ev": 0.4128,
+            "implied": 0.3922,
+            "devig": 0.3766,
+            "edge": 0.2024,
+            "ev": 0.4764,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.17688891681326963,
-              "ratio": 1.439900625,
-              "bookProb": 0.40211108318673033,
+              "edge": 0.2023894945490584,
+              "ratio": 1.5373973684210525,
+              "bookProb": 0.37661050545094155,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -63262,8 +62468,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -156,
-          "market_p": 0.4021
+          "oppositePrice": -185,
+          "market_p": 0.3766
         },
         {
           "id": "prop:devonta smith:Receptions:Over:5.5",
@@ -63288,10 +62494,10 @@
           "center": 5.9,
           "center_kind": "mean",
           "season": "Over in 4 of 6",
-          "price": 106,
-          "book": "Novig",
-          "price_str": "+106 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": 100,
+          "book": "williamhill_us",
+          "price_str": "+100 williamhill_us",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 58,
@@ -63301,10 +62507,10 @@
           "defense": "ARI",
           "espnId": "4241478",
           "value": {
-            "implied": 0.4854,
-            "devig": 0.4832,
-            "edge": 0.0928,
-            "ev": 0.1866,
+            "implied": 0.5,
+            "devig": 0.4895,
+            "edge": 0.0865,
+            "ev": 0.152,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -63351,8 +62557,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -108,
-          "market_p": 0.4832
+          "oppositePrice": -109,
+          "market_p": 0.4895
         },
         {
           "id": "prop:tyler allgeier:Receptions:Over:1.5",
@@ -63377,10 +62583,10 @@
           "center": 1.5,
           "center_kind": "mean",
           "season": "Over in 8 of 12",
-          "price": -122,
-          "book": "Novig",
-          "price_str": "-122 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -125,
+          "book": "FanDuel",
+          "price_str": "-125 FanDuel",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 57,
@@ -63390,10 +62596,10 @@
           "defense": "PHI",
           "espnId": "4373626",
           "value": {
-            "implied": 0.5495,
-            "devig": 0.5473,
-            "edge": 0.0277,
-            "ev": 0.0463,
+            "implied": 0.5556,
+            "devig": 0.55,
+            "edge": 0.025,
+            "ev": 0.035,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -63460,7 +62666,7 @@
           },
           "boost": 1.0,
           "oppositePrice": 120,
-          "market_p": 0.5473
+          "market_p": 0.55
         },
         {
           "id": "prop:makai lemon:Receptions:Under:3.5",
@@ -63485,10 +62691,10 @@
           "center": 3.3,
           "center_kind": "mean",
           "season": "Under in 6 of 11",
-          "price": 108,
+          "price": 106,
           "book": "betparx",
-          "price_str": "+108 betparx",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+106 betparx",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 54,
@@ -63498,10 +62704,10 @@
           "defense": "ARI",
           "espnId": "4870795",
           "value": {
-            "implied": 0.4808,
-            "devig": 0.4754,
-            "edge": 0.0606,
-            "ev": 0.1149,
+            "implied": 0.4854,
+            "devig": 0.4843,
+            "edge": 0.0517,
+            "ev": 0.1042,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -63548,8 +62754,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -113,
-          "market_p": 0.4754
+          "oppositePrice": -107,
+          "market_p": 0.4843
         },
         {
           "id": "prop:makai lemon:Rec yds:Under:31.5",
@@ -63562,7 +62768,7 @@
           "line": 31.5,
           "label": "Makai Lemon under 31.5 Rec yds",
           "card_label": "Makai Lemon \u00b7 under 31.5 receiving yards",
-          "p": 0.608,
+          "p": 0.522,
           "modelP": 0.522,
           "normalP": 0.506,
           "mu": 30.0146,
@@ -63570,30 +62776,30 @@
           "sigmaSource": "player",
           "sigmaN": 11,
           "modelLine": 31.5,
-          "pLine": 37.5,
+          "pLine": 31.5,
           "center": 31.1,
           "center_kind": "mean",
           "season": "Under in 6 of 11",
-          "price": 102,
-          "book": "Novig",
-          "price_str": "+102 Novig \u00b7 nearest line 37.5 (model 31.5, +6)",
-          "asof": "Dec 6, 3:21 PM ET",
-          "priced": true,
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
           "direction": "under",
-          "rating": 61,
-          "flags": "nearest line, not the model line",
+          "rating": 52,
+          "flags": "getoddy snapshot line is 39.5",
           "confidence": "",
           "model_edge_pct": -1.3,
           "defense": "ARI",
           "espnId": "4870795",
           "value": {
-            "implied": 0.495,
-            "devig": 0.4927,
-            "edge": 0.1153,
-            "ev": 0.2282,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": false,
+            "implied": null,
+            "devig": null,
+            "edge": null,
+            "ev": null,
+            "vigRemoved": false,
+            "value": null,
+            "mismatch": null,
             "tag": null,
             "gap": null
           },
@@ -63636,13 +62842,7 @@
               "stocks": 0.463
             }
           },
-          "boost": 1.0,
-          "bookLine": 37.5,
-          "lineDiff": 6,
-          "oppositePrice": -104,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.4927
+          "boost": 1.0
         },
         {
           "id": "prop:saquon barkley:Rush yds:Under:48.5",
@@ -63655,7 +62855,7 @@
           "line": 48.5,
           "label": "Saquon Barkley under 48.5 Rush yds",
           "card_label": "Saquon Barkley \u00b7 under 48.5 rushing yards",
-          "p": 0.57,
+          "p": 0.558,
           "modelP": 0.522,
           "normalP": 0.502,
           "mu": 46.7314,
@@ -63663,27 +62863,27 @@
           "sigmaSource": "player",
           "sigmaN": 9,
           "modelLine": 48.5,
-          "pLine": 52.5,
+          "pLine": 51.5,
           "center": 48.3,
           "center_kind": "mean",
           "season": "Under in 5 of 9",
-          "price": -104,
-          "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 52.5 (model 48.5, +4)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -114,
+          "book": "FanDuel",
+          "price_str": "-114 FanDuel \u00b7 nearest line 51.5 (model 48.5, +3)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
-          "rating": 57,
+          "rating": 56,
           "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": -0.4,
           "defense": "ARI",
           "espnId": "3929630",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5024,
-            "edge": 0.0676,
-            "ev": 0.1181,
+            "implied": 0.5327,
+            "devig": 0.5,
+            "edge": 0.058,
+            "ev": 0.0475,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -63749,12 +62949,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 52.5,
-          "lineDiff": 4,
-          "oppositePrice": -102,
+          "bookLine": 51.5,
+          "lineDiff": 3,
+          "oppositePrice": -114,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5024
+          "market_p": 0.5
         },
         {
           "id": "prop:will shipley:Rush yds:Under:18.5",
@@ -63779,10 +62979,10 @@
           "center": 18.4,
           "center_kind": "mean",
           "season": "Under in 4 of 7",
-          "price": -104,
-          "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 19.5 (model 18.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": 110,
+          "book": "theScore Bet",
+          "price_str": "+110 theScore Bet \u00b7 nearest line 19.5 (model 18.5, +1)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 54,
@@ -63792,10 +62992,10 @@
           "defense": "ARI",
           "espnId": "4431545",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5,
-            "edge": 0.039,
-            "ev": 0.0573,
+            "implied": 0.4762,
+            "devig": 0.4806,
+            "edge": 0.0584,
+            "ev": 0.1319,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -63863,10 +63063,10 @@
           "boost": 1.0,
           "bookLine": 19.5,
           "lineDiff": 1,
-          "oppositePrice": -104,
+          "oppositePrice": -106,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5
+          "market_p": 0.4806
         },
         {
           "id": "prop:darius cooper:Rec yds:Under:23.5",
@@ -63891,10 +63091,10 @@
           "center": 23.2,
           "center_kind": "mean",
           "season": "Under in 6 of 11",
-          "price": 108,
-          "book": "Novig",
-          "price_str": "+108 Novig \u00b7 nearest line 24.5 (model 23.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -112,
+          "book": "Kalshi",
+          "price_str": "-112 Kalshi \u00b7 nearest line 24.5 (model 23.5, +1)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 54,
@@ -63904,10 +63104,10 @@
           "defense": "ARI",
           "espnId": "4715355",
           "value": {
-            "implied": 0.4808,
-            "devig": 0.4775,
-            "edge": 0.0585,
-            "ev": 0.1149,
+            "implied": 0.5283,
+            "devig": 0.5113,
+            "edge": 0.0247,
+            "ev": 0.0146,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -63965,10 +63165,10 @@
           "boost": 1.0,
           "bookLine": 24.5,
           "lineDiff": 1,
-          "oppositePrice": -111,
+          "oppositePrice": -102,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4775
+          "market_p": 0.5113
         },
         {
           "id": "prop:elijah higgins:Rec yds:Over:12.5",
@@ -63981,7 +63181,7 @@
           "line": 12.5,
           "label": "Elijah Higgins over 12.5 Rec yds",
           "card_label": "Elijah Higgins \u00b7 over 12.5 receiving yards",
-          "p": 0.584,
+          "p": 0.564,
           "modelP": 0.502,
           "normalP": 0.504,
           "mu": 12.5889,
@@ -63989,27 +63189,27 @@
           "sigmaSource": "player",
           "sigmaN": 10,
           "modelLine": 12.5,
-          "pLine": 8.5,
+          "pLine": 9.5,
           "center": 12.7,
           "center_kind": "mean",
           "season": "Over in 5 of 10",
-          "price": 100,
-          "book": "Novig",
-          "price_str": "+100 Novig \u00b7 nearest line 8.5 (model 12.5, -4)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": 114,
+          "book": "FanDuel",
+          "price_str": "+114 FanDuel \u00b7 nearest line 9.5 (model 12.5, -3)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "over",
-          "rating": 58,
+          "rating": 56,
           "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": 1.6,
           "defense": "PHI",
           "espnId": "4426844",
           "value": {
-            "implied": 0.5,
-            "devig": 0.4975,
-            "edge": 0.0865,
-            "ev": 0.168,
+            "implied": 0.4673,
+            "devig": 0.4569,
+            "edge": 0.1071,
+            "ev": 0.207,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -64065,12 +63265,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 8.5,
-          "lineDiff": -4,
-          "oppositePrice": -102,
+          "bookLine": 9.5,
+          "lineDiff": -3,
+          "oppositePrice": -125,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4975
+          "market_p": 0.4569
         },
         {
           "id": "prop:elijah moore:Receptions:Over:1.5",
@@ -64190,10 +63390,10 @@
           "center": 1.4,
           "center_kind": "mean",
           "season": "Under in 5 of 11",
-          "price": -167,
-          "book": "Novig",
-          "price_str": "-167 Novig \u00b7 nearest line 2.5 (model 1.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -182,
+          "book": "williamhill_us",
+          "price_str": "-182 williamhill_us \u00b7 nearest line 2.5 (model 1.5, +1)",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 74,
@@ -64203,10 +63403,10 @@
           "defense": "ARI",
           "espnId": "4715355",
           "value": {
-            "implied": 0.6255,
-            "devig": 0.6219,
-            "edge": 0.1131,
-            "ev": 0.1751,
+            "implied": 0.6454,
+            "devig": 0.6319,
+            "edge": 0.1031,
+            "ev": 0.1388,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -64264,10 +63464,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": 1,
-          "oppositePrice": 163,
+          "oppositePrice": 166,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.6219
+          "market_p": 0.6319
         },
         {
           "id": "prop:elijah moore:Rec yds:Over:17.5",
@@ -64366,7 +63566,7 @@
           "line": 84.5,
           "label": "DeVonta Smith over 84.5 Rec yds",
           "card_label": "DeVonta Smith \u00b7 over 84.5 receiving yards",
-          "p": 0.552,
+          "p": 0.457,
           "modelP": 0.457,
           "normalP": 0.5,
           "mu": 79.0602,
@@ -64374,30 +63574,30 @@
           "sigmaSource": "shrunk",
           "sigmaN": 6,
           "modelLine": 84.5,
-          "pLine": 72.5,
+          "pLine": 84.5,
           "center": 84.5,
           "center_kind": "mean",
           "season": "Over in 2 of 6",
-          "price": 100,
-          "book": "Novig",
-          "price_str": "+100 Novig \u00b7 nearest line 72.5 (model 84.5, -12)",
-          "asof": "Dec 6, 3:21 PM ET",
-          "priced": true,
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
           "direction": "over",
-          "rating": 55,
-          "flags": "nearest line, not the model line",
+          "rating": 46,
+          "flags": "getoddy snapshot line is 71.5",
           "confidence": "",
           "model_edge_pct": 0.0,
           "defense": "ARI",
           "espnId": "4241478",
           "value": {
-            "implied": 0.5,
-            "devig": 0.4906,
-            "edge": 0.0614,
-            "ev": 0.104,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": false,
+            "implied": null,
+            "devig": null,
+            "edge": null,
+            "ev": null,
+            "vigRemoved": false,
+            "value": null,
+            "mismatch": null,
             "tag": null,
             "gap": null
           },
@@ -64440,13 +63640,7 @@
               "stocks": 0.372
             }
           },
-          "boost": 1.0,
-          "bookLine": 72.5,
-          "lineDiff": -12,
-          "oppositePrice": -108,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.4906
+          "boost": 1.0
         },
         {
           "id": "prop:trey mcbride:Receptions:Under:6.5",
@@ -64471,10 +63665,10 @@
           "center": 6.1,
           "center_kind": "mean",
           "season": "Under in 2 of 12",
-          "price": -113,
-          "book": "Novig",
-          "price_str": "-113 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -125,
+          "book": "theScore Bet",
+          "price_str": "-125 theScore Bet",
+          "asof": "Dec 6, 4:08 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 39,
@@ -64484,10 +63678,10 @@
           "defense": "PHI",
           "espnId": "4361307",
           "value": {
-            "implied": 0.5305,
-            "devig": 0.5282,
-            "edge": -0.1362,
-            "ev": -0.2611,
+            "implied": 0.5556,
+            "devig": 0.5337,
+            "edge": -0.1417,
+            "ev": -0.2944,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -64543,8 +63737,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 111,
-          "market_p": 0.5282
+          "oppositePrice": 106,
+          "market_p": 0.5337
         },
         {
           "id": "prop:trey mcbride:Rec yds:Under:48.5",
@@ -64576,7 +63770,7 @@
           "priced": true,
           "direction": "under",
           "rating": 39,
-          "flags": "getoddy snapshot line is 54.5",
+          "flags": "getoddy snapshot line is 56.5",
           "confidence": "",
           "model_edge_pct": -0.8,
           "defense": "PHI",
@@ -64672,8 +63866,8 @@
           "flags": "",
           "value": {
             "implied": 0.6753,
-            "devig": 0.662,
-            "edge": -0.026,
+            "devig": 0.665,
+            "edge": -0.029,
             "ev": -0.0582,
             "vigRemoved": true,
             "value": false,
@@ -64683,9 +63877,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": 190,
+          "oppositePrice": 194,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.662
+          "market_p": 0.665
         },
         {
           "id": "ml:ARI",
@@ -65912,9 +65106,9 @@
       "home": "NE",
       "kickoff": "Sun Dec 6, 4:25 PM ET",
       "snapshot": {
-        "props_asof": "Dec 6, 3:21 PM ET",
-        "game_asof": "Dec 6, 3:21 PM ET",
-        "fetched_at": "Dec 6, 3:21 PM ET",
+        "props_asof": "Dec 6, 4:20 PM ET",
+        "game_asof": "Dec 6, 4:22 PM ET",
+        "fetched_at": "Dec 6, 4:20 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -65930,15 +65124,15 @@
       "market": {
         "moneyline": {
           "BUF": {
-            "price": -461,
+            "price": -465,
             "book": "DraftKings"
           },
           "NE": {
-            "price": 358,
+            "price": 360,
             "book": "DraftKings"
           }
         },
-        "spread": "BUF -8.5 -105 at DraftKings, NE +8.5 -115 at DraftKings"
+        "spread": "BUF -8.5 -109 at DraftKings, NE +8.5 -110 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -66006,10 +65200,10 @@
           "center": 2.9,
           "center_kind": "mean",
           "season": "Over in 8 of 11",
-          "price": 122,
+          "price": 130,
           "book": "Novig",
-          "price_str": "+122 Novig \u00b7 nearest line 3.5 (model 2.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+130 Novig \u00b7 nearest line 3.5 (model 2.5, +1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 40,
@@ -66019,10 +65213,10 @@
           "defense": "BUF",
           "espnId": "4569173",
           "value": {
-            "implied": 0.4505,
-            "devig": 0.4478,
-            "edge": -0.0508,
-            "ev": -0.1187,
+            "implied": 0.4348,
+            "devig": 0.4348,
+            "edge": -0.0378,
+            "ev": -0.0869,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -66094,10 +65288,10 @@
           "boost": 1.0,
           "bookLine": 3.5,
           "lineDiff": 1,
-          "oppositePrice": -125,
+          "oppositePrice": -130,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4478
+          "market_p": 0.4348
         },
         {
           "id": "prop:dawson knox:Receptions:Under:1.5",
@@ -66125,7 +65319,7 @@
           "price": -141,
           "book": "betparx",
           "price_str": "-141 betparx",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 61,
@@ -66136,8 +65330,8 @@
           "espnId": "3930086",
           "value": {
             "implied": 0.5851,
-            "devig": 0.5881,
-            "edge": 0.0239,
+            "devig": 0.5939,
+            "edge": 0.0181,
             "ev": 0.046,
             "vigRemoved": true,
             "value": true,
@@ -66195,8 +65389,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 144,
-          "market_p": 0.5881
+          "oppositePrice": 150,
+          "market_p": 0.5939
         },
         {
           "id": "prop:james cook:Rec yds:Under:11.5",
@@ -66221,10 +65415,10 @@
           "center": 11.0,
           "center_kind": "mean",
           "season": "Under in 8 of 11",
-          "price": 102,
+          "price": 100,
           "book": "Novig",
-          "price_str": "+102 Novig \u00b7 nearest line 6.5 (model 11.5, -5)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+100 Novig \u00b7 nearest line 6.5 (model 11.5, -5)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 49,
@@ -66234,12 +65428,12 @@
           "defense": "NE",
           "espnId": "4379399",
           "value": {
-            "implied": 0.495,
-            "devig": 0.4827,
-            "edge": 0.0033,
-            "ev": -0.0183,
+            "implied": 0.5,
+            "devig": 0.4928,
+            "edge": -0.0068,
+            "ev": -0.028,
             "vigRemoved": true,
-            "value": true,
+            "value": false,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -66301,10 +65495,10 @@
           "boost": 1.0,
           "bookLine": 6.5,
           "lineDiff": -5,
-          "oppositePrice": -113,
+          "oppositePrice": -106,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4827
+          "market_p": 0.4928
         },
         {
           "id": "prop:kyle williams:Rec yds:Under:12.5",
@@ -66317,7 +65511,7 @@
           "line": 12.5,
           "label": "Kyle Williams under 12.5 Rec yds",
           "card_label": "Kyle Williams \u00b7 under 12.5 receiving yards",
-          "p": 0.597,
+          "p": 0.571,
           "modelP": 0.597,
           "normalP": 0.501,
           "mu": 5.0746,
@@ -66325,30 +65519,30 @@
           "sigmaSource": "player",
           "sigmaN": 11,
           "modelLine": 12.5,
-          "pLine": 12.5,
+          "pLine": 10.5,
           "center": 12.4,
           "center_kind": "mean",
           "season": "Under in 8 of 11",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
+          "price": -113,
+          "book": "FanDuel",
+          "price_str": "-113 FanDuel \u00b7 nearest line 10.5 (model 12.5, -2)",
+          "asof": "Dec 6, 4:20 PM ET",
+          "priced": true,
           "direction": "under",
-          "rating": 60,
-          "flags": "",
+          "rating": 57,
+          "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": -0.8,
           "defense": "BUF",
           "espnId": "4613202",
           "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
+            "implied": 0.5305,
+            "devig": 0.5148,
+            "edge": 0.0562,
+            "ev": 0.0763,
+            "vigRemoved": true,
+            "value": true,
+            "mismatch": false,
             "tag": null,
             "gap": null
           },
@@ -66401,7 +65595,13 @@
               "stocks": 0.097
             }
           },
-          "boost": 1.0
+          "boost": 1.0,
+          "bookLine": 10.5,
+          "lineDiff": -2,
+          "oppositePrice": 100,
+          "priceSource": "nearest-line",
+          "source": "nearest-line",
+          "market_p": 0.5148
         },
         {
           "id": "prop:tommy devito:Pass yds:Under:193.5",
@@ -66414,7 +65614,7 @@
           "line": 193.5,
           "label": "Tommy DeVito under 193.5 Pass yds",
           "card_label": "Tommy DeVito \u00b7 under 193.5 passing yards",
-          "p": 0.476,
+          "p": 0.481,
           "modelP": 0.585,
           "normalP": 0.503,
           "mu": 177.9072,
@@ -66422,14 +65622,14 @@
           "sigmaSource": "shrunk",
           "sigmaN": 4,
           "modelLine": 193.5,
-          "pLine": 173.5,
+          "pLine": 174.5,
           "center": 193.0,
           "center_kind": "mean",
           "season": "Under in 4 of 4",
-          "price": -104,
-          "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 173.5 (model 193.5, -20)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -105,
+          "book": "theScore Bet",
+          "price_str": "-105 theScore Bet \u00b7 nearest line 174.5 (model 193.5, -19)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 48,
@@ -66439,10 +65639,10 @@
           "defense": "BUF",
           "espnId": "4240391",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5,
-            "edge": -0.024,
-            "ev": -0.0663,
+            "implied": 0.5122,
+            "devig": 0.5012,
+            "edge": -0.0202,
+            "ev": -0.0609,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -66479,12 +65679,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 173.5,
-          "lineDiff": -20,
+          "bookLine": 174.5,
+          "lineDiff": -19,
           "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5
+          "market_p": 0.5012
         },
         {
           "id": "prop:hunter henry:Receptions:Under:3.5",
@@ -66512,7 +65712,7 @@
           "price": 122,
           "book": "Novig",
           "price_str": "+122 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 34,
@@ -66523,8 +65723,8 @@
           "espnId": "3046439",
           "value": {
             "implied": 0.4505,
-            "devig": 0.4478,
-            "edge": -0.1088,
+            "devig": 0.446,
+            "edge": -0.107,
             "ev": -0.2474,
             "vigRemoved": true,
             "value": false,
@@ -66583,10 +65783,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": -125,
+          "oppositePrice": -127,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4478
+          "market_p": 0.446
         },
         {
           "id": "prop:josh allen:Rush yds:Under:24.5",
@@ -66618,7 +65818,7 @@
           "priced": true,
           "direction": "under",
           "rating": 56,
-          "flags": "getoddy snapshot line is 26.5",
+          "flags": "getoddy snapshot line is 25.5",
           "confidence": "",
           "model_edge_pct": -2.0,
           "defense": "NE",
@@ -66805,10 +66005,10 @@
           "center": 1.2,
           "center_kind": "mean",
           "season": "Under in 6 of 11",
-          "price": -165,
-          "book": "BetMGM",
-          "price_str": "-165 BetMGM",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -161,
+          "book": "DraftKings",
+          "price_str": "-161 DraftKings",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 56,
@@ -66818,10 +66018,10 @@
           "defense": "NE",
           "espnId": "4379399",
           "value": {
-            "implied": 0.6226,
-            "devig": 0.6182,
-            "edge": -0.0602,
-            "ev": -0.1038,
+            "implied": 0.6169,
+            "devig": 0.616,
+            "edge": -0.058,
+            "ev": -0.0954,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -66884,7 +66084,7 @@
           },
           "boost": 1.0,
           "oppositePrice": 160,
-          "market_p": 0.6182
+          "market_p": 0.616
         },
         {
           "id": "prop:mack hollins:Receptions:Under:3.5",
@@ -66909,10 +66109,10 @@
           "center": 3.2,
           "center_kind": "mean",
           "season": "Under in 4 of 7",
-          "price": 114,
+          "price": 118,
           "book": "DraftKings",
-          "price_str": "+114 DraftKings \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+118 DraftKings \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 33,
@@ -66922,10 +66122,10 @@
           "defense": "BUF",
           "espnId": "2991662",
           "value": {
-            "implied": 0.4673,
-            "devig": 0.4704,
-            "edge": -0.1384,
-            "ev": -0.2895,
+            "implied": 0.4587,
+            "devig": 0.4713,
+            "edge": -0.1393,
+            "ev": -0.2762,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -66983,10 +66183,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": -111,
+          "oppositePrice": -106,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4704
+          "market_p": 0.4713
         },
         {
           "id": "prop:romeo doubs:Receptions:Under:2.5",
@@ -67011,10 +66211,10 @@
           "center": 2.0,
           "center_kind": "mean",
           "season": "Under in 3 of 6",
-          "price": 137,
+          "price": 128,
           "book": "DraftKings",
-          "price_str": "+137 DraftKings \u00b7 nearest line 1.5 (model 2.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+128 DraftKings \u00b7 nearest line 1.5 (model 2.5, -1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 37,
@@ -67024,10 +66224,10 @@
           "defense": "BUF",
           "espnId": "4361432",
           "value": {
-            "implied": 0.4219,
-            "devig": 0.4219,
-            "edge": -0.0509,
-            "ev": -0.1207,
+            "implied": 0.4386,
+            "devig": 0.4439,
+            "edge": -0.0729,
+            "ev": -0.1541,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -67085,10 +66285,10 @@
           "boost": 1.0,
           "bookLine": 1.5,
           "lineDiff": -1,
-          "oppositePrice": -137,
+          "oppositePrice": -122,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4219
+          "market_p": 0.4439
         },
         {
           "id": "prop:demario douglas:Receptions:Over:2.5",
@@ -67116,7 +66316,7 @@
           "price": -104,
           "book": "Novig",
           "price_str": "-104 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 54,
@@ -67211,10 +66411,10 @@
           "center": 3.6,
           "center_kind": "mean",
           "season": "Over in 6 of 11",
-          "price": -111,
-          "book": "Novig",
-          "price_str": "-111 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -117,
+          "book": "DraftKings",
+          "price_str": "-117 DraftKings",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 53,
@@ -67224,12 +66424,12 @@
           "defense": "NE",
           "espnId": "4373678",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5201,
-            "edge": 0.0089,
-            "ev": 0.0056,
+            "implied": 0.5392,
+            "devig": 0.5392,
+            "edge": -0.0102,
+            "ev": -0.0189,
             "vigRemoved": true,
-            "value": true,
+            "value": false,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -67284,8 +66484,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 106,
-          "market_p": 0.5201
+          "oppositePrice": 117,
+          "market_p": 0.5392
         },
         {
           "id": "prop:dj moore:Receptions:Over:3.5",
@@ -67310,10 +66510,10 @@
           "center": 3.6,
           "center_kind": "mean",
           "season": "Over in 5 of 9",
-          "price": -127,
-          "book": "Novig",
-          "price_str": "-127 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -133,
+          "book": "ProphetX",
+          "price_str": "-133 ProphetX",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 53,
@@ -67323,10 +66523,10 @@
           "defense": "NE",
           "espnId": "3915416",
           "value": {
-            "implied": 0.5595,
-            "devig": 0.5638,
-            "edge": -0.0358,
-            "ev": -0.0563,
+            "implied": 0.5708,
+            "devig": 0.5622,
+            "edge": -0.0342,
+            "ev": -0.075,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -67383,8 +66583,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 131,
-          "market_p": 0.5638
+          "oppositePrice": 125,
+          "market_p": 0.5622
         },
         {
           "id": "prop:ty johnson:Rec yds:Under:31.5",
@@ -67416,7 +66616,7 @@
           "priced": false,
           "direction": "under",
           "rating": 52,
-          "flags": "getoddy snapshot line is 18.5",
+          "flags": "getoddy snapshot line is 17.5",
           "confidence": "",
           "model_edge_pct": -1.0,
           "defense": "NE",
@@ -67723,7 +66923,7 @@
           "priced": true,
           "direction": "over",
           "rating": 52,
-          "flags": "getoddy snapshot line is 227.5",
+          "flags": "getoddy snapshot line is 229.5",
           "confidence": "",
           "model_edge_pct": 0.0,
           "defense": "NE",
@@ -67815,7 +67015,7 @@
           "priced": false,
           "direction": "over",
           "rating": 52,
-          "flags": "getoddy snapshot line is 53.5",
+          "flags": "getoddy snapshot line is 55.5",
           "confidence": "",
           "model_edge_pct": 0.0,
           "defense": "BUF",
@@ -68116,10 +67316,10 @@
           "center": 1.9,
           "center_kind": "mean",
           "season": "Over in 4 of 10",
-          "price": 163,
+          "price": 167,
           "book": "Novig",
-          "price_str": "+163 Novig \u00b7 nearest line 2.5 (model 1.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+167 Novig \u00b7 nearest line 2.5 (model 1.5, +1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 26,
@@ -68129,10 +67329,10 @@
           "defense": "BUF",
           "espnId": "4831959",
           "value": {
-            "implied": 0.3802,
-            "devig": 0.3819,
-            "edge": -0.1269,
-            "ev": -0.3294,
+            "implied": 0.3745,
+            "devig": 0.3772,
+            "edge": -0.1222,
+            "ev": -0.3192,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -68190,10 +67390,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": 1,
-          "oppositePrice": -160,
+          "oppositePrice": -162,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.3819
+          "market_p": 0.3772
         },
         {
           "id": "prop:eli raridon:Rec yds:Over:23.5",
@@ -68218,10 +67418,10 @@
           "center": 23.8,
           "center_kind": "mean",
           "season": "Over in 5 of 10",
-          "price": -104,
+          "price": -102,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 19.5 (model 23.5, -4)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-102 Novig \u00b7 nearest line 19.5 (model 23.5, -4)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 56,
@@ -68231,10 +67431,10 @@
           "defense": "BUF",
           "espnId": "4831959",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5049,
-            "edge": 0.0601,
-            "ev": 0.1083,
+            "implied": 0.505,
+            "devig": 0.5025,
+            "edge": 0.0625,
+            "ev": 0.1189,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -68295,7 +67495,7 @@
           "oppositePrice": 100,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5049
+          "market_p": 0.5025
         },
         {
           "id": "prop:ty johnson:Receptions:Over:2.5",
@@ -68320,10 +67520,10 @@
           "center": 2.6,
           "center_kind": "mean",
           "season": "Over in 4 of 9",
-          "price": 144,
+          "price": 141,
           "book": "Novig",
-          "price_str": "+144 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+141 Novig",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 49,
@@ -68333,10 +67533,10 @@
           "defense": "NE",
           "espnId": "3915411",
           "value": {
-            "implied": 0.4098,
-            "devig": 0.4119,
-            "edge": 0.0781,
-            "ev": 0.1956,
+            "implied": 0.4149,
+            "devig": 0.4115,
+            "edge": 0.0785,
+            "ev": 0.1809,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -68398,8 +67598,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -141,
-          "market_p": 0.4119
+          "oppositePrice": -146,
+          "market_p": 0.4115
         },
         {
           "id": "prop:khalil shakir:Rec yds:Over:54.5",
@@ -68521,10 +67721,10 @@
           "center": 29.7,
           "center_kind": "mean",
           "season": "Over in 5 of 11",
-          "price": 100,
+          "price": 102,
           "book": "Novig",
-          "price_str": "+100 Novig \u00b7 nearest line 26.5 (model 29.5, -3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+102 Novig \u00b7 nearest line 26.5 (model 29.5, -3)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 52,
@@ -68534,10 +67734,10 @@
           "defense": "BUF",
           "espnId": "4427095",
           "value": {
-            "implied": 0.5,
-            "devig": 0.4951,
-            "edge": 0.0209,
-            "ev": 0.032,
+            "implied": 0.495,
+            "devig": 0.4927,
+            "edge": 0.0233,
+            "ev": 0.0423,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -68598,7 +67798,7 @@
           "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4951
+          "market_p": 0.4927
         },
         {
           "id": "prop:rhamondre stevenson:Rec yds:Over:21.5",
@@ -68623,10 +67823,10 @@
           "center": 21.7,
           "center_kind": "mean",
           "season": "Over in 5 of 11",
-          "price": 102,
+          "price": 100,
           "book": "Novig",
-          "price_str": "+102 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+100 Novig",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 48,
@@ -68636,10 +67836,10 @@
           "defense": "BUF",
           "espnId": "4569173",
           "value": {
-            "implied": 0.495,
-            "devig": 0.4848,
-            "edge": -0.0028,
-            "ev": -0.0264,
+            "implied": 0.5,
+            "devig": 0.4951,
+            "edge": -0.0131,
+            "ev": -0.036,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -68709,8 +67909,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -111,
-          "market_p": 0.4848
+          "oppositePrice": -104,
+          "market_p": 0.4951
         },
         {
           "id": "prop:dj moore:Rec yds:Under:56.5",
@@ -68723,7 +67923,7 @@
           "line": 56.5,
           "label": "DJ Moore under 56.5 Rec yds",
           "card_label": "DJ Moore \u00b7 under 56.5 receiving yards",
-          "p": 0.511,
+          "p": 0.522,
           "modelP": 0.48,
           "normalP": 0.501,
           "mu": 58.4096,
@@ -68731,29 +67931,29 @@
           "sigmaSource": "player",
           "sigmaN": 9,
           "modelLine": 56.5,
-          "pLine": 59.5,
+          "pLine": 60.5,
           "center": 56.4,
           "center_kind": "mean",
           "season": "Under in 4 of 9",
-          "price": -112,
-          "book": "betparx",
-          "price_str": "-112 betparx \u00b7 nearest line 59.5 (model 56.5, +3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -117,
+          "book": "BetRivers",
+          "price_str": "-117 BetRivers \u00b7 nearest line 60.5 (model 56.5, +4)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
-          "rating": 51,
+          "rating": 52,
           "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": -0.2,
           "defense": "NE",
           "espnId": "3915416",
           "value": {
-            "implied": 0.5283,
-            "devig": 0.5398,
-            "edge": -0.0288,
-            "ev": -0.0328,
+            "implied": 0.5392,
+            "devig": 0.5051,
+            "edge": 0.0169,
+            "ev": -0.0318,
             "vigRemoved": true,
-            "value": false,
+            "value": true,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -68808,12 +68008,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 59.5,
-          "lineDiff": 3,
-          "oppositePrice": 122,
+          "bookLine": 60.5,
+          "lineDiff": 4,
+          "oppositePrice": -112,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5398
+          "market_p": 0.5051
         },
         {
           "id": "prop:dalton kincaid:Rec yds:Under:37.5",
@@ -68845,7 +68045,7 @@
           "priced": true,
           "direction": "under",
           "rating": 46,
-          "flags": "",
+          "flags": "getoddy snapshot line is 40.5",
           "confidence": "",
           "model_edge_pct": -0.5,
           "defense": "NE",
@@ -68927,7 +68127,7 @@
           "line": 26.5,
           "label": "Romeo Doubs under 26.5 Rec yds",
           "card_label": "Romeo Doubs \u00b7 under 26.5 receiving yards",
-          "p": 0.402,
+          "p": 0.461,
           "modelP": 0.461,
           "normalP": 0.506,
           "mu": 29.8476,
@@ -68935,30 +68135,30 @@
           "sigmaSource": "shrunk",
           "sigmaN": 6,
           "modelLine": 26.5,
-          "pLine": 21.5,
+          "pLine": 26.5,
           "center": 26.0,
           "center_kind": "mean",
           "season": "Under in 2 of 6",
-          "price": -113,
-          "book": "betparx",
-          "price_str": "-113 betparx \u00b7 nearest line 21.5 (model 26.5, -5)",
-          "asof": "Dec 6, 3:21 PM ET",
-          "priced": true,
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
           "direction": "under",
-          "rating": 40,
-          "flags": "nearest line, not the model line",
+          "rating": 46,
+          "flags": "getoddy snapshot line is 18.5",
           "confidence": "",
           "model_edge_pct": -1.9,
           "defense": "BUF",
           "espnId": "4361432",
           "value": {
-            "implied": 0.5305,
-            "devig": 0.498,
-            "edge": -0.096,
-            "ev": -0.2422,
-            "vigRemoved": true,
-            "value": false,
-            "mismatch": false,
+            "implied": null,
+            "devig": null,
+            "edge": null,
+            "ev": null,
+            "vigRemoved": false,
+            "value": null,
+            "mismatch": null,
             "tag": null,
             "gap": null
           },
@@ -69010,13 +68210,7 @@
               "stocks": 0.385
             }
           },
-          "boost": 1.0,
-          "bookLine": 21.5,
-          "lineDiff": -5,
-          "oppositePrice": -115,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.498
+          "boost": 1.0
         },
         {
           "id": "prop:hunter henry:Rec yds:Under:30.5",
@@ -69029,7 +68223,7 @@
           "line": 30.5,
           "label": "Hunter Henry under 30.5 Rec yds",
           "card_label": "Hunter Henry \u00b7 under 30.5 receiving yards",
-          "p": 0.349,
+          "p": 0.386,
           "modelP": 0.445,
           "normalP": 0.506,
           "mu": 33.2865,
@@ -69037,27 +68231,27 @@
           "sigmaSource": "player",
           "sigmaN": 11,
           "modelLine": 30.5,
-          "pLine": 25.5,
+          "pLine": 27.5,
           "center": 30.2,
           "center_kind": "mean",
           "season": "Under in 4 of 11",
-          "price": 113,
+          "price": -104,
           "book": "Novig",
-          "price_str": "+113 Novig \u00b7 nearest line 25.5 (model 30.5, -5)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-104 Novig \u00b7 nearest line 27.5 (model 30.5, -3)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
-          "rating": 35,
+          "rating": 39,
           "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": -1.0,
           "defense": "BUF",
           "espnId": "3046439",
           "value": {
-            "implied": 0.4695,
-            "devig": 0.4674,
-            "edge": -0.1184,
-            "ev": -0.2566,
+            "implied": 0.5098,
+            "devig": 0.5024,
+            "edge": -0.1164,
+            "ev": -0.2428,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -69113,12 +68307,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 25.5,
-          "lineDiff": -5,
-          "oppositePrice": -115,
+          "bookLine": 27.5,
+          "lineDiff": -3,
+          "oppositePrice": -102,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4674
+          "market_p": 0.5024
         },
         {
           "id": "prop:mack hollins:Rec yds:Under:34.5",
@@ -69143,10 +68337,10 @@
           "center": 34.1,
           "center_kind": "mean",
           "season": "Under in 2 of 7",
-          "price": -108,
+          "price": -106,
           "book": "Novig",
-          "price_str": "-108 Novig \u00b7 nearest line 27.5 (model 34.5, -7)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-106 Novig \u00b7 nearest line 27.5 (model 34.5, -7)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 34,
@@ -69156,10 +68350,10 @@
           "defense": "BUF",
           "espnId": "2991662",
           "value": {
-            "implied": 0.5192,
-            "devig": 0.5094,
-            "edge": -0.1694,
-            "ev": -0.3452,
+            "implied": 0.5146,
+            "devig": 0.5023,
+            "edge": -0.1623,
+            "ev": -0.3392,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -69217,10 +68411,10 @@
           "boost": 1.0,
           "bookLine": 27.5,
           "lineDiff": -7,
-          "oppositePrice": 100,
+          "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5094
+          "market_p": 0.5023
         },
         {
           "id": "ml:BUF",
@@ -69237,19 +68431,19 @@
           "center": 24.0,
           "center_kind": "implied points",
           "season": "10-1",
-          "price": -461,
+          "price": -465,
           "book": "DraftKings",
-          "price_str": "-461 DraftKings",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-465 DraftKings",
+          "asof": "Dec 6, 4:22 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 81,
           "flags": "",
           "value": {
-            "implied": 0.8217,
-            "devig": 0.7943,
-            "edge": 0.0127,
-            "ev": -0.0179,
+            "implied": 0.823,
+            "devig": 0.7966,
+            "edge": 0.0104,
+            "ev": -0.0195,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -69258,9 +68452,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": 370,
+          "oppositePrice": 376,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.7943
+          "market_p": 0.7966
         },
         {
           "id": "ml:NE",
@@ -69277,19 +68471,19 @@
           "center": 21.0,
           "center_kind": "implied points",
           "season": "6-5",
-          "price": 358,
+          "price": 360,
           "book": "DraftKings",
-          "price_str": "+358 DraftKings",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+360 DraftKings",
+          "asof": "Dec 6, 4:22 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 19,
           "flags": "",
           "value": {
-            "implied": 0.2183,
-            "devig": 0.2166,
-            "edge": -0.0236,
-            "ev": -0.1161,
+            "implied": 0.2174,
+            "devig": 0.2147,
+            "edge": -0.0217,
+            "ev": -0.1122,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -69298,9 +68492,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": -376,
+          "oppositePrice": -388,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.2166
+          "market_p": 0.2147
         }
       ],
       "safe_overlap_cards": [
@@ -69349,8 +68543,8 @@
             "prop:dawson knox:Receptions:Under:1.5",
             "prop:kyle williams:Rec yds:Under:12.5"
           ],
-          "combined": 0.159,
-          "independent": 0.145,
+          "combined": 0.1526,
+          "independent": 0.1387,
           "all_priced": false,
           "payout": null,
           "implied": null,
@@ -69431,8 +68625,8 @@
             "prop:james cook:Rec yds:Under:11.5",
             "prop:kyle williams:Rec yds:Under:12.5"
           ],
-          "combined": 0.0706,
-          "independent": 0.0705,
+          "combined": 0.0673,
+          "independent": 0.0674,
           "all_priced": false,
           "payout": null,
           "implied": null,
@@ -73148,9 +72342,9 @@
       "home": "MIN",
       "kickoff": "Sun Dec 6, 4:25 PM ET",
       "snapshot": {
-        "props_asof": "Dec 6, 3:21 PM ET",
-        "game_asof": "Dec 6, 3:21 PM ET",
-        "fetched_at": "Dec 6, 3:21 PM ET",
+        "props_asof": "Dec 6, 4:20 PM ET",
+        "game_asof": "Dec 6, 4:22 PM ET",
+        "fetched_at": "Dec 6, 4:20 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -73166,11 +72360,11 @@
       "market": {
         "moneyline": {
           "CAR": {
-            "price": 236,
+            "price": 239,
             "book": "DraftKings"
           },
           "MIN": {
-            "price": -289,
+            "price": -293,
             "book": "DraftKings"
           }
         },
@@ -73178,7 +72372,7 @@
       },
       "resolved": [],
       "gaps": [
-        "9 legs had no book price"
+        "10 legs had no book price"
       ],
       "dropped": [
         {
@@ -73266,10 +72460,10 @@
           "center": 4.0,
           "center_kind": "mean",
           "season": "Under in 7 of 10",
-          "price": 100,
-          "book": "Novig",
-          "price_str": "+100 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": 101,
+          "book": "ProphetX",
+          "price_str": "+101 ProphetX",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 61,
@@ -73279,10 +72473,10 @@
           "defense": "CAR",
           "espnId": "4036133",
           "value": {
-            "implied": 0.5,
-            "devig": 0.4975,
-            "edge": 0.1125,
-            "ev": 0.22,
+            "implied": 0.4975,
+            "devig": 0.4963,
+            "edge": 0.1137,
+            "ev": 0.2261,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -73330,7 +72524,7 @@
           },
           "boost": 1.0,
           "oppositePrice": -102,
-          "market_p": 0.4975
+          "market_p": 0.4963
         },
         {
           "id": "prop:aaron jones:Receptions:Under:2.5",
@@ -73358,7 +72552,7 @@
           "price": -115,
           "book": "Novig",
           "price_str": "-115 Novig \u00b7 nearest line 1.5 (model 2.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 37,
@@ -73563,10 +72757,10 @@
           "center": 228.6,
           "center_kind": "mean",
           "season": "Over in 8 of 11",
-          "price": -106,
+          "price": -115,
           "book": "Novig",
-          "price_str": "-106 Novig \u00b7 nearest line 223.5 (model 228.5, -5)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-115 Novig \u00b7 nearest line 223.5 (model 228.5, -5)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 63,
@@ -73576,22 +72770,15 @@
           "defense": "MIN",
           "espnId": "4685720",
           "value": {
-            "implied": 0.5146,
-            "devig": 0.5023,
-            "edge": 0.1257,
-            "ev": 0.2205,
+            "implied": 0.5349,
+            "devig": 0.5218,
+            "edge": 0.1062,
+            "ev": 0.1741,
             "vigRemoved": true,
             "value": true,
-            "mismatch": true,
-            "tag": "big",
-            "gap": {
-              "edge": 0.12567701170786094,
-              "ratio": 1.2501916389197187,
-              "bookProb": 0.5023229882921391,
-              "vigRemoved": true,
-              "likely": true,
-              "big": true
-            }
+            "mismatch": false,
+            "tag": null,
+            "gap": null
           },
           "features": {
             "signal": 2.022216977479011,
@@ -73635,10 +72822,10 @@
           "boost": 1.0,
           "bookLine": 223.5,
           "lineDiff": -5,
-          "oppositePrice": -104,
+          "oppositePrice": 104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5023
+          "market_p": 0.5218
         },
         {
           "id": "prop:aaron jones:Rush yds:Under:63.5",
@@ -73772,7 +72959,7 @@
           "price": 147,
           "book": "Novig",
           "price_str": "+147 Novig \u00b7 nearest line 2.5 (model 1.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 40,
@@ -73865,7 +73052,7 @@
           "price": -106,
           "book": "Novig",
           "price_str": "-106 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 57,
@@ -73876,8 +73063,8 @@
           "espnId": "4685472",
           "value": {
             "implied": 0.5146,
-            "devig": 0.5121,
-            "edge": 0.0569,
+            "devig": 0.5133,
+            "edge": 0.0557,
             "ev": 0.1058,
             "vigRemoved": true,
             "value": true,
@@ -73925,8 +73112,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 104,
-          "market_p": 0.5121
+          "oppositePrice": 105,
+          "market_p": 0.5133
         },
         {
           "id": "prop:aaron jones:Rec yds:Under:10.5",
@@ -73951,10 +73138,10 @@
           "center": 10.2,
           "center_kind": "mean",
           "season": "Under in 7 of 11",
-          "price": -104,
+          "price": 100,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 7.5 (model 10.5, -3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+100 Novig \u00b7 nearest line 7.5 (model 10.5, -3)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 48,
@@ -73964,10 +73151,10 @@
           "defense": "CAR",
           "espnId": "3042519",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5024,
-            "edge": -0.0254,
-            "ev": -0.0643,
+            "implied": 0.5,
+            "devig": 0.494,
+            "edge": -0.017,
+            "ev": -0.046,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -74035,10 +73222,10 @@
           "boost": 1.0,
           "bookLine": 7.5,
           "lineDiff": -3,
-          "oppositePrice": -102,
+          "oppositePrice": -105,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5024
+          "market_p": 0.494
         },
         {
           "id": "prop:tommy tremble:Receptions:Over:1.5",
@@ -74153,7 +73340,7 @@
           "line": 15.5,
           "label": "John Metchie III over 15.5 Rec yds",
           "card_label": "John Metchie III \u00b7 over 15.5 receiving yards",
-          "p": 0.667,
+          "p": 0.541,
           "modelP": 0.541,
           "normalP": 0.504,
           "mu": 17.7185,
@@ -74161,39 +73348,32 @@
           "sigmaSource": "player",
           "sigmaN": 10,
           "modelLine": 15.5,
-          "pLine": 8.5,
+          "pLine": 15.5,
           "center": 15.7,
           "center_kind": "mean",
           "season": "Over in 6 of 10",
-          "price": 133,
-          "book": "Novig",
-          "price_str": "+133 Novig \u00b7 nearest line 8.5 (model 15.5, -7)",
-          "asof": "Dec 6, 3:21 PM ET",
-          "priced": true,
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
           "direction": "over",
-          "rating": 67,
-          "flags": "nearest line, not the model line",
+          "rating": 54,
+          "flags": "getoddy snapshot line is 7.5",
           "confidence": "",
           "model_edge_pct": 1.3,
           "defense": "MIN",
           "espnId": "4567096",
           "value": {
-            "implied": 0.4292,
-            "devig": 0.4385,
-            "edge": 0.2285,
-            "ev": 0.5541,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": true,
-            "tag": "big",
-            "gap": {
-              "edge": 0.2284901434045748,
-              "ratio": 1.5210604504504506,
-              "bookProb": 0.43850985659542524,
-              "vigRemoved": true,
-              "likely": true,
-              "big": true
-            }
+            "implied": null,
+            "devig": null,
+            "edge": null,
+            "ev": null,
+            "vigRemoved": false,
+            "value": null,
+            "mismatch": null,
+            "tag": null,
+            "gap": null
           },
           "features": {
             "signal": 0.03606858843877957,
@@ -74243,13 +73423,7 @@
               "stocks": 0.01
             }
           },
-          "boost": 1.0,
-          "bookLine": 8.5,
-          "lineDiff": -7,
-          "oppositePrice": -122,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.4385
+          "boost": 1.0
         },
         {
           "id": "prop:gavin bartholomew:Receptions:Over:1.5",
@@ -74358,7 +73532,7 @@
           "line": 56.5,
           "label": "Jordan Mason over 56.5 Rush yds",
           "card_label": "Jordan Mason \u00b7 over 56.5 rushing yards",
-          "p": 0.542,
+          "p": 0.575,
           "modelP": 0.525,
           "normalP": 0.507,
           "mu": 57.9755,
@@ -74366,27 +73540,27 @@
           "sigmaSource": "shrunk",
           "sigmaN": 7,
           "modelLine": 56.5,
-          "pLine": 55.5,
+          "pLine": 53.5,
           "center": 56.9,
           "center_kind": "mean",
           "season": "Over in 4 of 7",
-          "price": -104,
+          "price": -111,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 55.5 (model 56.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-111 Novig \u00b7 nearest line 53.5 (model 56.5, -3)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
-          "rating": 54,
+          "rating": 57,
           "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": 0.7,
           "defense": "CAR",
           "espnId": "4360569",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5,
-            "edge": 0.042,
-            "ev": 0.0632,
+            "implied": 0.5261,
+            "devig": 0.5201,
+            "edge": 0.0549,
+            "ev": 0.093,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -74452,12 +73626,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 55.5,
-          "lineDiff": -1,
-          "oppositePrice": -104,
+          "bookLine": 53.5,
+          "lineDiff": -3,
+          "oppositePrice": 106,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5
+          "market_p": 0.5201
         },
         {
           "id": "prop:tai felton:Rec yds:Under:16.5",
@@ -74579,10 +73753,10 @@
           "center": 38.1,
           "center_kind": "mean",
           "season": "Under in 4 of 7",
-          "price": -111,
-          "book": "Novig",
-          "price_str": "-111 Novig \u00b7 nearest line 45.5 (model 38.5, +7)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -113,
+          "book": "FanDuel",
+          "price_str": "-113 FanDuel \u00b7 nearest line 45.5 (model 38.5, +7)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 61,
@@ -74592,10 +73766,10 @@
           "defense": "CAR",
           "espnId": "4429205",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5176,
-            "edge": 0.0914,
-            "ev": 0.1576,
+            "implied": 0.5305,
+            "devig": 0.5198,
+            "edge": 0.0892,
+            "ev": 0.1479,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -74656,7 +73830,7 @@
           "oppositePrice": 104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5176
+          "market_p": 0.5198
         },
         {
           "id": "prop:mitchell evans:Rec yds:Over:14.5",
@@ -74681,10 +73855,10 @@
           "center": 14.6,
           "center_kind": "mean",
           "season": "Over in 6 of 11",
-          "price": -100,
-          "book": "ProphetX",
-          "price_str": "-100 ProphetX \u00b7 nearest line 11.5 (model 14.5, -3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -104,
+          "book": "Novig",
+          "price_str": "-104 Novig \u00b7 nearest line 11.5 (model 14.5, -3)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 59,
@@ -74694,10 +73868,10 @@
           "defense": "MIN",
           "espnId": "4683243",
           "value": {
-            "implied": 0.5,
-            "devig": 0.4951,
-            "edge": 0.0909,
-            "ev": 0.172,
+            "implied": 0.5098,
+            "devig": 0.5,
+            "edge": 0.086,
+            "ev": 0.1495,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -74758,7 +73932,7 @@
           "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4951
+          "market_p": 0.5
         },
         {
           "id": "prop:mitchell evans:Receptions:Under:1.5",
@@ -74783,10 +73957,10 @@
           "center": 1.3,
           "center_kind": "mean",
           "season": "Under in 5 of 11",
-          "price": -113,
-          "book": "Novig",
-          "price_str": "-113 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -115,
+          "book": "BetMGM",
+          "price_str": "-115 BetMGM",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 50,
@@ -74796,10 +73970,10 @@
           "defense": "MIN",
           "espnId": "4683243",
           "value": {
-            "implied": 0.5305,
-            "devig": 0.5282,
-            "edge": -0.0252,
-            "ev": -0.0519,
+            "implied": 0.5349,
+            "devig": 0.5349,
+            "edge": -0.0319,
+            "ev": -0.0596,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -74855,8 +74029,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 111,
-          "market_p": 0.5282
+          "oppositePrice": 115,
+          "market_p": 0.5349
         },
         {
           "id": "prop:justin jefferson:Rec yds:Under:60.5",
@@ -74977,10 +74151,10 @@
           "center": 5.5,
           "center_kind": "mean",
           "season": "Over in 5 of 10",
-          "price": -125,
+          "price": -133,
           "book": "Novig",
-          "price_str": "-125 Novig \u00b7 nearest line 6.5 (model 5.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-133 Novig \u00b7 nearest line 6.5 (model 5.5, +1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 34,
@@ -74990,10 +74164,10 @@
           "defense": "CAR",
           "espnId": "4262921",
           "value": {
-            "implied": 0.5556,
-            "devig": 0.5567,
-            "edge": -0.2187,
-            "ev": -0.3916,
+            "implied": 0.5708,
+            "devig": 0.5644,
+            "edge": -0.2264,
+            "ev": -0.4079,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -75051,10 +74225,10 @@
           "boost": 1.0,
           "bookLine": 6.5,
           "lineDiff": 1,
-          "oppositePrice": 126,
+          "oppositePrice": 127,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5567
+          "market_p": 0.5644
         },
         {
           "id": "prop:tai felton:Receptions:Over:1.5",
@@ -75176,10 +74350,10 @@
           "center": 2.6,
           "center_kind": "mean",
           "season": "Over in 3 of 7",
-          "price": 125,
+          "price": 122,
           "book": "Novig",
-          "price_str": "+125 Novig \u00b7 nearest line 3.5 (model 2.5, +1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+122 Novig \u00b7 nearest line 3.5 (model 2.5, +1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
@@ -75189,10 +74363,10 @@
           "defense": "CAR",
           "espnId": "4429205",
           "value": {
-            "implied": 0.4444,
-            "devig": 0.4402,
-            "edge": -0.1542,
-            "ev": -0.3565,
+            "implied": 0.4505,
+            "devig": 0.446,
+            "edge": -0.16,
+            "ev": -0.3651,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -75250,10 +74424,10 @@
           "boost": 1.0,
           "bookLine": 3.5,
           "lineDiff": 1,
-          "oppositePrice": -130,
+          "oppositePrice": -127,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4402
+          "market_p": 0.446
         },
         {
           "id": "prop:gavin bartholomew:Rec yds:Under:16.5",
@@ -75374,10 +74548,10 @@
           "center": 17.4,
           "center_kind": "mean",
           "season": "Under in 5 of 11",
-          "price": -106,
-          "book": "Novig",
-          "price_str": "-106 Novig \u00b7 nearest line 16.5 (model 17.5, -1)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": -113,
+          "book": "DraftKings",
+          "price_str": "-113 DraftKings \u00b7 nearest line 16.5 (model 17.5, -1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 46,
@@ -75387,10 +74561,10 @@
           "defense": "MIN",
           "espnId": "4241416",
           "value": {
-            "implied": 0.5146,
-            "devig": 0.5097,
-            "edge": -0.0467,
-            "ev": -0.1002,
+            "implied": 0.5305,
+            "devig": 0.5328,
+            "edge": -0.0698,
+            "ev": -0.1273,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -75458,10 +74632,10 @@
           "boost": 1.0,
           "bookLine": 16.5,
           "lineDiff": -1,
-          "oppositePrice": 102,
+          "oppositePrice": 115,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5097
+          "market_p": 0.5328
         },
         {
           "id": "prop:tetairoa mcmillan:Rec yds:Under:63.5",
@@ -75486,10 +74660,10 @@
           "center": 63.3,
           "center_kind": "mean",
           "season": "Under in 5 of 11",
-          "price": -111,
+          "price": -106,
           "book": "Novig",
-          "price_str": "-111 Novig \u00b7 nearest line 59.5 (model 63.5, -4)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-106 Novig \u00b7 nearest line 59.5 (model 63.5, -4)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 44,
@@ -75499,10 +74673,10 @@
           "defense": "MIN",
           "espnId": "4685472",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5225,
-            "edge": -0.0775,
-            "ev": -0.1541,
+            "implied": 0.5146,
+            "devig": 0.5121,
+            "edge": -0.0671,
+            "ev": -0.1352,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -75551,10 +74725,10 @@
           "boost": 1.0,
           "bookLine": 59.5,
           "lineDiff": -4,
-          "oppositePrice": 108,
+          "oppositePrice": 104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5225
+          "market_p": 0.5121
         },
         {
           "id": "prop:john metchie:Receptions:Under:1.5",
@@ -75586,7 +74760,7 @@
           "priced": true,
           "direction": "under",
           "rating": 47,
-          "flags": "",
+          "flags": "getoddy snapshot line is 0.5",
           "confidence": "",
           "model_edge_pct": -6.7,
           "defense": "MIN",
@@ -75677,10 +74851,10 @@
           "center": 3.4,
           "center_kind": "mean",
           "season": "Under in 4 of 10",
-          "price": 120,
-          "book": "BetMGM",
-          "price_str": "+120 BetMGM",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price": 112,
+          "book": "betparx",
+          "price_str": "+112 betparx",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 47,
@@ -75690,12 +74864,12 @@
           "defense": "MIN",
           "espnId": "4695883",
           "value": {
-            "implied": 0.4545,
-            "devig": 0.4527,
-            "edge": 0.0143,
-            "ev": 0.0274,
+            "implied": 0.4717,
+            "devig": 0.4686,
+            "edge": -0.0016,
+            "ev": -0.01,
             "vigRemoved": true,
-            "value": true,
+            "value": false,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -75740,8 +74914,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -122,
-          "market_p": 0.4527
+          "oppositePrice": -115,
+          "market_p": 0.4686
         },
         {
           "id": "prop:jalen coker:Rec yds:Over:51.5",
@@ -75769,7 +74943,7 @@
           "price": -102,
           "book": "Novig",
           "price_str": "-102 Novig \u00b7 nearest line 48.5 (model 51.5, -3)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 49,
@@ -75780,8 +74954,8 @@
           "espnId": "4695883",
           "value": {
             "implied": 0.505,
-            "devig": 0.5,
-            "edge": -0.014,
+            "devig": 0.4976,
+            "edge": -0.0116,
             "ev": -0.0375,
             "vigRemoved": true,
             "value": false,
@@ -75831,10 +75005,10 @@
           "boost": 1.0,
           "bookLine": 48.5,
           "lineDiff": -3,
-          "oppositePrice": -102,
+          "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5
+          "market_p": 0.4976
         },
         {
           "id": "prop:tj hockenson:Rec yds:Over:38.5",
@@ -75866,7 +75040,7 @@
           "priced": false,
           "direction": "over",
           "rating": 46,
-          "flags": "getoddy snapshot line is 46.5",
+          "flags": "getoddy snapshot line is 47.5",
           "confidence": "",
           "model_edge_pct": 0.5,
           "defense": "CAR",
@@ -75946,10 +75120,10 @@
           "center": 2.3,
           "center_kind": "mean",
           "season": "Under in 4 of 11",
-          "price": 117,
+          "price": 125,
           "book": "Novig",
-          "price_str": "+117 Novig",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+125 Novig",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 46,
@@ -75959,10 +75133,10 @@
           "defense": "MIN",
           "espnId": "4241416",
           "value": {
-            "implied": 0.4608,
-            "devig": 0.458,
-            "edge": 0.001,
-            "ev": -0.004,
+            "implied": 0.4444,
+            "devig": 0.4471,
+            "edge": 0.0119,
+            "ev": 0.0328,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -76028,8 +75202,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -120,
-          "market_p": 0.458
+          "oppositePrice": -122,
+          "market_p": 0.4471
         },
         {
           "id": "prop:chuba hubbard:Rush yds:Over:103.5",
@@ -76160,10 +75334,10 @@
           "center": 26.4,
           "center_kind": "mean",
           "season": "Under in 4 of 11",
-          "price": -104,
+          "price": -102,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 22.5 (model 26.5, -4)",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-102 Novig \u00b7 nearest line 22.5 (model 26.5, -4)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 38,
@@ -76173,10 +75347,10 @@
           "defense": "MIN",
           "espnId": "2576925",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5049,
-            "edge": -0.1259,
-            "ev": -0.2566,
+            "implied": 0.505,
+            "devig": 0.4976,
+            "edge": -0.1186,
+            "ev": -0.2494,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -76225,10 +75399,10 @@
           "boost": 1.0,
           "bookLine": 22.5,
           "lineDiff": -4,
-          "oppositePrice": 100,
+          "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5049
+          "market_p": 0.4976
         },
         {
           "id": "prop:tommy tremble:Rec yds:Under:17.5",
@@ -76256,7 +75430,7 @@
           "price": 106,
           "book": "ProphetX",
           "price_str": "+106 ProphetX",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 44,
@@ -76267,8 +75441,8 @@
           "espnId": "4372780",
           "value": {
             "implied": 0.4854,
-            "devig": 0.4854,
-            "edge": -0.0424,
+            "devig": 0.4878,
+            "edge": -0.0448,
             "ev": -0.0874,
             "vigRemoved": true,
             "value": false,
@@ -76326,8 +75500,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -106,
-          "market_p": 0.4854
+          "oppositePrice": -104,
+          "market_p": 0.4878
         },
         {
           "id": "ml:CAR",
@@ -76344,19 +75518,19 @@
           "center": 22.0,
           "center_kind": "implied points",
           "season": "6-5",
-          "price": 236,
+          "price": 239,
           "book": "DraftKings",
-          "price_str": "+236 DraftKings",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "+239 DraftKings",
+          "asof": "Dec 6, 4:22 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 33,
           "flags": "",
           "value": {
-            "implied": 0.2976,
-            "devig": 0.2897,
-            "edge": 0.0403,
-            "ev": 0.1088,
+            "implied": 0.295,
+            "devig": 0.2891,
+            "edge": 0.0409,
+            "ev": 0.1187,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -76365,9 +75539,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": -270,
+          "oppositePrice": -264,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.2897
+          "market_p": 0.2891
         },
         {
           "id": "ml:MIN",
@@ -76384,19 +75558,19 @@
           "center": 23.0,
           "center_kind": "implied points",
           "season": "8-3",
-          "price": -289,
+          "price": -293,
           "book": "DraftKings",
-          "price_str": "-289 DraftKings",
-          "asof": "Dec 6, 3:21 PM ET",
+          "price_str": "-293 DraftKings",
+          "asof": "Dec 6, 4:22 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 67,
           "flags": "",
           "value": {
-            "implied": 0.7429,
-            "devig": 0.73,
-            "edge": -0.06,
-            "ev": -0.0982,
+            "implied": 0.7455,
+            "devig": 0.7286,
+            "edge": -0.0586,
+            "ev": -0.1013,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -76405,9 +75579,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": 264,
+          "oppositePrice": 260,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.73
+          "market_p": 0.7286
         }
       ],
       "safe_overlap_cards": [
@@ -80064,9 +79238,9 @@
       "home": "PIT",
       "kickoff": "Sun Dec 6, 8:20 PM ET",
       "snapshot": {
-        "props_asof": "Dec 6, 3:14 PM ET",
-        "game_asof": "Dec 6, 3:21 PM ET",
-        "fetched_at": "Dec 6, 3:14 PM ET",
+        "props_asof": "Dec 6, 4:20 PM ET",
+        "game_asof": "Dec 6, 4:22 PM ET",
+        "fetched_at": "Dec 6, 4:20 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -80191,7 +79365,7 @@
           "price": 122,
           "book": "Novig",
           "price_str": "+122 Novig",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 64,
@@ -80293,10 +79467,10 @@
           "center": 1.9,
           "center_kind": "mean",
           "season": "Over in 5 of 7",
-          "price": -114,
-          "book": "ProphetX",
-          "price_str": "-114 ProphetX",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price": -113,
+          "book": "Novig",
+          "price_str": "-113 Novig",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 62,
@@ -80306,10 +79480,10 @@
           "defense": "PIT",
           "espnId": "4035538",
           "value": {
-            "implied": 0.5327,
-            "devig": 0.5232,
-            "edge": 0.0988,
-            "ev": 0.1676,
+            "implied": 0.5305,
+            "devig": 0.5246,
+            "edge": 0.0974,
+            "ev": 0.1724,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -80371,8 +79545,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 106,
-          "market_p": 0.5232
+          "oppositePrice": 108,
+          "market_p": 0.5246
         },
         {
           "id": "prop:xavier hutchinson:Receptions:Over:2.5",
@@ -80400,7 +79574,7 @@
           "price": 106,
           "book": "Novig",
           "price_str": "+106 Novig",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 62,
@@ -80411,17 +79585,17 @@
           "espnId": "4686422",
           "value": {
             "implied": 0.4854,
-            "devig": 0.4799,
-            "edge": 0.1411,
+            "devig": 0.4789,
+            "edge": 0.1421,
             "ev": 0.2793,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.14108370104171403,
-              "ratio": 1.2939756398104265,
-              "bookProb": 0.47991629895828597,
+              "edge": 0.14214203108059276,
+              "ratio": 1.2968354716981134,
+              "bookProb": 0.47885796891940724,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -80467,8 +79641,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -111,
-          "market_p": 0.4799
+          "oppositePrice": -112,
+          "market_p": 0.4789
         },
         {
           "id": "prop:emari demercado:Receptions:Under:1.5",
@@ -80598,7 +79772,7 @@
           "price": -184,
           "book": "DraftKings",
           "price_str": "-184 DraftKings",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 60,
@@ -80609,8 +79783,8 @@
           "espnId": "4429059",
           "value": {
             "implied": 0.6479,
-            "devig": 0.6495,
-            "edge": -0.0495,
+            "devig": 0.6463,
+            "edge": -0.0463,
             "ev": -0.0739,
             "vigRemoved": true,
             "value": false,
@@ -80673,8 +79847,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 186,
-          "market_p": 0.6495
+          "oppositePrice": 182,
+          "market_p": 0.6463
         },
         {
           "id": "prop:jaylen warren:Rec yds:Over:21.5",
@@ -80699,10 +79873,10 @@
           "center": 21.6,
           "center_kind": "mean",
           "season": "Over in 8 of 11",
-          "price": 111,
+          "price": -104,
           "book": "Novig",
-          "price_str": "+111 Novig \u00b7 nearest line 15.5 (model 21.5, -6)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price_str": "-104 Novig \u00b7 nearest line 15.5 (model 21.5, -6)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 69,
@@ -80712,18 +79886,18 @@
           "defense": "HOU",
           "espnId": "4569987",
           "value": {
-            "implied": 0.4739,
-            "devig": 0.475,
-            "edge": 0.217,
-            "ev": 0.4601,
+            "implied": 0.5098,
+            "devig": 0.5024,
+            "edge": 0.1896,
+            "ev": 0.3574,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.21699434517077582,
-              "ratio": 1.4568247619047618,
-              "bookProb": 0.47500565482922413,
+              "edge": 0.18960857088195904,
+              "ratio": 1.3774120335110434,
+              "bookProb": 0.5023914291180409,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -80790,10 +79964,10 @@
           "boost": 1.0,
           "bookLine": 15.5,
           "lineDiff": -6,
-          "oppositePrice": -110,
+          "oppositePrice": -102,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.475
+          "market_p": 0.5024
         },
         {
           "id": "prop:dalton schultz:Receptions:Over:2.5",
@@ -80821,7 +79995,7 @@
           "price": 102,
           "book": "Novig",
           "price_str": "+102 Novig",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 58,
@@ -80907,10 +80081,10 @@
           "center": 3.2,
           "center_kind": "mean",
           "season": "Under in 7 of 11",
-          "price": 104,
+          "price": 102,
           "book": "Novig",
-          "price_str": "+104 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price_str": "+102 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 43,
@@ -80920,10 +80094,10 @@
           "defense": "HOU",
           "espnId": "4047650",
           "value": {
-            "implied": 0.4902,
-            "devig": 0.4879,
-            "edge": -0.0619,
-            "ev": -0.131,
+            "implied": 0.495,
+            "devig": 0.4927,
+            "edge": -0.0667,
+            "ev": -0.1395,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -80981,10 +80155,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": -106,
+          "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4879
+          "market_p": 0.4927
         },
         {
           "id": "prop:jaylen warren:Receptions:Over:2.5",
@@ -81012,7 +80186,7 @@
           "price": 108,
           "book": "Novig",
           "price_str": "+108 Novig",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 56,
@@ -81213,10 +80387,10 @@
           "center": 4.9,
           "center_kind": "mean",
           "season": "Over in 5 of 9",
-          "price": 106,
+          "price": 111,
           "book": "Novig",
-          "price_str": "+106 Novig",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price_str": "+111 Novig",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 55,
@@ -81226,10 +80400,10 @@
           "defense": "PIT",
           "espnId": "4258173",
           "value": {
-            "implied": 0.4854,
-            "devig": 0.4768,
-            "edge": 0.0762,
-            "ev": 0.1392,
+            "implied": 0.4739,
+            "devig": 0.4708,
+            "edge": 0.0822,
+            "ev": 0.1668,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -81277,7 +80451,7 @@
           },
           "boost": 1.0,
           "oppositePrice": -114,
-          "market_p": 0.4768
+          "market_p": 0.4708
         },
         {
           "id": "prop:rico dowdle:Receptions:Under:2.5",
@@ -81302,10 +80476,10 @@
           "center": 2.4,
           "center_kind": "mean",
           "season": "Under in 5 of 8",
-          "price": 112,
-          "book": "FanDuel",
-          "price_str": "+112 FanDuel \u00b7 nearest line 1.5 (model 2.5, -1)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price": 113,
+          "book": "Novig",
+          "price_str": "+113 Novig \u00b7 nearest line 1.5 (model 2.5, -1)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 34,
@@ -81315,10 +80489,10 @@
           "defense": "HOU",
           "espnId": "4038815",
           "value": {
-            "implied": 0.4717,
-            "devig": 0.4707,
-            "edge": -0.1347,
-            "ev": -0.2877,
+            "implied": 0.4695,
+            "devig": 0.4626,
+            "edge": -0.1266,
+            "ev": -0.2843,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -81386,10 +80560,10 @@
           "boost": 1.0,
           "bookLine": 1.5,
           "lineDiff": -1,
-          "oppositePrice": -113,
+          "oppositePrice": -120,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4707
+          "market_p": 0.4626
         },
         {
           "id": "prop:rico dowdle:Rec yds:Under:10.5",
@@ -81414,10 +80588,10 @@
           "center": 10.3,
           "center_kind": "mean",
           "season": "Under in 5 of 8",
-          "price": -104,
+          "price": -106,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 8.5 (model 10.5, -2)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price_str": "-106 Novig \u00b7 nearest line 8.5 (model 10.5, -2)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 49,
@@ -81427,10 +80601,10 @@
           "defense": "HOU",
           "espnId": "4038815",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5,
-            "edge": -0.006,
-            "ev": -0.031,
+            "implied": 0.5146,
+            "devig": 0.5023,
+            "edge": -0.0083,
+            "ev": -0.04,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -81501,7 +80675,7 @@
           "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5
+          "market_p": 0.5023
         },
         {
           "id": "prop:germie bernard:Rec yds:Under:38.5",
@@ -81916,10 +81090,10 @@
           "center": 34.4,
           "center_kind": "mean",
           "season": "Under in 4 of 7",
-          "price": -111,
-          "book": "DraftKings",
-          "price_str": "-111 DraftKings \u00b7 nearest line 40.5 (model 34.5, +6)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price": -108,
+          "book": "Novig",
+          "price_str": "-108 Novig \u00b7 nearest line 40.5 (model 34.5, +6)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 59,
@@ -81929,10 +81103,10 @@
           "defense": "PIT",
           "espnId": "4035538",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5176,
-            "edge": 0.0754,
-            "ev": 0.1272,
+            "implied": 0.5192,
+            "devig": 0.5144,
+            "edge": 0.0786,
+            "ev": 0.1421,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -81999,7 +81173,7 @@
           "oppositePrice": 104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5176
+          "market_p": 0.5144
         },
         {
           "id": "prop:dalton schultz:Rec yds:Under:32.5",
@@ -82307,7 +81481,7 @@
           "price": -110,
           "book": "Hard Rock",
           "price_str": "-110 Hard Rock \u00b7 nearest line 36.5 (model 35.5, +1)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 52,
@@ -82318,8 +81492,8 @@
           "espnId": "4038815",
           "value": {
             "implied": 0.5238,
-            "devig": 0.4928,
-            "edge": 0.0242,
+            "devig": 0.4979,
+            "edge": 0.0191,
             "ev": -0.013,
             "vigRemoved": true,
             "value": true,
@@ -82388,10 +81562,10 @@
           "boost": 1.0,
           "bookLine": 36.5,
           "lineDiff": 1,
-          "oppositePrice": -117,
+          "oppositePrice": -112,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4928
+          "market_p": 0.4979
         },
         {
           "id": "prop:germie bernard:Receptions:Over:3.5",
@@ -82419,7 +81593,7 @@
           "price": -102,
           "book": "Novig",
           "price_str": "-102 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 63,
@@ -82525,10 +81699,10 @@
           "center": 15.8,
           "center_kind": "mean",
           "season": "Over in 3 of 7",
-          "price": -104,
+          "price": -102,
           "book": "Novig",
-          "price_str": "-104 Novig \u00b7 nearest line 9.5 (model 15.5, -6)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "price_str": "-102 Novig \u00b7 nearest line 9.5 (model 15.5, -6)",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 68,
@@ -82538,18 +81712,18 @@
           "defense": "PIT",
           "espnId": "4035538",
           "value": {
-            "implied": 0.5098,
-            "devig": 0.5024,
-            "edge": 0.1746,
-            "ev": 0.328,
+            "implied": 0.505,
+            "devig": 0.5,
+            "edge": 0.177,
+            "ev": 0.3407,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.17460857088195914,
-              "ratio": 1.3475548362528562,
-              "bookProb": 0.5023914291180409,
+              "edge": 0.17700000000000005,
+              "ratio": 1.354,
+              "bookProb": 0.5,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -82615,7 +81789,7 @@
           "oppositePrice": -102,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5024
+          "market_p": 0.5
         },
         {
           "id": "prop:cj stroud:Pass yds:Under:270.5",
@@ -83016,7 +82190,7 @@
           "price": -104,
           "book": "Novig",
           "price_str": "-104 Novig \u00b7 nearest line 10.5 (model 16.5, -6)",
-          "asof": "Dec 6, 3:14 PM ET",
+          "asof": "Dec 6, 4:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 63,
@@ -83027,17 +82201,17 @@
           "espnId": "4429059",
           "value": {
             "implied": 0.5098,
-            "devig": 0.4932,
-            "edge": 0.1338,
+            "devig": 0.5,
+            "edge": 0.127,
             "ev": 0.2299,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.1337750677506775,
-              "ratio": 1.2712252747252746,
-              "bookProb": 0.4932249322493225,
+              "edge": 0.127,
+              "ratio": 1.254,
+              "bookProb": 0.5,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -83100,10 +82274,10 @@
           "boost": 1.0,
           "bookLine": 10.5,
           "lineDiff": -6,
-          "oppositePrice": -110,
+          "oppositePrice": -104,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4932
+          "market_p": 0.5
         },
         {
           "id": "prop:roman wilson:Receptions:Under:2.5",
@@ -83392,7 +82566,7 @@
           "price": -131,
           "book": "DraftKings",
           "price_str": "-131 DraftKings",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:22 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 61,
@@ -83432,7 +82606,7 @@
           "price": 111,
           "book": "DraftKings",
           "price_str": "+111 DraftKings",
-          "asof": "Dec 6, 3:21 PM ET",
+          "asof": "Dec 6, 4:22 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 39,
