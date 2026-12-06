@@ -437,9 +437,11 @@ def _without_ruled_out(questionable: dict, unavailable: dict) -> dict:
 def fetch_availability(today: date, get_json=fetch_json, long_term: bool = False) -> Availability:
     """League Out/IR list, today's game reports, and each team's roster.
 
-    `long_term` keeps roster IR, PUP, NFI, and suspensions for a weekly build.
-    Weekly Out and Questionable change by the day, so they are left to game day.
-    The returned map also carries `questionable` (empty when `long_term` is set).
+    The weekly build and the game-day refresh both use the full list: Out,
+    Inactive, Doubtful, and roster IR/PUP/NFI/suspension. `long_term` keeps
+    only the roster IR group, for a caller that still wants that narrower map.
+    Questionable is carried on `questionable` and is not part of the map
+    (empty when `long_term` is set).
     """
     failure = None
     try:

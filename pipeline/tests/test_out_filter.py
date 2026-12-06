@@ -1,0 +1,289 @@
+"""Out, IR, inactive, and doubtful players leave every pick file on a refresh."""
+import json
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from nflboard.out_filter import (  # noqa: E402
+    filter_anytime,
+    filter_breakout,
+    filter_breakouts_board,
+    filter_parlay_game,
+    filter_saved_week,
+    filter_scatter,
+    filter_td_game,
+    out_reason,
+)
+from tests.test_logic import frames  # noqa: E402
+
+
+OUT = {
+    "BUF": {"alpha back": "Out", "4242433": "Injured Reserve", "joshua palmer": "Inactive"},
+    "DAL": {"jake ferguson": "Injured Reserve"},
+    "NYG": {"theo johnson": "Inactive"},
+    "GB": {"marshawn lloyd": "Out"},
+    "CLE": {"mike gesicki": "Doubtful"},
+}
+
+
+def _leg(player, team, market="Rush yds", prob=0.6, espn_id=None):
+    leg = {
+        "id": f"prop:{player.lower()}:{market}:Over:10.5",
+        "kind": "prop",
+        "player": player,
+        "team": team,
+        "pos": "RB",
+        "market": market,
+        "side": "Over",
+        "line": 10.5,
+        "p": prob,
+        "rating": int(round(prob * 100)),
+        "priced": False,
+    }
+    if espn_id:
+        leg["espnId"] = espn_id
+    return leg
+
+
+class OutFilterTest(unittest.TestCase):
+    def test_questionable_is_not_a_reason_and_one_alias_is(self):
+        self.assertEqual(out_reason(OUT, "GB", "MarShawn Lloyd"), "Out")
+        self.assertEqual(out_reason(OUT, "WSH", "MarShawn Lloyd"), None)
+        self.assertEqual(out_reason(OUT, "BUF", "Josh Palmer"), "Inactive")
+        self.assertEqual(out_reason({"BUF": {"4242433": "Injured Reserve"}}, "BUF", "Josh Palmer", "4242433"), "Injured Reserve")
+        self.assertIsNone(out_reason(OUT, "BUF", "Beta Wide"))
+        self.assertEqual(out_reason(OUT, None, "alpha back"), "Out")
+        self.assertIsNone(out_reason(OUT, None, "mike williams"))
+
+    def test_a_card_that_used_an_out_player_is_rebuilt_and_recorded(self):
+        alpha = _leg("Alpha Back", "BUF", prob=0.7)
+        beta = _leg("Beta Wide", "BUF", "Rec yds", 0.55)
+        gamma = _leg("Gamma Back", "MIA", "Rush yds", 0.5)
+        money = {"id": "ml:BUF", "kind": "ml", "player": "Bills moneyline", "team": "BUF", "market": "ML", "p": 0.6, "rating": 60}
+        game = {
+            "game": "BUF-MIA",
+            "legs": [alpha, beta, gamma, money],
+            "safe_overlap_cards": [{"label": "3-LEG PARLAY 1", "legs": [alpha["id"], beta["id"], gamma["id"]], "combined": 0.2}],
+            "dropped": [{"player": "Alpha Back", "team": "BUF", "reason": "Out"}],
+            "corr": {f"{alpha['id']}|{beta['id']}": 0.2},
+            "gaps": ["No sportsbook snapshot. Player and moneyline prices were left blank."],
+        }
+        updated, changed = filter_parlay_game(game, OUT)
+        self.assertTrue(changed)
+        names = [leg["player"] for leg in updated["legs"]]
+        self.assertNotIn("Alpha Back", names)
+        self.assertIn("Beta Wide", names)
+        self.assertIn("Bills moneyline", names)
+        self.assertEqual(updated["dropped"], [{"player": "Alpha Back", "team": "BUF", "reason": "Out"}])
+        cited = [leg_id for card in updated["safe_overlap_cards"] for leg_id in card["legs"]]
+        self.assertNotIn(alpha["id"], cited)
+        self.assertTrue(updated["safe_overlap_cards"])
+        self.assertTrue(all("Beta Wide" not in card["label"] for card in updated["safe_overlap_cards"]))
+        again, again_changed = filter_parlay_game(updated, OUT)
+        self.assertFalse(again_changed)
+        self.assertEqual(again["dropped"], updated["dropped"])
+
+    def test_a_card_with_one_leg_left_is_removed(self):
+        alpha = _leg("Alpha Back", "BUF")
+        beta = _leg("Beta Wide", "BUF", "Rec yds")
+        updated, changed = filter_parlay_game({
+            "legs": [alpha, beta],
+            "safe_overlap_cards": [{"label": "2-LEG PARLAY", "legs": [alpha["id"], beta["id"]]}],
+            "dropped": [],
+        }, OUT)
+        self.assertTrue(changed)
+        self.assertEqual(updated["safe_overlap_cards"], [])
+        self.assertEqual([leg["player"] for leg in updated["legs"]], ["Beta Wide"])
+
+    def test_touchdowns_scatter_breakout_anytime_and_the_homepage_board(self):
+        td, changed = filter_td_game({
+            "key": "GB@DAL",
+            "sides": [{"offense": "GB", "rows": [{
+                "confident": {"player": "MarShawn Lloyd", "team": "GB", "prop": "Anytime TD"},
+                "relativelySafe": {"player": "Josh Jacobs", "team": "GB", "prop": "Anytime TD", "status": "Questionable"},
+                "upside": [{"player": "Theo Johnson", "team": "NYG", "prop": "Anytime TD"}],
+            }]}],
+            "dropped": [],
+        }, OUT)
+        self.assertTrue(changed)
+        row = td["sides"][0]["rows"][0]
+        self.assertIsNone(row["confident"])
+        self.assertEqual(row["relativelySafe"]["player"], "Josh Jacobs")
+        self.assertEqual(row["upside"], [])
+        reasons = {(item["player"], item["reason"]) for item in td["dropped"]}
+        self.assertEqual(reasons, {("MarShawn Lloyd", "Out"), ("Theo Johnson", "Inactive")})
+
+        scatter, changed = filter_scatter({
+            "games": {"GB-DAL": {"players": [
+                {"n": "MarShawn Lloyd", "t": "GB", "e": "1"},
+                {"n": "Jake Ferguson", "t": "DAL"},
+                {"n": "Josh Jacobs", "t": "GB"},
+            ]}},
+        }, OUT)
+        self.assertTrue(changed)
+        self.assertEqual([row["n"] for row in scatter["games"]["GB-DAL"]["players"]], ["Josh Jacobs"])
+
+        breakout, changed = filter_breakout({
+            "candidates": [{"name": "Jake Ferguson", "team": "DAL", "score": 4}, {"name": "Josh Jacobs", "team": "GB", "score": 5}],
+            "players": [{"name": "Mike Gesicki", "team": "CLE", "score": 1}, {"name": "Josh Jacobs", "team": "GB", "score": 5}],
+        }, OUT)
+        self.assertTrue(changed)
+        self.assertEqual([row["name"] for row in breakout["candidates"]], ["Josh Jacobs"])
+        self.assertEqual([row["name"] for row in breakout["players"]], ["Josh Jacobs"])
+
+        quotes, changed = filter_anytime({
+            "quotes": [
+                {"player": "marshawn lloyd", "bookKey": "draftkings", "price": 180},
+                {"player": "josh jacobs", "bookKey": "draftkings", "price": -140},
+            ],
+        }, OUT)
+        self.assertTrue(changed)
+        self.assertEqual([row["player"] for row in quotes["quotes"]], ["josh jacobs"])
+
+        board, changed = filter_breakouts_board({
+            "slate": {"week": 13},
+            "picks": [{"player": "MarShawn Lloyd", "team": "GB"}, {"player": "Josh Jacobs", "team": "GB"}],
+            "longshots": {"props": [{"player": "Theo Johnson", "team": "NYG"}, {"player": "Josh Jacobs", "team": "GB"}]},
+            "milestones": {"boards": [{"title": "Rec", "rows": [
+                {"player": "Jake Ferguson", "team": "DAL"},
+                {"player": "Josh Jacobs", "team": "GB"},
+            ]}]},
+        }, OUT)
+        self.assertTrue(changed)
+        self.assertEqual([row["player"] for row in board["picks"]], ["Josh Jacobs"])
+        self.assertEqual([row["player"] for row in board["longshots"]["props"]], ["Josh Jacobs"])
+        self.assertEqual([row["player"] for row in board["milestones"]["boards"][0]["rows"]], ["Josh Jacobs"])
+
+    def test_a_priced_week_and_a_same_day_refresh_strip_files_the_merge_keeps(self):
+        from nflboard.availability import Availability
+        from nflboard.gameday import refresh_today
+        import run as run_mod
+
+        stats, schedule = frames()
+        schedule = schedule.copy()
+        schedule.loc[schedule["week"] == 5, "gameday"] = "2026-10-05"
+        feed = {"BUF": {"alpha back": "Out"}}
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "dashboard" / "src" / "data"
+            data.mkdir(parents=True)
+            (data / "td-riskscale-wk5.json").write_text(json.dumps({
+                "season": 2026, "week": 5, "games": [{
+                    "key": "BUF@MIA",
+                    "sides": [{"offense": "BUF", "rows": [{
+                        "confident": {"player": "Alpha Back", "team": "BUF", "prop": "Anytime TD", "price": "-110"},
+                        "relativelySafe": {"player": "Beta Wide", "team": "BUF", "prop": "Anytime TD"},
+                        "upside": [],
+                    }]}],
+                    "dropped": [],
+                }],
+            }))
+            (data / "scatter-wk5.json").write_text(json.dumps({
+                "week": 5, "games": {"BUF-MIA": {"players": [
+                    {"n": "Alpha Back", "t": "BUF"},
+                    {"n": "Beta Wide", "t": "BUF"},
+                ]}},
+            }))
+            (data / "breakout-wk5.json").write_text(json.dumps({
+                "week": 5,
+                "candidates": [{"name": "Alpha Back", "team": "BUF", "score": 4}, {"name": "Beta Wide", "team": "BUF", "score": 3}],
+                "players": [{"name": "Alpha Back", "team": "BUF", "score": 4}],
+            }))
+            (data / "anytime-td-wk5.json").write_text(json.dumps({
+                "week": 5, "quotes": [
+                    {"player": "alpha back", "bookKey": "draftkings", "price": 150},
+                    {"player": "beta wide", "bookKey": "draftkings", "price": 200},
+                ],
+            }))
+            (data / "breakouts-board.json").write_text(json.dumps({
+                "slate": {"week": 5},
+                "picks": [{"player": "Alpha Back", "team": "BUF"}, {"player": "Beta Wide", "team": "BUF"}],
+                "longshots": {"props": []},
+                "milestones": {"boards": []},
+            }))
+            (data / "parlays-wk5.json").write_text(json.dumps({
+                "version": 2, "week": 5, "games": {"BUF-MIA": {
+                    "legs": [
+                        {**_leg("Alpha Back", "BUF"), "price": -110, "priced": True},
+                        _leg("Beta Wide", "BUF", "Rec yds"),
+                        _leg("Gamma Back", "MIA"),
+                    ],
+                    "safe_overlap_cards": [{"label": "3-LEG PARLAY 1", "legs": [
+                        "prop:alpha back:Rush yds:Over:10.5",
+                        "prop:beta wide:Rec yds:Over:10.5",
+                        "prop:gamma back:Rush yds:Over:10.5",
+                    ]}],
+                    "dropped": [],
+                }},
+            }))
+
+            run_mod.build_one(root, stats, schedule, None, 2026, 5, availability=feed)
+            td = json.loads((data / "td-riskscale-wk5.json").read_text())
+            picks = [
+                pick["player"]
+                for game in td["games"]
+                for side in game["sides"]
+                for row in side["rows"]
+                for pick in [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
+                if pick
+            ]
+            self.assertNotIn("Alpha Back", picks)
+            self.assertIn("Beta Wide", picks)
+            self.assertIn(("Alpha Back", "Out"), {(row["player"], row["reason"]) for row in td["games"][0]["dropped"]})
+            scatter = json.loads((data / "scatter-wk5.json").read_text())
+            self.assertEqual([row["n"] for row in scatter["games"]["BUF-MIA"]["players"]], ["Beta Wide"])
+            breakout = json.loads((data / "breakout-wk5.json").read_text())
+            self.assertNotIn("Alpha Back", [row["name"] for row in breakout["candidates"]])
+            quotes = json.loads((data / "anytime-td-wk5.json").read_text())
+            self.assertEqual([row["player"] for row in quotes["quotes"]], ["beta wide"])
+            board = json.loads((data / "breakouts-board.json").read_text())
+            self.assertEqual([row["player"] for row in board["picks"]], ["Beta Wide"])
+            parlays = json.loads((data / "parlays-wk5.json").read_text())
+            leg_names = [leg["player"] for leg in parlays["games"]["BUF-MIA"]["legs"]]
+            self.assertNotIn("Alpha Back", leg_names)
+            cited = [leg_id for card in parlays["games"]["BUF-MIA"]["safe_overlap_cards"] for leg_id in card["legs"]]
+            self.assertFalse(any("alpha back" in leg_id for leg_id in cited))
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "dashboard" / "src" / "data"
+            data.mkdir(parents=True)
+            (data / "scatter-wk5.json").write_text(json.dumps({
+                "games": {"BUF-MIA": {"players": [{"n": "Alpha Back", "t": "BUF"}, {"n": "Beta Wide", "t": "BUF"}]}},
+            }))
+            (data / "breakout-wk5.json").write_text(json.dumps({
+                "candidates": [{"name": "Alpha Back", "team": "BUF"}, {"name": "Beta Wide", "team": "BUF"}],
+            }))
+            (data / "anytime-td-wk5.json").write_text(json.dumps({
+                "quotes": [{"player": "alpha back", "price": 100}, {"player": "beta wide", "price": 120}],
+            }))
+            (data / "breakouts-board.json").write_text(json.dumps({
+                "slate": {"week": 12},
+                "picks": [{"player": "Alpha Back", "team": "BUF"}],
+            }))
+            refresh_today(
+                root, stats, schedule, None, 2026, today=date(2026, 10, 5),
+                availability=Availability(feed),
+            )
+            scatter = json.loads((data / "scatter-wk5.json").read_text())
+            self.assertEqual([row["n"] for row in scatter["games"]["BUF-MIA"]["players"]], ["Beta Wide"])
+            breakout = json.loads((data / "breakout-wk5.json").read_text())
+            self.assertEqual([row["name"] for row in breakout["candidates"]], ["Beta Wide"])
+            quotes = json.loads((data / "anytime-td-wk5.json").read_text())
+            self.assertEqual([row["player"] for row in quotes["quotes"]], ["beta wide"])
+            board = json.loads((data / "breakouts-board.json").read_text())
+            self.assertEqual(board["picks"], [{"player": "Alpha Back", "team": "BUF"}])
+            parlays = json.loads((data / "parlays-wk5.json").read_text())
+            self.assertNotIn("Alpha Back", [leg.get("player") for leg in parlays["games"]["BUF-MIA"]["legs"]])
+            self.assertIn(("Alpha Back", "Out"), {(row["player"], row["reason"]) for row in parlays["games"]["BUF-MIA"]["dropped"]})
+            other = filter_saved_week(root, 12, feed)
+            self.assertTrue(any(path.endswith("breakouts-board.json") for path in other))
+
+
+if __name__ == "__main__":
+    unittest.main()
