@@ -41,17 +41,8 @@ function pricedProps(game) {
   return (game.legs || []).filter(leg => leg.market !== 'ML')
 }
 
-// A locked board row has kicked off. Every locked game keeps its earlier
-// price stamps. Every unlocked game still has to match the snapshot.
 function finishedKeys(games) {
   return new Set((games || []).filter(game => game.locked).map(game => `${game.away}-${game.home}`))
-}
-
-function asofAgrees(game, finished) {
-  if (finished) return true
-  const stamp = game.snapshot?.props_asof
-  if (!stamp) return true
-  return pricedProps(game).filter(leg => leg.priced).every(leg => leg.asof === stamp)
 }
 
 test('pipeline games leave prices blank and the saved snapshot prices stay', () => {
@@ -80,68 +71,31 @@ test('pipeline games leave prices blank and the saved snapshot prices stay', () 
 
   const parlays = read('../src/data/parlays-wk13.json')
   const board = read('../src/data/board-wk13.json')
-  // KC-LAR is already locked. Later kickoffs lock too, so the count is not fixed.
+  // KC-LAR kicked off Thursday and stays locked. Later kickoffs lock too.
   const finished = finishedKeys(board.games)
   assert.ok(finished.has('KC-LAR'))
-  const stale = {
-    snapshot: { props_asof: 'Dec 3, 8:06 PM ET' },
-    legs: [{ market: 'Receptions', priced: true, asof: 'Dec 1, 6:25 AM ET', price: -110, book: 'DraftKings' }],
-  }
-  const fresh = {
-    snapshot: { props_asof: 'Dec 3, 8:06 PM ET' },
-    legs: [{ market: 'Receptions', priced: true, asof: 'Dec 3, 8:06 PM ET', price: -110, book: 'DraftKings' }],
-  }
-  assert.equal(asofAgrees(stale, true), true)
-  assert.equal(asofAgrees(stale, false), false)
-  assert.equal(asofAgrees(fresh, false), true)
   assert.ok(Object.keys(parlays.games).length > 0)
+  // props_asof is the latest getoddy snapshot. A priced leg keeps the asof
+  // of the quote that wrote it. Refresh moves props_asof and restamps only
+  // the legs that snapshot re-prices. An exact saved price stays, with its
+  // earlier asof, when the new getoddy line does not match. An Odds API fill
+  // stamps the leg with the quote time and leaves props_asof alone once set.
   for (const [key, game] of Object.entries(parlays.games)) {
     const props = pricedProps(game)
     const priced = props.filter(leg => leg.priced)
     if (priced.length && game.snapshot?.props_asof) assert.match(game.snapshot.props_asof, SNAPSHOT_AS_OF, key)
-    const started = finished.has(key)
-    assert.equal(asofAgrees(game, started), true, key)
     for (const leg of props) {
       if (leg.priced) {
         assert.equal(typeof leg.price, 'number', leg.id)
         assert.ok(Number.isFinite(leg.price) && leg.price !== 0, leg.id)
         assert.ok(leg.book, leg.id)
-        if (!started && game.snapshot?.props_asof) assert.equal(leg.asof, game.snapshot.props_asof, leg.id)
+        assert.match(String(leg.asof), SNAPSHOT_AS_OF, leg.id)
       } else {
         assert.equal(leg.price, null, leg.id)
         assert.equal(leg.priced, false, leg.id)
       }
     }
   }
-})
-
-test('every locked game skips the asof check and every unlocked game keeps it', () => {
-  const slate = [
-    { away: 'KC', home: 'LAR', locked: true },
-    { away: 'CIN', home: 'CLE', locked: true },
-    { away: 'DET', home: 'ATL', locked: true },
-    { away: 'GB', home: 'NO', locked: false },
-    { away: 'JAX', home: 'CHI', locked: false },
-  ]
-  const finished = finishedKeys(slate)
-  assert.deepEqual([...finished].sort(), ['CIN-CLE', 'DET-ATL', 'KC-LAR'])
-  const staleLegs = [
-    { id: 'old', market: 'Receptions', priced: true, asof: 'Dec 1, 6:25 AM ET', price: -110, book: 'DraftKings' },
-    { id: 'later', market: 'Rush yds', priced: true, asof: 'Dec 5, 4:23 PM ET', price: -105, book: 'DraftKings' },
-  ]
-  const stamp = 'Dec 6, 12:30 PM ET'
-  for (const row of slate) {
-    const key = `${row.away}-${row.home}`
-    const started = finished.has(key)
-    assert.equal(started, row.locked, key)
-    const game = { snapshot: { props_asof: stamp }, legs: staleLegs }
-    assert.equal(asofAgrees(game, started), started, key)
-    for (const leg of pricedProps(game).filter(item => item.priced)) {
-      if (!started) assert.notEqual(leg.asof, stamp, `${key} ${leg.id}`)
-    }
-  }
-  const open = { snapshot: { props_asof: stamp }, legs: [{ market: 'Receptions', priced: true, asof: stamp, price: -110, book: 'DraftKings' }] }
-  assert.equal(asofAgrees(open, false), true)
 })
 
 test('calibration summary is present and scales stay within 10 percent', () => {
