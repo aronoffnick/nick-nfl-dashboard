@@ -9,7 +9,7 @@ test('See weekly ranking sets the hash to #flyers', () => {
   const onClick = source.match(/onClick=\{\(\) => \{([^}]+)\}\}/)[1]
   const location = { hash: '#bets/flyers' }
   const previous = globalThis.window
-  globalThis.window = { location }
+  globalThis.window = { location, HashChangeEvent: class HashChangeEvent {}, dispatchEvent() {} }
   try {
     const open = new Function(
       `function Flyers({${params}}) {

@@ -70,7 +70,7 @@ test('See weekly ranking closes the game window and shows Weekly ranking', async
   }
   const server = await createServer({
     root: new URL('..', import.meta.url).pathname,
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, hmr: false },
     appType: 'custom',
     logLevel: 'error',
   })
@@ -88,7 +88,9 @@ test('See weekly ranking closes the game window and shows Weekly ranking', async
     await act(async () => { explore.click() })
     const flyersTab = await waitFor(() => [...document.querySelectorAll('nav[aria-label="Bets views"] button')].find(button => button.textContent === 'Flyers'))
     await act(async () => { flyersTab.click() })
-    await waitFor(() => document.querySelector('[aria-label="Game Flyers"]') && document.body.innerText.includes('ranking appears once props are priced') && document.querySelector('section.flyers-section'))
+    // The empty-state sentence is only there until this week's priced rows load.
+    // Week 14 already has rows, so the contract is the game panel and the link.
+    await waitFor(() => document.querySelector('[aria-label="Game Flyers"]') && document.querySelector('section.flyers-section') && [...document.querySelectorAll('button')].some(button => button.textContent === 'See weekly ranking'))
     assert.equal(flyersTab.getAttribute('aria-pressed'), 'true')
     assert.equal(document.querySelector('[role="dialog"] nav[aria-label="Bets views"] button.active, [role="dialog"] nav[aria-label="Bets views"] button[aria-pressed="true"]').textContent, 'Flyers')
     const link = await waitFor(() => [...document.querySelectorAll('button')].find(button => button.textContent === 'See weekly ranking'))
