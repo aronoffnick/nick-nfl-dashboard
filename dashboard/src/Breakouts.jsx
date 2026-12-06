@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import WeeklyGames from './WeeklyGames.jsx'
-import { formatEdge, formatModelPct } from './data/breakoutsBoard.js'
+import { isOutPlayer, removedLabel } from './availability.js'
+import { formatEdge, formatModelPct, hideUnavailable } from './data/breakoutsBoard.js'
 import { liveBreakouts } from './data/liveBreakouts.js'
+import { useAvailability } from './props/statusContext.js'
 import './Breakouts.css'
 
 function BreakoutColumn({ board }) {
@@ -74,7 +76,15 @@ function MilestonesDrawer({ board }) {
   </div>
 }
 
-function BreakoutsPanel({ open, onToggle, board }) {
+function namedRows(board) {
+  return [
+    ...(board?.picks || []),
+    ...(board?.longshots?.props || []),
+    ...(board?.milestones?.boards || []).flatMap(item => item?.rows || []),
+  ]
+}
+
+function BreakoutsPanel({ open, onToggle, board, removed }) {
   const subtitle = board.criteriaLabel || 'Tightened v3 criteria · role-shift & ceiling qualifiers only'
   return <section className="breakouts-box" aria-label="Breakouts and longshots">
     <div className="breakouts-head">
@@ -94,18 +104,25 @@ function BreakoutsPanel({ open, onToggle, board }) {
       <BreakoutColumn board={board} />
       <LongshotColumn board={board} />
     </div>
+    {removed ? <p className="breakouts-source">{removed}</p> : null}
   </section>
 }
 
 export default function MatchupStrip({ matchups, onOpen }) {
   const [open, setOpen] = useState(false)
-  const board = liveBreakouts()
+  const book = useAvailability()
+  const raw = liveBreakouts()
+  const board = useMemo(
+    () => hideUnavailable(raw, person => isOutPlayer(person, book)),
+    [book, raw],
+  )
+  const removed = removedLabel(namedRows(raw).filter(row => isOutPlayer({ name: row.player, team: row.team, id: row.id || row.espnId }, book)).map(row => ({ name: row.player, team: row.team })))
   return <div className="slate-stack">
     <div className="slate-strip">
       <div className="slate-strip-favorites">
         <WeeklyGames matchups={matchups} onOpen={onOpen} />
       </div>
-      <BreakoutsPanel open={open} onToggle={() => setOpen(value => !value)} board={board} />
+      <BreakoutsPanel open={open} onToggle={() => setOpen(value => !value)} board={board} removed={removed} />
     </div>
     {open ? <MilestonesDrawer board={board} /> : null}
   </div>

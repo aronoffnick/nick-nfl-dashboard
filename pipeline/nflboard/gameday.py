@@ -209,6 +209,9 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
 
     Availability comes from the ESPN injury report and each team's roster, so a
     long-term IR player who is missing from the injury report is still dropped.
+    The same list is applied to parlays, the touchdown board, scatter, breakout
+    candidates, anytime-TD quotes, safe-overlap cards, and the homepage
+    breakouts board before those files are left on disk.
     """
     from nflboard.features import load_features
     from nflboard.logic import build_week
@@ -273,6 +276,10 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             print(json.dumps(report["removed"]))
             continue
         written = write_bundle(root, season, week_number, bundle, "game-day")
+        if availability is not None:
+            from nflboard.out_filter import filter_saved_week
+
+            written.extend(filter_saved_week(root, week_number, availability))
         files.extend(written)
         dropped = []
         for game in bundle["td"]["games"]:

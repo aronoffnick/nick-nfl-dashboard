@@ -88,4 +88,28 @@ export function milestonesFootnote(source = board) {
   return text(source?.milestones?.footnote)
 }
 
+function keptRow(row, isOut) {
+  return !isOut({ name: row?.player, team: row?.team, id: row?.id || row?.espnId || '' })
+}
+
+/** Same Out / IR / inactive check the parlay, touchdown, and scatter views use. */
+export function hideUnavailable(board, isOut) {
+  if (!board || typeof isOut !== 'function') return board
+  const picks = (board.picks || []).filter(row => keptRow(row, isOut))
+  const longshots = board.longshots && typeof board.longshots === 'object'
+    ? { ...board.longshots, props: (board.longshots.props || []).filter(row => keptRow(row, isOut)) }
+    : board.longshots
+  const milestones = board.milestones && typeof board.milestones === 'object'
+    ? {
+      ...board.milestones,
+      boards: (board.milestones.boards || []).map(item => (
+        item && typeof item === 'object'
+          ? { ...item, rows: (item.rows || []).filter(row => keptRow(row, isOut)) }
+          : item
+      )),
+    }
+    : board.milestones
+  return { ...board, picks, longshots, milestones }
+}
+
 export { board as breakoutsBoard }
