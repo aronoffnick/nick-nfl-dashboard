@@ -290,6 +290,13 @@ export default function App() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+  // #flyers belongs to the Flyers tab. Matchups still had that hash after a
+  // tab change, and opening a game treated it as "go to the weekly board" and
+  // closed itself before the click could do anything.
+  useEffect(() => {
+    if (view === 'flyers' || !isWeeklyRankingHash(window.location.hash)) return
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }, [view])
   function openGame(id) {
     gamePlace.current = { id, view }
     setSelected(id)

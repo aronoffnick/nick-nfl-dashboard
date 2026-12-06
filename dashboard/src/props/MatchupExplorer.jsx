@@ -85,7 +85,8 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
   useEffect(()=>{load()},[data.year])
   useEffect(()=>{
     const previous=window.location.hash
-    if (isWeeklyRankingHash(window.location.hash)) { onClose(); return }
+    // A hash that is already #flyers was left behind by the weekly tab. The
+    // game was just opened on purpose. Only a later change to that hash closes it.
     const view=tab==='bets'?betsView:statsView
     const next=formatMatchupHash(tab,view)
     if(window.location.hash!==next) window.history.replaceState(null,'',next)
@@ -102,7 +103,8 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
       window.removeEventListener('hashchange',apply)
       const hash = window.location.hash
       if (hash.replace(/^#/, '') === 'parlay-generator' || isWeeklyRankingHash(hash)) return
-      if(hash!==previous) window.history.replaceState(null,'',previous||window.location.pathname+window.location.search)
+      const restore=isWeeklyRankingHash(previous)?'':previous
+      if(hash!==restore) window.history.replaceState(null,'',restore||window.location.pathname+window.location.search)
     }
   },[tab,betsView,statsView])
   if (rosters?.roster) bindHistoryPlayers(data, rosters.roster)
