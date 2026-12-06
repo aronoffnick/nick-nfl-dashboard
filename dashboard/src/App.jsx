@@ -11,7 +11,9 @@ import { ValueHelp } from './MatchupValue.jsx'
 import PositionRankings from './PositionRankings.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import WeeklyFlyers from './props/WeeklyFlyers.jsx'
+import WeeklyTouchdowns from './props/WeeklyTouchdowns.jsx'
 import { isWeeklyRankingHash } from './props/flyersWeekly.js'
+import { isWeekTouchdownsHash } from './props/weekTouchdowns.js'
 import { parsePlayers } from './props/model.js'
 import { getRosters } from './props/data.js'
 import { AvailabilityContext, StatusContext } from './props/statusContext.js'
@@ -261,7 +263,12 @@ export default function App() {
   const [mode, setMode] = useState('season')
   const [halfLife, setHalfLife] = useState(3)
   const [advantage, setAdvantage] = useState(2)
-  const [view, setView] = useState(() => (typeof window !== 'undefined' && isWeeklyRankingHash(window.location.hash) ? 'flyers' : 'matchups'))
+  const [view, setView] = useState(() => {
+    if (typeof window === 'undefined') return 'matchups'
+    if (isWeeklyRankingHash(window.location.hash)) return 'flyers'
+    if (isWeekTouchdownsHash(window.location.hash)) return 'touchdowns'
+    return 'matchups'
+  })
   const gamePlace = useRef({ id: null, view: 'matchups' })
   const [sort, setSort] = useState({ key: 'date', ascending: true })
   const [selected, setSelected] = useState(null)
@@ -278,6 +285,11 @@ export default function App() {
       const hash = window.location.hash
       if (isWeeklyRankingHash(hash)) {
         setView('flyers')
+        setSelected(null)
+        return
+      }
+      if (isWeekTouchdownsHash(hash)) {
+        setView('touchdowns')
         setSelected(null)
         return
       }
@@ -502,15 +514,18 @@ export default function App() {
         <button className={view === 'teams' ? 'active' : ''} onClick={() => { setView('teams'); setSort({ key: 'passO', ascending: true }) }}>Team Rankings</button>
         <button className={view === 'positions' ? 'active' : ''} onClick={() => setView('positions')}>Position Rankings</button>
         <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!isWeeklyRankingHash(window.location.hash)) window.location.hash = '#flyers' }}>Flyers</button>
+        <button className={view === 'touchdowns' ? 'active' : ''} onClick={() => { setView('touchdowns'); if (!isWeekTouchdownsHash(window.location.hash)) window.location.hash = '#week-touchdowns' }}>Touchdowns</button>
       </div>
-      {view !== 'flyers' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
+      {view !== 'flyers' && view !== 'touchdowns' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
       {view === 'matchups' && <label>Game day<select value={day} onChange={e => setDay(e.target.value)}><option value="all">All days</option>{days.map(d => <option key={d} value={d}>{new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}</option>)}</select></label>}
       {view === 'matchups' && <label>Order<select value={sort.key === 'value' ? 'value' : 'kickoff'} onChange={e => setSort(e.target.value === 'value' ? { key: 'value', ascending: false } : { key: 'date', ascending: true })}><option value="kickoff">Kickoff</option><option value="value">Best value first</option></select></label>}
-      {view !== 'positions' && view !== 'flyers' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
+      {view !== 'positions' && view !== 'flyers' && view !== 'touchdowns' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
       <button disabled={busy} onClick={refresh}>{busy ? 'Loading…' : 'Refresh data'}</button>
     </section>
     {view === 'flyers'
-      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} onOpenGame={id => { openGame(id); window.location.hash = '#bets/flyers' }} />
+      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} roster={rosterPack?.roster} onOpenGame={id => { openGame(id); window.location.hash = '#bets/flyers' }} />
+      : view === 'touchdowns'
+      ? <WeeklyTouchdowns data={data} matchups={result?.matchups || []} roster={rosterPack?.roster} onOpenGame={id => { openGame(id); window.location.hash = '#bets/touchdowns' }} />
       : view === 'positions'
       ? <PositionRankings week={data?.week} query={query} />
       : <>

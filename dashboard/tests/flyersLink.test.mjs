@@ -4,7 +4,7 @@ import test from 'node:test'
 
 const source = readFileSync(new URL('../src/props/Flyers.jsx', import.meta.url), 'utf8')
 
-test('See weekly ranking sets the hash to #flyers', () => {
+test('See week flyers sets the hash to #flyers', () => {
   const params = source.match(/export default function Flyers\(\{([^}]+)\}\)/)[1]
   const onClick = source.match(/onClick=\{\(\) => \{([^}]+)\}\}/)[1]
   const location = { hash: '#bets/flyers' }

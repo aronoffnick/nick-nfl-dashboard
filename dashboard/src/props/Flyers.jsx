@@ -95,7 +95,7 @@ export function closestPlayer(candidates,theme,pos,week){
   }).sort((a,b)=>b.similarity-a.similarity||(theme.spec.key==='rushYds'?(b.carryShare??-1)-(a.carryShare??-1):0)||(b.breakoutScore??-1)-(a.breakoutScore??-1))
   return qualifyClosest(ranked[0])
 }
-function matchEvidence(theme,closest){
+export function matchEvidence(theme,closest){
   const pos=theme.position
   if(pos==='RB'&&closest.role)return rbEvidence(closest.role)
   if(pos==='WR'&&closest.role)return `${closest.role.rank}${closest.role.slot?' · slot':''} · ${closest.role.alignment}/${closest.role.side}`
@@ -165,21 +165,26 @@ export function buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,boo
   }
   return rows.sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.hits-a.hits|| (a.tier==='Safe'?-1:1)||a.position.localeCompare(b.position)||a.spec.title.localeCompare(b.spec.title))
 }
+// Breakout rows for one game, using the same hit-rate and role-match filter as the in-game board.
+export function breakoutFlyerRows(data,matchup,roster,halfLife,lookbackWindow,book=null,includeBackups=false,filters={}){
+  const themes=buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,book,includeBackups)
+  const matchupRows=themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
+    .sort((a,b)=>(b.view.rate??-1)-(a.view.rate??-1)||b.view.hits-a.view.hits||a.theme.position.localeCompare(b.theme.position)||a.theme.spec.title.localeCompare(b.theme.spec.title))
+  return {...selectFlyerRows(matchupRows,filters),matchupRows,removed:themes.flatMap(theme=>theme.removed||[])}
+}
 export default function Flyers({data,matchup,roster,halfLife,lookbackWindow,includeBackups=false}){
   const book=useAvailability()
   const [teamFilter,setTeamFilter]=useState('all')
   const [positionFilter,setPositionFilter]=useState('all')
   const offenses=[{offense:matchup.away,defense:matchup.home},{offense:matchup.home,defense:matchup.away}]
-  const themes=useMemo(()=>buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,book,includeBackups),[data,matchup,roster,halfLife,lookbackWindow,book,includeBackups])
-  const removedNote=removedLabel(themes.flatMap(theme=>theme.removed||[]))
+  const pack=useMemo(()=>breakoutFlyerRows(data,matchup,roster,halfLife,lookbackWindow,book,includeBackups),[data,matchup,roster,halfLife,lookbackWindow,book,includeBackups])
+  const {shown:items,scoped}=selectFlyerRows(pack.matchupRows,{teamFilter,positionFilter})
+  const removedNote=removedLabel(pack.removed)
   const teams=[...new Map(offenses.map(side=>[side.offense.id,side.offense])).values()]
-  const viewed=useMemo(()=>themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
-    .sort((a,b)=>(b.view.rate??-1)-(a.view.rate??-1)||b.view.hits-a.view.hits||a.theme.position.localeCompare(b.theme.position)||a.theme.spec.title.localeCompare(b.theme.spec.title)),[themes,matchup])
-  const {shown:items,scoped}=selectFlyerRows(viewed,{teamFilter,positionFilter})
-  const emptyNote=flyersEmptyNote({shown:items,matchupRows:viewed,scoped,teamFilter,positionFilter})
+  const emptyNote=flyersEmptyNote({shown:items,matchupRows:pack.matchupRows,scoped,teamFilter,positionFilter})
 
   return <section className="flyers-section" aria-label="Matchup themes">
-    <p className="prop-help"><button type="button" onClick={() => { if (window.location.hash !== '#flyers') window.location.hash = '#flyers' }}>See weekly ranking</button></p>
+    <p className="prop-help"><button type="button" onClick={() => { if (window.location.hash !== '#flyers') window.location.hash = '#flyers' }}>See week flyers</button></p>
     <div className="prop-section-title"><h3>Matchup themes</h3><span>Position + stat + threshold · ranked by {isSeasonWindow(lookbackWindow)?'season':'recent'} hit rate</span></div>
     <p className="prop-help">Each row shows how often a player at that position crossed the <b>Breakout</b> line in the defense’s selected games (the season, unless Last 4 or Last 6 is on), then identifies the closest-role player on the upcoming offense. This board keeps rows at a {Math.round(FLYER_MIN_HIT_RATE*100)}% hit rate or higher. A theme whose closest role match is under {Math.round(MIN_SIMILARITY*100)}% is left off. Safe thresholds are retained as background support for the PARLAYS overlap range. The hit rate is historical evidence, not a forecast probability. QB “TDs” means rushing TDs; other positions’ TDs combine rushing and receiving.</p>
     <div className="flyers-filters" aria-label="Filter Flyers themes">
