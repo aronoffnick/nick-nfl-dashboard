@@ -149,7 +149,7 @@ export default function WeeklyFlyers({ data, matchups, halfLife, onOpenGame }) {
       <button type="button" aria-pressed={surface === 'weekly'} onClick={() => setSurface('weekly')}>Weekly ranking</button>
       <button type="button" aria-pressed={surface === 'matchup'} onClick={() => setSurface('matchup')}>By matchup</button>
     </div>
-    {surface === 'matchup' ? <MatchupSurface data={data} matchup={selected} matchups={matchups} halfLife={halfLife} gameId={selected?.id || ''} setGameId={setGameId} rosters={rosters} onWeekly={() => { setSurface('weekly'); if (window.location.hash !== '#flyers') window.location.hash = '#flyers' }} /> : <>
+    {surface === 'matchup' ? <MatchupSurface data={data} matchup={selected} matchups={matchups} halfLife={halfLife} gameId={selected?.id || ''} setGameId={setGameId} rosters={rosters} onWeekly={() => { setSurface('weekly'); if (window.location.hash !== '#flyers') window.location.hash = '#flyers'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }} /> : <>
       <div className="weekly-flyers-strip">
         <span>Week {data?.week ?? 'n/a'} · {board?.games?.length || matchups?.length || 0} games</span>
         <span>{board?.counts?.shown ?? ranked.length} priced rows</span>
