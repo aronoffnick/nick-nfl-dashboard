@@ -42,3 +42,19 @@ test('the homepage board uses the same out list as parlays, touchdowns, and scat
   assert.equal(isOutPlayer({ name: 'Josh Jacobs', team: 'GB' }, status), false)
   assert.equal(isOutPlayer({ name: 'Mike Gesicki', team: 'CLE' }, status), true)
 })
+
+test('an Out Cleveland linebacker does not hide the active Minnesota receiver', () => {
+  const jefferson = {
+    teams: {
+      CLE: { out: [{ name: 'Justin Jefferson', id: '4362257', position: 'LB', status: 'Out' }] },
+      MIN: { out: [] },
+    },
+  }
+  assert.equal(isOutPlayer({ name: 'Justin Jefferson', team: 'CLE' }, jefferson), true)
+  assert.equal(isOutPlayer({ name: 'Justin Jefferson', id: '4362257' }, jefferson), true)
+  assert.equal(isOutPlayer({ name: 'Justin Jefferson', team: 'MIN', id: '4360352' }, jefferson), false)
+  assert.equal(isOutPlayer({ name: 'Justin Jefferson' }, jefferson), false)
+  assert.equal(isOutPlayer({ name: 'Jayden Daniels', team: 'WSH' }, {
+    teams: { WAS: { out: [{ name: 'Jayden Daniels', status: 'Out' }] } },
+  }), true)
+})

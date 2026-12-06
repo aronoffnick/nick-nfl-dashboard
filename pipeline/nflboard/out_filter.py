@@ -11,7 +11,7 @@ legs that remain, or removed when fewer than two props are left.
 """
 from __future__ import annotations
 
-from nflboard.logic import _lookup_status, name_key, norm_team
+from nflboard.logic import _lookup_status, name_key
 
 
 def _espn(value) -> str | None:
@@ -19,27 +19,49 @@ def _espn(value) -> str | None:
     return text if text.isdigit() else None
 
 
+def _team_keys(team) -> list[str]:
+    """Normalized abbr plus the ESPN form. Same WSH→WAS map as team_odds.norm."""
+    from team_odds import norm
+
+    text = str(team or "").strip().upper()
+    if not text:
+        return []
+    primary = norm(text)
+    keys = []
+    for key in (primary, text, {"WAS": "WSH", "LAR": "LA", "JAX": "JAC"}.get(primary)):
+        if key and key not in keys:
+            keys.append(key)
+    return keys
+
+
+def _reason_by_id(unavailable, espn_id) -> str | None:
+    ident = _espn(espn_id)
+    if not ident:
+        return None
+    for bucket in unavailable.values():
+        if isinstance(bucket, dict) and ident in bucket:
+            return bucket[ident]
+    return None
+
+
 def out_reason(unavailable, team, name, espn_id=None) -> str | None:
     """Reason from the status map, or None when the player is not ruled out.
 
-    A missing team matches a name that is out for exactly one team, which is
-    how anytime-TD quotes are stored. Two teams sharing that name match nobody.
+    A player matches by ESPN id, or by team plus name. A bare name matches
+    nobody: Justin Jefferson the Cleveland linebacker is Out, and the
+    Minnesota receiver who shares that name stays.
     """
-    if not unavailable or not str(name or "").strip():
+    if not unavailable:
         return None
-    ident = _espn(espn_id)
-    if team:
-        abbr = norm_team(team) or str(team).strip().upper()
-        return _lookup_status(unavailable, abbr, name, ident)
-    found = []
-    for abbr, bucket in unavailable.items():
-        if not isinstance(bucket, dict):
-            continue
-        reason = _lookup_status(unavailable, abbr, name, ident)
+    by_id = _reason_by_id(unavailable, espn_id)
+    if by_id:
+        return by_id
+    if not team or not str(name or "").strip():
+        return None
+    for abbr in _team_keys(team):
+        reason = _lookup_status(unavailable, abbr, name, None)
         if reason:
-            found.append(reason)
-    if len(found) == 1:
-        return found[0]
+            return reason
     return None
 
 

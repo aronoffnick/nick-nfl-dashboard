@@ -56,8 +56,31 @@ class OutFilterTest(unittest.TestCase):
         self.assertEqual(out_reason(OUT, "BUF", "Josh Palmer"), "Inactive")
         self.assertEqual(out_reason({"BUF": {"4242433": "Injured Reserve"}}, "BUF", "Josh Palmer", "4242433"), "Injured Reserve")
         self.assertIsNone(out_reason(OUT, "BUF", "Beta Wide"))
-        self.assertEqual(out_reason(OUT, None, "alpha back"), "Out")
+        self.assertIsNone(out_reason(OUT, None, "alpha back"))
         self.assertIsNone(out_reason(OUT, None, "mike williams"))
+        self.assertEqual(out_reason({"WAS": {"jayden daniels": "Out"}}, "WSH", "Jayden Daniels"), "Out")
+
+    def test_the_cleveland_linebacker_does_not_remove_the_minnesota_receiver(self):
+        feed = {
+            "CLE": {"justin jefferson": "Out", "4362257": "Out"},
+            "MIN": {},
+        }
+        self.assertEqual(out_reason(feed, "CLE", "Justin Jefferson"), "Out")
+        self.assertEqual(out_reason(feed, None, "Justin Jefferson", "4362257"), "Out")
+        self.assertIsNone(out_reason(feed, "MIN", "Justin Jefferson"))
+        self.assertIsNone(out_reason(feed, "MIN", "Justin Jefferson", "4360352"))
+        self.assertIsNone(out_reason(feed, None, "Justin Jefferson"))
+        self.assertIsNone(out_reason(feed, "", "justin jefferson"))
+        quotes, changed = filter_anytime({
+            "quotes": [
+                {"player": "justin jefferson", "bookKey": "draftkings", "price": -140},
+                {"player": "Justin Jefferson", "team": "CLE", "bookKey": "fanduel", "price": 450},
+                {"player": "Justin Jefferson", "team": "MIN", "espnId": "4360352", "bookKey": "betmgm", "price": -135},
+            ],
+        }, feed)
+        self.assertTrue(changed)
+        kept = [(row.get("team"), row["player"]) for row in quotes["quotes"]]
+        self.assertEqual(kept, [(None, "justin jefferson"), ("MIN", "Justin Jefferson")])
 
     def test_a_card_that_used_an_out_player_is_rebuilt_and_recorded(self):
         alpha = _leg("Alpha Back", "BUF", prob=0.7)
@@ -137,12 +160,16 @@ class OutFilterTest(unittest.TestCase):
 
         quotes, changed = filter_anytime({
             "quotes": [
-                {"player": "marshawn lloyd", "bookKey": "draftkings", "price": 180},
-                {"player": "josh jacobs", "bookKey": "draftkings", "price": -140},
+                {"player": "MarShawn Lloyd", "team": "GB", "bookKey": "draftkings", "price": 180},
+                {"player": "marshawn lloyd", "bookKey": "draftkings", "price": 175},
+                {"player": "josh jacobs", "team": "GB", "bookKey": "draftkings", "price": -140},
             ],
         }, OUT)
         self.assertTrue(changed)
-        self.assertEqual([row["player"] for row in quotes["quotes"]], ["josh jacobs"])
+        self.assertEqual([(row.get("team"), row["player"]) for row in quotes["quotes"]], [
+            (None, "marshawn lloyd"),
+            ("GB", "josh jacobs"),
+        ])
 
         board, changed = filter_breakouts_board({
             "slate": {"week": 13},
@@ -196,8 +223,9 @@ class OutFilterTest(unittest.TestCase):
             }))
             (data / "anytime-td-wk5.json").write_text(json.dumps({
                 "week": 5, "quotes": [
-                    {"player": "alpha back", "bookKey": "draftkings", "price": 150},
-                    {"player": "beta wide", "bookKey": "draftkings", "price": 200},
+                    {"player": "Alpha Back", "team": "BUF", "bookKey": "draftkings", "price": 150},
+                    {"player": "alpha back", "bookKey": "draftkings", "price": 140},
+                    {"player": "beta wide", "team": "BUF", "bookKey": "draftkings", "price": 200},
                 ],
             }))
             (data / "breakouts-board.json").write_text(json.dumps({
@@ -240,7 +268,10 @@ class OutFilterTest(unittest.TestCase):
             breakout = json.loads((data / "breakout-wk5.json").read_text())
             self.assertNotIn("Alpha Back", [row["name"] for row in breakout["candidates"]])
             quotes = json.loads((data / "anytime-td-wk5.json").read_text())
-            self.assertEqual([row["player"] for row in quotes["quotes"]], ["beta wide"])
+            self.assertEqual([(row.get("team"), row["player"]) for row in quotes["quotes"]], [
+                (None, "alpha back"),
+                ("BUF", "beta wide"),
+            ])
             board = json.loads((data / "breakouts-board.json").read_text())
             self.assertEqual([row["player"] for row in board["picks"]], ["Beta Wide"])
             parlays = json.loads((data / "parlays-wk5.json").read_text())
@@ -260,7 +291,11 @@ class OutFilterTest(unittest.TestCase):
                 "candidates": [{"name": "Alpha Back", "team": "BUF"}, {"name": "Beta Wide", "team": "BUF"}],
             }))
             (data / "anytime-td-wk5.json").write_text(json.dumps({
-                "quotes": [{"player": "alpha back", "price": 100}, {"player": "beta wide", "price": 120}],
+                "quotes": [
+                    {"player": "Alpha Back", "team": "BUF", "price": 100},
+                    {"player": "alpha back", "price": 90},
+                    {"player": "beta wide", "team": "BUF", "price": 120},
+                ],
             }))
             (data / "breakouts-board.json").write_text(json.dumps({
                 "slate": {"week": 12},
@@ -275,7 +310,10 @@ class OutFilterTest(unittest.TestCase):
             breakout = json.loads((data / "breakout-wk5.json").read_text())
             self.assertEqual([row["name"] for row in breakout["candidates"]], ["Beta Wide"])
             quotes = json.loads((data / "anytime-td-wk5.json").read_text())
-            self.assertEqual([row["player"] for row in quotes["quotes"]], ["beta wide"])
+            self.assertEqual([(row.get("team"), row["player"]) for row in quotes["quotes"]], [
+                (None, "alpha back"),
+                ("BUF", "beta wide"),
+            ])
             board = json.loads((data / "breakouts-board.json").read_text())
             self.assertEqual(board["picks"], [{"player": "Alpha Back", "team": "BUF"}])
             parlays = json.loads((data / "parlays-wk5.json").read_text())
