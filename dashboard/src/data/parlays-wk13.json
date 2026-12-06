@@ -55534,6 +55534,12 @@
           "team": "DEN",
           "reason": "not on the active roster",
           "label": "Cody Schrader"
+        },
+        {
+          "player": "Lil'Jordan Humphrey",
+          "team": "DEN",
+          "reason": "Out",
+          "label": "Lil'Jordan Humphrey"
         }
       ],
       "legs": [
@@ -64687,7 +64693,7 @@
       },
       "resolved": [],
       "gaps": [
-        "9 legs had no book price"
+        "8 legs had no book price"
       ],
       "dropped": [
         {
@@ -64725,6 +64731,12 @@
           "team": "BUF",
           "reason": "not the starting quarterback",
           "label": "Kyle Allen"
+        },
+        {
+          "player": "Keon Coleman",
+          "team": "BUF",
+          "reason": "Out",
+          "label": "Keon Coleman"
         }
       ],
       "legs": [
@@ -65332,109 +65344,6 @@
           "priceSource": "nearest-line",
           "source": "nearest-line",
           "market_p": 0.4478
-        },
-        {
-          "id": "prop:keon coleman:Receptions:Under:2.5",
-          "kind": "prop",
-          "player": "Keon Coleman",
-          "team": "BUF",
-          "pos": "WR",
-          "market": "Receptions",
-          "side": "Under",
-          "line": 2.5,
-          "label": "Keon Coleman under 2.5 Receptions",
-          "card_label": "Keon Coleman \u00b7 under 2.5 Receptions",
-          "p": 0.388,
-          "modelP": 0.574,
-          "normalP": 0.537,
-          "mu": 2.1045,
-          "sigma": 2.13,
-          "sigmaSource": "player",
-          "sigmaN": 11,
-          "modelLine": 2.5,
-          "pLine": 1.5,
-          "center": 2.3,
-          "center_kind": "mean",
-          "season": "Under in 7 of 11",
-          "price": 113,
-          "book": "Novig",
-          "price_str": "+113 Novig \u00b7 nearest line 1.5 (model 2.5, -1)",
-          "asof": "Dec 6, 2:02 PM ET",
-          "priced": true,
-          "direction": "under",
-          "rating": 39,
-          "flags": "nearest line, not the model line",
-          "confidence": "",
-          "model_edge_pct": -8.0,
-          "defense": "NE",
-          "espnId": "4635008",
-          "value": {
-            "implied": 0.4695,
-            "devig": 0.4626,
-            "edge": -0.0746,
-            "ev": -0.1736,
-            "vigRemoved": true,
-            "value": false,
-            "mismatch": false,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 2.1709517369831843,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.17095173698318453
-            },
-            "trend": {
-              "usage": "down",
-              "output": "down"
-            },
-            "momentum": {
-              "net": 1.01,
-              "offense": 0.99,
-              "defense": 1.02,
-              "primary": "recYds"
-            },
-            "stocks": {
-              "meanExcess": 0.169,
-              "volatility": 6.88,
-              "sharpe": 0.025,
-              "upsideCapture": 0.244,
-              "downsideCapture": 0.054,
-              "beta": 0.189,
-              "skew": 1.052,
-              "tailRate": 0.197,
-              "qbCorrelation": 0.189
-            },
-            "breakout": {
-              "ranked": false,
-              "metadataOnly": true,
-              "position": "WR",
-              "flags": [
-                "implied total",
-                "favorite"
-              ],
-              "points": 2,
-              "opponent": "NE"
-            },
-            "scores": {
-              "signal": 2.1709517369831843,
-              "trendUsage": -1.0,
-              "trendOutput": -1.0,
-              "momentum": 0.010000000000000009,
-              "stocks": 0.025
-            }
-          },
-          "boost": 1.0,
-          "bookLine": 1.5,
-          "lineDiff": -1,
-          "oppositePrice": -120,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.4626
         },
         {
           "id": "prop:josh allen:Rush yds:Under:24.5",
@@ -67765,103 +67674,6 @@
           "market_p": 0.4655
         },
         {
-          "id": "prop:keon coleman:Rec yds:Over:31.5",
-          "kind": "prop",
-          "player": "Keon Coleman",
-          "team": "BUF",
-          "pos": "WR",
-          "market": "Rec yds",
-          "side": "Over",
-          "line": 31.5,
-          "label": "Keon Coleman over 31.5 Rec yds",
-          "card_label": "Keon Coleman \u00b7 over 31.5 receiving yards",
-          "p": 0.444,
-          "modelP": 0.444,
-          "normalP": 0.504,
-          "mu": 26.4943,
-          "sigma": 35.54,
-          "sigmaSource": "player",
-          "sigmaN": 11,
-          "modelLine": 31.5,
-          "pLine": 31.5,
-          "center": 31.9,
-          "center_kind": "mean",
-          "season": "Over in 4 of 11",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 44,
-          "flags": "getoddy snapshot line is 19.5",
-          "confidence": "",
-          "model_edge_pct": 1.3,
-          "defense": "NE",
-          "espnId": "4635008",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 2.1709517369831843,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.17095173698318453
-            },
-            "trend": {
-              "usage": "down",
-              "output": "down"
-            },
-            "momentum": {
-              "net": 1.01,
-              "offense": 0.99,
-              "defense": 1.02,
-              "primary": "recYds"
-            },
-            "stocks": {
-              "meanExcess": 0.169,
-              "volatility": 6.88,
-              "sharpe": 0.025,
-              "upsideCapture": 0.244,
-              "downsideCapture": 0.054,
-              "beta": 0.189,
-              "skew": 1.052,
-              "tailRate": 0.197,
-              "qbCorrelation": 0.189
-            },
-            "breakout": {
-              "ranked": false,
-              "metadataOnly": true,
-              "position": "WR",
-              "flags": [
-                "implied total",
-                "favorite"
-              ],
-              "points": 2,
-              "opponent": "NE"
-            },
-            "scores": {
-              "signal": 2.1709517369831843,
-              "trendUsage": -1.0,
-              "trendOutput": -1.0,
-              "momentum": 0.010000000000000009,
-              "stocks": 0.025
-            }
-          },
-          "boost": 1.0
-        },
-        {
           "id": "prop:mack hollins:Rec yds:Under:34.5",
           "kind": "prop",
           "player": "Mack Hollins",
@@ -68226,7 +68038,6 @@
       "corr": {
         "prop:dawson knox:Receptions:Under:1.5|prop:rhamondre stevenson:Receptions:Over:2.5": 0.12,
         "prop:rhamondre stevenson:Receptions:Over:2.5|prop:tommy devito:Pass yds:Under:193.5": -0.1,
-        "prop:keon coleman:Receptions:Under:2.5|prop:rhamondre stevenson:Receptions:Over:2.5": 0.12,
         "prop:james cook:Receptions:Under:1.5|prop:rhamondre stevenson:Receptions:Over:2.5": 0.12,
         "prop:khalil shakir:Receptions:Over:3.5|prop:rhamondre stevenson:Receptions:Over:2.5": -0.12,
         "prop:dj moore:Receptions:Over:3.5|prop:rhamondre stevenson:Receptions:Over:2.5": -0.12,
@@ -68235,7 +68046,6 @@
         "prop:rhamondre stevenson:Receptions:Over:2.5|prop:ty johnson:Receptions:Over:2.5": -0.12,
         "prop:rhamondre stevenson:Rec yds:Over:21.5|prop:rhamondre stevenson:Receptions:Over:2.5": 0.6718,
         "prop:dawson knox:Receptions:Under:1.5|prop:hunter henry:Receptions:Under:3.5": -0.12,
-        "prop:dawson knox:Receptions:Under:1.5|prop:keon coleman:Receptions:Under:2.5": 0.2456,
         "prop:dawson knox:Receptions:Under:1.5|prop:mack hollins:Receptions:Under:3.5": -0.12,
         "prop:dawson knox:Receptions:Under:1.5|prop:demario douglas:Receptions:Over:2.5": 0.12,
         "prop:dawson knox:Receptions:Under:1.5|prop:khalil shakir:Receptions:Over:3.5": -0.1348,
@@ -68254,7 +68064,6 @@
         "prop:james cook:Rec yds:Under:11.5|prop:rhamondre stevenson:Rec yds:Over:21.5": 0.18,
         "prop:dj moore:Rec yds:Under:56.5|prop:james cook:Rec yds:Under:11.5": 0.0594,
         "prop:hunter henry:Rec yds:Under:30.5|prop:james cook:Rec yds:Under:11.5": -0.18,
-        "prop:james cook:Rec yds:Under:11.5|prop:keon coleman:Rec yds:Over:31.5": -0.0758,
         "prop:james cook:Rec yds:Under:11.5|prop:mack hollins:Rec yds:Under:34.5": -0.18,
         "prop:kyle williams:Rec yds:Under:12.5|prop:tommy devito:Pass yds:Under:193.5": 0.4,
         "prop:kyle williams:Rec yds:Under:12.5|prop:ty johnson:Rec yds:Under:31.5": -0.18,
@@ -68266,7 +68075,6 @@
         "prop:dj moore:Rec yds:Under:56.5|prop:kyle williams:Rec yds:Under:12.5": -0.18,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:kyle williams:Rec yds:Under:12.5": -0.18,
         "prop:hunter henry:Rec yds:Under:30.5|prop:kyle williams:Rec yds:Under:12.5": -0.1335,
-        "prop:keon coleman:Rec yds:Over:31.5|prop:kyle williams:Rec yds:Under:12.5": 0.18,
         "prop:kyle williams:Rec yds:Under:12.5|prop:mack hollins:Rec yds:Under:34.5": 0.2212,
         "ml:NE|prop:kyle williams:Rec yds:Under:12.5": -0.2585,
         "prop:hunter henry:Receptions:Under:3.5|prop:tommy devito:Pass yds:Under:193.5": 0.2,
@@ -68284,7 +68092,6 @@
         "prop:hunter henry:Rec yds:Under:30.5|prop:tommy devito:Pass yds:Under:193.5": 0.32,
         "prop:mack hollins:Rec yds:Under:34.5|prop:tommy devito:Pass yds:Under:193.5": 0.4,
         "ml:NE|prop:tommy devito:Pass yds:Under:193.5": -0.16,
-        "prop:hunter henry:Receptions:Under:3.5|prop:keon coleman:Receptions:Under:2.5": -0.12,
         "prop:hunter henry:Receptions:Under:3.5|prop:james cook:Receptions:Under:1.5": -0.12,
         "prop:hunter henry:Receptions:Under:3.5|prop:mack hollins:Receptions:Under:3.5": -0.3995,
         "prop:demario douglas:Receptions:Over:2.5|prop:hunter henry:Receptions:Under:3.5": -0.0474,
@@ -68294,15 +68101,6 @@
         "prop:efton chism:Receptions:Over:1.5|prop:hunter henry:Receptions:Under:3.5": 0.1072,
         "prop:hunter henry:Receptions:Under:3.5|prop:ty johnson:Receptions:Over:2.5": 0.12,
         "prop:hunter henry:Rec yds:Under:30.5|prop:hunter henry:Receptions:Under:3.5": 0.7324,
-        "prop:keon coleman:Receptions:Under:2.5|prop:mack hollins:Receptions:Under:3.5": -0.12,
-        "prop:demario douglas:Receptions:Over:2.5|prop:keon coleman:Receptions:Under:2.5": 0.12,
-        "prop:keon coleman:Receptions:Under:2.5|prop:khalil shakir:Receptions:Over:3.5": -0.197,
-        "prop:dj moore:Receptions:Over:3.5|prop:keon coleman:Receptions:Under:2.5": 0.4043,
-        "prop:josh allen:Pass yds:Over:240.5|prop:keon coleman:Receptions:Under:2.5": -0.2747,
-        "prop:dalton kincaid:Receptions:Over:2.5|prop:keon coleman:Receptions:Under:2.5": -0.1596,
-        "prop:efton chism:Receptions:Over:1.5|prop:keon coleman:Receptions:Under:2.5": 0.12,
-        "prop:eli raridon:Receptions:Over:1.5|prop:keon coleman:Receptions:Under:2.5": 0.12,
-        "prop:keon coleman:Rec yds:Over:31.5|prop:keon coleman:Receptions:Under:2.5": -0.7201,
         "prop:josh allen:Pass yds:Over:240.5|prop:josh allen:Rush yds:Under:24.5": 0.1834,
         "prop:james cook:Receptions:Under:1.5|prop:james cook:Rush yds:Under:114.5": -0.4371,
         "prop:james cook:Rush yds:Under:114.5|prop:josh allen:Pass yds:Over:240.5": 0.403,
@@ -68348,7 +68146,6 @@
         "prop:rhamondre stevenson:Rec yds:Over:21.5|prop:ty johnson:Rec yds:Under:31.5": 0.18,
         "prop:dj moore:Rec yds:Under:56.5|prop:ty johnson:Rec yds:Under:31.5": 0.1022,
         "prop:hunter henry:Rec yds:Under:30.5|prop:ty johnson:Rec yds:Under:31.5": -0.18,
-        "prop:keon coleman:Rec yds:Over:31.5|prop:ty johnson:Rec yds:Under:31.5": 0.1805,
         "prop:mack hollins:Rec yds:Under:34.5|prop:ty johnson:Rec yds:Under:31.5": -0.18,
         "prop:efton chism:Rec yds:Over:14.5|prop:efton chism:Receptions:Over:1.5": 0.706,
         "prop:efton chism:Rec yds:Over:14.5|prop:eli raridon:Rec yds:Over:23.5": 0.1572,
@@ -68358,7 +68155,6 @@
         "prop:dj moore:Rec yds:Under:56.5|prop:efton chism:Rec yds:Over:14.5": 0.18,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:efton chism:Rec yds:Over:14.5": 0.18,
         "prop:efton chism:Rec yds:Over:14.5|prop:hunter henry:Rec yds:Under:30.5": -0.0999,
-        "prop:efton chism:Rec yds:Over:14.5|prop:keon coleman:Rec yds:Over:31.5": -0.18,
         "prop:efton chism:Rec yds:Over:14.5|prop:mack hollins:Rec yds:Under:34.5": 0.16,
         "ml:NE|prop:efton chism:Rec yds:Over:14.5": 0.2385,
         "ml:BUF|prop:corey kiner:Rush yds:Over:24.5": -0.22,
@@ -68368,7 +68164,6 @@
         "prop:josh allen:Pass yds:Over:240.5|prop:khalil shakir:Rec yds:Over:54.5": 0.428,
         "prop:dj moore:Rec yds:Under:56.5|prop:josh allen:Pass yds:Over:240.5": -0.4414,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:josh allen:Pass yds:Over:240.5": -0.5032,
-        "prop:josh allen:Pass yds:Over:240.5|prop:keon coleman:Rec yds:Over:31.5": 0.2428,
         "ml:BUF|prop:josh allen:Pass yds:Over:240.5": 0.2078,
         "prop:rhamondre stevenson:Rec yds:Over:21.5|prop:rhamondre stevenson:Rush yds:Over:42.5": 0.0077,
         "ml:BUF|prop:rhamondre stevenson:Rush yds:Over:42.5": -0.22,
@@ -68384,7 +68179,6 @@
         "prop:demario douglas:Rec yds:Over:29.5|prop:eli raridon:Rec yds:Over:23.5": 0.0103,
         "prop:dj moore:Rec yds:Under:56.5|prop:eli raridon:Rec yds:Over:23.5": 0.18,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:eli raridon:Rec yds:Over:23.5": 0.18,
-        "prop:eli raridon:Rec yds:Over:23.5|prop:keon coleman:Rec yds:Over:31.5": -0.18,
         "prop:eli raridon:Rec yds:Over:23.5|prop:mack hollins:Rec yds:Under:34.5": 0.3225,
         "ml:NE|prop:eli raridon:Rec yds:Over:23.5": 0.2585,
         "prop:demario douglas:Rec yds:Over:29.5|prop:khalil shakir:Rec yds:Over:54.5": -0.18,
@@ -68392,34 +68186,26 @@
         "prop:dj moore:Rec yds:Under:56.5|prop:khalil shakir:Rec yds:Over:54.5": 0.0442,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:khalil shakir:Rec yds:Over:54.5": 0.1495,
         "prop:hunter henry:Rec yds:Under:30.5|prop:khalil shakir:Rec yds:Over:54.5": 0.18,
-        "prop:keon coleman:Rec yds:Over:31.5|prop:khalil shakir:Rec yds:Over:54.5": -0.0261,
         "prop:khalil shakir:Rec yds:Over:54.5|prop:mack hollins:Rec yds:Under:34.5": 0.18,
         "ml:BUF|prop:khalil shakir:Rec yds:Over:54.5": 0.078,
         "prop:demario douglas:Rec yds:Over:29.5|prop:rhamondre stevenson:Rec yds:Over:21.5": -0.0787,
         "prop:demario douglas:Rec yds:Over:29.5|prop:dj moore:Rec yds:Under:56.5": 0.18,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:demario douglas:Rec yds:Over:29.5": 0.18,
         "prop:demario douglas:Rec yds:Over:29.5|prop:hunter henry:Rec yds:Under:30.5": 0.0612,
-        "prop:demario douglas:Rec yds:Over:29.5|prop:keon coleman:Rec yds:Over:31.5": -0.18,
         "prop:demario douglas:Rec yds:Over:29.5|prop:mack hollins:Rec yds:Under:34.5": 0.0685,
         "ml:NE|prop:demario douglas:Rec yds:Over:29.5": 0.0548,
         "prop:dj moore:Rec yds:Under:56.5|prop:rhamondre stevenson:Rec yds:Over:21.5": 0.18,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:rhamondre stevenson:Rec yds:Over:21.5": 0.18,
-        "prop:keon coleman:Rec yds:Over:31.5|prop:rhamondre stevenson:Rec yds:Over:21.5": -0.18,
         "prop:mack hollins:Rec yds:Under:34.5|prop:rhamondre stevenson:Rec yds:Over:21.5": 0.0393,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:dj moore:Rec yds:Under:56.5": 0.2204,
         "prop:dj moore:Rec yds:Under:56.5|prop:hunter henry:Rec yds:Under:30.5": -0.18,
-        "prop:dj moore:Rec yds:Under:56.5|prop:keon coleman:Rec yds:Over:31.5": 0.3812,
         "prop:dj moore:Rec yds:Under:56.5|prop:mack hollins:Rec yds:Under:34.5": -0.18,
         "ml:BUF|prop:dj moore:Rec yds:Under:56.5": -0.3117,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:hunter henry:Rec yds:Under:30.5": -0.18,
-        "prop:dalton kincaid:Rec yds:Under:37.5|prop:keon coleman:Rec yds:Over:31.5": 0.1884,
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:mack hollins:Rec yds:Under:34.5": -0.18,
         "ml:BUF|prop:dalton kincaid:Rec yds:Under:37.5": -0.2628,
-        "prop:hunter henry:Rec yds:Under:30.5|prop:keon coleman:Rec yds:Over:31.5": 0.18,
         "prop:hunter henry:Rec yds:Under:30.5|prop:mack hollins:Rec yds:Under:34.5": -0.3139,
         "ml:NE|prop:hunter henry:Rec yds:Under:30.5": -0.2997,
-        "prop:keon coleman:Rec yds:Over:31.5|prop:mack hollins:Rec yds:Under:34.5": 0.18,
-        "ml:BUF|prop:keon coleman:Rec yds:Over:31.5": -0.238,
         "ml:NE|prop:mack hollins:Rec yds:Under:34.5": 0.257,
         "ml:BUF|ml:NE": 0.0
       },
@@ -68453,12 +68239,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:rhamondre stevenson:Receptions:Over:2.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
         },
         "prop:josh allen:Rush yds:Under:24.5|prop:rhamondre stevenson:Receptions:Over:2.5": {
           "r": 0.0,
@@ -68600,12 +68380,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:rhamondre stevenson:Receptions:Over:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:rhamondre stevenson:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -68647,13 +68421,6 @@
           "rule": "opposing_pass_catcher_receptions",
           "n": "structural",
           "scope": "opposing"
-        },
-        "prop:dawson knox:Receptions:Under:1.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.2456,
-          "rule": "te_wr_receptions",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.5115
         },
         "prop:dawson knox:Receptions:Under:1.5|prop:josh allen:Rush yds:Under:24.5": {
           "r": 0.0,
@@ -68796,12 +68563,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:dawson knox:Receptions:Under:1.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:dawson knox:Receptions:Under:1.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -68837,12 +68598,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:james cook:Rec yds:Under:11.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:james cook:Rec yds:Under:11.5|prop:josh allen:Rush yds:Under:24.5": {
           "r": 0.0,
@@ -68987,13 +68742,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:james cook:Rec yds:Under:11.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": -0.0758,
-          "rule": "rb_wr_rec_yards",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.1891
-        },
         "prop:james cook:Rec yds:Under:11.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -69023,12 +68771,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:kyle williams:Rec yds:Under:12.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:josh allen:Rush yds:Under:24.5|prop:kyle williams:Rec yds:Under:12.5": {
           "r": 0.0,
@@ -69173,12 +68915,6 @@
           "scope": "same-team",
           "empirical": -0.1579
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:kyle williams:Rec yds:Under:12.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:kyle williams:Rec yds:Under:12.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.2212,
           "rule": "wr_wr_rec_yards",
@@ -69204,12 +68940,6 @@
           "rule": "qb_pass_te_receptions",
           "n": "structural",
           "scope": "same-team"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:tommy devito:Pass yds:Under:193.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:josh allen:Rush yds:Under:24.5|prop:tommy devito:Pass yds:Under:193.5": {
           "r": 0.0,
@@ -69349,12 +69079,6 @@
           "n": "structural",
           "scope": "same-team"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:tommy devito:Pass yds:Under:193.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:tommy devito:Pass yds:Under:193.5": {
           "r": 0.4,
           "rule": "qb_pass_wr_rec_yards",
@@ -69372,12 +69096,6 @@
           "rule": "qb_pass_team_margin",
           "n": "structural",
           "scope": "same-team"
-        },
-        "prop:hunter henry:Receptions:Under:3.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": -0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
         },
         "prop:hunter henry:Receptions:Under:3.5|prop:josh allen:Rush yds:Under:24.5": {
           "r": 0.0,
@@ -69521,12 +69239,6 @@
           "scope": "same-player",
           "empirical": 0.9014
         },
-        "prop:hunter henry:Receptions:Under:3.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:hunter henry:Receptions:Under:3.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -69544,173 +69256,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:josh allen:Rush yds:Under:24.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:james cook:Rush yds:Under:114.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:james cook:Receptions:Under:1.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:mack hollins:Receptions:Under:3.5": {
-          "r": -0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:demario douglas:Receptions:Over:2.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:khalil shakir:Receptions:Over:3.5": {
-          "r": -0.197,
-          "rule": "wr_wr_receptions",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.4712
-        },
-        "prop:dj moore:Receptions:Over:3.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.4043,
-          "rule": "wr_wr_receptions",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": -0.6037
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:ty johnson:Rec yds:Under:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:efton chism:Rec yds:Over:14.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:corey kiner:Rush yds:Over:24.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:josh allen:Pass yds:Over:240.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": -0.2747,
-          "rule": "qb_pass_wr_receptions",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.2853
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:rhamondre stevenson:Rush yds:Over:42.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:dalton kincaid:Receptions:Over:2.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": -0.1596,
-          "rule": "te_wr_receptions",
-          "n": 10,
-          "scope": "same-team",
-          "empirical": 0.3834
-        },
-        "prop:efton chism:Receptions:Over:1.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:eli raridon:Receptions:Over:1.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:eli raridon:Rec yds:Over:23.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:ty johnson:Receptions:Over:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:khalil shakir:Rec yds:Over:54.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:demario douglas:Rec yds:Over:29.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:rhamondre stevenson:Rec yds:Over:21.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:dj moore:Rec yds:Under:56.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:dalton kincaid:Rec yds:Under:37.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:hunter henry:Rec yds:Under:30.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:keon coleman:Receptions:Under:2.5": {
-          "r": -0.7201,
-          "rule": "same_player_rec_yards_receptions",
-          "n": 11,
-          "scope": "same-player",
-          "empirical": 0.8801
-        },
-        "prop:keon coleman:Receptions:Under:2.5|prop:mack hollins:Rec yds:Under:34.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:BUF|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:NE|prop:keon coleman:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:james cook:Rush yds:Under:114.5|prop:josh allen:Rush yds:Under:24.5": {
           "r": 0.0,
@@ -69844,12 +69389,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:josh allen:Rush yds:Under:24.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:josh allen:Rush yds:Under:24.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
@@ -69997,12 +69536,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:james cook:Rush yds:Under:114.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:james cook:Rush yds:Under:114.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -70143,12 +69676,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:james cook:Receptions:Under:1.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:james cook:Receptions:Under:1.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -70283,12 +69810,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:mack hollins:Receptions:Under:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:mack hollins:Receptions:Under:3.5": {
           "r": 0.6757,
           "rule": "same_player_rec_yards_receptions",
@@ -70419,12 +69940,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:demario douglas:Receptions:Over:2.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:demario douglas:Receptions:Over:2.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -70549,12 +70064,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:khalil shakir:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:khalil shakir:Receptions:Over:3.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -70672,12 +70181,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:dj moore:Receptions:Over:3.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:dj moore:Receptions:Over:3.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -70790,13 +70293,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:ty johnson:Rec yds:Under:31.5": {
-          "r": 0.1805,
-          "rule": "rb_wr_rec_yards",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": -0.2698
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:ty johnson:Rec yds:Under:31.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -70904,12 +70400,6 @@
           "scope": "same-team",
           "empirical": 0.2776
         },
-        "prop:efton chism:Rec yds:Over:14.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:efton chism:Rec yds:Over:14.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.16,
           "rule": "wr_wr_rec_yards",
@@ -71007,12 +70497,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:corey kiner:Rush yds:Over:24.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:corey kiner:Rush yds:Over:24.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -71109,13 +70593,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:josh allen:Pass yds:Over:240.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.2428,
-          "rule": "qb_pass_wr_rec_yards",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.1284
-        },
         "prop:josh allen:Pass yds:Over:240.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -71202,12 +70679,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:rhamondre stevenson:Rush yds:Over:42.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:rhamondre stevenson:Rush yds:Over:42.5": {
           "r": 0.0,
           "rule": null,
@@ -71288,12 +70759,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:dalton kincaid:Receptions:Over:2.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:dalton kincaid:Receptions:Over:2.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -71367,12 +70832,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:efton chism:Receptions:Over:1.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:efton chism:Receptions:Over:1.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -71440,12 +70899,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:eli raridon:Receptions:Over:1.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:eli raridon:Receptions:Over:1.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
           "rule": null,
@@ -71507,12 +70960,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:eli raridon:Rec yds:Over:23.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:eli raridon:Rec yds:Over:23.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.3225,
           "rule": "te_wr_rec_yards",
@@ -71569,12 +71016,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:ty johnson:Receptions:Over:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:ty johnson:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -71625,13 +71066,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:khalil shakir:Rec yds:Over:54.5": {
-          "r": -0.0261,
-          "rule": "wr_wr_rec_yards",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": 0.0713
-        },
         "prop:khalil shakir:Rec yds:Over:54.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -71677,12 +71111,6 @@
           "scope": "same-team",
           "empirical": -0.0331
         },
-        "prop:demario douglas:Rec yds:Over:29.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:demario douglas:Rec yds:Over:29.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0685,
           "rule": "wr_wr_rec_yards",
@@ -71721,12 +71149,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:rhamondre stevenson:Rec yds:Over:21.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:mack hollins:Rec yds:Under:34.5|prop:rhamondre stevenson:Rec yds:Over:21.5": {
           "r": 0.0393,
           "rule": "rb_wr_rec_yards",
@@ -71759,13 +71181,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:dj moore:Rec yds:Under:56.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.3812,
-          "rule": "wr_wr_rec_yards",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": -0.5778
-        },
         "prop:dj moore:Rec yds:Under:56.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -71791,13 +71206,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:dalton kincaid:Rec yds:Under:37.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.1884,
-          "rule": "te_wr_rec_yards",
-          "n": 10,
-          "scope": "same-team",
-          "empirical": -0.2591
-        },
         "prop:dalton kincaid:Rec yds:Under:37.5|prop:mack hollins:Rec yds:Under:34.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -71815,12 +71223,6 @@
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:hunter henry:Rec yds:Under:30.5|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
           "scope": "opposing"
         },
         "prop:hunter henry:Rec yds:Under:30.5|prop:mack hollins:Rec yds:Under:34.5": {
@@ -71842,25 +71244,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": 0.4449
-        },
-        "prop:keon coleman:Rec yds:Over:31.5|prop:mack hollins:Rec yds:Under:34.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "ml:BUF|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": -0.238,
-          "rule": "wr_rec_team_margin",
-          "n": 11,
-          "scope": "same-team",
-          "empirical": -0.4983
-        },
-        "ml:NE|prop:keon coleman:Rec yds:Over:31.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "ml:BUF|prop:mack hollins:Rec yds:Under:34.5": {
           "r": 0.0,
@@ -71935,7 +71318,7 @@
         {
           "player": "Myles Price",
           "team": "MIN",
-          "reason": "Questionable",
+          "reason": "Out",
           "label": "Myles Price"
         },
         {
