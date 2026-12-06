@@ -110,15 +110,7 @@ jobs:
             raw_season="${{ github.event.client_payload.season }}"
             raw_week="${{ github.event.client_payload.week }}"
           elif [ "${{ github.event_name }}" = "schedule" ]; then
-            node --input-type=module <<'JS'
-            import { appendFileSync } from 'node:fs'
-            import { refreshPlan } from './dashboard/api/refreshCron.js'
-            const plan = refreshPlan(new Date())
-            const lines = plan
-              ? [`skip=false`, `mode=${plan.mode}`, `season=${plan.season}`, `week=${plan.week || ''}`]
-              : ['skip=true', 'mode=', 'season=2026', 'week=']
-            appendFileSync(process.env.GITHUB_OUTPUT, lines.join('\n') + '\n')
-            JS
+            node scripts/refresh-plan.mjs
             exit 0
           else
             raw_mode="gameday"
