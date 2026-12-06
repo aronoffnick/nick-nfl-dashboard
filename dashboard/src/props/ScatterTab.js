@@ -7,18 +7,18 @@ import { scatterNoRole } from "./roleEligibility.js";
 import { availabilityTag, dropOutPlayers, removedLabel } from "./availability.js";
 import { useAvailability } from "./statusContext.js";
 import "./ScatterTab.css";
+import { scatterAbbrev } from "./scatterCheck.js";
 
 export default function ScatterTab({ away, home, week, includeBackups=false }) {
  const h=R.createElement,{useState,useRef,useEffect}=R;
  const book=useAvailability();
- const AB=x=>({WSH:'WAS',LA:'LAR'}[x]||x);
- const key=AB(away.abbr)+'-'+AB(home.abbr);
+ const key=scatterAbbrev(away.abbr)+'-'+scatterAbbrev(home.abbr);
  const scatterFile=fileForWeek('scatter',week);
  const data=scatterFile.data?.games?.[key];
  const dropped=dropOutPlayers(data?.players,book,{name:'n',team:'t',id:'e'});
  const players=dropped.players;
  const removedNote=removedLabel(dropped.removed);
- const [team,setTeam]=useState(AB(away.abbr));
+ const [team,setTeam]=useState(scatterAbbrev(away.abbr));
  const [pos,setPos]=useState('All');
  const [stat,setStat]=useState('recYds');
  const [sel,setSel]=useState(null);
@@ -27,7 +27,7 @@ export default function ScatterTab({ away, home, week, includeBackups=false }) {
  useEffect(()=>{const el=ref.current;if(!el)return;const f=()=>setW(Math.max(300,Math.min(1100,el.clientWidth)));f();const ro=new ResizeObserver(f);ro.observe(el);return()=>ro.disconnect()},[]);
  const STATS=[['passYds','Pass yards'],['rushYds','Rush yards'],['recYds','Receiving yards'],['rec','Receptions'],['td','Touchdowns']];
  const POS=['All','QB','RB','WR','TE'];const COL={QB:'#b388ff',RB:'#4fd1b5',WR:'#ff8a65',TE:'#90a4ae'};
- const teams=[[AB(away.abbr),away.name],[AB(home.abbr),home.name]];
+ const teams=[[scatterAbbrev(away.abbr),away.name],[scatterAbbrev(home.abbr),home.name]];
  const defAb=team===teams[0][0]?teams[1][0]:teams[0][0];
  const statLbl=STATS.find(s=>s[0]===stat)[1];
  const dec=stat==='td'?2:1;

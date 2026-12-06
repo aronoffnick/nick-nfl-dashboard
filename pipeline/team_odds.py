@@ -49,21 +49,74 @@ def fetch_board(season: int, week: int) -> dict:
         return json.load(response)
 
 
+def _competition(event: dict) -> dict:
+    rows = event.get("competitions") or []
+    return rows[0] if rows else {}
+
+
+def _event_state(comp: dict) -> str:
+    return str(((comp.get("status") or {}).get("type") or {}).get("state") or "")
+
+
+def _event_key(comp: dict) -> str | None:
+    sides = {row.get("homeAway"): row.get("team") or {} for row in comp.get("competitors") or []}
+    away = norm((sides.get("away") or {}).get("abbreviation") or "")
+    home = norm((sides.get("home") or {}).get("abbreviation") or "")
+    if not away or not home:
+        return None
+    return f"{away}-{home}"
+
+
+def started_keys(board: dict) -> set[str]:
+    """Games that have kicked off. They stay on the scoreboard, but not as pre."""
+    keys = set()
+    for event in (board or {}).get("events") or []:
+        comp = _competition(event)
+        if _event_state(comp) in {"", "pre"}:
+            continue
+        key = _event_key(comp)
+        if key:
+            keys.add(key)
+    return keys
+
+
+def keep_started_odds(snapshot: dict, existing: dict | None, board: dict) -> dict:
+    """Keep the last pre-kickoff odds for a game that has started or finished.
+
+    A game-day pull only has games that have not kicked off. A started game is
+    copied from the file already on disk, including its original asOf. A game
+    still in the new pull takes the new line. Anything else is left out.
+    """
+    prior = (existing or {}).get("games") if isinstance(existing, dict) else None
+    if not isinstance(prior, dict) or not prior:
+        return snapshot
+    fresh = snapshot.get("games") if isinstance(snapshot.get("games"), dict) else {}
+    started = started_keys(board)
+    merged = {}
+    for key, row in prior.items():
+        if key in fresh:
+            merged[key] = fresh[key]
+        elif key in started and isinstance(row, dict):
+            merged[key] = row
+    for key, row in fresh.items():
+        if key not in merged:
+            merged[key] = row
+    return {**snapshot, "games": merged}
+
+
 def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
     games = {}
     for event in board.get("events") or []:
-        comp = (event.get("competitions") or [{}])[0]
-        state = ((comp.get("status") or {}).get("type") or {}).get("state")
-        if state != "pre":
+        comp = _competition(event)
+        if _event_state(comp) != "pre":
             continue
         odds = (comp.get("odds") or [None])[0]
         if not odds:
             continue
-        sides = {row.get("homeAway"): row.get("team") or {} for row in comp.get("competitors") or []}
-        away = norm((sides.get("away") or {}).get("abbreviation") or "")
-        home = norm((sides.get("home") or {}).get("abbreviation") or "")
-        if not away or not home:
+        key = _event_key(comp)
+        if not key:
             continue
+        away, home = key.split("-", 1)
         home_line = odds.get("spread")
         try:
             home_line = float(home_line)
@@ -83,7 +136,7 @@ def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
             total = float(total) if total is not None and total != "" else None
         except (TypeError, ValueError):
             total = None
-        games[f"{away}-{home}"] = {
+        games[key] = {
             "away": away,
             "home": home,
             "status": "pre",
@@ -102,7 +155,7 @@ def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
             },
         }
         if total is not None:
-            games[f"{away}-{home}"]["total"] = {"line": total, "book": provider, "asOf": fetched}
+            games[key]["total"] = {"line": total, "book": provider, "asOf": fetched}
     return {
         "season": season,
         "week": week,
@@ -330,15 +383,21 @@ def save_week(root: Path, season: int, week: int, fetched: str, board: dict | No
     payload = board if board is not None else fetch_board(season, week)
     snapshot = parse_board(payload, season, week, fetched)
     path = data_dir(root) / f"team-odds-wk{week}.json"
-    if not snapshot.get("games"):
-        print(f"week {week} has no unstarted odds. Not writing {path.name}.")
-        return snapshot
     existing = read_json(path)
+    fresh = set((snapshot.get("games") or {}))
+    snapshot = keep_started_odds(snapshot, existing, payload)
+    if not snapshot.get("games"):
+        print(f"week {week} has no odds to save. Not writing {path.name}.")
+        return snapshot
     if same_odds(existing, snapshot):
         print(f"{path.relative_to(root)} already has these lines. Left the file as saved.")
     else:
         write_json(path, snapshot)
-        print(f"wrote {path.relative_to(root)} ({len(snapshot['games'])} unstarted games)")
+        carried = len(set(snapshot["games"]) - fresh)
+        note = f"{len(snapshot['games'])} games"
+        if carried:
+            note += f", {carried} kept from before kickoff"
+        print(f"wrote {path.relative_to(root)} ({note})")
     filled = fill_parlay_moneylines(root, week, snapshot, refresh=refresh)
     print(f"{filled} moneylines filled" if refresh else f"{filled} blank moneylines filled")
     return snapshot

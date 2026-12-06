@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { accuracyLines } from '../src/data/accuracyLines.js'
+import { scatterGameKey } from '../src/props/scatterCheck.js'
 
 function read(path) {
   return JSON.parse(readFileSync(new URL(path, import.meta.url)))
@@ -44,7 +45,7 @@ function pricedProps(game) {
 // A locked board row has kicked off. Every locked game keeps its earlier
 // price stamps. Every unlocked game still has to match the snapshot.
 function finishedKeys(games) {
-  return new Set((games || []).filter(game => game.locked).map(game => `${game.away}-${game.home}`))
+  return new Set((games || []).filter(game => game.locked).map(game => scatterGameKey(game.away, game.home)))
 }
 
 function asofAgrees(game, finished) {
@@ -120,18 +121,19 @@ test('every locked game skips the asof check and every unlocked game keeps it', 
     { away: 'KC', home: 'LAR', locked: true },
     { away: 'CIN', home: 'CLE', locked: true },
     { away: 'DET', home: 'ATL', locked: true },
+    { away: 'WSH', home: 'TEN', locked: true },
     { away: 'GB', home: 'NO', locked: false },
     { away: 'JAX', home: 'CHI', locked: false },
   ]
   const finished = finishedKeys(slate)
-  assert.deepEqual([...finished].sort(), ['CIN-CLE', 'DET-ATL', 'KC-LAR'])
+  assert.deepEqual([...finished].sort(), ['CIN-CLE', 'DET-ATL', 'KC-LAR', 'WAS-TEN'])
   const staleLegs = [
     { id: 'old', market: 'Receptions', priced: true, asof: 'Dec 1, 6:25 AM ET', price: -110, book: 'DraftKings' },
     { id: 'later', market: 'Rush yds', priced: true, asof: 'Dec 5, 4:23 PM ET', price: -105, book: 'DraftKings' },
   ]
   const stamp = 'Dec 6, 12:30 PM ET'
   for (const row of slate) {
-    const key = `${row.away}-${row.home}`
+    const key = scatterGameKey(row.away, row.home)
     const started = finished.has(key)
     assert.equal(started, row.locked, key)
     const game = { snapshot: { props_asof: stamp }, legs: staleLegs }
