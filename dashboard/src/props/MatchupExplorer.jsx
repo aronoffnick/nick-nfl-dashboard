@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { bundledHistory } from '../data/historyFile.js'
 import { getRosters } from './data.js'
 import { bindHistoryPlayers } from './bindHistory.js'
@@ -76,6 +76,13 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
   const [projectionPositions,setProjectionPositions]=useState(positions)
   const [projectionCategories,setProjectionCategories]=useState(Object.keys(projectionGroups))
   const dialog=useRef(null)
+  // True only for the open that started while #flyers was already in the URL.
+  // That open replaces the leftover hash. A later move to #flyers closes the game.
+  const openedOverWeekly=useRef(typeof window!=='undefined'&&isWeeklyRankingHash(window.location.hash))
+  useLayoutEffect(()=>{
+    if(openedOverWeekly.current) return
+    if(isWeeklyRankingHash(window.location.hash)) onClose()
+  })
   const defense=offenseId===matchup.away.id?matchup.home:matchup.away
   const toggle=(setter,current,key)=>setter(current.includes(key)?current.filter(value=>value!==key):[...current,key])
   async function load(force=false){
@@ -85,7 +92,10 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
   useEffect(()=>{load()},[data.year])
   useEffect(()=>{
     const previous=window.location.hash
-    if (isWeeklyRankingHash(window.location.hash)) { onClose(); return }
+    if(isWeeklyRankingHash(previous)){
+      if(!openedOverWeekly.current){onClose();return}
+    }
+    openedOverWeekly.current=false
     const view=tab==='bets'?betsView:statsView
     const next=formatMatchupHash(tab,view)
     if(window.location.hash!==next) window.history.replaceState(null,'',next)
@@ -102,7 +112,8 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
       window.removeEventListener('hashchange',apply)
       const hash = window.location.hash
       if (hash.replace(/^#/, '') === 'parlay-generator' || isWeeklyRankingHash(hash)) return
-      if(hash!==previous) window.history.replaceState(null,'',previous||window.location.pathname+window.location.search)
+      const restore=isWeeklyRankingHash(previous)?'':previous
+      if(hash!==restore) window.history.replaceState(null,'',restore||window.location.pathname+window.location.search)
     }
   },[tab,betsView,statsView])
   if (rosters?.roster) bindHistoryPlayers(data, rosters.roster)
