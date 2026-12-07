@@ -22,6 +22,31 @@
       "schedule": "30 14 * * 0",
       "path": "/api/cron/refresh",
       "requestMethod": "GET"
+    },
+    "refresh-thu-tnf": {
+      "schedule": "0 23 * * 4",
+      "path": "/api/cron/refresh",
+      "requestMethod": "GET"
+    },
+    "refresh-sun-early": {
+      "schedule": "0 16 * * 0",
+      "path": "/api/cron/refresh",
+      "requestMethod": "GET"
+    },
+    "refresh-sun-late": {
+      "schedule": "0 19 * * 0",
+      "path": "/api/cron/refresh",
+      "requestMethod": "GET"
+    },
+    "refresh-sun-snf": {
+      "schedule": "0 23 * * 0",
+      "path": "/api/cron/refresh",
+      "requestMethod": "GET"
+    },
+    "refresh-mon-mnf": {
+      "schedule": "0 23 * * 1",
+      "path": "/api/cron/refresh",
+      "requestMethod": "GET"
     }
   }
 }
