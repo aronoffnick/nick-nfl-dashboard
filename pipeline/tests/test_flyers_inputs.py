@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from flyers_books import book_key  # noqa: E402
-from flyers_inputs import implied_points, redistribute
+from flyers_inputs import _idle, _ranks, implied_points, redistribute
 
 
 class FlyersInputTest(unittest.TestCase):
@@ -30,6 +30,19 @@ class FlyersInputTest(unittest.TestCase):
         self.assertGreater(deltas["wr2"]["deltaTargetsPg"], deltas["te"]["deltaTargetsPg"])
         self.assertAlmostEqual(deltas["wr2"]["deltaTargetsPg"] + deltas["te"]["deltaTargetsPg"], 8)
         self.assertEqual(deltas["wr2"]["outPlayers"][0]["name"], "Gone WR")
+
+    def test_an_idle_back_is_dropped_and_the_recent_back_is_rb1(self):
+        def row(week, name, carries, targets=0, pos="RB"):
+            return {"week": week, "pos": pos, "name": name, "carries": carries, "targets": targets, "passYds": 0}
+
+        early = [row(week, "Emanuel Wilson", carries) for week, carries in ((1, 21), (2, 20), (3, 18))]
+        late = [row(week, "Zach Charbonnet", carries) for week, carries in ((8, 6), (9, 16), (10, 20), (12, 15))]
+        weeks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+        self.assertTrue(_idle(early, weeks))
+        self.assertFalse(_idle(late, weeks))
+        members = [(("e", "SEA"), early), (("z", "SEA"), late)]
+        ranks = _ranks([(key, series) for key, series in members if not _idle(series, weeks)], weeks)
+        self.assertEqual(ranks, {"zach charbonnet": 1})
 
 
 if __name__ == "__main__":

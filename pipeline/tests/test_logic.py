@@ -190,6 +190,9 @@ class LogicTest(unittest.TestCase):
         roles = {row["name"]: row["primary"] for row in _rb}
         self.assertEqual(roles["Late Back"], "Workhorse")
         self.assertEqual(roles["Early Back"], "Committee")
+        depth = {row["name"]: row["depth"] for row in _rb}
+        self.assertEqual(depth["Late Back"], "RB1")
+        self.assertEqual(depth["Early Back"], "RB2")
         self.assertEqual(wr, [{"team": "Buffalo Bills", "name": "Wide Out", "rank": "WR1", "slot": None, "alignment": "", "side": ""}])
         # A bye is not a game, and a missed week counts as zero carries that week.
         skipped = [1, 2, 4, 5, 6, 7]
@@ -205,6 +208,50 @@ class LogicTest(unittest.TestCase):
         bravo_w = 30 * skipped_weights[-1]
         self.assertEqual(partial_by["Alpha"], round(alpha_w / (alpha_w + bravo_w), 2))
         self.assertGreater(partial_by["Bravo"], 0)
+
+    def test_a_back_with_no_recent_touches_is_not_the_lead_back(self):
+        weeks = [1, 2, 3, 4, 5, 6]
+        players = [
+            _back("early", "Emanuel Wilson", [1, 2, 3], [22, 20, 18], targets=2),
+            _back("late", "Zach Charbonnet", [4, 5, 6], [12, 16, 18], targets=2),
+        ]
+        stats = pd.DataFrame([{"team": "BUF", "week": week} for week in weeks])
+        rows, usage, _wr = role_tables(players, stats, None)
+        self.assertEqual([row["name"] for row in rows], ["Zach Charbonnet"])
+        self.assertEqual(rows[0]["depth"], "RB1")
+        self.assertEqual([row["name"] for row in usage], ["Zach Charbonnet"])
+
+    def test_a_cold_recent_back_gets_a_touchdown_look_and_a_stale_scorer_does_not(self):
+        stats = pd.DataFrame(
+            [_row("early", "Emanuel Wilson", "RB", "SEA", "DAL", week, carries=20, rush_yds=80, rush_td=1, targets=1, rec=1, rec_yds=8) for week in (1, 2, 3)]
+            + [_row("late", "Zach Charbonnet", "RB", "SEA", "DAL", week, carries=15, rush_yds=70, rush_td=0, targets=2, rec=1, rec_yds=6) for week in (3, 4, 5, 6)]
+        )
+        schedule = pd.DataFrame(
+            [_game(week, "DAL", "SEA", 20, 24) for week in range(1, 7)]
+            + [_game(7, "DAL", "SEA", None, None)]
+        )
+        built = build_week(stats, schedule, None, 2026, 7, {})
+        game = built["td"]["games"][0]
+        names = []
+        for side in game["sides"]:
+            if side["offense"] != "SEA":
+                continue
+            for row in side["rows"]:
+                if row["position"] != "RB":
+                    continue
+                pick = row["confident"]
+                names.append(pick["player"])
+                self.assertEqual(pick["player"], "Zach Charbonnet")
+                self.assertEqual(pick["role"], "RB1")
+                self.assertGreater(pick["modelProb"], 0)
+                self.assertIn("league RB touchdown-per-touch", pick["reason"])
+        self.assertEqual(names, ["Zach Charbonnet"])
+        dropped = {(row["player"], row["reason"]) for row in game["dropped"]}
+        self.assertIn(("Emanuel Wilson", "no offensive touches in the last 3 team games"), dropped)
+        legs = [leg for leg in built["parlays"]["games"]["DAL-SEA"]["legs"] if leg.get("player") in {"Emanuel Wilson", "Zach Charbonnet"}]
+        self.assertFalse(any(leg["player"] == "Emanuel Wilson" for leg in legs))
+        rush = next(leg for leg in legs if leg["player"] == "Zach Charbonnet" and leg["market"] == "Rush yds")
+        self.assertGreater(rush["line"], 10.5)
 
     def _week_four(self):
         stats, schedule = frames()

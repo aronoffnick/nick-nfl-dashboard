@@ -664,20 +664,22 @@ export function buildBoard(feed, options = {}) {
         const scored = scoreOne(player, meta.id, rung, allow[0]?.lineType || 'plus', allow, feed, now, false)
         if (scored.row && (!best || scored.row.score > best.score)) best = scored.row
         else if (scored.drop) blocking = scored.drop
-        if (!allow.length) {
+        if (!allow.length || scored.drop === 'odds') {
           const proxy = scoreOne(player, meta.id, rung, 'plus', [], feed, now, true)
           if (proxy.row && (!bestModel || proxy.row.score > bestModel.score)) bestModel = proxy.row
         }
       }
       if (sawPrice || blocking === 'stale') quoteMarkets += 1
       if (best) priced.push(strip(best))
-      else if (!sawPrice && (blocking === 'no price' || blocking === 'stale' || bestModel)) {
+      else if (bestModel && (blocking === 'odds' || (!sawPrice && (blocking === 'no price' || blocking === 'stale' || bestModel)))) {
+        // A quote shorter than the flyer minimum is not a flyer price. Keep the
+        // model row instead of hiding the player, and do not copy that quote.
         if (blocking === 'stale') {
           droppedStale += 1
           staleMarkets += 1
         } else droppedNoPrice += 1
-        dropped.push({ name: player.name, team: player.team, reason: blocking === 'stale' ? 'stale' : 'no price', market: meta.id })
-        if (bestModel && blocking !== 'stale') modelOnly.push(strip(bestModel))
+        dropped.push({ name: player.name, team: player.team, reason: blocking === 'odds' ? 'odds' : (blocking === 'stale' ? 'stale' : 'no price'), market: meta.id })
+        if (blocking !== 'stale') modelOnly.push(strip(bestModel))
       } else if (blocking) {
         if (blocking === 'stale') {
           droppedStale += 1

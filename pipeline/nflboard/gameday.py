@@ -136,6 +136,77 @@ def merge_touchdowns(existing, generated) -> dict:
     return merged
 
 
+def trim_idle_scatter(existing, bundle) -> dict:
+    """Drop players who had no recent touches. Other scatter rows stay as saved."""
+    if not isinstance(existing, dict):
+        return existing
+    from nflboard.logic import RECENT_USAGE_GAMES, name_key
+
+    idle = {}
+    reason = f"no offensive touches in the last {RECENT_USAGE_GAMES} team games"
+    for game in (bundle.get("td") or {}).get("games") or []:
+        key = str(game.get("key") or "").replace("@", "-")
+        names = {
+            name_key(row.get("player"))
+            for row in game.get("dropped") or []
+            if isinstance(row, dict) and row.get("reason") == reason and row.get("player")
+        }
+        if names:
+            idle[key] = names
+    if not idle:
+        return existing
+    updated = json.loads(json.dumps(existing))
+    for key, names in idle.items():
+        game = (updated.get("games") or {}).get(key)
+        if not isinstance(game, dict):
+            continue
+        game["players"] = [
+            row for row in game.get("players") or []
+            if name_key(row.get("n")) not in names
+        ]
+    return updated
+
+
+def _with_saved_goal_line(existing, generated) -> list:
+    """Keep a saved inside-5 label when this rebuild had no play-by-play.
+
+    Depth order and the role name still come from the new table. A back the
+    new table dropped stays dropped.
+    """
+    old = {(row.get("team"), row.get("name")): row for row in existing or [] if isinstance(row, dict)}
+    merged = []
+    for row in generated or []:
+        if not isinstance(row, dict):
+            continue
+        prev = old.get((row.get("team"), row.get("name")))
+        if row.get("glRole") is None and isinstance(prev, dict) and prev.get("glRole") is not None:
+            secondary = list(row.get("secondary") or [])
+            if prev.get("glRole") == "primary" and "goal-line/short-yardage" not in secondary:
+                secondary.append("goal-line/short-yardage")
+            row = {
+                **row,
+                "secondary": secondary,
+                "glRole": prev.get("glRole"),
+                "glLabel": prev.get("glLabel"),
+                "glDetail": prev.get("glDetail"),
+            }
+        merged.append(row)
+    return merged
+
+
+def _with_saved_inside5(existing, generated) -> list:
+    old = {(row.get("team"), row.get("name")): row for row in existing or [] if isinstance(row, dict)}
+    merged = []
+    for row in generated or []:
+        if not isinstance(row, dict):
+            continue
+        prev = old.get((row.get("team"), row.get("name")))
+        if row.get("inside5Share") is None and isinstance(prev, dict) and prev.get("inside5Share") is not None:
+            row = {**row, "inside5Share": prev.get("inside5Share")}
+        merged.append(row)
+    return merged
+
+
 def merge_parlays(existing, generated) -> dict:
     if not existing or int(existing.get("version") or 0) < 2:
         return generated
@@ -145,6 +216,42 @@ def merge_parlays(existing, generated) -> dict:
     merged = dict(existing)
     merged["games"] = games
     return merged
+
+
+def _write_today_context(root, week: int, bundle: dict) -> list[str]:
+    """Drop idle players from today's scatter rows and refresh the role sheets.
+
+    Scatter rows for players who still have recent usage stay as saved, and
+    games that are not being rebuilt are left alone. Role sheets are rewritten
+    from the same build. A sheet that is not already on disk is left alone,
+    and a missing play-by-play file does not erase saved inside-5 labels.
+    """
+    from nflboard.store import data_dir, props_dir, read_json, write_json
+
+    written = []
+    scatter_path = data_dir(root) / f"scatter-wk{week}.json"
+    existing_scatter = read_json(scatter_path)
+    if isinstance(existing_scatter, dict):
+        trimmed = trim_idle_scatter(existing_scatter, bundle)
+        if trimmed is not existing_scatter:
+            write_json(scatter_path, trimmed)
+            written.append(str(scatter_path.relative_to(root)))
+    props = props_dir(root)
+    roles = (bundle.get("roles") or {})
+    specs = (
+        (f"rb-starters-week{week}.json", "rb", _with_saved_goal_line),
+        (f"rb-usage-week{week}.json", "usage", _with_saved_inside5),
+        (f"wr-starters-week{week}.json", "wr", None),
+    )
+    for name, key, merge in specs:
+        path = props / name
+        existing = read_json(path)
+        if not isinstance(existing, list):
+            continue
+        generated = roles.get(key) or []
+        write_json(path, merge(existing, generated) if merge else generated)
+        written.append(str(path.relative_to(root)))
+    return written
 
 
 def questionable_players(board: dict | None) -> set[tuple[str, str]]:
@@ -276,6 +383,7 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             print(json.dumps(report["removed"]))
             continue
         written = write_bundle(root, season, week_number, bundle, "game-day")
+        written.extend(_write_today_context(root, week_number, bundle))
         if availability is not None:
             from nflboard.out_filter import filter_saved_week
 

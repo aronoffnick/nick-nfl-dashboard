@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from flyers_books import book_key  # noqa: E402
 from nflboard.distribution import dispersion  # noqa: E402
 from nflboard.game_predict import qb1_situation  # noqa: E402
-from nflboard.logic import name_key  # noqa: E402
+from nflboard.logic import CARRY_HALF_LIFE, RECENT_USAGE_GAMES, _game_weight, name_key  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
@@ -326,12 +326,18 @@ def _players(logs, factors, ids, games, td_cov, coverage_doc, statuses, season, 
         game = next((item for item in games.values() if team in (item.get("teams") or {})), None)
         if not game:
             continue
-        ranked = _ranks(members)
+        team_weeks = _logged_weeks(members)
+        ranked = _ranks(
+            [(key, series) for key, series in members if not _idle(series, team_weeks)],
+            team_weeks,
+        )
         actives = []
         outs = []
         prepared = []
         for key, series in members:
             series = sorted(series, key=lambda row: int(row["week"]))
+            if _idle(series, team_weeks):
+                continue
             last = series[-3:]
             status = statuses.get(key) or {"state": "unknown", "label": "n/a"}
             record = {
@@ -434,12 +440,56 @@ def _td_priors(logs):
     return {pos: (nums[pos] / dens[pos] if dens.get(pos) else None) for pos in nums}
 
 
-def _ranks(members):
+def _logged_weeks(members) -> list[int]:
+    found = set()
+    for _key, series in members:
+        for row in series:
+            found.add(int(row["week"]))
+    return sorted(found)
+
+
+def _log_touches(row) -> float:
+    return float(row.get("carries") or 0) + float(row.get("targets") or 0) + (1.0 if float(row.get("passYds") or 0) else 0.0)
+
+
+def _recent_log_touches(series, team_weeks) -> float:
+    recent = set(team_weeks[-RECENT_USAGE_GAMES:])
+    return sum(_log_touches(row) for row in series if int(row["week"]) in recent)
+
+
+def _idle(series, team_weeks) -> bool:
+    """A non-quarterback with no touches in the team's last few games.
+
+    Same window as the role sheet. Quarterbacks stay, and a missing log is not
+    treated as idle. Byes are not in `team_weeks`.
+    """
+    if not series or not team_weeks:
+        return False
+    if series[-1].get("pos") == "QB":
+        return False
+    return _recent_log_touches(series, team_weeks) <= 0
+
+
+def _weighted_carry_total(series, team_weeks) -> float:
+    """Carry total weighted toward recent team games. A missed week is zero."""
+    weights = {week: _game_weight(index, len(team_weeks), CARRY_HALF_LIFE) for index, week in enumerate(team_weeks)}
+    by_week = {int(row["week"]): float(row.get("carries") or 0) for row in series}
+    return sum(by_week.get(week, 0.0) * weight for week, weight in weights.items())
+
+
+def _ranks(members, team_weeks=None):
+    """RB order follows recency-weighted carries. Receivers keep season targets."""
+    weeks = list(team_weeks or _logged_weeks(members))
     groups = {}
     for key, series in members:
         pos = series[-1]["pos"]
-        weight = sum(row["targets"] for row in series) if pos in {"WR", "TE"} else sum(row["carries"] for row in series)
-        groups.setdefault(pos, []).append((weight, key[0] if False else name_key(series[-1]["name"])))
+        if pos == "RB":
+            weight = _weighted_carry_total(series, weeks)
+        elif pos in {"WR", "TE"}:
+            weight = sum(row["targets"] for row in series)
+        else:
+            weight = sum(row["carries"] for row in series)
+        groups.setdefault(pos, []).append((weight, name_key(series[-1]["name"])))
     ranks = {}
     for pos, group in groups.items():
         ordered = sorted(group, key=lambda item: (-item[0], item[1]))

@@ -1002,7 +1002,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/lions-falcons-2026-12-06/props",
         "asOf": "Dec 6, 1:02 PM ET",
-        "playersPriced": 17,
+        "playersPriced": 16,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "sides": [
@@ -6264,8 +6264,8 @@
       "priceSnapshot": {
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/cowboys-seahawks-2026-12-07/props",
-        "asOf": "Dec 7, 3:51 PM ET",
-        "playersPriced": 18,
+        "asOf": "Dec 7, 4:21 PM ET",
+        "playersPriced": 21,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "sides": [
@@ -6297,7 +6297,7 @@
                 "prop": "Anytime TD",
                 "modelProb": 0.42,
                 "price": "+115",
-                "book": "BetMGM",
+                "book": "DraftKings",
                 "estimate": false,
                 "reason": "9 rushing plus receiving TDs in 12 games (0.63 expected this week). SEA allowed 17 WR TDs in 12 games.",
                 "status": null,
@@ -6347,6 +6347,21 @@
                   "status": null,
                   "espnId": "5083754",
                   "flavor": "backup_1td"
+                },
+                {
+                  "player": "Camden Brown",
+                  "team": "DAL",
+                  "position": "WR",
+                  "role": "WR7",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.011,
+                  "price": "+1500",
+                  "book": "DraftKings",
+                  "estimate": true,
+                  "reason": "0 rushing plus receiving TDs in 3 games. No touchdowns yet, so this uses the league WR touchdown-per-touch rate shrunk by the touches already played (0.01 expected this week). SEA allowed 17 WR TDs in 12 games.",
+                  "status": null,
+                  "espnId": "4808759",
+                  "flavor": "backup_1td"
                 }
               ]
             },
@@ -6365,7 +6380,7 @@
                 "prop": "Anytime TD",
                 "modelProb": 0.758,
                 "price": "-125",
-                "book": "theScore Bet",
+                "book": "BetMGM",
                 "estimate": false,
                 "reason": "15 rushing plus receiving TDs in 12 games (1.69 expected this week). SEA allowed 16 RB TDs in 12 games.",
                 "status": null,
@@ -6402,6 +6417,21 @@
                   "status": null,
                   "espnId": "4361579",
                   "flavor": "safer_3plus"
+                },
+                {
+                  "player": "Hunter Luepke",
+                  "team": "DAL",
+                  "position": "RB",
+                  "role": "FB1",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.041,
+                  "price": "+1750",
+                  "book": "Hard Rock",
+                  "estimate": false,
+                  "reason": "0 rushing plus receiving TDs in 10 games. No touchdowns yet, so this uses the league RB touchdown-per-touch rate shrunk by the touches already played (0.04 expected this week). SEA allowed 16 RB TDs in 12 games.",
+                  "status": null,
+                  "espnId": "4383396",
+                  "flavor": "backup_1td"
                 }
               ]
             },
@@ -6419,15 +6449,31 @@
                 "role": "TE2",
                 "prop": "Anytime TD",
                 "modelProb": 0.066,
-                "price": "+574",
-                "book": "Polymarket",
+                "price": "+550",
+                "book": "BetMGM",
                 "estimate": false,
                 "reason": "1 rushing plus receiving TDs in 12 games (0.07 expected this week). SEA allowed 4 TE TDs in 12 games.",
                 "status": null,
                 "espnId": "4360967"
               },
               "relativelySafe": null,
-              "upside": []
+              "upside": [
+                {
+                  "player": "Luke Schoonmaker",
+                  "team": "DAL",
+                  "position": "TE",
+                  "role": "TE3",
+                  "prop": "Anytime TD",
+                  "modelProb": 0.057,
+                  "price": "+1242",
+                  "book": "Polymarket",
+                  "estimate": false,
+                  "reason": "0 rushing plus receiving TDs in 5 games. No touchdowns yet, so this uses the league TE touchdown-per-touch rate shrunk by the touches already played (0.06 expected this week). SEA allowed 4 TE TDs in 12 games.",
+                  "status": null,
+                  "espnId": "4372096",
+                  "flavor": "backup_1td"
+                }
+              ]
             },
             {
               "position": "QB",
@@ -6476,50 +6522,35 @@
                 "RB2+": 3
               },
               "confident": {
-                "player": "Emanuel Wilson",
+                "player": "Zach Charbonnet",
                 "team": "SEA",
                 "position": "RB",
-                "role": "RB2",
+                "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.561,
-                "price": "+380",
-                "book": "Fanatics",
+                "modelProb": 0.281,
+                "price": "-170",
+                "book": "theScore Bet",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 7 games (0.93 expected this week). DAL allowed 10 RB TDs in 11 games.",
+                "reason": "0 rushing plus receiving TDs in 4 games. No touchdowns yet, so this uses the league RB touchdown-per-touch rate shrunk by the touches already played (0.37 expected this week). DAL allowed 10 RB TDs in 11 games.",
                 "status": null,
-                "espnId": "4887558"
+                "espnId": "4426385"
               },
               "relativelySafe": null,
               "upside": [
                 {
-                  "player": "Emanuel Wilson",
+                  "player": "Zach Charbonnet",
                   "team": "SEA",
                   "position": "RB",
-                  "role": "RB2",
+                  "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.22,
-                  "price": "+3500",
-                  "book": "Fanatics",
+                  "modelProb": 0.059,
+                  "price": "+335",
+                  "book": "ballybet",
                   "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
-                  "espnId": "4887558",
-                  "flavor": "safer_2plus"
-                },
-                {
-                  "player": "Emanuel Wilson",
-                  "team": "SEA",
-                  "position": "RB",
-                  "role": "RB2",
-                  "prop": "3+ TDs",
-                  "modelProb": 0.069,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "Same expected touchdowns, Poisson chance of three or more.",
-                  "status": null,
-                  "espnId": "4887558",
-                  "flavor": "safer_3plus"
+                  "espnId": "4426385",
+                  "flavor": "long_shot"
                 }
               ]
             },
@@ -6536,11 +6567,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.688,
+                "modelProb": 0.726,
                 "price": "-167",
                 "book": "Polymarket",
                 "estimate": false,
-                "reason": "11 rushing plus receiving TDs in 11 games (1.35 expected this week). DAL allowed 5 WR TDs in 11 games.",
+                "reason": "11 rushing plus receiving TDs in 11 games (1.52 expected this week). DAL allowed 5 WR TDs in 11 games.",
                 "status": null,
                 "espnId": "4430878"
               },
@@ -6550,11 +6581,11 @@
                 "position": "WR",
                 "role": "WR3",
                 "prop": "Anytime TD",
-                "modelProb": 0.348,
-                "price": "+280",
-                "book": "DraftKings",
+                "modelProb": 0.382,
+                "price": "+285",
+                "book": "Fanatics",
                 "estimate": false,
-                "reason": "4 rushing plus receiving TDs in 11 games (0.49 expected this week). DAL allowed 5 WR TDs in 11 games.",
+                "reason": "4 rushing plus receiving TDs in 11 games (0.55 expected this week). DAL allowed 5 WR TDs in 11 games.",
                 "status": null,
                 "espnId": "2977187"
               },
@@ -6565,7 +6596,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.362,
+                  "modelProb": 0.403,
                   "price": "+340",
                   "book": "ballybet",
                   "estimate": false,
@@ -6580,7 +6611,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.16,
+                  "modelProb": 0.203,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -6595,11 +6626,11 @@
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.19,
+                  "modelProb": 0.212,
                   "price": "+700",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 6 games (0.23 expected this week). DAL allowed 5 WR TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 6 games (0.26 expected this week). DAL allowed 5 WR TDs in 11 games.",
                   "status": null,
                   "espnId": "4597703",
                   "flavor": "backup_1td"
@@ -6610,11 +6641,11 @@
                   "position": "WR",
                   "role": "WR2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.144,
+                  "modelProb": 0.161,
                   "price": "+320",
                   "book": "DraftKings",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 9 games (0.15 expected this week). DAL allowed 5 WR TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 9 games (0.17 expected this week). DAL allowed 5 WR TDs in 11 games.",
                   "status": null,
                   "espnId": "4032473",
                   "flavor": "backup_1td"
@@ -6634,11 +6665,11 @@
                 "position": "TE",
                 "role": "TE1",
                 "prop": "Anytime TD",
-                "modelProb": 0.2,
+                "modelProb": 0.199,
                 "price": "+210",
-                "book": "DraftKings",
+                "book": "Fanatics",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 11 games (0.22 expected this week). DAL allowed 3 TE TDs in 11 games.",
+                "reason": "3 rushing plus receiving TDs in 11 games (0.25 expected this week). DAL allowed 3 TE TDs in 11 games.",
                 "status": null,
                 "espnId": "4576297"
               },
@@ -6650,11 +6681,11 @@
                   "position": "TE",
                   "role": "TE3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.089,
+                  "modelProb": 0.1,
                   "price": "+1465",
                   "book": "Polymarket",
                   "estimate": false,
-                  "reason": "1 rushing plus receiving TDs in 9 games (0.09 expected this week). DAL allowed 3 TE TDs in 11 games.",
+                  "reason": "1 rushing plus receiving TDs in 9 games (0.10 expected this week). DAL allowed 3 TE TDs in 11 games.",
                   "status": null,
                   "espnId": "2975863",
                   "flavor": "backup_1td"
@@ -6673,11 +6704,11 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.01,
+                "modelProb": 0.041,
                 "price": "+1200",
                 "book": "DraftKings",
                 "estimate": false,
-                "reason": "0 rushing plus receiving TDs in 8 games (0.00 expected this week). DAL allowed 1 QB TDs in 11 games.",
+                "reason": "0 rushing plus receiving TDs in 8 games. No touchdowns yet, so this uses the league QB touchdown-per-touch rate shrunk by the touches already played (0.04 expected this week). DAL allowed 1 QB TDs in 11 games.",
                 "status": null,
                 "espnId": "3912547"
               },
@@ -6707,6 +6738,18 @@
           "label": "Jake Ferguson"
         },
         {
+          "player": "Brady Russell",
+          "team": "SEA",
+          "reason": "no offensive touches in the last 3 team games",
+          "label": "Brady Russell"
+        },
+        {
+          "player": "Emanuel Wilson",
+          "team": "SEA",
+          "reason": "no offensive touches in the last 3 team games",
+          "label": "Emanuel Wilson"
+        },
+        {
           "player": "Jonathan Mingo",
           "team": "DAL",
           "reason": "not on the active roster",
@@ -6729,6 +6772,12 @@
           "team": "DAL",
           "reason": "not on the active roster",
           "label": "Tyler Goodson"
+        },
+        {
+          "player": "Velus Jones Jr.",
+          "team": "SEA",
+          "reason": "no offensive touches in the last 3 team games",
+          "label": "Velus Jones Jr."
         },
         {
           "player": "Jashaun Corbin",
