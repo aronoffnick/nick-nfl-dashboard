@@ -25,10 +25,10 @@ test('sunday night eastern stays a game-day refresh through 11:59 PM', () => {
   assert.equal(refreshPlan(new Date('2026-11-30T05:30:00Z')), null)
 })
 
-test('vercel keeps three once-a-day crons, including the one before Sunday 1 AM eastern', () => {
+test('vercel keeps once-a-day crons, including the one before Sunday 1 AM eastern', () => {
   const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
   const schedules = Object.values(config.schedules)
-  assert.equal(schedules.length, 3)
+  assert.equal(schedules.length, 8)
   for (const job of schedules) {
     assert.equal(job.path, '/api/cron/refresh')
     assert.equal((job.schedule.match(/\d/g) || []).length > 0, true)
