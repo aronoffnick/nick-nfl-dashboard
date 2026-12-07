@@ -37,7 +37,7 @@ function roster() {
   }
 }
 
-test('See weekly ranking closes the game window and shows Weekly ranking', async () => {
+test('See week flyers closes the game window and shows the week board', async () => {
   assert.equal(isWeeklyRankingHash('#flyers'), true)
   assert.equal(isWeeklyRankingHash('#flyers?minOdds=250'), true)
   assert.equal(isWeeklyRankingHash('#bets/flyers'), false)
@@ -90,22 +90,23 @@ test('See weekly ranking closes the game window and shows Weekly ranking', async
     await act(async () => { flyersTab.click() })
     // The empty-state sentence is only there until this week's priced rows load.
     // Week 14 already has rows, so the contract is the game panel and the link.
-    await waitFor(() => document.querySelector('[aria-label="Game Flyers"]') && document.querySelector('section.flyers-section') && [...document.querySelectorAll('button')].some(button => button.textContent === 'See weekly ranking'))
+    await waitFor(() => document.querySelector('[aria-label="Game Flyers"]') && document.querySelector('section.flyers-section') && [...document.querySelectorAll('button')].some(button => button.textContent === 'See week flyers'))
     assert.equal(flyersTab.getAttribute('aria-pressed'), 'true')
     assert.equal(document.querySelector('[role="dialog"] nav[aria-label="Bets views"] button.active, [role="dialog"] nav[aria-label="Bets views"] button[aria-pressed="true"]').textContent, 'Flyers')
-    const link = await waitFor(() => [...document.querySelectorAll('button')].find(button => button.textContent === 'See weekly ranking'))
+    const link = await waitFor(() => [...document.querySelectorAll('button')].find(button => button.textContent === 'See week flyers'))
     assert.ok(document.querySelector('[role="dialog"]'))
     await act(async () => { link.click() })
-    await waitFor(() => !document.querySelector('[role="dialog"]') && pressedWeekly())
+    await waitFor(() => !document.querySelector('[role="dialog"]') && document.querySelector('[aria-label="Week Flyers"]'))
     assert.equal(document.querySelector('[role="dialog"]'), null)
-    assert.equal(pressedWeekly().textContent, 'Weekly ranking')
+    assert.equal(document.querySelector('.tabs button.active')?.textContent, 'Flyers')
+    assert.match(document.querySelector('[aria-label="Week Flyers"]').innerText, /Hit rate/)
     assert.equal(isWeeklyRankingHash(window.location.hash), true)
     await act(async () => { window.history.back() })
-    await waitFor(() => document.querySelector('[role="dialog"]') && document.body.innerText.includes('See weekly ranking'))
+    await waitFor(() => document.querySelector('[role="dialog"]') && document.body.innerText.includes('See week flyers'))
     assert.equal(window.location.hash.includes('bets/flyers'), true)
     await act(async () => { window.history.forward() })
-    await waitFor(() => !document.querySelector('[role="dialog"]') && pressedWeekly())
-    assert.equal(pressedWeekly().textContent, 'Weekly ranking')
+    await waitFor(() => !document.querySelector('[role="dialog"]') && document.querySelector('[aria-label="Week Flyers"]'))
+    assert.equal(document.querySelector('.tabs button.active')?.textContent, 'Flyers')
   } finally {
     if (root) await import('react').then(({ act }) => act(() => root.unmount()))
     await server.close()
@@ -117,10 +118,6 @@ test('See weekly ranking closes the game window and shows Weekly ranking', async
     }
   }
 })
-
-function pressedWeekly() {
-  return [...document.querySelectorAll('.weekly-flyers-switch button')].find(button => button.getAttribute('aria-pressed') === 'true' && button.textContent === 'Weekly ranking')
-}
 
 function waitFor(read, timeout = 30000) {
   const start = Date.now()

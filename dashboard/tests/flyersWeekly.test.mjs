@@ -223,6 +223,9 @@ test('flyers modules do not read private picks or the breakouts board', () => {
     '../src/props/flyersWeeklyConfig.js',
     '../src/props/flyersGrade.js',
     '../src/props/WeeklyFlyers.jsx',
+    '../src/props/weekFlyers.js',
+    '../src/props/weekTouchdowns.js',
+    '../src/props/WeeklyTouchdowns.jsx',
   ]
   for (const file of files) {
     let text = ''

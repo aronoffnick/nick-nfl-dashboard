@@ -120,7 +120,7 @@ test('Explore keeps opening a game after Flyers, Position Rankings, and browser 
     await waitFor(() => document.querySelector('[role="dialog"]'))
     const flyersTab = await waitFor(() => [...document.querySelectorAll('nav[aria-label="Bets views"] button')].find(button => button.textContent === 'Flyers'))
     await act(async () => { flyersTab.click() })
-    const ranking = await waitFor(() => [...document.querySelectorAll('button')].find(button => button.textContent === 'See weekly ranking'))
+    const ranking = await waitFor(() => [...document.querySelectorAll('button')].find(button => button.textContent === 'See week flyers'))
     await act(async () => { ranking.click() })
     await waitFor(() => !document.querySelector('[role="dialog"]') && isWeeklyRankingHash(window.location.hash))
 
