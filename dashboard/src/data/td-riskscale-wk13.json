@@ -1002,7 +1002,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/lions-falcons-2026-12-06/props",
         "asOf": "Dec 6, 1:02 PM ET",
-        "playersPriced": 16,
+        "playersPriced": 17,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "sides": [
@@ -1218,9 +1218,7 @@
             "WR": 10,
             "TE": 5
           },
-          "positionsSkipped": [
-            "QB"
-          ],
+          "positionsSkipped": [],
           "rows": [
             {
               "position": "RB",
@@ -1369,6 +1367,30 @@
                   "flavor": "backup_1td"
                 }
               ]
+            },
+            {
+              "position": "QB",
+              "tdsAllowed": 2,
+              "byRole": {
+                "QB2+": 1,
+                "QB1": 1
+              },
+              "confident": {
+                "player": "Michael Penix Jr.",
+                "team": "ATL",
+                "position": "QB",
+                "role": "QB1",
+                "prop": "Anytime TD",
+                "modelProb": 0.142,
+                "price": "+1000",
+                "book": "Hard Rock",
+                "estimate": false,
+                "reason": "1 rushing plus receiving TDs in 9 games (0.15 expected this week). DET allowed 2 QB TDs in 11 games.",
+                "status": "Questionable",
+                "espnId": "4360423"
+              },
+              "relativelySafe": null,
+              "upside": []
             }
           ]
         }
@@ -1397,12 +1419,6 @@
           "team": "ATL",
           "reason": "not on the active roster",
           "label": "Jack Strand"
-        },
-        {
-          "player": "Michael Penix Jr.",
-          "team": "ATL",
-          "reason": "not on the active roster",
-          "label": "Michael Penix Jr."
         }
       ]
     },
@@ -2248,7 +2264,7 @@
                 "book": "betparx",
                 "estimate": false,
                 "reason": "2 rushing plus receiving TDs in 8 games (0.47 expected this week). JAX allowed 3 QB TDs in 11 games.",
-                "status": null,
+                "status": "Questionable",
                 "espnId": "4431611"
               },
               "relativelySafe": null,
@@ -2264,7 +2280,7 @@
                   "book": "Fanatics",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
-                  "status": null,
+                  "status": "Questionable",
                   "espnId": "4431611",
                   "flavor": "long_shot"
                 }
@@ -3224,7 +3240,7 @@
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/commanders-titans-2026-12-06/props",
         "asOf": "Dec 6, 1:02 PM ET",
-        "playersPriced": 17,
+        "playersPriced": 19,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "sides": [
@@ -3254,11 +3270,11 @@
                 "position": "TE",
                 "role": "TE2",
                 "prop": "Anytime TD",
-                "modelProb": 0.274,
+                "modelProb": 0.263,
                 "price": "+1450",
                 "book": "BetMGM",
                 "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 4 games (0.36 expected this week). TEN allowed 10 TE TDs in 11 games.",
+                "reason": "1 rushing plus receiving TDs in 4 games (0.34 expected this week). TEN allowed 10 TE TDs in 11 games.",
                 "status": null,
                 "espnId": "4690923"
               },
@@ -3270,7 +3286,7 @@
                   "position": "TE",
                   "role": "TE2",
                   "prop": "2+ TDs",
-                  "modelProb": 0.056,
+                  "modelProb": 0.052,
                   "price": "+25000",
                   "book": "Fanatics",
                   "estimate": false,
@@ -3294,11 +3310,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.491,
+                "modelProb": 0.475,
                 "price": "+195",
                 "book": "Hard Rock",
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 10 games (0.79 expected this week). TEN allowed 10 WR TDs in 11 games.",
+                "reason": "6 rushing plus receiving TDs in 10 games (0.75 expected this week). TEN allowed 10 WR TDs in 11 games.",
                 "status": null,
                 "espnId": "2976212"
               },
@@ -3308,11 +3324,11 @@
                 "position": "WR",
                 "role": "WR6",
                 "prop": "Anytime TD",
-                "modelProb": 0.32,
+                "modelProb": 0.308,
                 "price": "+1300",
                 "book": "BetRivers",
                 "estimate": true,
-                "reason": "1 rushing plus receiving TDs in 3 games (0.44 expected this week). TEN allowed 10 WR TDs in 11 games.",
+                "reason": "1 rushing plus receiving TDs in 3 games (0.42 expected this week). TEN allowed 10 WR TDs in 11 games.",
                 "status": null,
                 "espnId": "3930066"
               },
@@ -3323,7 +3339,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.194,
+                  "modelProb": 0.179,
                   "price": "+1400",
                   "book": "DraftKings",
                   "estimate": false,
@@ -3338,7 +3354,7 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.051,
+                  "modelProb": 0.045,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -3353,11 +3369,11 @@
                   "position": "WR",
                   "role": "WR3",
                   "prop": "Anytime TD",
-                  "modelProb": 0.236,
+                  "modelProb": 0.226,
                   "price": "+450",
                   "book": "Hard Rock",
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 9 games (0.29 expected this week). TEN allowed 10 WR TDs in 11 games.",
+                  "reason": "2 rushing plus receiving TDs in 9 games (0.28 expected this week). TEN allowed 10 WR TDs in 11 games.",
                   "status": null,
                   "espnId": "4567156",
                   "flavor": "backup_1td"
@@ -3377,11 +3393,11 @@
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.624,
+                "modelProb": 0.608,
                 "price": "-110",
                 "book": "FanDuel",
                 "estimate": false,
-                "reason": "5 rushing plus receiving TDs in 7 games (1.11 expected this week). TEN allowed 9 RB TDs in 11 games.",
+                "reason": "5 rushing plus receiving TDs in 7 games (1.06 expected this week). TEN allowed 9 RB TDs in 11 games.",
                 "status": null,
                 "espnId": "4575131"
               },
@@ -3391,11 +3407,11 @@
                 "position": "RB",
                 "role": "RB3",
                 "prop": "Anytime TD",
-                "modelProb": 0.336,
+                "modelProb": 0.323,
                 "price": "+650",
                 "book": "Hard Rock",
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 10 games (0.47 expected this week). TEN allowed 9 RB TDs in 11 games.",
+                "reason": "3 rushing plus receiving TDs in 10 games (0.45 expected this week). TEN allowed 9 RB TDs in 11 games.",
                 "status": null,
                 "espnId": "4697815"
               },
@@ -3406,7 +3422,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.284,
+                  "modelProb": 0.267,
                   "price": "+550",
                   "book": "FanDuel",
                   "estimate": false,
@@ -3421,7 +3437,7 @@
                   "position": "RB",
                   "role": "RB1",
                   "prop": "3+ TDs",
-                  "modelProb": 0.106,
+                  "modelProb": 0.095,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -3439,21 +3455,37 @@
                 "QB2+": 1
               },
               "confident": {
-                "player": "Marcus Mariota",
+                "player": "Jayden Daniels",
                 "team": "WAS",
                 "position": "QB",
-                "role": "QB2",
+                "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.01,
-                "price": null,
-                "book": null,
+                "modelProb": 0.295,
+                "price": "+300",
+                "book": "Hard Rock",
                 "estimate": false,
-                "reason": "0 rushing plus receiving TDs in 4 games (0.00 expected this week). TEN allowed 1 QB TDs in 11 games.",
-                "status": null,
-                "espnId": "2576980"
+                "reason": "2 rushing plus receiving TDs in 9 games (0.39 expected this week). TEN allowed 1 QB TDs in 11 games.",
+                "status": "Questionable",
+                "espnId": "4426348"
               },
               "relativelySafe": null,
-              "upside": []
+              "upside": [
+                {
+                  "player": "Jayden Daniels",
+                  "team": "WAS",
+                  "position": "QB",
+                  "role": "QB1",
+                  "prop": "2+ TDs",
+                  "modelProb": 0.066,
+                  "price": "+2700",
+                  "book": "FanDuel",
+                  "estimate": false,
+                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "status": "Questionable",
+                  "espnId": "4426348",
+                  "flavor": "long_shot"
+                }
+              ]
             }
           ]
         },
@@ -3667,12 +3699,6 @@
           "label": "Tyjae Spears"
         },
         {
-          "player": "Jayden Daniels",
-          "team": "WAS",
-          "reason": "not the starting quarterback",
-          "label": "Jayden Daniels"
-        },
-        {
           "player": "Jaylin Lane",
           "team": "WAS",
           "reason": "not on the active roster",
@@ -3689,6 +3715,12 @@
           "team": "WAS",
           "reason": "not on the active roster",
           "label": "Antonio Williams"
+        },
+        {
+          "player": "Marcus Mariota",
+          "team": "WAS",
+          "reason": "not the starting quarterback",
+          "label": "Marcus Mariota"
         },
         {
           "player": "Luke McCaffrey",
@@ -5733,7 +5765,7 @@
       "priceSnapshot": {
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/texans-steelers-2026-12-06/props",
-        "asOf": "Dec 6, 4:20 PM ET",
+        "asOf": "Dec 6, 8:16 PM ET",
         "playersPriced": 24,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
@@ -5765,7 +5797,7 @@
                 "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.344,
-                "price": "+188",
+                "price": "+185",
                 "book": "BetRivers",
                 "estimate": false,
                 "reason": "3 rushing plus receiving TDs in 7 games (0.48 expected this week). PIT allowed 10 RB TDs in 11 games.",
@@ -5796,8 +5828,8 @@
                   "role": "RB2",
                   "prop": "Anytime TD",
                   "modelProb": 0.187,
-                  "price": "+360",
-                  "book": "FanDuel",
+                  "price": "+370",
+                  "book": "DraftKings",
                   "estimate": false,
                   "reason": "2 rushing plus receiving TDs in 10 games (0.22 expected this week). PIT allowed 10 RB TDs in 11 games.",
                   "status": null,
@@ -5820,8 +5852,8 @@
                 "role": "WR1",
                 "prop": "Anytime TD",
                 "modelProb": 0.376,
-                "price": "+230",
-                "book": "BetRivers",
+                "price": "+218",
+                "book": "Polymarket",
                 "estimate": false,
                 "reason": "6 rushing plus receiving TDs in 9 games (0.54 expected this week). PIT allowed 10 WR TDs in 11 games.",
                 "status": null,
@@ -5834,11 +5866,11 @@
                 "role": "WR3",
                 "prop": "Anytime TD",
                 "modelProb": 0.303,
-                "price": "+550",
-                "book": "FanDuel",
+                "price": "+600",
+                "book": "DraftKings",
                 "estimate": false,
                 "reason": "2 rushing plus receiving TDs in 4 games (0.41 expected this week). PIT allowed 10 WR TDs in 11 games.",
-                "status": "Questionable",
+                "status": null,
                 "espnId": "4432708"
               },
               "upside": [
@@ -5849,8 +5881,8 @@
                   "role": "WR1",
                   "prop": "2+ TDs",
                   "modelProb": 0.113,
-                  "price": "+2000",
-                  "book": "FanDuel",
+                  "price": "+1776",
+                  "book": "Polymarket",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
@@ -5864,8 +5896,8 @@
                   "role": "WR2",
                   "prop": "Anytime TD",
                   "modelProb": 0.202,
-                  "price": "+491",
-                  "book": "Polymarket",
+                  "price": "+500",
+                  "book": "FanDuel",
                   "estimate": false,
                   "reason": "3 rushing plus receiving TDs in 11 games (0.22 expected this week). PIT allowed 10 WR TDs in 11 games.",
                   "status": null,
@@ -5879,11 +5911,11 @@
                   "role": "WR6",
                   "prop": "Anytime TD",
                   "modelProb": 0.156,
-                  "price": "+530",
-                  "book": "Polymarket",
+                  "price": "+600",
+                  "book": "DraftKings",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 5 games (0.16 expected this week). PIT allowed 10 WR TDs in 11 games.",
-                  "status": "Questionable",
+                  "status": null,
                   "espnId": "4366031",
                   "flavor": "backup_1td"
                 }
@@ -5926,7 +5958,7 @@
                 "prop": "Anytime TD",
                 "modelProb": 0.299,
                 "price": "+1300",
-                "book": "BetMGM",
+                "book": "BetRivers",
                 "estimate": false,
                 "reason": "3 rushing plus receiving TDs in 7 games (0.40 expected this week). PIT allowed 1 TE TDs in 11 games.",
                 "status": null,
@@ -5954,7 +5986,7 @@
                   "role": "TE2",
                   "prop": "2+ TDs",
                   "modelProb": 0.068,
-                  "price": "+20000",
+                  "price": "+25000",
                   "book": "Fanatics",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
@@ -5969,8 +6001,8 @@
                   "role": "TE1",
                   "prop": "Anytime TD",
                   "modelProb": 0.165,
-                  "price": "+650",
-                  "book": "FanDuel",
+                  "price": "+600",
+                  "book": "DraftKings",
                   "estimate": false,
                   "reason": "2 rushing plus receiving TDs in 11 games (0.17 expected this week). PIT allowed 1 TE TDs in 11 games.",
                   "status": null,
@@ -6008,7 +6040,7 @@
                 "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.281,
-                "price": "+152",
+                "price": "+146",
                 "book": "Polymarket",
                 "estimate": false,
                 "reason": "3 rushing plus receiving TDs in 11 games (0.37 expected this week). HOU allowed 8 RB TDs in 11 games.",
@@ -6024,8 +6056,8 @@
                   "role": "RB1",
                   "prop": "2+ TDs",
                   "modelProb": 0.059,
-                  "price": "+1075",
-                  "book": "Polymarket",
+                  "price": "+1000",
+                  "book": "DraftKings",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
                   "status": null,
@@ -6039,11 +6071,11 @@
                   "role": "RB2",
                   "prop": "Anytime TD",
                   "modelProb": 0.158,
-                  "price": "+296",
+                  "price": "+280",
                   "book": "Polymarket",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 8 games (0.17 expected this week). HOU allowed 8 RB TDs in 11 games.",
-                  "status": null,
+                  "status": "Questionable",
                   "espnId": "4038815",
                   "flavor": "backup_1td"
                 }
@@ -6063,7 +6095,7 @@
                 "role": "WR4",
                 "prop": "Anytime TD",
                 "modelProb": 0.252,
-                "price": "+1700",
+                "price": "+1600",
                 "book": "BetRivers",
                 "estimate": false,
                 "reason": "2 rushing plus receiving TDs in 7 games (0.33 expected this week). HOU allowed 5 WR TDs in 11 games.",
@@ -6077,8 +6109,8 @@
                 "role": "WR1",
                 "prop": "Anytime TD",
                 "modelProb": 0.243,
-                "price": "+410",
-                "book": "FanDuel",
+                "price": "+425",
+                "book": "DraftKings",
                 "estimate": false,
                 "reason": "3 rushing plus receiving TDs in 11 games (0.32 expected this week). HOU allowed 5 WR TDs in 11 games.",
                 "status": null,
@@ -6107,8 +6139,8 @@
                   "role": "WR3",
                   "prop": "Anytime TD",
                   "modelProb": 0.11,
-                  "price": "+575",
-                  "book": "Fanatics",
+                  "price": "+574",
+                  "book": "Polymarket",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 10 games (0.11 expected this week). HOU allowed 5 WR TDs in 11 games.",
                   "status": null,
@@ -6131,11 +6163,11 @@
                 "role": "TE1",
                 "prop": "Anytime TD",
                 "modelProb": 0.336,
-                "price": "+600",
-                "book": "BetRivers",
+                "price": "+575",
+                "book": "BetMGM",
                 "estimate": false,
                 "reason": "6 rushing plus receiving TDs in 11 games (0.46 expected this week). HOU allowed 4 TE TDs in 11 games.",
-                "status": "Questionable",
+                "status": null,
                 "espnId": "4361411"
               },
               "relativelySafe": null,
@@ -6147,11 +6179,11 @@
                   "role": "TE1",
                   "prop": "2+ TDs",
                   "modelProb": 0.087,
-                  "price": "+8000",
-                  "book": "Fanatics",
+                  "price": "+7000",
+                  "book": "FanDuel",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
-                  "status": "Questionable",
+                  "status": null,
                   "espnId": "4361411",
                   "flavor": "long_shot"
                 },
@@ -6162,8 +6194,8 @@
                   "role": "TE2",
                   "prop": "Anytime TD",
                   "modelProb": 0.203,
-                  "price": "+650",
-                  "book": "FanDuel",
+                  "price": "+675",
+                  "book": "BetMGM",
                   "estimate": false,
                   "reason": "3 rushing plus receiving TDs in 10 games (0.25 expected this week). HOU allowed 4 TE TDs in 11 games.",
                   "status": null,
