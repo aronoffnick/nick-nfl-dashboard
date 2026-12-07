@@ -46,6 +46,13 @@ SCALE_HI = 1.10
 # Same decay as dashboard/src/props/model.js `weighted`: latest game weighs 1,
 # and a game this many appearances earlier weighs half. Byes are not games.
 CARRY_HALF_LIFE = 3
+# A skill player with no carries, targets, or attempts in this many of his
+# team's most recent games is left off the role sheet, the touchdown board,
+# and parlay legs. Byes are not games. Quarterbacks are not filtered here.
+RECENT_USAGE_GAMES = 3
+# Touches of league-average touchdown rate mixed in when a player has usage
+# but zero touchdowns of his own. Forty touches is about three running-back games.
+USAGE_TD_PRIOR_TOUCHES = 40
 TD_RULES = {
     "questionableRankFactor": 0.85,
     "relativelySafeMinProb": 0.22,
@@ -332,6 +339,92 @@ def _game_weight(index: int, count: int, half_life: float = CARRY_HALF_LIFE) -> 
     return 2 ** (-(count - 1 - index) / half_life)
 
 
+def _team_weeks(stats: pd.DataFrame) -> dict[str, list[int]]:
+    if stats is None or not len(stats) or "team" not in stats.columns or "week" not in stats.columns:
+        return {}
+    return stats.groupby("team")["week"].apply(lambda series: sorted({int(value) for value in series})).to_dict()
+
+
+def _recent_touches(player: dict, team_weeks: list[int], n: int = RECENT_USAGE_GAMES) -> float | None:
+    """Offensive touches in the team's last `n` games.
+
+    None means the week log is missing, so the player is not treated as idle.
+    A team game he did not play counts as zero. Byes are not in `team_weeks`.
+    """
+    series = player.get("series") or {}
+    pos = player.get("pos")
+    primary = "attempts" if pos == "QB" else "targets" if pos in {"WR", "TE"} else "carries"
+    weeks = player.get("weeks") or []
+    if not weeks or primary not in series:
+        return None
+    recent = [int(week) for week in team_weeks][-n:]
+    if not recent:
+        return 0.0
+    wanted = set(recent)
+    keys = ("attempts", "carries") if pos == "QB" else ("carries", "targets")
+    columns = {key: series.get(key) or [] for key in keys}
+    total = 0.0
+    for index, week in enumerate(weeks):
+        if int(week) not in wanted:
+            continue
+        for values in columns.values():
+            if index < len(values):
+                total += float(values[index] or 0)
+    return total
+
+
+def _has_recent_usage(player: dict, team_weeks: list[int]) -> bool:
+    touches = _recent_touches(player, team_weeks)
+    if touches is None:
+        return True
+    return touches > 0
+
+
+def _touch_total(player: dict) -> float:
+    if player.get("pos") == "QB":
+        attempts = (player.get("series") or {}).get("attempts") or []
+        attempt_total = float(sum(attempts)) if attempts else float(player.get("avg", {}).get("attempts") or 0) * float(player.get("games") or 0)
+        return float(player.get("carries") or 0) + attempt_total
+    return float(player.get("carries") or 0) + float(player.get("targets") or 0)
+
+
+def _league_td_per_touch(stats: pd.DataFrame) -> dict[str, float]:
+    """League touchdowns per offensive touch, by position. Empty sample → no rate."""
+    if stats is None or not len(stats) or "td" not in getattr(stats, "columns", []):
+        return {}
+    rates = {}
+    for pos in POSITIONS:
+        block = stats[stats["pos"] == pos]
+        if not len(block):
+            continue
+        if pos == "QB":
+            touches = block["carries"].fillna(0) + block["attempts"].fillna(0)
+        else:
+            touches = block["carries"].fillna(0) + block["targets"].fillna(0)
+        total = float(touches.sum())
+        if total <= 0:
+            continue
+        rates[pos] = float(block["td"].fillna(0).sum()) / total
+    return rates
+
+
+def _usage_td_average(player: dict, league_rate: float | None) -> float | None:
+    """Per-game touchdown prior for a player who has touches and zero touchdowns.
+
+    His own zeros shrink the league per-touch rate. A player who has already
+    scored keeps the touchdown average built from the games he played.
+    """
+    if league_rate is None or not math.isfinite(league_rate) or league_rate <= 0:
+        return None
+    if float(player.get("tds") or 0) > 0 or int(player.get("games") or 0) <= 0:
+        return None
+    touches = _touch_total(player)
+    if touches <= 0:
+        return None
+    rate = (USAGE_TD_PRIOR_TOUCHES * float(league_rate)) / (touches + USAGE_TD_PRIOR_TOUCHES)
+    return rate * (touches / float(player["games"]))
+
+
 def _weighted_carries(players: list[dict], weeks: list[int]) -> tuple[dict[str, float], float]:
     """Season carry totals, weighted toward recent team games.
 
@@ -360,14 +453,17 @@ def role_tables(players: list[dict], stats: pd.DataFrame, inside5: dict[str, flo
     by_team: dict[str, list[dict]] = {}
     for player in players:
         by_team.setdefault(player["team"], []).append(player)
-    team_weeks = stats.groupby("team")["week"].apply(lambda s: sorted(set(int(v) for v in s))).to_dict() if len(stats) else {}
+    team_weeks = _team_weeks(stats)
     rb_rows, usage_rows, wr_rows = [], [], []
     for team, group in sorted(by_team.items()):
-        rbs = [p for p in group if p["pos"] == "RB"]
-        wrs = [p for p in group if p["pos"] == "WR"]
+        weeks = team_weeks.get(team, [])
+        # Depth order follows recency-weighted carries, and a back with no
+        # touches in the team's last few games does not take a role.
+        rbs = [p for p in group if p["pos"] == "RB" and _has_recent_usage(p, weeks)]
+        wrs = [p for p in group if p["pos"] == "WR" and _has_recent_usage(p, weeks)]
         rb_targets = sum(p["targets"] for p in rbs) or 0
-        season_carries, season_total = _weighted_carries(rbs, team_weeks.get(team, []))
-        rbs_sorted = sorted(rbs, key=lambda p: (-p["carries"], -p["targets"], p["name"]))
+        season_carries, season_total = _weighted_carries(rbs, weeks)
+        rbs_sorted = sorted(rbs, key=lambda p: (-season_carries.get(p["id"], 0.0), -p["targets"], p["name"]))
         for index, player in enumerate(rbs_sorted, start=1):
             if player["carries"] + player["targets"] <= 0:
                 continue
@@ -678,9 +774,16 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
     sides = []
     for offense, defense in ((away, home), (home, away)):
         roster = [p for p in players if p["team"] == offense and _include(p)]
+        td_rates = _league_td_per_touch(stats)
         lambdas = []
+        prior_ids = set()
         for player in roster:
-            proj = project_player(player, defense, factors, {"projection": {}, "tdLambda": {}})
+            usage_td = _usage_td_average(player, td_rates.get(player["pos"]))
+            projected = player
+            if usage_td is not None:
+                projected = {**player, "avg": {**player["avg"], "td": usage_td}}
+                prior_ids.add(_role_id(player))
+            proj = project_player(projected, defense, factors, {"projection": {}, "tdLambda": {}})
             td = proj.get("td")
             if not td or td[1] is None:
                 continue
@@ -724,9 +827,19 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
             made = []
             for player, lam in group[:6]:
                 anytime = poisson_at_least(lam, 1)
+                if _role_id(player) in prior_ids:
+                    scored = (
+                        f"{player['tds']:.0f} rushing plus receiving TDs in {player['games']} games. "
+                        f"No touchdowns yet, so this uses the league {pos} touchdown-per-touch rate "
+                        f"shrunk by the touches already played ({lam:.2f} expected this week). "
+                    )
+                else:
+                    scored = (
+                        f"{player['tds']:.0f} rushing plus receiving TDs in {player['games']} games "
+                        f"({lam:.2f} expected this week). "
+                    )
                 reason = (
-                    f"{player['tds']:.0f} rushing plus receiving TDs in {player['games']} games "
-                    f"({lam:.2f} expected this week). {defense} allowed {info['byPos'].get(pos, 0)} {pos} TDs "
+                    f"{scored}{defense} allowed {info['byPos'].get(pos, 0)} {pos} TDs "
                     f"in {info['games']} games."
                 )
                 made.append((player, lam, anytime, reason, role_name[_role_id(player)]))
@@ -1217,6 +1330,8 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     factors = defense_factors(hist)
     scoring = team_scoring(schedule, week)
     players = [p for p in player_pool(hist) if _include(p)]
+    team_weeks = _team_weeks(hist)
+    td_rates = _league_td_per_touch(hist)
     inside = inside5_shares(pbp, hist, week)
     rb_rows, usage_rows, wr_rows = role_tables(players, hist, inside)
     games = []
@@ -1309,6 +1424,18 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             if reason:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": reason})
                 continue
+            if player.get("pos") != "QB" and not _has_recent_usage(player, team_weeks.get(player["team"], [])):
+                dropped.append({
+                    "player": player["name"],
+                    "team": player["team"],
+                    "reason": f"no offensive touches in the last {RECENT_USAGE_GAMES} team games",
+                    "label": player["name"],
+                })
+                continue
+            usage_td = _usage_td_average(player, td_rates.get(player.get("pos")))
+            if usage_td is not None:
+                player = {**player, "avg": {**player["avg"], "td": usage_td}}
+                stats = project_player(player, defense, factors, adjustments, momentum=_projection_momentum(features, player))
             row = {**player, "projected": stats}
             hold = _hold_reason(parlay_skip, player["team"], player.get("name"), player.get("espnId"))
             if hold:
@@ -1347,7 +1474,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
         _stamp_leg_features(parlay, features)
         if parlay_held:
             parlay["dropped"] = list(parlay.get("dropped") or []) + parlay_held
-        if (unavailable is not None or drop_backup_qbs) and dropped:
+        if dropped:
             touchdown["dropped"] = dropped
             parlay["dropped"] = list(parlay.get("dropped") or []) + dropped
         td_games.append(touchdown)

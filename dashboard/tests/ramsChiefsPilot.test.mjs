@@ -149,7 +149,7 @@ test('a backup back is not labeled the lead back when the role sheet says RB2', 
   const games = [7, 8, 9, 10, 11, 12].map(week => ({
     id: `g${week}`,
     week,
-    away: { id: 'kc', abbr: 'KC', playerBox: { players: [{ id: 'ej', position: 'RB', carries: week >= 10 ? 18 : 4 }] } },
+    away: { id: 'kc', abbr: 'KC', playerBox: { players: [{ id: 'jo', position: 'RB', carries: week >= 10 ? 18 : 4 }] } },
     home: { id: 'opp', abbr: 'DEN' },
   }))
   const logs = [7, 8, 9, 10, 11, 12].map(week => ({
@@ -163,8 +163,8 @@ test('a backup back is not labeled the lead back when the role sheet says RB2', 
     targets: 2,
   }))
   const profile = buildPilotProfile({
-    id: 'ej',
-    name: 'Emmett Johnson',
+    id: 'jo',
+    name: 'Jaydn Ott',
     position: 'RB',
     team: { id: 'kc', abbr: 'KC' },
     logs,
