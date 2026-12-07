@@ -79,10 +79,14 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null, mark
       homeId: home?.id,
       awayId: away?.id,
     })
+    // The pick team and the margin have to name the same side. blendedMargin is
+    // home-positive, and it equals the model margin when no spread is posted.
+    // winnerId is left empty on that model-only margin, so a yardage-score
+    // fallback can label the other team while the number stays the v3 margin.
+    // Projected points stay on awayPoints and homePoints either way.
+    const signedPick = predicted && Number.isFinite(predicted.blendedMargin) ? predicted.blendedMargin : signedMargin
     const margin = predicted ? predicted.margin : halfPoint(Math.abs(signedMargin))
-    const winner = predicted?.winnerId
-      ? (String(predicted.winnerId) === String(home?.id) ? home : away)
-      : (signedMargin >= 0 ? home : away)
+    const winner = signedPick >= 0 ? home : away
     return {
       ...g, away, home, awayPoints, homePoints,
       margin,
@@ -115,6 +119,7 @@ function postedHomeLine(marketOdds, awayAbbr, homeAbbr) {
 /**
  * Official pre-kickoff pick. Projected points stay on the yardage model.
  * The pick margin is Game Predictor v3 (point differential, HFA 1.0, Phi / 12.5).
+ * The winner is the side of that signed margin, including a model-only margin.
  * Quarterback downgrade and the DraftKings blend are applied when week and odds are present.
  * Python applies those again for the frozen file, using modelMargin, when this call has no odds.
  */
