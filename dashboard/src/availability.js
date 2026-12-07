@@ -217,13 +217,7 @@ export function resolveAvailability(person, sources) {
     }
     return unique.length === 1 ? unique[0] : null
   }
-  let found = null
-  for (const [key, entry] of index.byKey) {
-    if (!key.endsWith(`|${name}`)) continue
-    if (found && found !== entry && found.name !== entry.name) return null
-    found = entry
-  }
-  return found
+  return null
 }
 
 export function isOutPlayer(person, sources) {

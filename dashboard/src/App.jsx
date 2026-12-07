@@ -300,8 +300,22 @@ export default function App() {
       }
     }
     window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    window.addEventListener('popstate', onHash)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('popstate', onHash)
+    }
   }, [])
+  // #flyers belongs to the Flyers tab. Matchups still had that hash after a
+  // tab change, and opening a game treated it as "go to the weekly board" and
+  // closed itself before the click could do anything.
+  useEffect(() => {
+    const hash = window.location.hash
+    const flyers = isWeeklyRankingHash(hash)
+    const touchdowns = isWeekTouchdownsHash(hash)
+    if ((view === 'flyers' && flyers) || (view === 'touchdowns' && touchdowns) || (!flyers && !touchdowns)) return
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }, [view])
   function openGame(id) {
     gamePlace.current = { id, view }
     setSelected(id)
@@ -513,8 +527,8 @@ export default function App() {
         <button className={view === 'matchups' ? 'active' : ''} onClick={() => { setView('matchups'); setSort({ key: 'date', ascending: true }) }}>Matchups</button>
         <button className={view === 'teams' ? 'active' : ''} onClick={() => { setView('teams'); setSort({ key: 'passO', ascending: true }) }}>Team Rankings</button>
         <button className={view === 'positions' ? 'active' : ''} onClick={() => setView('positions')}>Position Rankings</button>
-        <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!isWeeklyRankingHash(window.location.hash)) window.location.hash = '#flyers' }}>Flyers</button>
-        <button className={view === 'touchdowns' ? 'active' : ''} onClick={() => { setView('touchdowns'); if (!isWeekTouchdownsHash(window.location.hash)) window.location.hash = '#week-touchdowns' }}>Touchdowns</button>
+        <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!isWeeklyRankingHash(window.location.hash)) window.location.hash = '#flyers'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }}>Flyers</button>
+        <button className={view === 'touchdowns' ? 'active' : ''} onClick={() => { setView('touchdowns'); if (!isWeekTouchdownsHash(window.location.hash)) window.location.hash = '#week-touchdowns'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }}>Touchdowns</button>
       </div>
       {view !== 'flyers' && view !== 'touchdowns' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
       {view === 'matchups' && <label>Game day<select value={day} onChange={e => setDay(e.target.value)}><option value="all">All days</option>{days.map(d => <option key={d} value={d}>{new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}</option>)}</select></label>}

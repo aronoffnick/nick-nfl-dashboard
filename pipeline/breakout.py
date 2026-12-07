@@ -49,9 +49,17 @@ def load(season: int, root: Path, cache: Path | None):
     return stats, schedule, pbp, snaps
 
 
-def write_week(root: Path, stats, schedule, pbp, snaps, season: int, week: int, weights: dict) -> Path:
+def write_week(root: Path, stats, schedule, pbp, snaps, season: int, week: int, weights: dict, unavailable=None) -> Path:
     payload = build_breakout(stats, schedule, pbp, snaps, season, week, weights)
     path = data_dir(root) / f"breakout-wk{week}.json"
+    # A failed injury fetch must not replace a file that already dropped Out players.
+    if unavailable is None and path.exists():
+        print(f"No out list. Leaving {path.relative_to(root)} in place.")
+        return path
+    if unavailable is not None:
+        from nflboard.out_filter import filter_breakout
+
+        payload, _changed = filter_breakout(payload, unavailable)
     write_json(path, payload)
     print(f"wrote {path.relative_to(root)} ({len(payload['candidates'])} candidates)")
     return path
@@ -77,8 +85,18 @@ def main():
         print(f"auto {plan['weekday']}: weeks {weeks}")
     else:
         weeks = [args.week]
+    try:
+        from datetime import datetime
+
+        from nflboard.availability import fetch_availability
+        from nflboard.logic import ET
+
+        unavailable = fetch_availability(datetime.now(ET).date())
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — do not write Out players back over a filtered file
+        print(f"ESPN availability could not be fetched ({exc}). Breakout candidates were not rebuilt.")
+        unavailable = None
     for week in weeks:
-        write_week(root, stats, schedule, pbp, snaps, args.season, week, weights)
+        write_week(root, stats, schedule, pbp, snaps, args.season, week, weights, unavailable)
     print(json.dumps({"season": args.season, "weeks": weeks}))
 
 

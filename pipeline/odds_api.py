@@ -519,7 +519,7 @@ def best_quote(quotes: list[dict], target: dict):
     return found
 
 
-def save_anytime_quotes(root: Path, week: int, quotes: list[dict]) -> None:
+def save_anytime_quotes(root: Path, week: int, quotes: list[dict], unavailable=None) -> None:
     """Keep every allowlisted anytime-TD quote the request already paid for."""
     from flyers_books import book_key
 
@@ -551,6 +551,10 @@ def save_anytime_quotes(root: Path, week: int, quotes: list[dict]) -> None:
         merged[(row["player"], row["bookKey"])] = row
     existing["quotes"] = list(merged.values())
     existing["asOf"] = kept[0].get("asOf")
+    if unavailable is not None:
+        from nflboard.out_filter import filter_anytime
+
+        existing, _changed = filter_anytime(existing, unavailable)
     write_json(path, existing)
 
 
@@ -721,7 +725,7 @@ def _plans(root: Path, weeks: list[int], only_date, now: datetime):
     return plans, loaded
 
 
-def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now=None, fetch=None) -> int:
+def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now=None, fetch=None, unavailable=None) -> int:
     """Price blank legs, and replace a nearest-line price when an exact line comes back."""
     key = (config or {}).get("key")
     if not key:
@@ -938,7 +942,7 @@ def fill_odds(root: Path, *, weeks: list[int], config: dict, only_date=None, now
         record = events_log.get(plan["key"])
         if record is not None and (td_filled or parlay_filled):
             record["filled"] = td_filled + parlay_filled
-        save_anytime_quotes(root, plan["week"], plan.get("quotes") or [])
+        save_anytime_quotes(root, plan["week"], plan.get("quotes") or [], unavailable)
     for week, kinds in touched.items():
         bundle = loaded[week]
         if "td" in kinds:
@@ -968,17 +972,25 @@ def main(argv=None) -> int:
         return 0
     root = args.root.resolve()
     now = datetime.now(timezone.utc)
+    try:
+        from nflboard.availability import fetch_availability
+        from nflboard.logic import ET
+
+        unavailable = fetch_availability(now.astimezone(ET).date())
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — pricing still runs; quotes are not filtered
+        print(f"ESPN availability could not be fetched ({exc}). Anytime-TD quotes were not filtered.")
+        unavailable = None
     if args.game_day:
         today = now.astimezone(ET).date()
         weeks = [args.week] if args.week else discover_weeks(root)
         print(f"odds-api: game-day {today.isoformat()} season {args.season}")
-        fill_odds(root, weeks=weeks, config=config, only_date=today, now=now)
+        fill_odds(root, weeks=weeks, config=config, only_date=today, now=now, unavailable=unavailable)
         return 0
     if not args.week:
         print("odds-api: pass --game-day or --week. Nothing was priced.")
         return 0
     print(f"odds-api: week {args.week} season {args.season}")
-    fill_odds(root, weeks=[args.week], config=config, only_date=None, now=now)
+    fill_odds(root, weeks=[args.week], config=config, only_date=None, now=now, unavailable=unavailable)
     return 0
 
 

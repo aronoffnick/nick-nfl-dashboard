@@ -164,6 +164,87 @@ class TeamOddsTest(unittest.TestCase):
             self.assertEqual(by_kind["prop"]["line"], 80.5)
             self.assertIn("LAR", saved["market"]["spread"])
 
+    def test_game_day_refresh_keeps_pre_kickoff_odds_for_started_games(self):
+        def quote(home_line, away, home, as_of):
+            return {
+                "away": away, "home": home, "status": "pre", "source": "ESPN scoreboard odds",
+                "book": "DraftKings", "asOf": as_of,
+                "moneyline": {
+                    away: {"price": -180, "book": "DraftKings"},
+                    home: {"price": 150, "book": "DraftKings"},
+                },
+                "spread": {
+                    "homeLine": home_line, "awayLine": -home_line,
+                    away: {"line": -home_line, "price": -110, "book": "DraftKings"},
+                    home: {"line": home_line, "price": -110, "book": "DraftKings"},
+                },
+            }
+
+        def event(away, home, state, spread):
+            return {"competitions": [{
+                "status": {"type": {"state": state}},
+                "competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": away}},
+                    {"homeAway": "home", "team": {"abbreviation": home}},
+                ],
+                "odds": [{"spread": spread, "provider": {"displayName": "DraftKings"},
+                          "moneyline": {"away": {"close": {"odds": "-200"}}, "home": {"close": {"odds": "+170"}}},
+                          "pointSpread": {"away": {"close": {"odds": "-108"}}, "home": {"close": {"odds": "-112"}}}}],
+            }]}
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dashboard" / "src" / "data" / "team-odds-wk13.json"
+            path.parent.mkdir(parents=True)
+            prior = "Dec 6, 11:40 AM ET"
+            path.write_text(json.dumps({
+                "season": 2026, "week": 13, "source": "ESPN scoreboard odds", "asOf": prior,
+                "games": {
+                    "CIN-CLE": quote(7.0, "CIN", "CLE", prior),
+                    "WAS-TEN": quote(3.5, "WAS", "TEN", prior),
+                    "MIA-DEN": quote(-16.0, "MIA", "DEN", prior),
+                    "GB-NO": quote(6.5, "GB", "NO", prior),
+                },
+            }))
+            board = {"events": [
+                event("CIN", "CLE", "in", -3.0),
+                event("WSH", "TEN", "post", 1.0),
+                event("MIA", "DEN", "pre", -16.5),
+            ]}
+            save_week(root, 2026, 13, "Dec 6, 2:10 PM ET", board=board)
+            saved = json.loads(path.read_text())
+            self.assertEqual(saved["asOf"], "Dec 6, 2:10 PM ET")
+            self.assertEqual(list(saved["games"]), ["CIN-CLE", "WAS-TEN", "MIA-DEN"])
+            bengals = saved["games"]["CIN-CLE"]
+            self.assertEqual(bengals["asOf"], prior)
+            self.assertEqual(bengals["spread"]["homeLine"], 7.0)
+            self.assertEqual(bengals["spread"]["awayLine"], -7.0)
+            self.assertEqual(bengals["spread"]["CIN"]["line"], -7.0)
+            washington = saved["games"]["WAS-TEN"]
+            self.assertEqual(washington["asOf"], prior)
+            self.assertEqual(washington["spread"]["homeLine"], 3.5)
+            dolphins = saved["games"]["MIA-DEN"]
+            self.assertEqual(dolphins["asOf"], "Dec 6, 2:10 PM ET")
+            self.assertEqual(dolphins["spread"]["homeLine"], -16.5)
+            self.assertNotIn("GB-NO", saved["games"])
+
+            untouched = path.read_text()
+            save_week(root, 2026, 13, "Dec 6, 2:11 PM ET", board={"events": [
+                event("CIN", "CLE", "in", -3.0),
+                event("WSH", "TEN", "post", 1.0),
+                event("MIA", "DEN", "pre", -16.5),
+            ]})
+            self.assertEqual(path.read_text(), untouched)
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dashboard" / "src" / "data" / "team-odds-wk13.json"
+            snapshot = save_week(root, 2026, 13, "Dec 6, 2:10 PM ET", board={"events": [
+                event("CIN", "CLE", "post", 7.0),
+            ]})
+            self.assertEqual(snapshot["games"], {})
+            self.assertFalse(path.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -8,8 +8,8 @@ Examples:
 
 A week that already has saved prices keeps those games. Other prices stay blank.
 `--auto` also re-scores the week that just finished, before it builds the open week.
-A weekly build drops roster IR, PUP, NFI, and suspended players, and quarterbacks who are not the starter. A failed availability fetch leaves that week's players in place.
-`--mode game-day` rebuilds only today's games, drops players ESPN lists as Out, Inactive, Doubtful, or roster IR/PUP/NFI, and drops quarterbacks who are not the starter in qb-starters.json. `--dry-run` prints that drop and does not write.
+A weekly build drops players ESPN lists as Out, Inactive, Doubtful, or roster IR/PUP/NFI, and quarterbacks who are not the starter. That same list is applied again to every pick file before it is written, including a priced game the merge would have kept. A failed availability fetch leaves that week's players in place.
+`--mode game-day` rebuilds only today's games, drops players ESPN lists as Out, Inactive, Doubtful, or roster IR/PUP/NFI, and drops quarterbacks who are not the starter in qb-starters.json. It also strips those players from the week's other pick files. `--dry-run` prints that drop and does not write.
 """
 from __future__ import annotations
 
@@ -138,7 +138,7 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
         from nflboard.availability import fetch_availability
         from nflboard.logic import ET
         try:
-            availability = fetch_availability(datetime.now(ET).date(), long_term=True)
+            availability = fetch_availability(datetime.now(ET).date())
         except (Exception, SystemExit) as exc:  # noqa: BLE001 — keep today's board when ESPN is down
             print(f"ESPN availability could not be fetched ({exc}). Weekly build will not drop injured players. Backup quarterbacks still come off the board.")
             availability = None
@@ -161,6 +161,10 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
     if not bundle["slate"]:
         raise SystemExit(f"No {season} week {week} games in the nflverse schedule. Nothing was written.")
     written = write_bundle(root, season, week, bundle, mode)
+    if availability is not None:
+        from nflboard.out_filter import filter_saved_week
+
+        written.extend(filter_saved_week(root, week, availability))
     feature_file = write_features(root, features)
     written.append(str(feature_file.relative_to(root)))
     print(f"week {week} {mode}: {len(bundle['slate'])} games → {', '.join(written)}")

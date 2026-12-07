@@ -1,6 +1,6 @@
 // Week-wide Flyers list. Rows come from breakoutFlyerRows (the in-game board).
 // This file only flattens, prices, dedupes, and sorts. It does not own thresholds.
-import { normName } from '../availability.js'
+import { normName, playerIsOut } from '../availability.js'
 import { scatterAbbrev } from './scatterCheck.js'
 
 const YARD_MARKETS = new Set(['passYds', 'rushYds', 'recYds', 'rec'])
@@ -130,6 +130,9 @@ export function presentFlyerRow(item, matchup) {
     hits: view.hits,
     n: view.n,
     similarity: closest?.similarity ?? null,
+    status: closest?.status || '',
+    injury: closest?.injury || '',
+    out: closest?.out === true,
     evidence: closest ? (item.evidence || '') : '',
     note: view.note || '',
     availabilityTag: closest?.availabilityTag || '',
@@ -142,6 +145,19 @@ export function presentFlyerRow(item, matchup) {
     pricedThreshold: null,
     pricedMarket: null,
   }
+}
+
+/** Same Out / Doubtful / Inactive / IR rule as the in-game board. Questionable stays. */
+export function keepFlyerRow(row, book) {
+  if (!row?.player) return true
+  return !playerIsOut({
+    name: row.player,
+    id: row.playerId,
+    team: row.team,
+    status: row.status,
+    injury: row.injury,
+    out: row.out,
+  }, book)
 }
 
 export function aggregateWeekFlyers({ matchups, rowsForMatchup, pricedRows }) {

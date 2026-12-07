@@ -15,6 +15,7 @@ import {
   aggregateWeekFlyers,
   filterWeekFlyers,
   flyerPriceText,
+  keepFlyerRow,
   kickoffEt,
 } from './weekFlyers.js'
 import RoleTags from './RoleTags.jsx'
@@ -155,7 +156,7 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
             evidence: item.view?.closest ? matchEvidence(item.theme, item.view.closest) : '',
           }))
         },
-      })
+      }).filter(row => keepFlyerRow(row, book))
       if (cancel) return
       setListed(rows)
       setBuilding(false)

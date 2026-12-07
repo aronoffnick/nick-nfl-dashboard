@@ -1,6 +1,7 @@
 import { teamFeed } from './props/availability.js'
 import { applyTeamStarter } from './props/qbStarter.js'
 import { HFA, marketHomeMargin, pointDiffs, predictMargin, qb1Situation } from './props/gamePredict.js'
+import { scatterGameKey } from './props/scatterCheck.js'
 
 const metrics = [
   ['passO', 'Pass offense', false],
@@ -106,15 +107,8 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null, mark
 
 function postedHomeLine(marketOdds, awayAbbr, homeAbbr) {
   const games = marketOdds?.games || {}
-  const keys = [
-    `${awayAbbr}-${homeAbbr}`,
-    `${awayAbbr === 'WAS' ? 'WSH' : awayAbbr}-${homeAbbr === 'WAS' ? 'WSH' : homeAbbr}`,
-    `${awayAbbr === 'WSH' ? 'WAS' : awayAbbr}-${homeAbbr === 'WSH' ? 'WAS' : homeAbbr}`,
-  ]
-  for (const key of keys) {
-    const row = games[key]
-    if (row?.spread && row.spread.homeLine != null) return { homeLine: row.spread.homeLine, asOf: row.asOf || marketOdds.asOf || null }
-  }
+  const row = games[scatterGameKey(awayAbbr, homeAbbr)]
+  if (row?.spread && row.spread.homeLine != null) return { homeLine: row.spread.homeLine, asOf: row.asOf || marketOdds.asOf || null }
   return null
 }
 

@@ -27,6 +27,9 @@ function board() {
             upside: [
               { player: 'Ace', team: 'SF', position: 'WR', role: 'WR1', prop: '2+ TDs', modelProb: 0.16, price: '+600', book: 'FanDuel' },
               { player: 'Cee', team: 'SF', position: 'QB', role: 'QB2', prop: 'Anytime TD', modelProb: 0.61 },
+              { player: 'Ira', team: 'SF', position: 'WR', role: 'WR3', prop: 'Anytime TD', modelProb: 0.4, status: 'Inactive' },
+              { player: 'Deb', team: 'SF', position: 'WR', role: 'WR3', prop: 'Anytime TD', modelProb: 0.4, status: 'Doubtful' },
+              { player: 'Ivy', team: 'SF', position: 'TE', role: 'TE2', prop: 'Anytime TD', modelProb: 0.4, status: 'IR' },
             ],
           }, {
             position: 'RB',
@@ -70,7 +73,7 @@ test('week touchdowns rank by probability, one row per player, outs and backup Q
     ['Eve', 'NYG', 'Anytime TD', 0.31],
     ['Dee', 'NYG', 'Anytime TD', 0.2],
   ])
-  assert.equal(rows.some(row => row.player === 'Bea' || row.player === 'Cee' || row.player === 'Fay'), false)
+  assert.equal(rows.some(row => ['Bea', 'Cee', 'Fay', 'Ira', 'Deb', 'Ivy'].includes(row.player)), false)
   assert.equal(rows[0].gameId, '401')
   assert.equal(rows[0].away, 'SF')
   assert.equal(rows[0].kickoff, matchup.date)

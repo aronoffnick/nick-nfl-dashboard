@@ -3,12 +3,14 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { FLYER_MIN_HIT_RATE, MIN_SIMILARITY } from '../src/props/flyersView.js'
 import { DISCLAIMER } from '../src/props/flyersWeeklyConfig.js'
+import { availabilityBook } from '../src/availability.js'
 import {
   aggregateWeekFlyers,
   attachFlyerPrices,
   dedupeFlyerRows,
   filterWeekFlyers,
   flyerPriceText,
+  keepFlyerRow,
   marketForFlyer,
   presentFlyerRow,
   sortFlyerRows,
@@ -75,6 +77,17 @@ test('a priced prop attaches when the player and stat match, and a far line does
     { name: 'Mike Evans', team: 'NYG', market: 'td2', threshold: null, price: 1050, book: 'Fanatics' },
   ])
   assert.equal(flyerPriceText(tagged[0]), '+1050 Fanatics')
+})
+
+test('week flyers drop Out, Doubtful, Inactive, and IR the same way the game board does', () => {
+  const base = presentFlyerRow(item('Ace Player', 'rec', 'Receptions', 0.4, 4, 8), matchup)
+  for (const status of ['Out', 'Doubtful', 'Inactive', 'IR', 'Injured Reserve']) {
+    assert.equal(keepFlyerRow({ ...base, status }, null), false, status)
+  }
+  assert.equal(keepFlyerRow({ ...base, status: 'Questionable' }, null), true)
+  const book = availabilityBook({ status: { teams: { NYG: { out: [{ name: 'Ace Player', team: 'NYG', status: 'Out' }] } } } })
+  assert.equal(keepFlyerRow({ ...base, status: 'Active' }, book), false)
+  assert.equal(keepFlyerRow({ ...base, player: '' }, book), true)
 })
 
 test('one bad game does not drop the rest of the week', () => {
