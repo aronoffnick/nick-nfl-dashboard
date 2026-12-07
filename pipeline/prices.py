@@ -215,6 +215,10 @@ def apply_parlay_prices(game, markets, when, moneylines, refresh=False):
             if refresh and leg.get("price") not in (None, "") and not nearest_leg:
                 if not leg.get("flags"):
                     leg["flags"] = f"getoddy snapshot line is {found['mismatch']}"
+                # Refresh moves props_asof. An open game requires every priced
+                # leg to carry that clock, including a kept exact price whose
+                # posted line has moved.
+                leg["asof"] = when
                 continue
             rows = (markets or {}).get(market) or []
             result = stamp_nearest_line(

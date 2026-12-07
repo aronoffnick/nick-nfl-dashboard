@@ -188,6 +188,7 @@ class LineMatchTest(unittest.TestCase):
         self.assertEqual(far["flags"], "getoddy snapshot line is 36.5")
         self.assertEqual(exact["price"], -130)
         self.assertEqual(exact["book"], "BetMGM")
+        self.assertEqual(exact["asof"], when)
         self.assertIsNone(gone["price"])
         self.assertFalse(gone["priced"])
         self.assertNotIn("priceSource", gone)
