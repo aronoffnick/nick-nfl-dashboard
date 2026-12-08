@@ -133,9 +133,12 @@ jobs:
           echo "season=$season" >> "$GITHUB_OUTPUT"
           echo "week=$week" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'weekly'
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         with:
           node-version: "22"
+      - name: Keep each pick on the side of its margin
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
+        run: node dashboard/scripts/align-picks.mjs
       - if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         run: pip install -r pipeline/requirements.txt
       - name: Test the pipeline

@@ -197,17 +197,51 @@ def _spread_sentence(odds: dict) -> str:
     return ", ".join(bits)
 
 
+BLANK_PARLAY_DISCLAIMER = "Model estimates. No sportsbook prices were available, so every price is blank. Entertainment, not advice."
+PRICED_PARLAY_DISCLAIMER = "Model estimates. Sportsbook prices come from a saved snapshot. Entertainment, not advice."
+
+
+def _any_leg_priced(payload: dict) -> bool:
+    for game in (payload.get("games") or {}).values():
+        for leg in (game.get("legs") or []):
+            if isinstance(leg, dict) and leg.get("price") not in (None, ""):
+                return True
+    return False
+
+
+def sync_parlay_disclaimer(payload: dict) -> bool:
+    """The file header has to match whether any leg actually has a price."""
+    if not isinstance(payload, dict):
+        return False
+    changed = False
+    text = PRICED_PARLAY_DISCLAIMER if _any_leg_priced(payload) else BLANK_PARLAY_DISCLAIMER
+    if payload.get("disclaimer") != text:
+        payload["disclaimer"] = text
+        changed = True
+    method = payload.get("method")
+    if isinstance(method, str) and method.endswith("Prices are blank."):
+        payload["method"] = method[: -len("Prices are blank.")] + "Prices stay blank until a saved snapshot is merged in."
+        changed = True
+    return changed
+
+
 def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
     """Write moneyline and spread from a saved team-odds game.
 
-    The weekly fill only writes a blank price. Game-day refresh overwrites a
-    saved price and updates game_asof. Numbers come from `odds`; nothing is invented.
+    `prices.py` does not reprice these legs: it leaves them for this file.
+    A weekly fill used to keep any price that was already saved, so a new
+    ESPN/DraftKings snapshot updated team-odds and the opposite number, and
+    the moneyline itself stayed on the older clock. A different snapshot
+    price replaces that leg and stamps the snapshot `asOf`. The same price
+    is left alone unless `refresh` is set, which also moves `game_asof`.
+    Numbers come from `odds`; nothing is invented.
     """
     if not game or not odds:
         return 0
     when = odds.get("asOf")
     source = odds.get("source") or "ESPN scoreboard odds"
     changed = 0
+    wrote_price = False
     for leg in game.get("legs") or []:
         if _is_moneyline(leg):
             quote = (odds.get("moneyline") or {}).get(leg.get("team"))
@@ -241,9 +275,6 @@ def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
                 changed += 1
         price = int(quote["price"])
         book = quote.get("book") or odds.get("book")
-        saved = leg.get("priced") and leg.get("book") not in (None, "", "ESPN")
-        if not refresh and saved:
-            continue
         same = leg.get("price") == price and leg.get("book") == book and (line is None or leg.get("line") == line)
         if same and (not refresh or leg.get("asof") == when):
             continue
@@ -255,11 +286,12 @@ def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
         leg["priced"] = True
         if line is not None:
             leg["line"] = line
+        wrote_price = True
         changed += 1
     for leg in game.get("legs") or []:
         if isinstance(leg, dict):
             annotate_value(leg)
-    if refresh and isinstance(odds.get("moneyline"), dict):
+    if (refresh or wrote_price) and isinstance(odds.get("moneyline"), dict):
         market = game.get("market")
         if not isinstance(market, dict):
             market = {}
@@ -272,7 +304,8 @@ def apply_saved_team_odds(game: dict, odds: dict, refresh: bool = False) -> int:
         snap = game.setdefault("snapshot", {})
         if refresh or not snap.get("game_asof"):
             snap["game_asof"] = when
-        if refresh:
+        blank_note = snap.get("note") in (None, "", "No price source available. Prices left blank.")
+        if refresh or (wrote_price and blank_note):
             snap["note"] = "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
         elif not snap.get("note"):
             snap["note"] = "Moneyline filled from an ESPN scoreboard snapshot where getoddy had none."
@@ -292,7 +325,8 @@ def fill_parlay_moneylines(root: Path, week: int, snapshot: dict, refresh: bool 
         if not book:
             continue
         filled += apply_saved_team_odds(game, book, refresh=refresh)
-    if filled:
+    disclaimer_changed = sync_parlay_disclaimer(payload)
+    if filled or disclaimer_changed:
         write_json(path, payload)
     return filled
 

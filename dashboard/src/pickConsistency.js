@@ -49,6 +49,52 @@ export function marginOwner(row) {
   return best
 }
 
+function resultInStyle(previous, won) {
+  const text = String(previous ?? '')
+  if (!text || /^pending$/i.test(text)) return previous ?? null
+  if (won) return text.length === 1 ? 'W' : 'Win'
+  return text.length === 1 ? 'L' : 'Loss'
+}
+
+/**
+ * The stored team follows the signed margin. The margin number stays.
+ * A final score regrades the result when the team changes.
+ * `signed` carries modelMargin, blendedMargin, the yardage points, team ids, and the final score.
+ */
+export function alignStoredPick(row, signed = {}) {
+  if (!row || typeof row !== 'object') return row
+  const view = {
+    away: row.away ?? signed.away,
+    home: row.home ?? signed.home,
+    margin: row.margin,
+    blendedMargin: signed.blendedMargin ?? row.blendedMargin,
+    modelMargin: signed.modelMargin ?? row.modelMargin,
+    awayPoints: signed.awayPoints ?? row.awayPoints,
+    homePoints: signed.homePoints ?? row.homePoints,
+  }
+  const owner = marginOwner(view)
+  if (!owner) return row
+  const storedTeam = canonTeam(row.winnerAbbr || row.team || row.favorite)
+  if (!storedTeam || storedTeam === owner.team) return row
+  const next = { ...row }
+  if (row.winnerAbbr) next.winnerAbbr = owner.team
+  else if (row.team) next.team = owner.team
+  else next.favorite = owner.team
+  const away = canonTeam(view.away)
+  const home = canonTeam(view.home)
+  if (row.winnerAbbr) {
+    if (owner.team === home && (signed.homeId != null || row.homeId != null)) next.winnerId = signed.homeId ?? row.homeId
+    else if (owner.team === away && (signed.awayId != null || row.awayId != null)) next.winnerId = signed.awayId ?? row.awayId
+  }
+  const awayScore = finite(signed.awayScore)
+  const homeScore = finite(signed.homeScore)
+  if (awayScore != null && homeScore != null && awayScore !== homeScore && next.result && !/^pending$/i.test(String(next.result))) {
+    const winner = awayScore > homeScore ? away : home
+    next.result = resultInStyle(row.result, owner.team === winner)
+  }
+  return next
+}
+
 /** Null when the stored team matches the margin's team, or the margin names nobody. */
 export function pickTeamMismatch(row) {
   const owner = marginOwner(row)

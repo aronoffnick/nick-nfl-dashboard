@@ -488,6 +488,30 @@ class LogicTest(unittest.TestCase):
         self.assertNotEqual(row.get("e"), "111")
         self.assertNotIn("e", row)
 
+    def test_a_zero_td_prior_keeps_the_quarterback_override_pass_yards(self):
+        stats, schedule = frames()
+        extra = [
+            _row("zero", "Zero Touchdown", "QB", "MIA", "BUF", week, attempts=20, pass_yds=100, pass_td=0, rush_td=0, carries=1, rush_yds=2)
+            for week in (1, 2, 3, 4)
+        ]
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"MIA": {
+                "season": 2026, "team": "MIA", "qb": "Zero Touchdown",
+                "note": "QB override: Zero Touchdown starting",
+                "passYdsBeforeDefense": 211.2, "passYds": 198.5, "defenseFactor": 0.94, "efficiency": 1,
+            }}}}))
+            built = build_week(stats, schedule, None, 2026, 5, {}, starters_path=path)
+        row = next(player for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Zero Touchdown")
+        before, yards, factor = row["s"]["passYds"]
+        self.assertEqual(before, 211.2)
+        self.assertEqual(yards, round(211.2 * factor, 1))
+        self.assertNotEqual(before, 100.0)
+        self.assertGreater(row["s"]["td"][1], 0)
+
     def test_momentum_hook_is_a_no_op_until_the_weight_is_set(self):
         back = {"pos": "RB", "avg": {"rushYds": 100, "rec": 4, "recYds": 30, "td": 0.5, "attempts": 0, "carries": 20, "targets": 4}}
         base = project_player(back, "MIA", {}, {})
