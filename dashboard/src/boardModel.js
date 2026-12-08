@@ -1,3 +1,4 @@
+import { kickedOff } from '../api/picksCore.js'
 import { teamFeed } from './props/availability.js'
 import { applyTeamStarter } from './props/qbStarter.js'
 import { HFA, marketHomeMargin, pointDiffs, predictMargin, qb1Situation } from './props/gamePredict.js'
@@ -201,4 +202,20 @@ export function usableSnapshot(saved, game) {
   if (!saved) return null
   if (saved.source === 'board' && Date.parse(saved.savedAt) >= Date.parse(game.date)) return null
   return saved
+}
+
+/**
+ * The snapshot to store for this game. Once kickoff has passed, the saved
+ * pick stays as it was. A missing pick is not invented after kickoff.
+ * Before kickoff, the snapshot updates only when the pick itself changes.
+ */
+export function nextSavedSnapshot(prior, game, stamp = {}, now = Date.now()) {
+  if (!game) return prior || null
+  if (kickedOff(game.date, now) || game.started || game.final) return prior || null
+  const next = { ...boardSnapshot(game), ...stamp, kickoff: game.date }
+  if (!prior || prior.winnerId !== next.winnerId || prior.margin !== next.margin || prior.tie !== next.tie) return next
+  if (prior.week !== stamp.week || prior.season !== stamp.season || prior.away !== stamp.away || prior.home !== stamp.home || !prior.kickoff) {
+    return { ...prior, ...stamp, kickoff: prior.kickoff || game.date }
+  }
+  return prior
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { choosePick, kickedOff } from '../api/picksCore.js'
 import { remember } from './data/historyFile.js'
+import { overlayLockedEntries } from './data/lockedWeek.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import AccuracyNote from './props/AccuracyNote.jsx'
 
@@ -12,7 +14,7 @@ function StatsBlock({ title, children }) {
   </details>
 }
 
-export default function PickTracker({ data, matchups, historicalPicks, props, saveProp }) {
+export default function PickTracker({ data, matchups, historicalPicks, lockedRows = [], props, saveProp }) {
   const currentWeek = data ? `${data.year} Week ${data.week}` : ''
   const [records, setRecords] = useState(() => {
     try { return JSON.parse(localStorage.getItem(storageKey)) || {} }
@@ -30,9 +32,9 @@ export default function PickTracker({ data, matchups, historicalPicks, props, sa
     setRecords(previous => {
       const next = { ...previous }
       for (const game of matchups) {
-        if (next[game.id] || game.started || Date.now() >= Date.parse(game.date)) continue
+        if (next[game.id] || game.started || kickedOff(game.date)) continue
         next[game.id] = {
-          week: currentWeek, date: game.date, team: game.winner.abbr, teamId: game.winner.id,
+          week: currentWeek, date: game.date, kickoff: game.date, team: game.winner.abbr, teamId: game.winner.id,
           matchup: `${game.away.abbr} @ ${game.home.abbr}`, result: 'Pending', odds: '', margin: game.margin,
           teams: `${game.away.name} ${game.home.name}`,
         }
@@ -44,10 +46,13 @@ export default function PickTracker({ data, matchups, historicalPicks, props, sa
         const scores = game.final || game
         const { away, home } = scores
         if (!Number.isFinite(away.points) || !Number.isFinite(home.points)) continue
-        const winner = away.points > home.points ? away : home
+        const pickedSide = away.points > home.points ? away : home
+        const result = away.points === home.points ? 'Push' : pickedSide.id === record.teamId ? 'Win' : 'Loss'
+        const chosen = choosePick(record, { ...record, result }, record.date || game.date)
+        if (!chosen || chosen.result === record.result) continue
         next[game.id] = {
           ...record,
-          result: away.points === home.points ? 'Push' : winner.id === record.teamId ? 'Win' : 'Loss',
+          result: chosen.result,
           finalScore: `${away.abbr || game.away?.abbr || 'Away'} ${away.points}–${home.abbr || game.home?.abbr || 'Home'} ${home.points}`,
           marginResult: (() => {
             const actualPickedMargin = record.teamId === away.id ? away.points - home.points : home.points - away.points
@@ -65,7 +70,7 @@ export default function PickTracker({ data, matchups, historicalPicks, props, sa
     schedulePicksSync()
   }, [records])
 
-  const entries = Object.entries({ ...Object.fromEntries(historicalPicks), ...records })
+  const entries = overlayLockedEntries(Object.entries({ ...Object.fromEntries(historicalPicks), ...records }), lockedRows)
   const weeks = [...new Set([currentWeek, ...entries.map(([, item]) => item.week), ...Object.values(props).map(item => item.week)].filter(Boolean))]
   const selectedWeek = week || currentWeek
   const weekly = entries.filter(([, item]) => (selectedWeek === 'All weeks' || item.week === selectedWeek) &&
@@ -135,7 +140,7 @@ export default function PickTracker({ data, matchups, historicalPicks, props, sa
           </select> : ' · Pending'}
         </li>)}</ul>
     </> : <>
-    <p>{count('Win')} wins · {count('Loss')} losses · {count('Push')} pushes · {count('Pending')} pending</p>
+    <p data-weekly-record={`${count('Win')}-${count('Loss')}-${count('Push')}-${count('Pending')}`}>{count('Win')} wins · {count('Loss')} losses · {count('Push')} pushes · {count('Pending')} pending</p>
     <StatsBlock key="winner-accuracy" title="Winner accuracy by projected margin">
       {marginBands.map(([label, includes]) => {
         const sample = decided.filter(([, item]) => includes(item.margin))

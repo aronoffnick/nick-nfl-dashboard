@@ -1,3 +1,5 @@
+import { canonTeam } from '../src/pickConsistency.js'
+
 const POSITIONS = new Set(['QB', 'RB', 'FB', 'WR', 'TE'])
 const STATS = new Set(['passYds', 'rushYds', 'recYds', 'rec', 'td'])
 const RESULTS = new Set(['Pending', 'Win', 'Loss', 'Push', 'W', 'L'])
@@ -134,6 +136,8 @@ function sanitizeBoard(item, season) {
   if (margin != null) row.margin = margin
   const savedAt = stampOf(item.savedAt)
   if (savedAt) row.savedAt = savedAt
+  const kickoff = stampOf(item.kickoff || item.date)
+  if (kickoff) row.kickoff = kickoff
   return row
 }
 
@@ -162,6 +166,8 @@ function sanitizeMoneyline(item, season) {
   if (matchup) row.matchup = matchup
   const savedAt = stampOf(item.savedAt)
   if (savedAt) row.savedAt = savedAt
+  const kickoff = stampOf(item.kickoff || item.date)
+  if (kickoff) row.kickoff = kickoff
   return row
 }
 
@@ -186,6 +192,8 @@ function settled(item) {
 // stored copy stays unless the incoming copy was changed later (savedAt), or
 // it settles a pick the stored copy still has open. A copy with no savedAt
 // never replaces a stored copy that has the same id.
+// This comparison applies only before kickoff. choosePick holds the team and
+// a settled result once the game has kicked off.
 export function incomingWins(stored, incoming) {
   if (!stored) return true
   const before = Date.parse(stored.savedAt || '')
@@ -195,7 +203,50 @@ export function incomingWins(stored, incoming) {
   return false
 }
 
-function mergeList(current, incoming) {
+export function kickedOff(kickoff, now = Date.now()) {
+  const time = Date.parse(kickoff || '')
+  return Number.isFinite(time) && now >= time
+}
+
+function rowTeam(item) {
+  return canonTeam(item?.winnerAbbr || item?.team || '')
+}
+
+// An incoming row that names no team is not changing the pick.
+function samePickTeam(stored, incoming) {
+  const incomingTeam = rowTeam(incoming)
+  if (!incomingTeam) return true
+  return rowTeam(stored) === incomingTeam
+}
+
+/**
+ * The row to keep. Before kickoff, a later savedAt or a first settlement wins.
+ * After kickoff, the stored team and a settled result stay, even when the
+ * incoming savedAt is later or was backdated to just before kickoff.
+ * A stored pick that is still open can take a result once, and only when the
+ * incoming row names the same team. A new row posted after kickoff is kept
+ * only when its savedAt is strictly before kickoff.
+ * Returns null when a post-kickoff create is dropped.
+ */
+export function choosePick(stored, incoming, kickoff, now = Date.now()) {
+  if (!incoming) return stored || null
+  if (!kickedOff(kickoff, now)) {
+    if (!stored) return incoming
+    return incomingWins(stored, incoming) ? incoming : stored
+  }
+  if (!stored) {
+    const saved = Date.parse(incoming.savedAt || '')
+    const kick = Date.parse(kickoff)
+    if (Number.isFinite(saved) && saved < kick) return incoming
+    return null
+  }
+  if (!settled(stored) && settled(incoming) && samePickTeam(stored, incoming)) {
+    return { ...stored, result: incoming.result }
+  }
+  return stored
+}
+
+function mergeList(current, incoming, kickoffOf, now) {
   const map = new Map()
   for (const item of current || []) {
     if (item?.id) map.set(String(item.id), item)
@@ -203,21 +254,26 @@ function mergeList(current, incoming) {
   for (const item of incoming || []) {
     if (!item?.id) continue
     const id = String(item.id)
-    if (incomingWins(map.get(id), item)) map.set(id, item)
+    const stored = map.get(id)
+    const kick = stored?.kickoff || item.kickoff || kickoffOf?.(id) || null
+    const chosen = choosePick(stored, item, kick, now)
+    if (chosen) map.set(id, chosen)
   }
   return [...map.values()]
 }
 
-export function mergePicks(current, incoming) {
+export function mergePicks(current, incoming, options = {}) {
   const base = current && typeof current === 'object' ? current : {}
   const next = incoming && typeof incoming === 'object' ? incoming : {}
+  const kickoffOf = options.kickoffOf
+  const now = options.now
   return {
     season: next.season || base.season || 2026,
-    updatedAt: new Date().toISOString(),
+    updatedAt: options.updatedAt || new Date().toISOString(),
     note: 'Pick tracker sync. The weekly pipeline reads this file. The browser keeps its own copy.',
-    props: mergeList(base.props, next.props),
-    board: mergeList(base.board, next.board),
-    moneylines: mergeList(base.moneylines, next.moneylines),
+    props: mergeList(base.props, next.props, null, now),
+    board: mergeList(base.board, next.board, kickoffOf, now),
+    moneylines: mergeList(base.moneylines, next.moneylines, kickoffOf, now),
   }
 }
 
