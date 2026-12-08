@@ -49,6 +49,7 @@ export function normalizePicks(storage = {}, context = {}) {
       tie: Boolean(pick.tie),
       result: game?.result || pick.result || null,
       savedAt: pick.savedAt || null,
+      kickoff: pick.kickoff || pick.date || game?.date || null,
     })
   }
   const props = []
@@ -84,6 +85,7 @@ export function normalizePicks(storage = {}, context = {}) {
       result: item.result || null,
       matchup: item.matchup || null,
       savedAt: item.savedAt || item.updatedAt || null,
+      kickoff: item.kickoff || item.date || null,
     })
   }
   return { season: context.season || seasonNumber(board[0]?.season) || 2026, props, board, moneylines }

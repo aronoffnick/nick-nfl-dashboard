@@ -5,7 +5,8 @@ import { loadBundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek, preloadWeek, subscribeWeekFiles, weeksOnDisk } from './data/weekFiles.js'
 import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
-import { boardSnapshot, compute, gradePick, preKickoffPick, usableSnapshot } from './boardModel.js'
+import { compute, gradePick, nextSavedSnapshot, preKickoffPick, usableSnapshot } from './boardModel.js'
+import { lockedWeekRows } from './data/lockedWeek.js'
 import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
 import { ValueHelp } from './MatchupValue.jsx'
 import PositionRankings from './PositionRankings.jsx'
@@ -411,22 +412,11 @@ export default function App() {
     let changed = false
     for (const game of result.matchups) {
       const stamp = { season: data.year, week: data.week, away: game.away.abbr, home: game.home.abbr }
-      if (!game.started && !game.final) {
-        const next = boardSnapshot(game)
-        const prior = saved[game.id]
-        if (!prior || prior.winnerId !== next.winnerId || prior.margin !== next.margin || prior.tie !== next.tie) {
-          saved[game.id] = { ...next, ...stamp }
-          changed = true
-        } else if (prior.week !== data.week || prior.season !== data.year || prior.away !== game.away.abbr || prior.home !== game.home.abbr) {
-          saved[game.id] = { ...prior, ...stamp }
-          changed = true
-        }
-      } else if (game.final && !usableSnapshot(saved[game.id], game)) {
-        const pick = preKickoffPick(data, game)
-        if (pick) {
-          saved[game.id] = { ...pick, ...stamp, savedAt: new Date(Date.parse(game.date) - 1000).toISOString() }
-          changed = true
-        }
+      const prior = saved[game.id]
+      const chosen = nextSavedSnapshot(prior, game, stamp)
+      if (chosen && chosen !== prior) {
+        saved[game.id] = chosen
+        changed = true
       }
     }
     if (changed) remember(key, JSON.stringify(saved))
@@ -461,6 +451,21 @@ export default function App() {
     })
   }, [data, result, snapshots, props, card])
   const historicalPicks = useMemo(() => backtest(data), [data])
+  const lockedRows = useMemo(() => {
+    void weekFilesTick
+    const finals = new Map()
+    for (const game of data?.games || []) finals.set(String(game.id), game)
+    for (const game of data?.matchups || []) {
+      if (game.final) finals.set(String(game.id), game)
+    }
+    const rows = []
+    for (const week of weeksOnDisk('board')) {
+      const file = fileForWeek('board', week)
+      if (!file.matched || !file.data) continue
+      rows.push(...lockedWeekRows(file.data, finals))
+    }
+    return rows
+  }, [data, weekFilesTick])
   const trackedPicks = useMemo(() => compute(data, 3, 2, 'season', feed, oddsFile.data)?.matchups, [data, feed, oddsFile.data])
   const days = [...new Set((data?.matchups || []).map(g => easternDay(g.date)))].sort()
   const values = useMemo(() => {
@@ -587,7 +592,7 @@ export default function App() {
     </section>
     <details className="landing-more">
       <summary><span className="pick-chevron" aria-hidden="true" />Weekly picks and sources</summary>
-      <PickTracker data={data} matchups={trackedPicks} historicalPicks={historicalPicks} props={props} saveProp={saveProp} />
+      <PickTracker data={data} matchups={trackedPicks} historicalPicks={historicalPicks} lockedRows={lockedRows} props={props} saveProp={saveProp} />
       <footer><strong>Sources & validation</strong><p>Schedule, scores and team box scores: <a href="https://www.espn.com/nfl/scoreboard" target="_blank" rel="noreferrer">ESPN</a>, fetched through its public Site API. Injuries, game-day inactives, and depth-chart starters come from the same API through /api/status, cached about 1 minute on game days and about 5 minutes otherwise. On a game day the page checks every 2 minutes when a kickoff is inside 2 hours or a game is in progress, and every 5 minutes the rest of the day. Passing = net passing yards, including sack losses. Defense = the opponent's yards. Rankings cover all 32 teams, with equal values sharing a rank.</p>
         <p>Only completed {data?.year || 'current-season'} regular-season games from earlier weeks, before the first kickoff of Week {data?.week || '—'}, enter the model. All required box scores and 32-team coverage must pass validation before results display.</p>
         <p>Last fetched: {data ? kickoff(data.updated) + ' ET' : 'Not yet loaded'} · Schedule and rankings refresh on opening and every 30 minutes while open. Completed box scores are cached for 24 hours. After every current-week game is final, the dashboard advances to ESPN's next valid schedule; this is a pregame model and excludes the displayed week's results.</p>

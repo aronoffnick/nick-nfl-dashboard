@@ -25,13 +25,18 @@ export function loadPickContext(dir = dataDir) {
   const history = readJson(dir, 'history-2026.json')
   const teams = {}
   const byId = new Map()
+  const kickoffs = new Map()
   for (const game of history.games || []) {
     byId.set(String(game.id), game)
+    if (game?.id && game.date) kickoffs.set(String(game.id), game.date)
     for (const team of [game.away, game.home]) {
       if (team?.id) teams[team.id] = { id: team.id, abbr: team.abbr, name: team.name }
     }
   }
-  return { boards, teams, byId, games: [...byId.values()] }
+  for (const [id, game] of boards) {
+    if (game?.kickoff) kickoffs.set(id, game.kickoff)
+  }
+  return { boards, teams, byId, games: [...byId.values()], kickoffs }
 }
 
 function signedFor(row, context) {
