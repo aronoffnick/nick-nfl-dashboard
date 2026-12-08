@@ -11,7 +11,7 @@ legs that remain, or removed when fewer than two props are left.
 """
 from __future__ import annotations
 
-from nflboard.logic import _lookup_status, name_key
+from nflboard.logic import TEAM_NAMES, _lookup_status, name_key
 
 
 def _espn(value) -> str | None:
@@ -393,6 +393,134 @@ def filter_saved_week(root, week, unavailable) -> list[str]:
                 continue
         updated, changed = fn(payload, unavailable)
         if not changed:
+            continue
+        write_json(path, updated)
+        written.append(str(path.relative_to(root)))
+    written.extend(stamp_saved_roles(root, week, unavailable))
+    return written
+
+
+_STATUS_PREFIXES = ("out", "inactive", "doubtful", "injured reserve", "suspended", "pup", "nfi")
+_NAME_TO_ABBR = {name.lower(): abbr for abbr, name in TEAM_NAMES.items()}
+
+
+def _availability_label(reason) -> str | None:
+    """A real status word. 'not on the active roster' is not one.
+
+    That sentence is also on players the scatter still lists, so it cannot
+    mark the role sheet by itself.
+    """
+    text = str(reason or "").strip()
+    lower = text.lower()
+    if any(lower == prefix or lower.startswith(prefix + " ") or lower.startswith(prefix + "(") for prefix in _STATUS_PREFIXES):
+        return text
+    return None
+
+
+def _label_rank(label: str) -> int:
+    return 1 if label == "Inactive" else 2
+
+
+def availability_from_drops(documents) -> dict:
+    """Team → name → reason, from the drop lists the boards already wrote.
+
+    A status such as Out beats the generic roster sentence. Quarterbacks who
+    are merely not the starter, and players with no recent touches, are not
+    on this list.
+    """
+    found: dict[str, dict[str, str]] = {}
+    for document in documents:
+        games = []
+        if isinstance(document, dict) and isinstance(document.get("games"), dict):
+            games = list(document["games"].values())
+        elif isinstance(document, dict) and isinstance(document.get("games"), list):
+            games = document["games"]
+        for game in games:
+            if not isinstance(game, dict):
+                continue
+            for row in game.get("dropped") or []:
+                if not isinstance(row, dict):
+                    continue
+                label = _availability_label(row.get("reason"))
+                team = str(row.get("team") or "").strip()
+                name = name_key(row.get("player") or row.get("label"))
+                if not label or not team or not name:
+                    continue
+                bucket = found.setdefault(team, {})
+                current = bucket.get(name)
+                if current is None or _label_rank(label) > _label_rank(current):
+                    bucket[name] = label
+    return found
+
+
+def _role_abbr(team) -> str:
+    text = str(team or "").strip()
+    if text in TEAM_NAMES:
+        return text
+    return _NAME_TO_ABBR.get(text.lower()) or text
+
+
+def _missing_from_active(active, team, name) -> bool:
+    if not active or not team:
+        return False
+    abbr = _role_abbr(team)
+    if abbr not in active:
+        return False
+    from nflboard.logic import _on_active_roster
+
+    return not _on_active_roster(active, {"team": abbr, "name": name})
+
+
+def stamp_role_rows(rows, unavailable, active=None):
+    """Mark sheet rows the boards already treat as out. Other rows stay.
+
+    `unavailable` is the Out / Inactive / Doubtful / IR map. `active` is the
+    roster the same build uses to drop players who are not on it. A team
+    with no roster loaded does not mark anyone.
+    """
+    if not isinstance(rows, list) or not (unavailable or active):
+        return rows
+    changed = False
+    updated = []
+    for row in rows:
+        if not isinstance(row, dict):
+            updated.append(row)
+            continue
+        team = row.get("team")
+        name = row.get("name") or row.get("sheetName")
+        reason = out_reason(unavailable, _role_abbr(team), name) if unavailable else None
+        if not reason and _missing_from_active(active, team, name):
+            reason = "Inactive"
+        if not reason:
+            updated.append(row)
+            continue
+        nxt = dict(row)
+        nxt["injury"] = reason
+        if "out" in row:
+            nxt["out"] = True
+        if "scatter" in row:
+            nxt["scatter"] = False
+        if nxt != row:
+            changed = True
+        updated.append(nxt)
+    return updated if changed else rows
+
+
+def stamp_saved_roles(root, week, unavailable) -> list[str]:
+    """Apply the board out list to the RB and WR sheets for this week."""
+    if not unavailable:
+        return []
+    from nflboard.store import props_dir, read_json, write_json
+
+    written = []
+    props = props_dir(root)
+    for name in (f"rb-starters-week{week}.json", f"rb-usage-week{week}.json", f"wr-starters-week{week}.json"):
+        path = props / name
+        rows = read_json(path)
+        if not isinstance(rows, list):
+            continue
+        updated = stamp_role_rows(rows, unavailable)
+        if updated is rows:
             continue
         write_json(path, updated)
         written.append(str(path.relative_to(root)))

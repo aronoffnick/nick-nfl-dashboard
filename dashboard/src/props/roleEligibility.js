@@ -59,9 +59,9 @@ export function findWr(name, teamName, book = defaultBook) {
 
 export function injuryInfo(text) {
   const raw = String(text || '').trim()
-  const match = /^(Questionable|Doubtful|Out)\b/i.exec(raw)
+  const match = /^(Questionable|Doubtful|Out|Inactive|Injured Reserve)\b/i.exec(raw)
   if (!match) return { state: 'ok', label: null }
-  const titled = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase()
+  const titled = match[1].replace(/\w+/g, word => word[0].toUpperCase() + word.slice(1).toLowerCase())
   const detail = raw.match(/\(([^)]+)\)/)
   return { state: titled === 'Questionable' ? 'questionable' : 'out', label: detail ? `${titled} (${detail[1]})` : titled }
 }

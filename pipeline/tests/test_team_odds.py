@@ -5,7 +5,10 @@ from pathlib import Path
 
 from datetime import datetime, timezone
 
-from team_odds import LIVE_URL, apply_saved_team_odds, close_odds, current_and_next, fill_parlay_moneylines, parse_board, same_odds, save_week
+from team_odds import (
+    LIVE_URL, PRICED_PARLAY_DISCLAIMER, apply_saved_team_odds, close_odds, current_and_next,
+    fill_parlay_moneylines, parse_board, same_odds, save_week,
+)
 
 
 class TeamOddsTest(unittest.TestCase):
@@ -82,6 +85,42 @@ class TeamOddsTest(unittest.TestCase):
             self.assertEqual(fill_parlay_moneylines(root, 12, snapshot), 0)
             saved = json.loads(path.read_text())
             self.assertEqual(saved["games"]["WAS-ARI"]["legs"][0]["asof"], "old")
+
+    def test_a_weekly_fill_replaces_a_stale_moneyline_from_the_team_odds_snapshot(self):
+        # prices.py leaves moneyline legs alone. The weekly team-odds fill used
+        # to do the same once a DraftKings price was saved, so the snapshot
+        # could move and the leg stayed on the old clock.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dashboard" / "src" / "data" / "parlays-wk14.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({
+                "disclaimer": "Model estimates. No sportsbook prices were available, so every price is blank. Entertainment, not advice.",
+                "method": "Same-game parlays use the correlation table. Prices are blank.",
+                "games": {"MIN-NE": {"legs": [
+                    {"kind": "ml", "market": "ML", "team": "MIN", "price": -294, "book": "Draft Kings", "priced": True, "asof": "Dec 3, 6:38 AM ET", "oppositePrice": 240},
+                    {"kind": "ml", "market": "ML", "team": "NE", "price": 240, "book": "Draft Kings", "priced": True, "asof": "Dec 3, 6:38 AM ET", "oppositePrice": -294},
+                    {"kind": "prop", "market": "Rush yds", "team": "NE", "player": "Rhamondre Stevenson", "price": -114, "book": "betparx", "priced": True, "asof": "Dec 8, 8:25 AM ET"},
+                ], "market": None, "snapshot": {"props_asof": "Dec 8, 8:25 AM ET", "game_asof": "Dec 8, 8:25 AM ET"}}},
+            }))
+            snapshot = {"games": {"MIN-NE": {
+                "asOf": "Dec 8, 8:55 AM ET", "source": "ESPN scoreboard odds", "book": "DraftKings",
+                "away": "MIN", "home": "NE",
+                "moneyline": {"MIN": {"price": -237, "book": "DraftKings"}, "NE": {"price": 197, "book": "DraftKings"}},
+            }}}
+            self.assertGreater(fill_parlay_moneylines(root, 14, snapshot), 0)
+            saved = json.loads(path.read_text())
+            by_team = {leg["team"]: leg for leg in saved["games"]["MIN-NE"]["legs"] if leg["kind"] == "ml"}
+            self.assertEqual(by_team["MIN"]["price"], -237)
+            self.assertEqual(by_team["MIN"]["asof"], "Dec 8, 8:55 AM ET")
+            self.assertEqual(by_team["NE"]["price"], 197)
+            self.assertEqual(by_team["NE"]["oppositePrice"], -237)
+            prop = next(leg for leg in saved["games"]["MIN-NE"]["legs"] if leg["kind"] == "prop")
+            self.assertEqual(prop["price"], -114)
+            self.assertEqual(prop["asof"], "Dec 8, 8:25 AM ET")
+            self.assertEqual(saved["disclaimer"], PRICED_PARLAY_DISCLAIMER)
+            self.assertNotIn("every price is blank", saved["disclaimer"])
+            self.assertTrue(saved["method"].endswith("Prices stay blank until a saved snapshot is merged in."))
 
     def test_game_day_refresh_overwrites_moneyline_and_spread(self):
         game = {"market": None, "snapshot": {"game_asof": "Nov 27, 2:23 PM ET"}, "legs": [

@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from nflboard.out_filter import (  # noqa: E402
+    availability_from_drops,
     filter_anytime,
     filter_breakout,
     filter_breakouts_board,
@@ -17,6 +18,7 @@ from nflboard.out_filter import (  # noqa: E402
     filter_scatter,
     filter_td_game,
     out_reason,
+    stamp_role_rows,
 )
 from tests.test_logic import frames  # noqa: E402
 
@@ -321,6 +323,37 @@ class OutFilterTest(unittest.TestCase):
             self.assertIn(("Alpha Back", "Out"), {(row["player"], row["reason"]) for row in parlays["games"]["BUF-MIA"]["dropped"]})
             other = filter_saved_week(root, 12, feed)
             self.assertTrue(any(path.endswith("breakouts-board.json") for path in other))
+
+
+    def test_role_sheets_take_the_same_out_list_as_the_boards(self):
+        documents = [{
+            "games": {
+                "NYG-SEA": {"dropped": [
+                    {"player": "Jadarian Price", "team": "SEA", "reason": "Inactive"},
+                    {"player": "Jadarian Price", "team": "SEA", "reason": "not on the active roster"},
+                    {"player": "Backup Passer", "team": "SEA", "reason": "not the starting quarterback"},
+                    {"player": "Still Listed", "team": "SEA", "reason": "not on the active roster"},
+                ]},
+            },
+        }]
+        feed = availability_from_drops(documents)
+        self.assertEqual(feed["SEA"]["jadarian price"], "Inactive")
+        self.assertNotIn("backup passer", feed["SEA"])
+        self.assertNotIn("still listed", feed["SEA"])
+        starters = stamp_role_rows([
+            {"team": "SEA", "name": "Zach Charbonnet", "depth": "RB1", "injury": "", "out": False, "scatter": True},
+            {"team": "SEA", "name": "Jadarian Price", "depth": "RB3", "injury": "", "out": False, "scatter": True},
+        ], feed)
+        price = starters[1]
+        self.assertEqual(price["injury"], "Inactive")
+        self.assertTrue(price["out"])
+        self.assertFalse(price["scatter"])
+        self.assertFalse(starters[0]["out"])
+        usage = stamp_role_rows([
+            {"name": "Jadarian Price", "team": "Seattle Seahawks", "targetShare": 0.42, "injury": ""},
+        ], feed)
+        self.assertEqual(usage[0]["injury"], "Inactive")
+        self.assertNotIn("out", usage[0])
 
 
 if __name__ == "__main__":

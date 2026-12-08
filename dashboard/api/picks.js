@@ -1,4 +1,5 @@
 import { mergePicks, persistenceMode, samePicks, sanitizePicks, seasonOf, stablePicks } from './picksCore.js'
+import { alignPicksDocument } from '../src/pickAlignment.js'
 
 const OWNER = process.env.PICKS_GITHUB_OWNER || 'aronoffnick'
 const REPO = process.env.PICKS_GITHUB_REPO || 'nick-nfl-dashboard'
@@ -68,6 +69,14 @@ async function readPicks(season) {
   }
 }
 
+function alignWritten(picks) {
+  try {
+    return alignPicksDocument(picks).picks
+  } catch {
+    return picks
+  }
+}
+
 async function writePicks(season, picks, sha) {
   const body = {
     message: 'Sync pick tracker results [skip ci]',
@@ -127,7 +136,7 @@ export default async function handler(req, res) {
       return
     }
     let current = await readPicks(incoming.season)
-    let merged = mergePicks(current.picks, incoming)
+    let merged = alignWritten(mergePicks(current.picks, incoming))
     if (samePicks(current.picks, merged)) {
       res.status(200).json({ ok: true, persisted: true, unchanged: true })
       return
@@ -137,7 +146,7 @@ export default async function handler(req, res) {
     } catch (error) {
       if (!String(error.message || '').includes('409')) throw error
       current = await readPicks(incoming.season)
-      merged = mergePicks(current.picks, incoming)
+      merged = alignWritten(mergePicks(current.picks, incoming))
       if (!samePicks(current.picks, merged)) await writePicks(incoming.season, merged, current.sha)
     }
     res.status(200).json({ ok: true, persisted: true, unchanged: false })

@@ -35,6 +35,8 @@ test('Josh Jacobs stays in and is flagged Questionable (Finger)', () => {
 
 test('Out and depth backs are excluded; Doubtful counts as out', () => {
   assert.equal(injuryInfo('Doubtful (Knee)').state, 'out')
+  assert.equal(injuryInfo('Inactive').state, 'out')
+  assert.equal(injuryInfo('Injured Reserve').state, 'out')
   const out = rbRows.find(row => /^Out\b/i.test(row.injury || ''))
   const depth = rbRows.find(row => /depth|minimal/i.test(row.primary || ''))
   assert.equal(decide({ name: out.name, position: 'RB' }).eligible, false)

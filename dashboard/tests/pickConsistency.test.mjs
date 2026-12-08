@@ -3,8 +3,9 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { alignPicks } from '../src/pickAlignment.js'
 import { preKickoffBoard } from '../src/boardModel.js'
-import { pickTeamMismatch } from '../src/pickConsistency.js'
+import { alignStoredPick, pickTeamMismatch } from '../src/pickConsistency.js'
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), '../src/data')
 
@@ -47,6 +48,50 @@ test('the Houston at Pittsburgh margin belongs to Houston, not the yardage favor
   assert.equal(mismatch.marginTeam, 'HOU')
   assert.equal(mismatch.source, 'model')
   assert.equal(pickTeamMismatch({ ...stored, winnerAbbr: 'HOU' }), null)
+})
+
+test('a saved pick is rewritten onto the team its margin names', () => {
+  const signed = {
+    modelMargin: -4.773, blendedMargin: -3.068, awayPoints: 21, homePoints: 22.5,
+    awayId: '34', homeId: '23', awayScore: 10, homeScore: 13,
+  }
+  const tracker = alignStoredPick({
+    away: 'HOU', home: 'PIT', winnerAbbr: 'PIT', winnerId: '23', margin: 4.773, result: 'L',
+  }, signed)
+  assert.equal(tracker.winnerAbbr, 'HOU')
+  assert.equal(tracker.winnerId, '34')
+  assert.equal(tracker.margin, 4.773)
+  assert.equal(tracker.result, 'L')
+  const money = alignStoredPick({
+    away: 'HOU', home: 'PIT', team: 'HOU', margin: 1.5, result: 'Loss',
+  }, signed)
+  assert.equal(money.team, 'PIT')
+  assert.equal(money.margin, 1.5)
+  assert.equal(money.result, 'Win')
+  assert.equal(alignStoredPick(tracker, signed), tracker)
+
+  const picks = {
+    board: [{ id: '401873107', away: 'HOU', home: 'PIT', winnerAbbr: 'PIT', winnerId: '23', margin: 4.773, result: 'L' }],
+    moneylines: [{ id: '401873107', away: 'HOU', home: 'PIT', team: 'HOU', margin: 1.5, result: 'Loss' }],
+  }
+  const context = {
+    boards: new Map([['401873107', {
+      away: 'HOU', home: 'PIT', awayId: '34', homeId: '23',
+      pick: { modelMargin: -4.773, blendedMargin: -3.068, awayPoints: 21, homePoints: 22.5 },
+    }]]),
+    byId: new Map([['401873107', {
+      away: { abbr: 'HOU', id: '34', points: 10 },
+      home: { abbr: 'PIT', id: '23', points: 13 },
+    }]]),
+    teams: {},
+    games: [],
+  }
+  const aligned = alignPicks(picks, context)
+  assert.equal(aligned.changed, true)
+  assert.equal(aligned.picks.board[0].winnerAbbr, 'HOU')
+  assert.equal(aligned.picks.moneylines[0].team, 'PIT')
+  assert.equal(aligned.picks.moneylines[0].result, 'Win')
+  assert.equal(alignPicks(aligned.picks, context).changed, false)
 })
 
 function boardGames() {

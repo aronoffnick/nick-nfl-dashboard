@@ -1348,6 +1348,12 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
     coverage_games = {}
     margins = team_margins(schedule, week)
     active = getattr(unavailable, "active", None)
+    if unavailable or active:
+        from nflboard.out_filter import stamp_role_rows
+
+        rb_rows = stamp_role_rows(rb_rows, unavailable, active)
+        usage_rows = stamp_role_rows(usage_rows, unavailable, active)
+        wr_rows = stamp_role_rows(wr_rows, unavailable, active)
     depth_roles = getattr(unavailable, "depth_roles", None)
     qb_starter = {}
     if drop_backup_qbs or starters_path or depth_roles:
@@ -1436,6 +1442,11 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             if usage_td is not None:
                 player = {**player, "avg": {**player["avg"], "td": usage_td}}
                 stats = project_player(player, defense, factors, adjustments, momentum=_projection_momentum(features, player))
+                # The prior replaces the touchdown rate only. project_player
+                # rebuilds every stat, which drops the quarterback override's
+                # pass-yard formula and the catcher efficiency scale.
+                if spec:
+                    stats = scale_projection(player, stats, spec, weeks_for(player["team"], spec))
             row = {**player, "projected": stats}
             hold = _hold_reason(parlay_skip, player["team"], player.get("name"), player.get("espnId"))
             if hold:
@@ -1524,7 +1535,7 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                 "shrunk toward a position prior when the sample is small. "
                 "A nearest book line recomputes that probability at the posted line and leaves the leg id on the model line. "
                 "Same-game parlays use the correlation table instead of treating the legs as independent. "
-                "Prices are blank."
+                "Prices stay blank until a saved snapshot is merged in."
             ),
             "rules": {"min_games": 4, "min_line": MIN_LINE, "prices": "blank unless a saved snapshot is merged in"},
             "games": parlay_games,
