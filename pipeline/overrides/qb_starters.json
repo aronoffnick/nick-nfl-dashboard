@@ -292,6 +292,27 @@
         "detail": "Career 229 attempts, 1317 yards, 4 TD, 5 INT (nflverse player_stats plus stats_player_week_2026), regressed toward the 2026 non-starter pool (1843 attempts) with a 200-attempt prior. 2026 alone is 1 attempts and 0 yards. Efficiency is points per attempt versus Tyler Shough's 2026 (423 attempts, 6.22 yards per attempt). Week 13 pass yards use the GB pass-defense factor already on the Tyler Shough scatter projection (0.96). Shough is Out for about six weeks (ESPN Dec 1). Rattler is the Saints depth-chart QB1."
       },
       "SF": null
+    },
+    "14": {
+      "ATL": {
+        "season": 2026,
+        "team": "ATL",
+        "qb": "Andy Dalton",
+        "out": "Michael Penix Jr.",
+        "note": "QB override: Dalton starting (Penix out)",
+        "careerAttempts": 5655,
+        "attemptsPerGame": 30.08,
+        "yardsPerAttempt": 7.021,
+        "defenseFactor": 0.94,
+        "passYdsBeforeDefense": 211.2,
+        "passYds": 198.5,
+        "efficiency": 1.0,
+        "outYardsPerAttempt": 7.216,
+        "backupYardsPerAttempt": 6.762,
+        "sample2026Attempts": 41,
+        "detail": "Career 5655 attempts, 39753 yards, 254 TD, 153 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2131 attempts) with a 200-attempt prior. 2026 alone is 41 attempts and 253 yards. Efficiency is points per attempt versus Michael Penix Jr.'s 2026 (264 attempts, 7.22 yards per attempt). Week 14 pass yards use the CLE pass-defense factor already on the Michael Penix Jr. scatter projection (0.94). Penix is ruled out for ATL at CLE on Sun Dec 13. Dalton starts. The formula gives 1.1134 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
+        "uncappedEfficiency": 1.1134
+      }
     }
   }
 }
