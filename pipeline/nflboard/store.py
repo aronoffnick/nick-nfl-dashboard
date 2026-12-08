@@ -467,8 +467,14 @@ def load_adjustments(root: Path, week: int) -> dict:
     chosen = None
     for path in files:
         digits = "".join(ch for ch in path.stem if ch.isdigit())
-        if digits and int(digits) < week:
-            chosen = path
+        if not digits or int(digits) >= week:
+            continue
+        payload = read_json(path) or {}
+        # A calibration file can be written while a week is still in progress.
+        # Never let that partial sample tune the following week's projections.
+        if payload.get("partial") is True:
+            continue
+        chosen = path
     if chosen is None:
         return {}
     payload = read_json(chosen) or {}
