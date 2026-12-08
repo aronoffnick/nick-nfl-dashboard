@@ -7446,6 +7446,11 @@
           "team": "ATL",
           "reason": "not on the active roster",
           "label": "Jahan Dotson"
+        },
+        {
+          "player": "Michael Penix Jr.",
+          "team": "ATL",
+          "reason": "Out"
         }
       ],
       "legs": [
@@ -8217,93 +8222,6 @@
               "momentum": 0.020000000000000018,
               "stocks": 0.0,
               "breakout": 2.0
-            }
-          },
-          "boost": 1.0
-        },
-        {
-          "id": "prop:michael penix:Pass yds:Over:192.5",
-          "kind": "prop",
-          "player": "Michael Penix Jr.",
-          "team": "ATL",
-          "pos": "QB",
-          "market": "Pass yds",
-          "side": "Over",
-          "line": 192.5,
-          "label": "Michael Penix Jr. over 192.5 Pass yds",
-          "card_label": "Michael Penix Jr. \u00b7 over 192.5 passing yards",
-          "p": 0.561,
-          "modelP": 0.561,
-          "normalP": 0.501,
-          "mu": 201.1715,
-          "sigma": 56.1,
-          "sigmaSource": "player",
-          "sigmaN": 9,
-          "modelLine": 192.5,
-          "pLine": 192.5,
-          "center": 192.6,
-          "center_kind": "mean",
-          "season": "Over in 6 of 9",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 56,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 0.1,
-          "defense": "CLE",
-          "espnId": "4360423",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.23577082744674313,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.23577082744674313
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.99,
-              "offense": 1.0,
-              "defense": 0.99,
-              "primary": "passYds"
-            },
-            "stocks": {
-              "meanExcess": 0.187,
-              "volatility": 6.112,
-              "sharpe": 0.031,
-              "upsideCapture": 0.195,
-              "downsideCapture": 0.148,
-              "beta": 0.253,
-              "skew": -0.607,
-              "tailRate": 0.023,
-              "qbCorrelation": null
-            },
-            "breakout": null,
-            "scores": {
-              "signal": 0.23577082744674313,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.010000000000000009,
-              "stocks": 0.031
             }
           },
           "boost": 1.0
@@ -10339,93 +10257,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:michael penix:Rush yds:Over:11.5",
-          "kind": "prop",
-          "player": "Michael Penix Jr.",
-          "team": "ATL",
-          "pos": "QB",
-          "market": "Rush yds",
-          "side": "Over",
-          "line": 11.5,
-          "label": "Michael Penix Jr. over 11.5 Rush yds",
-          "card_label": "Michael Penix Jr. \u00b7 over 11.5 rushing yards",
-          "p": 0.442,
-          "modelP": 0.442,
-          "normalP": 0.507,
-          "mu": 8.9265,
-          "sigma": 17.67,
-          "sigmaSource": "player",
-          "sigmaN": 9,
-          "modelLine": 11.5,
-          "pLine": 11.5,
-          "center": 11.8,
-          "center_kind": "mean",
-          "season": "Over in 3 of 9",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 44,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 2.6,
-          "defense": "CLE",
-          "espnId": "4360423",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.23577082744674313,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.23577082744674313
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.99,
-              "offense": 1.0,
-              "defense": 0.99,
-              "primary": "passYds"
-            },
-            "stocks": {
-              "meanExcess": 0.187,
-              "volatility": 6.112,
-              "sharpe": 0.031,
-              "upsideCapture": 0.195,
-              "downsideCapture": 0.148,
-              "beta": 0.253,
-              "skew": -0.607,
-              "tailRate": 0.023,
-              "qbCorrelation": null
-            },
-            "breakout": null,
-            "scores": {
-              "signal": 0.23577082744674313,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.010000000000000009,
-              "stocks": 0.031
-            }
-          },
-          "boost": 1.0
-        },
-        {
           "id": "prop:bijan robinson:Rush yds:Over:114.5",
           "kind": "prop",
           "player": "Bijan Robinson",
@@ -10713,72 +10544,6 @@
       "safe_overlap_cards": [
         {
           "label": "3-LEG PARLAY 1",
-          "score": 59,
-          "legs": [
-            "prop:isaiah bond:Rec yds:Under:12.5",
-            "prop:kc concepcion:Receptions:Over:3.5"
-          ],
-          "combined": 0.3593,
-          "independent": 0.3593,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Isaiah Bond under 12.5 Rec yds",
-              "b": "KC Concepcion over 3.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "3-LEG PARLAY 2",
-          "score": 58,
-          "legs": [
-            "prop:isaiah bond:Rec yds:Under:12.5",
-            "prop:austin hooper:Receptions:Under:1.5"
-          ],
-          "combined": 0.3532,
-          "independent": 0.3532,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Isaiah Bond under 12.5 Rec yds",
-              "b": "Austin Hooper under 1.5 Receptions",
-              "r": 0.0,
-              "n": "cross-team, set to 0",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "2-LEG PARLAY 2",
-          "score": 59,
-          "legs": [
-            "prop:isaiah bond:Rec yds:Under:12.5",
-            "prop:kc concepcion:Receptions:Over:3.5"
-          ],
-          "combined": 0.3593,
-          "independent": 0.3593,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Isaiah Bond under 12.5 Rec yds",
-              "b": "KC Concepcion over 3.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "4-LEG PARLAY",
           "score": 58,
           "legs": [
             "prop:isaiah bond:Rec yds:Under:12.5",
@@ -10808,6 +10573,146 @@
             {
               "a": "KC Concepcion over 3.5 Receptions",
               "b": "Austin Hooper under 1.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "3-LEG PARLAY 2",
+          "score": 58,
+          "legs": [
+            "prop:isaiah bond:Rec yds:Under:12.5",
+            "prop:kc concepcion:Receptions:Over:3.5",
+            "prop:dylan sampson:Receptions:Under:3.5"
+          ],
+          "combined": 0.2084,
+          "independent": 0.2084,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "KC Concepcion over 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "Dylan Sampson under 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "KC Concepcion over 3.5 Receptions",
+              "b": "Dylan Sampson under 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "2-LEG PARLAY 1",
+          "score": 59,
+          "legs": [
+            "prop:isaiah bond:Rec yds:Under:12.5",
+            "prop:kc concepcion:Receptions:Over:3.5"
+          ],
+          "combined": 0.3593,
+          "independent": 0.3593,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "KC Concepcion over 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "2-LEG PARLAY 2",
+          "score": 59,
+          "legs": [
+            "prop:isaiah bond:Rec yds:Under:12.5",
+            "prop:austin hooper:Receptions:Under:1.5"
+          ],
+          "combined": 0.3532,
+          "independent": 0.3532,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "Austin Hooper under 1.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "4-LEG PARLAY",
+          "score": 58,
+          "legs": [
+            "prop:isaiah bond:Rec yds:Under:12.5",
+            "prop:kc concepcion:Receptions:Over:3.5",
+            "prop:austin hooper:Receptions:Under:1.5",
+            "prop:dylan sampson:Receptions:Under:3.5"
+          ],
+          "combined": 0.1211,
+          "independent": 0.1211,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "KC Concepcion over 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "Austin Hooper under 1.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Isaiah Bond under 12.5 Rec yds",
+              "b": "Dylan Sampson under 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "KC Concepcion over 3.5 Receptions",
+              "b": "Austin Hooper under 1.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "KC Concepcion over 3.5 Receptions",
+              "b": "Dylan Sampson under 3.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "Austin Hooper under 1.5 Receptions",
+              "b": "Dylan Sampson under 3.5 Receptions",
               "r": 0.0,
               "n": "cross-team, set to 0",
               "rule": null
@@ -90249,6 +90154,11 @@
           "team": "NYG",
           "reason": "not on the active roster",
           "label": "Cam Skattebo"
+        },
+        {
+          "player": "Jadarian Price",
+          "team": "SEA",
+          "reason": "Inactive"
         }
       ],
       "legs": [
@@ -90995,112 +90905,6 @@
               "trendOutput": -1.0,
               "momentum": -0.030000000000000027,
               "stocks": -0.324,
-              "breakout": 0.0
-            }
-          },
-          "boost": 1.0
-        },
-        {
-          "id": "prop:jadarian price:Receptions:Under:1.5",
-          "kind": "prop",
-          "player": "Jadarian Price",
-          "team": "SEA",
-          "pos": "RB",
-          "market": "Receptions",
-          "side": "Under",
-          "line": 1.5,
-          "label": "Jadarian Price under 1.5 Receptions",
-          "card_label": "Jadarian Price \u00b7 under 1.5 Receptions",
-          "p": 0.552,
-          "modelP": 0.552,
-          "normalP": 0.558,
-          "mu": 1.3209,
-          "sigma": 1.36,
-          "sigmaSource": "shrunk",
-          "sigmaN": 7,
-          "modelLine": 1.5,
-          "pLine": 1.5,
-          "center": 1.3,
-          "center_kind": "mean",
-          "season": "Under in 4 of 7",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "under",
-          "rating": 55,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": -13.3,
-          "defense": "NYG",
-          "espnId": "4685512",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.20427287265412958,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.20427287265412958
-            },
-            "trend": {
-              "usage": "down",
-              "output": "down"
-            },
-            "momentum": {
-              "net": 1.0,
-              "offense": 1.0,
-              "defense": 1.0,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 0.434,
-              "volatility": 4.009,
-              "sharpe": 0.108,
-              "upsideCapture": 0.017,
-              "downsideCapture": -0.138,
-              "beta": -0.028,
-              "skew": 0.431,
-              "tailRate": 0.074,
-              "qbCorrelation": -0.372
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 0,
-              "signals": {
-                "redZoneShare": 0.188,
-                "inside10Share": 0.115,
-                "snapShareRising": false,
-                "opportunitiesRising": false
-              },
-              "flags": [
-                "qbChange"
-              ],
-              "negative": {
-                "qbChange": 0.82
-              },
-              "opponent": "NYG"
-            },
-            "scores": {
-              "signal": 0.20427287265412958,
-              "trendUsage": -1.0,
-              "trendOutput": -1.0,
-              "momentum": 0.0,
-              "stocks": 0.108,
               "breakout": 0.0
             }
           },
@@ -92740,112 +92544,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:jadarian price:Rush yds:Over:34.5",
-          "kind": "prop",
-          "player": "Jadarian Price",
-          "team": "SEA",
-          "pos": "RB",
-          "market": "Rush yds",
-          "side": "Over",
-          "line": 34.5,
-          "label": "Jadarian Price over 34.5 Rush yds",
-          "card_label": "Jadarian Price \u00b7 over 34.5 rushing yards",
-          "p": 0.48,
-          "modelP": 0.48,
-          "normalP": 0.502,
-          "mu": 33.3661,
-          "sigma": 22.32,
-          "sigmaSource": "shrunk",
-          "sigmaN": 7,
-          "modelLine": 34.5,
-          "pLine": 34.5,
-          "center": 34.6,
-          "center_kind": "mean",
-          "season": "Over in 3 of 7",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 48,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 0.3,
-          "defense": "NYG",
-          "espnId": "4685512",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.20427287265412958,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.20427287265412958
-            },
-            "trend": {
-              "usage": "down",
-              "output": "down"
-            },
-            "momentum": {
-              "net": 1.0,
-              "offense": 1.0,
-              "defense": 1.0,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 0.434,
-              "volatility": 4.009,
-              "sharpe": 0.108,
-              "upsideCapture": 0.017,
-              "downsideCapture": -0.138,
-              "beta": -0.028,
-              "skew": 0.431,
-              "tailRate": 0.074,
-              "qbCorrelation": -0.372
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 0,
-              "signals": {
-                "redZoneShare": 0.188,
-                "inside10Share": 0.115,
-                "snapShareRising": false,
-                "opportunitiesRising": false
-              },
-              "flags": [
-                "qbChange"
-              ],
-              "negative": {
-                "qbChange": 0.82
-              },
-              "opponent": "NYG"
-            },
-            "scores": {
-              "signal": 0.20427287265412958,
-              "trendUsage": -1.0,
-              "trendOutput": -1.0,
-              "momentum": 0.0,
-              "stocks": 0.108,
-              "breakout": 0.0
-            }
-          },
-          "boost": 1.0
-        },
-        {
           "id": "prop:sam darnold:Rush yds:Over:17.5",
           "kind": "prop",
           "player": "Sam Darnold",
@@ -93102,112 +92800,6 @@
               "trendOutput": 1.0,
               "momentum": -0.020000000000000018,
               "stocks": 0.287
-            }
-          },
-          "boost": 1.0
-        },
-        {
-          "id": "prop:jadarian price:Rec yds:Over:10.5",
-          "kind": "prop",
-          "player": "Jadarian Price",
-          "team": "SEA",
-          "pos": "RB",
-          "market": "Rec yds",
-          "side": "Over",
-          "line": 10.5,
-          "label": "Jadarian Price over 10.5 Rec yds",
-          "card_label": "Jadarian Price \u00b7 over 10.5 receiving yards",
-          "p": 0.394,
-          "modelP": 0.394,
-          "normalP": 0.5,
-          "mu": 5.716,
-          "sigma": 17.78,
-          "sigmaSource": "shrunk",
-          "sigmaN": 7,
-          "modelLine": 10.5,
-          "pLine": 10.5,
-          "center": 10.5,
-          "center_kind": "mean",
-          "season": "Over in 1 of 7",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 39,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 0.0,
-          "defense": "NYG",
-          "espnId": "4685512",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.20427287265412958,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.20427287265412958
-            },
-            "trend": {
-              "usage": "down",
-              "output": "down"
-            },
-            "momentum": {
-              "net": 1.0,
-              "offense": 1.0,
-              "defense": 1.0,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 0.434,
-              "volatility": 4.009,
-              "sharpe": 0.108,
-              "upsideCapture": 0.017,
-              "downsideCapture": -0.138,
-              "beta": -0.028,
-              "skew": 0.431,
-              "tailRate": 0.074,
-              "qbCorrelation": -0.372
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 0,
-              "signals": {
-                "redZoneShare": 0.188,
-                "inside10Share": 0.115,
-                "snapShareRising": false,
-                "opportunitiesRising": false
-              },
-              "flags": [
-                "qbChange"
-              ],
-              "negative": {
-                "qbChange": 0.82
-              },
-              "opponent": "NYG"
-            },
-            "scores": {
-              "signal": 0.20427287265412958,
-              "trendUsage": -1.0,
-              "trendOutput": -1.0,
-              "momentum": 0.0,
-              "stocks": 0.108,
-              "breakout": 0.0
             }
           },
           "boost": 1.0
