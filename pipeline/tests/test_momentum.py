@@ -1,7 +1,11 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import pandas as pd
 
+from nflboard.logic import defense_factors, history_stats, player_pool, prepare, project_player
 from nflboard.momentum import build_momentum, momentum_multiple, net_multiple, trend_z
 
 
@@ -43,6 +47,71 @@ class MomentumTest(unittest.TestCase):
         before = next(player for player in quiet["players"] if player["name"] == "Steady Back")
         after = next(player for player in boom["players"] if player["name"] == "Steady Back")
         self.assertEqual(before["momentumMultiple"], after["momentumMultiple"])
+
+    def test_published_pass_yards_come_from_scatter(self):
+        rows = []
+        for week in range(1, 6):
+            rows.append(row("penix", "Michael Penix Jr.", "QB", "ATL", "MIA", week, attempts=30, pass_yds=250))
+            rows.append(row("dalton", "Andy Dalton", "QB", "ATL", "MIA", week, attempts=2, pass_yds=10))
+            rows.append(row("wide", "Drake London", "WR", "ATL", "MIA", week, targets=8, rec=5, rec_yds=60))
+            rows.append(row("tago", "Tua Tagovailoa", "QB", "MIA", "ATL", week, attempts=30, pass_yds=220))
+        stats = pd.DataFrame(rows)
+        slate = pd.DataFrame(
+            [{"season": 2026, "game_type": "REG", "week": week, "away_team": "ATL", "home_team": "MIA",
+              "away_score": 21, "home_score": 17, "gameday": "2026-09-07", "gametime": "13:00"} for week in range(1, 6)]
+            + [{"season": 2026, "game_type": "REG", "week": 6, "away_team": "ATL", "home_team": "MIA",
+                "away_score": None, "home_score": None, "gameday": "2026-10-12", "gametime": "13:00"}]
+        )
+        prepared, schedule_p, _ = prepare(stats, slate, None)
+        hist = history_stats(prepared, schedule_p, 6)
+        pool = {player["name"]: player for player in player_pool(hist)}
+        factors = defense_factors(hist)
+        london_raw = project_player(pool["Drake London"], "MIA", factors, {})
+        penix_raw = project_player(pool["Michael Penix Jr."], "MIA", factors, {})
+        scatter = {
+            "games": {
+                "ATL-MIA": {"players": [
+                    {"n": "Andy Dalton", "p": "QB", "t": "ATL", "s": {"passYds": [211.2, 204.9, 0.97]}},
+                    {"n": "Tua Tagovailoa", "p": "QB", "t": "MIA", "s": {"passYds": [220.0, 111.1, 1.0]}},
+                ]},
+            },
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "scatter-wk6.json"
+            path.write_text(json.dumps(scatter))
+            built = build_momentum(stats, slate, 2026, 6, scatter_path=path)
+        by_name = {player["name"]: player for player in built["players"]}
+        self.assertEqual(by_name["Andy Dalton"]["baseline"], 204.9)
+        self.assertEqual(by_name["Tua Tagovailoa"]["baseline"], 111.1)
+        self.assertEqual(by_name["Michael Penix Jr."]["baseline"], round(penix_raw["passYds"][1], 1))
+        self.assertEqual(by_name["Drake London"]["baseline"], round(london_raw["recYds"][1], 1))
+        self.assertNotEqual(by_name["Andy Dalton"]["baseline"], round(project_player(pool["Andy Dalton"], "MIA", factors, {})["passYds"][1], 1))
+
+    def test_week_14_quarterback_baselines_match_scatter(self):
+        root = Path(__file__).resolve().parents[2]
+        data = root / "dashboard" / "src" / "data"
+        momentum = json.loads((data / "momentum-wk14.json").read_text())
+        scatter = json.loads((data / "scatter-wk14.json").read_text())
+        scatter_qb = {}
+        for game in (scatter.get("games") or {}).values():
+            for player in game.get("players") or []:
+                if player.get("p") == "QB":
+                    scatter_qb[(player["n"], player["t"])] = player["s"]["passYds"][1]
+        momentum_qb = {
+            (player["name"], player["team"]): player["baseline"]
+            for player in momentum["players"]
+            if player["position"] == "QB"
+        }
+        both = sorted(set(scatter_qb) & set(momentum_qb))
+        # Fifteen games, two quarterbacks each. Scatter has no third quarterback.
+        self.assertEqual(len(scatter_qb), 30)
+        self.assertEqual(len(both), 30)
+        mismatches = [
+            (name, team, momentum_qb[(name, team)], scatter_qb[(name, team)])
+            for name, team in both
+            if momentum_qb[(name, team)] != scatter_qb[(name, team)]
+        ]
+        self.assertEqual(mismatches, [])
 
 
 if __name__ == "__main__":

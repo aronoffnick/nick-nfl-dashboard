@@ -117,6 +117,58 @@ class ParlayIntegrityTest(unittest.TestCase):
         held = drop_ruled_out_legs({"legs": existing["legs"]}, {"dropped": [{"player": "Dallas Goedert", "team": "PHI", "reason": "Injured Reserve"}]})
         self.assertEqual(len(held["legs"]), 3)
 
+    def test_backfill_refreshes_dropped_and_keeps_legs_and_prices(self):
+        existing = {
+            "version": 2,
+            "games": {
+                "NO-CAR": {
+                    "game": "NO-CAR",
+                    "legs": [
+                        {"id": "ml:NO", "kind": "ml", "team": "NO", "market": "ML", "side": "Yes", "player": "Saints moneyline", "pos": "TEAM", "p": 0.4, "price": 206, "priced": True, "rating": 40, "book": "DraftKings"},
+                        {"id": "ml:CAR", "kind": "ml", "team": "CAR", "market": "ML", "side": "Yes", "player": "Panthers moneyline", "pos": "TEAM", "p": 0.6, "price": -250, "priced": True, "rating": 60, "book": "DraftKings"},
+                        {"id": "prop:kamara", "kind": "prop", "player": "Alvin Kamara", "team": "NO", "pos": "RB", "market": "Rush yds", "side": "Over", "line": 64.5, "p": 0.55, "price": -110, "priced": True, "rating": 55, "mu": 70.0},
+                    ],
+                    "dropped": [
+                        {"player": "Spencer Rattler", "team": "NO", "reason": "not the starting quarterback", "label": "Spencer Rattler"},
+                    ],
+                    "safe_overlap_cards": [],
+                    "corr": {},
+                },
+            },
+        }
+        generated = {
+            "version": 2,
+            "games": {
+                "NO-CAR": {
+                    "legs": [
+                        {"id": "ml:NO", "kind": "ml", "team": "NO", "market": "ML", "player": "Saints moneyline", "price": 999, "center": 20.5},
+                        {"id": "prop:kamara", "player": "Alvin Kamara", "team": "NO", "market": "Rush yds", "side": "Over", "line": 64.5, "mu": 72.4, "sigma": 18.0, "modelP": 0.57, "price": -130},
+                    ],
+                    "dropped": [
+                        {"player": "Tyler Shough", "team": "NO", "reason": "not the starting quarterback", "label": "Tyler Shough"},
+                        {"player": "Kenny Pickett", "team": "CAR", "reason": "not the starting quarterback", "label": "Kenny Pickett"},
+                    ],
+                    "corr": {},
+                },
+            },
+        }
+        merged = _merge_parlays(existing, generated)
+        game = merged["games"]["NO-CAR"]
+        reasons = [(row["player"], row["reason"]) for row in game["dropped"]]
+        self.assertEqual(reasons, [
+            ("Tyler Shough", "not the starting quarterback"),
+            ("Kenny Pickett", "not the starting quarterback"),
+        ])
+        self.assertNotIn("Spencer Rattler", [row["player"] for row in game["dropped"]])
+        identity = [(leg["id"], leg.get("player"), leg.get("market"), leg.get("side"), leg.get("line"), leg.get("price")) for leg in game["legs"]]
+        self.assertEqual(identity, [
+            ("ml:NO", "Saints moneyline", "ML", "Yes", None, 206),
+            ("ml:CAR", "Panthers moneyline", "ML", "Yes", None, -250),
+            ("prop:kamara", "Alvin Kamara", "Rush yds", "Over", 64.5, -110),
+        ])
+        kamara = next(leg for leg in game["legs"] if leg["id"] == "prop:kamara")
+        self.assertEqual(kamara["mu"], 72.4)
+
     def test_backfill_without_a_generated_game_still_scores_cards(self):
         game = {
             "game": "BUF-MIA",
