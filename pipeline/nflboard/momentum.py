@@ -6,10 +6,11 @@ net nudge, after the defense, stays inside 8%.
 """
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 
 from nflboard.logic import defense_factors, history_stats, player_pool, prepare, project_player, round_num
-from nflboard.qb_starters import primary_passer_weeks, scale_projection, starter_for
 
 HALF_LIFE = 3.0
 OFFENSE_CAP = 0.05
@@ -156,23 +157,48 @@ def _mae(rows):
     return sum(abs(row["actual"] - row["predicted"]) for row in rows) / len(rows)
 
 
-def _with_qb_override(player, projected, season: int, week: int, hist, passer_weeks: dict, starters_path=None):
-    """Re-apply the quarterback override after ``project_player``.
+def _default_scatter_path(week: int) -> Path:
+    from nflboard.qb_starters import ROOT
 
-    Scatter does this same ``scale_projection`` pass after the touchdown prior
-    rebuilds every stat. The named starter's pass yards come from the override,
-    and his catchers take the efficiency scale. Other quarterbacks stay.
-    """
-    spec = starter_for(season, week, player.get("team") or "", starters_path)
-    if not spec:
+    return ROOT.parent / "dashboard" / "src" / "data" / f"scatter-wk{week}.json"
+
+
+def scatter_qb_pass_yards(path: Path | None) -> dict[tuple[str, str], float]:
+    """Pass yards scatter already published for each quarterback, keyed by name and team."""
+    if path is None or not Path(path).exists():
+        return {}
+    payload = json.loads(Path(path).read_text())
+    found = {}
+    for game in (payload.get("games") or {}).values():
+        if not isinstance(game, dict):
+            continue
+        for player in game.get("players") or []:
+            if not isinstance(player, dict) or player.get("p") != "QB":
+                continue
+            yards = (player.get("s") or {}).get("passYds") or []
+            if len(yards) < 2 or yards[1] is None:
+                continue
+            found[(player.get("n"), player.get("t"))] = yards[1]
+    return found
+
+
+def _with_scatter_pass_yards(player, projected, scatter_yards):
+    """Use scatter's pass yards. Momentum does not apply a second quarterback override."""
+    if player.get("pos") != "QB":
         return projected
-    key = (player.get("team"), str(spec.get("out") or ""))
-    if key not in passer_weeks:
-        passer_weeks[key] = primary_passer_weeks(hist, player.get("team"), spec.get("out"))
-    return scale_projection(player, projected, spec, passer_weeks[key])
+    yards = scatter_yards.get((player.get("name"), player.get("team")))
+    if yards is None:
+        return projected
+    triple = list(projected.get("passYds") or [None, None, None])
+    while len(triple) < 3:
+        triple.append(None)
+    triple[1] = yards
+    updated = dict(projected)
+    updated["passYds"] = triple
+    return updated
 
 
-def build_momentum(stats, schedule, season: int, week: int, starters_path=None) -> dict:
+def build_momentum(stats, schedule, season: int, week: int, scatter_path: Path | None = None) -> dict:
     stats, schedule, _ = prepare(stats, schedule, None)
     if "season" in stats.columns:
         stats = stats[stats["season"] == season]
@@ -243,7 +269,9 @@ def build_momentum(stats, schedule, season: int, week: int, starters_path=None) 
         opponents[row.away_team] = row.home_team
         opponents[row.home_team] = row.away_team
     players = []
-    passer_weeks: dict[tuple[str, str], set[int] | None] = {}
+    if scatter_path is None:
+        scatter_path = _default_scatter_path(week)
+    scatter_yards = scatter_qb_pass_yards(scatter_path)
     for player in pool:
         if player["team"] not in opponents:
             continue
@@ -255,9 +283,9 @@ def build_momentum(stats, schedule, season: int, week: int, starters_path=None) 
         defense = defense_multiple(factor, trend_z(allowed.get((defense_team, player["pos"]), [])))
         net = net_multiple(offense, defense)
         projected = project_player(player, defense_team, factors, {})
-        # The holdout above stays on each player's own rate. The published
-        # slate uses the quarterback override, matching scatter.
-        projected = _with_qb_override(player, projected, season, week, hist, passer_weeks, starters_path)
+        # Scatter already stores the pass yards build_week kept, including a
+        # quarterback override where that build kept one. Copy that number.
+        projected = _with_scatter_pass_yards(player, projected, scatter_yards)
         baseline = projected.get(stat, [None, None])[1]
         adjusted = None if baseline is None else baseline * net
         detail = {}
