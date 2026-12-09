@@ -791,7 +791,7 @@
                 "player": "Andy Dalton",
                 "team": "ATL",
                 "position": "QB",
-                "role": "QB2",
+                "role": "QB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.105,
                 "price": null,
@@ -831,7 +831,7 @@
                 "player": "Denzel Boston",
                 "team": "CLE",
                 "position": "WR",
-                "role": "WR1",
+                "role": "WR2",
                 "prop": "Anytime TD",
                 "modelProb": 0.273,
                 "price": null,
@@ -845,7 +845,7 @@
                 "player": "KC Concepcion",
                 "team": "CLE",
                 "position": "WR",
-                "role": "WR2",
+                "role": "WR1",
                 "prop": "Anytime TD",
                 "modelProb": 0.248,
                 "price": null,
@@ -860,7 +860,7 @@
                   "player": "Denzel Boston",
                   "team": "CLE",
                   "position": "WR",
-                  "role": "WR1",
+                  "role": "WR2",
                   "prop": "2+ TDs",
                   "modelProb": 0.056,
                   "price": null,
@@ -890,7 +890,7 @@
                   "player": "Tylan Wallace",
                   "team": "CLE",
                   "position": "WR",
-                  "role": "WR6",
+                  "role": "WR4",
                   "prop": "Anytime TD",
                   "modelProb": 0.079,
                   "price": null,
@@ -2257,47 +2257,32 @@
                 "RB2+": 2
               },
               "confident": {
-                "player": "David Montgomery",
+                "player": "Woody Marks",
                 "team": "HOU",
                 "position": "RB",
                 "role": "RB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.214,
+                "modelProb": 0.136,
                 "price": null,
                 "book": null,
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 8 games (0.27 expected this week). WAS allowed 10 RB TDs in 12 games.",
+                "reason": "2 rushing plus receiving TDs in 11 games (0.14 expected this week). WAS allowed 10 RB TDs in 12 games.",
                 "status": null,
-                "espnId": "4035538"
+                "espnId": "4429059"
               },
               "relativelySafe": null,
               "upside": [
                 {
-                  "player": "Woody Marks",
+                  "player": "Emari Demercado",
                   "team": "HOU",
                   "position": "RB",
                   "role": "RB2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.131,
+                  "modelProb": 0.1,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 11 games (0.13 expected this week). WAS allowed 10 RB TDs in 12 games.",
-                  "status": null,
-                  "espnId": "4429059",
-                  "flavor": "backup_1td"
-                },
-                {
-                  "player": "Emari Demercado",
-                  "team": "HOU",
-                  "position": "RB",
-                  "role": "RB3",
-                  "prop": "Anytime TD",
-                  "modelProb": 0.091,
-                  "price": null,
-                  "book": null,
-                  "estimate": false,
-                  "reason": "0 rushing plus receiving TDs in 4 games. No touchdowns yet, so this uses the league RB touchdown-per-touch rate shrunk by the touches already played (0.09 expected this week). WAS allowed 10 RB TDs in 12 games.",
+                  "reason": "0 rushing plus receiving TDs in 4 games. No touchdowns yet, so this uses the league RB touchdown-per-touch rate shrunk by the touches already played (0.10 expected this week). WAS allowed 10 RB TDs in 12 games.",
                   "status": null,
                   "espnId": "4362478",
                   "flavor": "backup_1td"
@@ -2317,11 +2302,11 @@
                 "position": "WR",
                 "role": "WR1",
                 "prop": "Anytime TD",
-                "modelProb": 0.398,
+                "modelProb": 0.424,
                 "price": null,
                 "book": null,
                 "estimate": false,
-                "reason": "6 rushing plus receiving TDs in 10 games (0.58 expected this week). WAS allowed 10 WR TDs in 12 games.",
+                "reason": "6 rushing plus receiving TDs in 10 games (0.64 expected this week). WAS allowed 10 WR TDs in 12 games.",
                 "status": null,
                 "espnId": "4258173"
               },
@@ -2331,11 +2316,11 @@
                 "position": "WR",
                 "role": "WR3",
                 "prop": "Anytime TD",
-                "modelProb": 0.288,
+                "modelProb": 0.31,
                 "price": null,
                 "book": null,
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 5 games (0.39 expected this week). WAS allowed 10 WR TDs in 12 games.",
+                "reason": "2 rushing plus receiving TDs in 5 games (0.42 expected this week). WAS allowed 10 WR TDs in 12 games.",
                 "status": null,
                 "espnId": "4432708"
               },
@@ -2346,14 +2331,14 @@
                   "position": "WR",
                   "role": "WR1",
                   "prop": "2+ TDs",
-                  "modelProb": 0.129,
+                  "modelProb": 0.142,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
+                  "reason": "Same expected touchdowns, Poisson chance of two or more.",
                   "status": null,
                   "espnId": "4258173",
-                  "flavor": "long_shot"
+                  "flavor": "safer_2plus"
                 },
                 {
                   "player": "Kayshon Boutte",
@@ -2361,11 +2346,11 @@
                   "position": "WR",
                   "role": "WR4",
                   "prop": "Anytime TD",
-                  "modelProb": 0.239,
+                  "modelProb": 0.256,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "3 rushing plus receiving TDs in 10 games (0.30 expected this week). WAS allowed 10 WR TDs in 12 games.",
+                  "reason": "3 rushing plus receiving TDs in 10 games (0.32 expected this week). WAS allowed 10 WR TDs in 12 games.",
                   "status": null,
                   "espnId": "4429022",
                   "flavor": "backup_1td"
@@ -2376,11 +2361,11 @@
                   "position": "WR",
                   "role": "WR2",
                   "prop": "Anytime TD",
-                  "modelProb": 0.2,
+                  "modelProb": 0.216,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "3 rushing plus receiving TDs in 12 games (0.24 expected this week). WAS allowed 10 WR TDs in 12 games.",
+                  "reason": "3 rushing plus receiving TDs in 12 games (0.26 expected this week). WAS allowed 10 WR TDs in 12 games.",
                   "status": null,
                   "espnId": "4686422",
                   "flavor": "backup_1td"
@@ -2399,7 +2384,7 @@
                 "position": "QB",
                 "role": "QB1",
                 "prop": "Anytime TD",
-                "modelProb": 0.074,
+                "modelProb": 0.08,
                 "price": null,
                 "book": null,
                 "estimate": false,
@@ -2423,11 +2408,11 @@
                 "position": "TE",
                 "role": "TE2",
                 "prop": "Anytime TD",
-                "modelProb": 0.427,
+                "modelProb": 0.454,
                 "price": null,
                 "book": null,
                 "estimate": false,
-                "reason": "2 rushing plus receiving TDs in 4 games (0.64 expected this week). WAS allowed 2 TE TDs in 12 games.",
+                "reason": "2 rushing plus receiving TDs in 4 games (0.70 expected this week). WAS allowed 2 TE TDs in 12 games.",
                 "status": null,
                 "espnId": "4695705"
               },
@@ -2437,11 +2422,11 @@
                 "position": "TE",
                 "role": "TE3",
                 "prop": "Anytime TD",
-                "modelProb": 0.345,
+                "modelProb": 0.368,
                 "price": null,
                 "book": null,
                 "estimate": false,
-                "reason": "3 rushing plus receiving TDs in 8 games (0.48 expected this week). WAS allowed 2 TE TDs in 12 games.",
+                "reason": "3 rushing plus receiving TDs in 8 games (0.53 expected this week). WAS allowed 2 TE TDs in 12 games.",
                 "status": null,
                 "espnId": "3843945"
               },
@@ -2452,7 +2437,7 @@
                   "position": "TE",
                   "role": "TE2",
                   "prop": "2+ TDs",
-                  "modelProb": 0.145,
+                  "modelProb": 0.166,
                   "price": null,
                   "book": null,
                   "estimate": false,
@@ -2467,11 +2452,11 @@
                   "position": "TE",
                   "role": "TE1",
                   "prop": "Anytime TD",
-                  "modelProb": 0.207,
+                  "modelProb": 0.196,
                   "price": null,
                   "book": null,
                   "estimate": false,
-                  "reason": "2 rushing plus receiving TDs in 12 games (0.22 expected this week). WAS allowed 2 TE TDs in 12 games.",
+                  "reason": "2 rushing plus receiving TDs in 12 games (0.24 expected this week). WAS allowed 2 TE TDs in 12 games.",
                   "status": null,
                   "espnId": "3117256",
                   "flavor": "backup_1td"
@@ -2748,6 +2733,12 @@
           "team": "WAS",
           "reason": "not on the active roster",
           "label": "Terry McLaurin"
+        },
+        {
+          "player": "David Montgomery",
+          "team": "HOU",
+          "reason": "not on the active roster",
+          "label": "David Montgomery"
         },
         {
           "player": "John Bates",
@@ -3401,6 +3392,12 @@
           "team": "IND",
           "reason": "not on the active roster",
           "label": "Mo Alie-Cox"
+        },
+        {
+          "player": "Nick Westbrook-Ikhine",
+          "team": "IND",
+          "reason": "not on the active roster",
+          "label": "Nick Westbrook-Ikhine"
         },
         {
           "player": "Dameon Pierce",
@@ -4737,7 +4734,7 @@
                 "player": "Sean Tucker",
                 "team": "TB",
                 "position": "RB",
-                "role": "RB2",
+                "role": "RB3",
                 "prop": "Anytime TD",
                 "modelProb": 0.275,
                 "price": null,
@@ -6838,7 +6835,7 @@
         {
           "player": "Brandin Cooks",
           "team": "SF",
-          "reason": "not on the active roster",
+          "reason": "no offensive touches in the last 3 team games",
           "label": "Brandin Cooks"
         }
       ]
@@ -8549,7 +8546,9 @@
     }
   ],
   "pipeline": {
-    "keptPricedGames": [],
+    "keptPricedGames": [
+      "MIN@NE"
+    ],
     "gameCount": 15
   }
 }

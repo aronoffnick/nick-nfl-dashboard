@@ -312,6 +312,43 @@
         "sample2026Attempts": 41,
         "detail": "Career 5655 attempts, 39753 yards, 254 TD, 153 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2131 attempts) with a 200-attempt prior. 2026 alone is 41 attempts and 253 yards. Efficiency is points per attempt versus Michael Penix Jr.'s 2026 (264 attempts, 7.22 yards per attempt). Week 14 pass yards use the CLE pass-defense factor already on the Michael Penix Jr. scatter projection (0.94). Penix is ruled out for ATL at CLE on Sun Dec 13. Dalton starts. The formula gives 1.1134 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
         "uncappedEfficiency": 1.1134
+      },
+      "BAL": {
+        "season": 2026,
+        "team": "BAL",
+        "qb": "Jacoby Brissett",
+        "out": "Lamar Jackson",
+        "note": "QB override: Brissett starting (Jackson on IR, thumb)",
+        "careerAttempts": 2359,
+        "attemptsPerGame": 37.67,
+        "yardsPerAttempt": 6.637,
+        "defenseFactor": 1.0,
+        "passYdsBeforeDefense": 250.0,
+        "passYds": 250.0,
+        "efficiency": 0.5901,
+        "outYardsPerAttempt": 9.969,
+        "backupYardsPerAttempt": 6.761,
+        "sample2026Attempts": 113,
+        "detail": "Career 2359 attempts, 15633 yards, 78 TD, 34 INT (nflverse player_stats through 2024, stats_player_week_2025, and BAL starts in stats_player_week_2026), regressed toward the 2026 non-starter pool (2134 attempts) with a 200-attempt prior. Current-team starts, BAL weeks 10-12, are 113 attempts and 867 yards. 2026 attempts on another team are not in this rate. Efficiency is points per attempt versus Lamar Jackson's 2026 (97 attempts, 9.97 yards per attempt). Week 14 pass yards use the TB pass-defense factor already on the Jacoby Brissett scatter projection (1.0). Attempts per game are Baltimore's pass attempts in weeks 10-12 (37.67), not the season average that includes Lamar Jackson's games. Jackson (thumb surgery, ESPN) is on IR and is not expected back before Week 16. Brissett is the Ravens depth-chart starter."
+      },
+      "MIN": {
+        "season": 2026,
+        "team": "MIN",
+        "qb": "Kirk Cousins",
+        "out": "Kyler Murray",
+        "note": "QB override: Cousins starting (Murray active as backup)",
+        "careerAttempts": 6039,
+        "attemptsPerGame": 36.25,
+        "yardsPerAttempt": 7.543,
+        "defenseFactor": 1.04,
+        "passYdsBeforeDefense": 273.4,
+        "passYds": 284.4,
+        "efficiency": 1.0,
+        "outYardsPerAttempt": 6.636,
+        "backupYardsPerAttempt": 6.761,
+        "sample2026Attempts": 140,
+        "detail": "Career 6039 attempts, 45710 yards, 303 TD, 135 INT (nflverse player_stats through 2024, stats_player_week_2025, and MIN starts in stats_player_week_2026), regressed toward the 2026 non-starter pool (2134 attempts) with a 200-attempt prior. Current-team starts, MIN weeks 10-13, are 140 attempts and 1010 yards. 2026 attempts on another team are not in this rate. Efficiency is points per attempt versus Kyler Murray's 2026 (154 attempts, 6.64 yards per attempt). Week 14 pass yards use the NE pass-defense factor already on the Kirk Cousins scatter projection (1.04). Attempts per game are Minnesota's pass attempts in weeks 10-13 (36.25), including Carson Wentz's 5 attempts in week 11. The formula gives 1.2799 because the comparison quarterback's 2026 points per attempt is low; efficiency is capped at 1.0 so the quarterback is not treated as an upgrade (no team-score boost).",
+        "uncappedEfficiency": 1.2799
       }
     }
   }

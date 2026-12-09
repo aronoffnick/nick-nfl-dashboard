@@ -512,6 +512,40 @@ class LogicTest(unittest.TestCase):
         self.assertNotEqual(before, 100.0)
         self.assertGreater(row["s"]["td"][1], 0)
 
+    def test_week_14_override_pass_yards_keep_the_formula(self):
+        """A listed starter's week-14 pass yards stay on the override base times this defense."""
+        root = Path(__file__).resolve().parents[2]
+        scatter = json.loads((root / "dashboard" / "src" / "data" / "scatter-wk14.json").read_text())
+        starters = root / "pipeline" / "overrides" / "qb_starters.json"
+        from nflboard.qb_starters import starter_for
+
+        checked = []
+        for game in (scatter.get("games") or {}).values():
+            for player in game.get("players") or []:
+                if player.get("p") != "QB" or not player.get("qbOverride"):
+                    continue
+                spec = starter_for(2026, 14, player.get("t"), starters)
+                if not spec or spec.get("qb") != player.get("n") or spec.get("passYdsBeforeDefense") is None:
+                    continue
+                yards = player["s"]["passYds"]
+                self.assertEqual(
+                    yards[1],
+                    round(float(spec["passYdsBeforeDefense"]) * float(yards[2]), 1),
+                    f"{player['n']} {player['t']}",
+                )
+                checked.append((player["n"], player["t"]))
+        for name, team in (
+            ("Mason Rudolph", "PIT"),
+            ("Shedeur Sanders", "CLE"),
+            ("Tommy DeVito", "NE"),
+            ("Jacoby Brissett", "BAL"),
+            ("Kirk Cousins", "MIN"),
+            ("Andy Dalton", "ATL"),
+            ("Spencer Rattler", "NO"),
+        ):
+            self.assertIn((name, team), checked)
+        self.assertGreaterEqual(len(checked), 7)
+
     def test_momentum_hook_is_a_no_op_until_the_weight_is_set(self):
         back = {"pos": "RB", "avg": {"rushYds": 100, "rec": 4, "recYds": 30, "td": 0.5, "attempts": 0, "carries": 20, "targets": 4}}
         base = project_player(back, "MIA", {}, {})
