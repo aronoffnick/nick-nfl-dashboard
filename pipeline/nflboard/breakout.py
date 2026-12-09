@@ -335,16 +335,33 @@ def apply_slate_flags(payload, spreads=None, bye=None, ruled_out=None, qb_change
 
 
 def _qb_changed(team, rows, qb_week) -> bool:
-    if len(rows) < 2:
+    """True when the latest game's passer is not the unique prior passer.
+
+    The latest week is the comparison, not the last row in file order.
+    A tie for the most prior games is not a change: `max` over a set used to
+    pick one side of that tie from hash order, so the same log could gain or
+    lose the flag between processes.
+    """
+    ordered = sorted(rows, key=lambda row: int(row.week))
+    if len(ordered) < 2:
         return False
-    last = int(rows[-1].week)
-    earlier = [qb_week.get((team, int(row.week))) for row in rows[:-1]]
-    earlier = [item[1] for item in earlier if item]
+    last = int(ordered[-1].week)
+    earlier = []
+    for row in ordered[:-1]:
+        item = qb_week.get((team, int(row.week)))
+        if item:
+            earlier.append(item[1])
     last_qb = qb_week.get((team, last))
     if not earlier or not last_qb:
         return False
-    usual = max(set(earlier), key=earlier.count)
-    return last_qb[1] != usual
+    counts = {}
+    for qb in earlier:
+        counts[qb] = counts.get(qb, 0) + 1
+    top = max(counts.values())
+    leaders = [qb for qb, count in counts.items() if count == top]
+    if len(leaders) != 1:
+        return False
+    return last_qb[1] != leaders[0]
 
 
 def _skill_flags(player, rows, defense, off, other, margin, is_home, factors, snaps, rule):
