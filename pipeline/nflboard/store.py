@@ -265,7 +265,9 @@ def backfill_parlay_game(existing, generated=None) -> dict:
     """Keep a priced game's quotes and fill model fields from the new build.
 
     ``mu``, ``sigma``, ``modelP``, ``value``, and ``oppositePrice`` are written
-    onto the saved legs. Cards are revalidated so every cited id exists.
+    onto the saved legs. ``dropped`` is replaced from the new build so a stale
+    starter list does not survive a priced moneyline. Cards are revalidated
+    so every cited id exists.
     """
     from nflboard.value import annotate_value, fill_sibling_opposite
 
@@ -302,6 +304,8 @@ def backfill_parlay_game(existing, generated=None) -> dict:
             if key in gen_dash:
                 dash[key] = gen_dash[key]
         updated["dashboard"] = dash
+    if isinstance(generated, dict) and isinstance(generated.get("dropped"), list):
+        updated["dropped"] = json.loads(json.dumps(generated["dropped"]))
     return revalidate_cards(updated)
 
 

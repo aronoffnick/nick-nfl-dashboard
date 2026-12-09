@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 
 from nflboard.logic import defense_factors, history_stats, player_pool, prepare, project_player, round_num
+from nflboard.qb_starters import primary_passer_weeks, scale_projection, starter_for
 
 HALF_LIFE = 3.0
 OFFENSE_CAP = 0.05
@@ -155,7 +156,23 @@ def _mae(rows):
     return sum(abs(row["actual"] - row["predicted"]) for row in rows) / len(rows)
 
 
-def build_momentum(stats, schedule, season: int, week: int) -> dict:
+def _with_qb_override(player, projected, season: int, week: int, hist, passer_weeks: dict, starters_path=None):
+    """Re-apply the quarterback override after ``project_player``.
+
+    Scatter does this same ``scale_projection`` pass after the touchdown prior
+    rebuilds every stat. The named starter's pass yards come from the override,
+    and his catchers take the efficiency scale. Other quarterbacks stay.
+    """
+    spec = starter_for(season, week, player.get("team") or "", starters_path)
+    if not spec:
+        return projected
+    key = (player.get("team"), str(spec.get("out") or ""))
+    if key not in passer_weeks:
+        passer_weeks[key] = primary_passer_weeks(hist, player.get("team"), spec.get("out"))
+    return scale_projection(player, projected, spec, passer_weeks[key])
+
+
+def build_momentum(stats, schedule, season: int, week: int, starters_path=None) -> dict:
     stats, schedule, _ = prepare(stats, schedule, None)
     if "season" in stats.columns:
         stats = stats[stats["season"] == season]
@@ -226,6 +243,7 @@ def build_momentum(stats, schedule, season: int, week: int) -> dict:
         opponents[row.away_team] = row.home_team
         opponents[row.home_team] = row.away_team
     players = []
+    passer_weeks: dict[tuple[str, str], set[int] | None] = {}
     for player in pool:
         if player["team"] not in opponents:
             continue
@@ -237,6 +255,9 @@ def build_momentum(stats, schedule, season: int, week: int) -> dict:
         defense = defense_multiple(factor, trend_z(allowed.get((defense_team, player["pos"]), [])))
         net = net_multiple(offense, defense)
         projected = project_player(player, defense_team, factors, {})
+        # The holdout above stays on each player's own rate. The published
+        # slate uses the quarterback override, matching scatter.
+        projected = _with_qb_override(player, projected, season, week, hist, passer_weeks, starters_path)
         baseline = projected.get(stat, [None, None])[1]
         adjusted = None if baseline is None else baseline * net
         detail = {}
