@@ -3,14 +3,17 @@ import {valid,sampleRows,isSeasonWindow,weightedShare} from './model.js'
 import {betSignalScore} from './Bets.jsx'
 import {breakoutRating} from './breakout.js'
 import {boardFor} from './gameBoard.js'
-import {breakoutView,buildFlyerThemes,rateAtLine} from './Flyers.jsx'
+import {breakoutView,buildFlyerThemes,defenseAllowanceTable,rateAtLine} from './Flyers.jsx'
 import {selectFlyerRows} from './flyersView.js'
 import {findTdGame} from './tdRiskBoard.js'
+import {lookupBoardGame} from '../boardFile.js'
 import {fileForWeek,roleBookForWeek} from '../data/weekFiles.js'
 import {roleDecision} from './roleEligibility.js'
 import {decorateProjection} from '../availability.js'
 import {NotableBreakouts,NotableFlyers,PilotFilters,PilotLegContext} from './RamsChiefsPilot.jsx'
-import {flyerEntries,legMatchesPilotFilters,legView,pilotProfiles,profileForLeg,touchdownScorers} from './ramsChiefsPilot.js'
+import {flyerEntries,legMatchesPilotFilters,legView,pilotProfiles,profileForLeg,supportTone,touchdownScorers} from './ramsChiefsPilot.js'
+import {buildGatedParlays,moneylineLeg} from './gatedParlay.js'
+import GatedParlay from './GatedParlay.jsx'
 import {decideScatterLine,scatterAbbrev,scatterProjection} from './scatterCheck.js'
 import {labeledPrice} from './lineLabel.js'
 import {boardGame,filePropCandidates,legHit,uniqueProps} from './parlayBoard.js'
@@ -81,7 +84,9 @@ function PropRow({leg,matchup,gameLabel,scope,pilotProfile,pilotView}){
   const pct=hit==null?null:Math.round(hit*100)
   const note=file?(leg.confidence?`hit chance · ${leg.confidence}`:'hit chance'):'overlap'
   const tag=availabilityTag({name,team:abbr,id:leg.espnId||leg.player?.id},book)
-  return <li className={pilotProfile ? 'parlay-leg-card has-pilot-leg' : 'parlay-leg-card'}>
+  const side=file?(leg.side||'Over'):'Over'
+  const tone=supportTone(pilotView?.signal,side)||'neutral'
+  return <li className={`parlay-leg-card is-${tone}${pilotProfile ? ' has-pilot-leg' : ''}`}>
     {team.logo?<img className="parlay-leg-logo" src={team.logo} alt=""/>:<span className="parlay-leg-logo parlay-leg-logo-fallback" aria-hidden="true">{abbr}</span>}
     <div className="parlay-leg-copy">
       <span className="parlay-team">{abbr} · {pos}</span>
@@ -98,7 +103,7 @@ function PropRow({leg,matchup,gameLabel,scope,pilotProfile,pilotView}){
       <span className="parlay-confidence-bar" aria-hidden="true"><span style={{width:`${Math.max(0,Math.min(100,pct??0))}%`}}/></span>
       <small>{note}</small>
     </div>
-    {pilotProfile?<PilotLegContext profile={pilotProfile} view={pilotView}/>:null}
+    {pilotProfile?<PilotLegContext profile={pilotProfile} view={pilotView} side={side}/>:null}
   </li>
 }
 export default function Parlays({data,matchup,roster,halfLife,window,includeBackups=false}){
@@ -146,6 +151,27 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
     skipped:screened.filter(item=>item.decision.kind==='skipped'),
     'no-data':screened.filter(item=>item.decision.kind==='no-data'),
   }
+  const gated=useMemo(()=>{
+    const roleBook=roleBookForWeek(data.week)
+    const projected=boardFor(data,matchup,roster,halfLife,window).players.map(player=>decorateProjection(player,book))
+    const eligible=projected.filter(player=>{
+      if(player.availabilityState==='out'||player.unavailable||player.stale)return false
+      return roleDecision(player,{book:roleBook,includeBackups,teammates:projected.filter(other=>other.team?.id===player.team?.id)}).eligible
+    })
+    const allowance=defenseAllowanceTable(data,matchup,roster,window)
+    const allowanceFor=(player,position,spec,tier)=>{
+      const defense=player.opponent?.abbr
+      const name=tier==='upside'?'Breakout':'Safe'
+      return allowance.get(`${defense}|${position}|${spec.key}|${name}`)||{defense,hits:0,n:0}
+    }
+    const board=lookupBoardGame(fileForWeek('board',data.week),matchup)
+    return buildGatedParlays({
+      players:eligible,
+      allowanceFor,
+      safeLegs:legs,
+      moneyline:moneylineLeg(board,game),
+    })
+  },[data,matchup,roster,halfLife,window,book,includeBackups,legs,game])
   const shownLegs=candidates.filter(leg=>legMatchesPilotFilters(profileForLeg(profiles,leg),leg,{status:legStatus,stat:legStat}))
   const emptyLegs=candidates.length
     ? 'No parlay legs match these filters.'
@@ -155,14 +181,17 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
   return <><section className="parlays-section pilot-parlay-stack" aria-label="Parlays">
     <FavoritePosition data={data} matchup={matchup} roster={roster} halfLife={halfLife} lookback={window}/>
     <p className="prop-help">The bet generator is kept in the app and is not mounted on the matchups page.</p>
+    <GatedParlay cards={gated}/>
     <NotableBreakouts profiles={profiles}/>
     <NotableFlyers flyers={flyerHits} profiles={profiles} scorers={scorers}/>
+    <details className="gated-more">
+    <summary>See all individual prop legs and checks</summary>
     <section className="pilot-board" aria-label="Core parlay legs">
       <div className="pilot-head">
         <div>
           <span className="pilot-pill">Pilot</span>
           <h3>Core Parlay Legs</h3>
-          <p>Green is a repeatable ceiling. Blue is a role shift up. The filters below narrow these legs. {game?`Week ${data.week} matchup model lines${game.snapshot?.props_asof?` · snapshot ${game.snapshot.props_asof}`:''}.`:'Bets signals + FLYERS Safe history.'}</p>
+          <p>A flag is green when the recent trend supports the leg as written, amber when it works against that side, and grey when it is neutral. An Under with a downward role shift is green. The filters below narrow these legs. {game?`Week ${data.week} matchup model lines${game.snapshot?.props_asof?` · snapshot ${game.snapshot.props_asof}`:''}.`:'Bets signals + FLYERS Safe history.'}</p>
         </div>
       </div>
       <PilotFilters status={legStatus} stat={legStat} onStatus={setLegStatus} onStat={setLegStat} shown={shownLegs.length} total={candidates.length} noun="parlay legs"/>
@@ -173,6 +202,7 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
       })}</ol>:<p className="pilot-empty">{emptyLegs}</p>}
       <small className="parlay-disclaimer">Suggested milestones only · confirm player status, line availability, and odds with your sportsbook</small>
     </section>
+    </details>
     <details className="scatter-check">
       <summary className="prop-section-title"><span><h3>Scatter cross-check</h3><span>Week {data.week} projection vs the Safe line</span></span><span className="scatter-chevron" aria-hidden="true"/></summary>
       {[['pass','Passed'],['bump','Bumped'],['changed','Lowered'],['removed','Removed'],['skipped','Skipped'],['no-data','No scatter data']].map(([kind,title])=><div key={kind}><h4>{title}</h4>{scatterGroups[kind].length?<ul>{scatterGroups[kind].map(item=><li key={item.leg?.id||item.label}>{item.leg?`${item.leg.player.name} · ${item.leg.line}+ ${item.leg.theme.spec.title.toLowerCase()}`:item.label} — {item.decision.mark}{item.leg?` · player ${item.prior.playerHits}/${item.prior.playerN} -> ${item.leg.playerHits}/${item.leg.playerN} · defense ${item.priorDefense.hits}/${item.priorDefense.n} -> ${item.leg.theme.hits}/${item.leg.theme.n} · ${item.leg.concentration}/100`:''}</li>)}</ul>:<p>None</p>}</div>)}

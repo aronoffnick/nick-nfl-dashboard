@@ -315,16 +315,23 @@ export function mergeTouchdownSides(sides) {
 
 export function applyCoverage(game, coverage, tdCoverage, rules, options) {
   if (!game || !coverage?.games || !tdCoverage?.players) return game
+  // 2025 man/zone rates and a carried-forward defensive mix stay on disk and
+  // do not move the chances. A fresh mix can still adjust.
+  if (tdCoverage?.stale || coverage?.stale) {
+    return { ...game, coverageApplied: false, coverageSkipped: 'stale' }
+  }
   const extraDamp = options?.coverageDamp ?? options?.extraDamp ?? 1
   let applied = false
   let stale = false
   const sides = (game.sides || []).map(side => {
     const context = { ...sideContext(side, game, coverage, tdCoverage), rules, extraDamp }
-    if (!context.hasMix) return side
+    if (!context.hasMix || context.stale) {
+      if (context.stale) stale = true
+      return side
+    }
     applied = true
-    if (context.stale) stale = true
     return { ...side, rows: (side.rows || []).map(row => adjustRow(row, context)) }
   })
-  if (!applied) return game
+  if (!applied) return stale ? { ...game, coverageApplied: false, coverageSkipped: 'stale' } : game
   return { ...game, coverageApplied: true, coverageStale: stale, sides }
 }

@@ -9,6 +9,28 @@ const root = new URL('../', import.meta.url)
 const tdCoverage = JSON.parse(readFileSync(new URL('../src/data/td-coverage-wk12.json', import.meta.url)))
 const coverage = readFileSync(new URL('../src/data/coverage-wk12.json', import.meta.url))
 
+test('a stale coverage file does not move the saved probability', () => {
+  const game = {
+    key: 'BUF@GB',
+    sides: [{
+      offense: 'BUF',
+      defense: 'GB',
+      rows: [{
+        position: 'RB',
+        confident: { player: 'James Cook', team: 'BUF', position: 'RB', prop: 'Anytime TD', modelProb: 0.654, reason: 'base' },
+        relativelySafe: null,
+        upside: [],
+      }],
+    }],
+  }
+  const mix = { stale: true, games: { 'BUF-GB': { offenses: { BUF: { mix: { COVER_0: 0.8, COVER_2: 0.2 }, mixNote: 'stale' } } } } }
+  const rates = { stale: true, players: { 'james cook|RB': { idxMan: 2, idxZone: 0.4, recTd2025: 1, rushTd2025: 9 } } }
+  const next = applyCoverage(game, mix, rates, {})
+  assert.equal(next.coverageSkipped, 'stale')
+  assert.equal(next.coverageApplied, false)
+  assert.equal(next.sides[0].rows[0].confident.modelProb, 0.654)
+})
+
 test('extra damp pulls a coverage move toward 1', () => {
   const base = { idxMan: 1.2, idxZone: 0.8, manDef: 0.5, zoneDef: 0.5, manLg: 0.3, zoneLg: 0.7, position: 'WR' }
   const full = coverageMultiplier(base)

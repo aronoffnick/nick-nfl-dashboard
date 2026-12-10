@@ -10,9 +10,9 @@ export const PILOT_WEEKS = [7, 8, 9, 10, 11, 12]
 export const NOTABLE_CAP = 3
 const MIN_BAND_GAMES = 4
 
-const YARD_FLOOR = { passYds: 12, rushYds: 12, recYds: 12, td: 0.35 }
+const YARD_FLOOR = { passYds: 12, rushYds: 12, recYds: 12, rec: 1.5, td: 0.35 }
 const USAGE_FLOOR = { passAtt: 3, carries: 2, targets: 1.5 }
-const STARTER_MEDIAN = { passYds: 180, rushYds: 40, recYds: 40, td: 0.45 }
+const STARTER_MEDIAN = { passYds: 180, rushYds: 40, recYds: 40, rec: 4, td: 0.45 }
 
 // Canonical abbreviations for all 32 clubs. Aliases that show up in history or week files
 // point at the same key the game logs use (LAR, WSH, JAX).
@@ -206,7 +206,9 @@ function weekLabel(rows) {
 }
 
 function unitWord(metric) {
-  return metric === 'td' ? 'TD' : 'yd'
+  if (metric === 'td') return 'TD'
+  if (metric === 'rec') return 'rec'
+  return 'yd'
 }
 
 function usageNoun(key) {
@@ -410,6 +412,7 @@ export function buildPilotProfile(player, games) {
     teamId: player?.team?.id || player?.teamId || player?.offense?.id || null,
     gamesPlayed: (player?.logs || []).length,
     yards: evaluate(player, logs, position, metric, games),
+    receptions: position === 'QB' ? null : evaluate(player, logs, position, 'rec', games),
     tds: evaluate(player, logs, position, 'td', games),
   }
 }
@@ -476,6 +479,12 @@ export function recentWeekRows(profile, games) {
 
 export function weekCell(log, position, metric) {
   if (!log) return null
+  if (metric === 'rec') {
+    return {
+      primary: `${formatStat(log.rec, 'rec', 0)} rec`,
+      workload: `${formatStat(log.targets, 'rec', 0)} tgt`,
+    }
+  }
   if (metric === 'td') {
     const total = tdTotal(log, position)
     if (position === 'QB') {
@@ -632,12 +641,40 @@ export function legStatFamily(leg) {
   if (market.includes('pass') && (market.includes('yd') || market.includes('yard'))) return 'passYds'
   if (market.includes('rush')) return 'rushYds'
   if ((market.includes('rec') || market.includes('receiv')) && (market.includes('yd') || market.includes('yard'))) return 'recYds'
+  if (market.includes('reception') || (market.includes('rec') && !market.includes('yd') && !market.includes('yard'))) return 'rec'
   return 'other'
 }
 
 export function legView(profile, leg) {
   if (!profile) return null
-  return legStatFamily(leg) === 'td' ? profile.tds : profile.yards
+  const family = legStatFamily(leg)
+  if (family === 'td') return profile.tds
+  if (family === 'rec') return profile.receptions || null
+  return profile.yards
+}
+
+/** Green supports the side as written, amber works against it, grey is neutral. */
+export function supportTone(signal, side = 'over') {
+  if (!signal?.label || signal.kind === 'limited' || signal.tone === 'limited') return null
+  const under = /^under$/i.test(String(side || ''))
+  const down = signal.tone === 'down' || signal.kind === 'down'
+  const up = signal.tone === 'up' || signal.tone === 'green' || signal.kind === 'up' || signal.kind === 'repeatable' || signal.kind === 'elite'
+  if (signal.tone === 'steady' || signal.kind === 'steady') return 'neutral'
+  if (under) {
+    if (down) return 'support'
+    if (up) return 'against'
+    return 'neutral'
+  }
+  if (up) return 'support'
+  if (down) return 'against'
+  return 'neutral'
+}
+
+export function supportFlagClass(signal, side = 'over') {
+  const tone = supportTone(signal, side)
+  if (!tone) return ''
+  const paint = tone === 'support' ? 'green' : tone === 'against' ? 'amber' : 'neutral'
+  return `pilot-flag pilot-flag-${paint}`
 }
 
 export function legMatchesPilotFilters(profile, leg, { status = 'all', stat = 'all' } = {}) {
@@ -736,9 +773,8 @@ export function signalForTouchdownCard(index, pick) {
   return signal
 }
 
-export function touchdownFlagClass(signal) {
-  if (signal?.tone !== 'up' && signal?.tone !== 'green' && signal?.tone !== 'down' && signal?.tone !== 'steady') return ''
-  return `pilot-flag pilot-flag-${signal.tone}`
+export function touchdownFlagClass(signal, side = 'over') {
+  return supportFlagClass(signal, side)
 }
 
 export function touchdownFlagDetail(signal) {
@@ -750,6 +786,7 @@ export function metricLabel(metric) {
   if (metric === 'passYds') return 'Pass yards'
   if (metric === 'rushYds') return 'Rush yards'
   if (metric === 'recYds') return 'Receiving yards'
+  if (metric === 'rec') return 'Receptions'
   if (metric === 'td') return 'Touchdowns'
   return 'Stat'
 }

@@ -4,7 +4,7 @@ import { getRosters } from './data.js'
 import { bindHistoryPlayers } from './bindHistory.js'
 import { findTdGame } from './tdRiskBoard.js'
 import { fileForWeek } from '../data/weekFiles.js'
-import { frozenPick, officialPickText } from '../boardFile.js'
+import { frozenPick, lookupBoardGame, officialPickText } from '../boardFile.js'
 import { valid, historyFor, sides, positionOf, sampleRows, isSeasonWindow } from './model.js'
 import AccuracyNote from './AccuracyNote.jsx'
 import GameFlyers from './GameFlyers.jsx'
@@ -17,6 +17,8 @@ import Stocks from './Stocks.jsx'
 import { injuryFeedLabel } from './statusFeed.js'
 import { useStatus } from './statusContext.js'
 import { isWeeklyRankingHash } from './flyersWeekly.js'
+import { moneylinePriceLine } from './gatedParlay.js'
+import { boardGame } from './parlayBoard.js'
 import { BET_VIEWS, formatMatchupHash, parseMatchupHash } from './matchupTabs.js'
 import './props.css'
 const format=(n,key='')=>valid(n)?n.toFixed(key.endsWith('TD')?2:1):'—'
@@ -145,7 +147,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     <header className="prop-header"><div><p className="eyebrow">MATCHUP LAB · WEEK {data.week} · {date(matchup.date)}</p><h2 id="prop-title">{matchup.away.name} <span>at</span> {matchup.home.name}</h2></div><button className="close" onClick={onClose}>Close ✕</button></header>
     <div className="prop-score"><div><small>{frozen?.pick ? `PRE-KICKOFF BOARD${boardStamp ? ` · ${boardStamp}` : ''}` : 'TEAM MODEL'}</small><b>{officialPickText(matchup, frozen, value => format(value))}</b></div><div><small>PROJECTED SCORE</small><b>{matchup.away.abbr} {format(awayPoints)} · {matchup.home.abbr} {format(homePoints)}</b></div><div><small>VENUE</small><b>{matchup.neutral?'Neutral · no home boost':`Home advantage +${advantage.toFixed(1)}`}</b></div></div>
     <AccuracyNote compact />
-    <p className="prop-help">{(() => { const td = findTdGame(fileForWeek('tdRisk', data.week).data, matchup.away.abbr, matchup.home.abbr); const prices = td?.priceSnapshot?.asOf && td.priceSnapshot.playersPriced ? `Prices ${td.priceSnapshot.asOf}` : 'No price snapshot'; const through = data.historyAsOf || bundledHistory(data.year)?.asOf; return [prices, through ? `Data ${through}` : null].filter(Boolean).join(' · ') })()}</p>
+    <p className="prop-help">{(() => { const td = findTdGame(fileForWeek('tdRisk', data.week).data, matchup.away.abbr, matchup.home.abbr); const props = td?.priceSnapshot?.asOf && td.priceSnapshot.playersPriced ? `Prop prices ${td.priceSnapshot.asOf}` : 'No prop price snapshot'; const ml = moneylinePriceLine(lookupBoardGame(fileForWeek('board', data.week), matchup), boardGame(fileForWeek('parlays', data.week), matchup.away.abbr, matchup.home.abbr)); const through = data.historyAsOf || bundledHistory(data.year)?.asOf; return [ml, props, through ? `Data ${through}` : null].filter(Boolean).join(' · ') })()}</p>
     <p className="injury-feed">{injuryFeedLabel(feed)}</p>
     {matchup.qbOverride && <p className="prop-help">{matchup.qbOverride.note}</p>}
     <nav className="prop-tabs" aria-label="Matchup analytics">{[['bets','Bets'],['stats','Stats']].map(([id,name])=><button key={id} aria-pressed={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{name}</button>)}</nav>

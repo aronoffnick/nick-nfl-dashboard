@@ -52,7 +52,7 @@ export function sideCaption(side) {
   const mix = rows.map(row => `${row.position} ${row.tdsAllowed}`).join(', ')
   const skipped = (side?.positionsSkipped || []).filter(Boolean)
   const skip = skipped.length ? ` ${skipped.join(' and ')} ${skipped.length === 1 ? 'is' : 'are'} not on this board.` : ''
-  const implied = side?.impliedTeamPoints == null ? '' : ` Implied ${side.impliedTeamPoints} points.`
+  const implied = side?.impliedTeamPoints == null ? '' : ` Implied ${side.impliedTeamPoints} points${side.impliedPointsSource === 'board' ? ' (same as the board)' : ''}.`
   return `${side?.defense || 'Defense'} allowed ${total} offensive ${total === 1 ? 'TD' : 'TDs'} in ${side?.defenseGames ?? '—'} games${mix ? `: ${mix}` : ''}.${skip}${implied}`
 }
 
