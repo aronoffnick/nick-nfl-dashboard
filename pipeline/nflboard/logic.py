@@ -65,7 +65,7 @@ TD_RULES = {
         "Relatively safe starts at 22%. A 2+ look is upside only at 12% or higher, and 3+ only at 6% or higher. "
         "Below that, down to 4%, the label is Long shot. "
         "The Week 12 tier check is three finished games, so these floors are deliberately higher than that small sample. "
-        "Team totals use season scoring (points divided by 7), not a sportsbook total. "
+        "Team totals use the market implied points (total/2 ± spread/2) when a total and spread are posted, and season scoring otherwise. "
         "estimate=true means fewer than 4 games."
     ),
 }
@@ -620,7 +620,54 @@ def _apply_momentum(player, projected, momentum):
     projected[stat][1] = round_num(projected[stat][1] * (1 + weight * (net - 1)), places)
 
 
-def implied_points(scoring, offense, defense):
+def market_implied_points(total, home_line, side: str):
+    """Team points from the posted total and the home spread.
+
+    ESPN homeLine is negative when the home team is favored.
+    home = total/2 - homeLine/2. away = total/2 + homeLine/2.
+    """
+    try:
+        total = float(total)
+        home_line = float(home_line)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(total) or not math.isfinite(home_line):
+        return None
+    if side == "home":
+        return total / 2 - home_line / 2
+    if side == "away":
+        return total / 2 + home_line / 2
+    return None
+
+
+def market_points_from_odds(document) -> dict[str, float]:
+    """Team abbreviation to market implied points, for every game that has both lines."""
+    found: dict[str, float] = {}
+    games = (document or {}).get("games") if isinstance(document, dict) else None
+    if not isinstance(games, dict):
+        return found
+    for game in games.values():
+        if not isinstance(game, dict):
+            continue
+        spread = game.get("spread") if isinstance(game.get("spread"), dict) else {}
+        total = game.get("total") if isinstance(game.get("total"), dict) else {}
+        home = market_implied_points(total.get("line"), spread.get("homeLine"), "home")
+        away = market_implied_points(total.get("line"), spread.get("homeLine"), "away")
+        if home is None or away is None or not game.get("home") or not game.get("away"):
+            continue
+        found[str(game["home"])] = home
+        found[str(game["away"])] = away
+    return found
+
+
+def implied_points(scoring, offense, defense, market=None):
+    if market and offense in market:
+        try:
+            number = float(market[offense])
+        except (TypeError, ValueError):
+            number = None
+        if number is not None and math.isfinite(number):
+            return number
     off = scoring.get(offense, {}).get("ppg")
     allowed = scoring.get(defense, {}).get("papg")
     if off is None or allowed is None:
@@ -628,12 +675,19 @@ def implied_points(scoring, offense, defense):
     return 0.5 * (off + allowed)
 
 
-def implied_team_points(scoring, offense, defense, board_points=None):
-    """Board projected points when that side has them, otherwise the season blend.
+def implied_team_points(scoring, offense, defense, board_points=None, market=None):
+    """Market implied points, then board projected points, then the season blend.
 
-    The touchdown caption and the team touchdown scale both read this so a
-    board total of 23.0 is not shown beside a season blend of 25.7.
+    A posted total and spread are the one team total. Board points are only
+    the fallback when that game has no market line.
     """
+    if market and offense in market:
+        try:
+            number = float(market[offense])
+        except (TypeError, ValueError):
+            number = None
+        if number is not None and math.isfinite(number):
+            return number, "market"
     if isinstance(board_points, dict) and board_points.get(offense) is not None:
         return board_points.get(offense), "board"
     return implied_points(scoring, offense, defense), "season"
@@ -796,10 +850,13 @@ def _usage_td_multiplier(player, features):
     return feature_multiplier(weight, direction)
 
 
-def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None, features=None, board_points=None):
+def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None, features=None, market=None, board_points=None):
+    # Keyed by the defense. The previous map stored each defense's totals under
+    # the offense it was facing, then read them back by defense, which swapped
+    # the two clubs on the touchdown card.
     allowed = {
-        away: _td_allowed(stats, home),
-        home: _td_allowed(stats, away),
+        home: _td_allowed(stats, home),
+        away: _td_allowed(stats, away),
     }
     sides = []
     for offense, defense in ((away, home), (home, away)):
@@ -822,7 +879,7 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
             if mult is not None:
                 lam *= mult
             lambdas.append((player, lam))
-        implied, implied_source = implied_team_points(scoring, offense, defense, board_points)
+        implied, implied_source = implied_team_points(scoring, offense, defense, board_points, market)
         implied_tds = None if implied is None else implied / 7
         total_lambda = sum(lam for _, lam in lambdas)
         team_scale = 1.0
@@ -898,7 +955,7 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
         sides.append({
             "offense": offense,
             "defense": defense,
-            "impliedTeamPoints": round_num(implied, 1),
+            "impliedTeamPoints": round_num(implied, 2 if implied_source == "market" else 1),
             "impliedPointsSource": None if implied is None else implied_source,
             "defenseGames": info["games"],
             "tdsAllowedByPosition": info["byPos"],
@@ -1085,7 +1142,7 @@ def recompute_gaps(game: dict) -> None:
     game["gaps"] = ([_unpriced_gap(count)] if count else []) + rest
 
 
-def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=None):
+def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=None, market=None):
     legs = []
     for player in players:
         if player["team"] not in {away, home} or player["games"] < 4:
@@ -1107,8 +1164,8 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
 
     off = scoring.get(away, {})
     home_s = scoring.get(home, {})
-    away_pts = implied_points(scoring, away, home)
-    home_pts = implied_points(scoring, home, away)
+    away_pts = implied_points(scoring, away, home, market)
+    home_pts = implied_points(scoring, home, away, market)
     season_margin = None if away_pts is None or home_pts is None else home_pts - away_pts
     resolved = resolve_moneyline(away, home, season_margin, board_margin)
     favorite = None
@@ -1123,12 +1180,14 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
         points = resolved.get("points") or {}
 
         def shown_points(abbr, season_pts):
-            """Board points win when the favorite came from the board.
+            """Market implied points win when a total and spread are posted.
 
-            Season scoring stays in place only when the board did not carry a
-            total for that side. Mixing the two is how a board favorite can
-            sit next to projected points that name the other team.
+            Otherwise board points win when the favorite came from the board.
+            Season scoring stays in place only when neither source carried a
+            total for that side.
             """
+            if market and abbr in market and market[abbr] is not None:
+                return market[abbr]
             if margin_source == "board" and points.get(abbr) is not None:
                 return points[abbr]
             return season_pts
@@ -1178,6 +1237,7 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
         "away": away,
         "home": home,
         "kickoff": meta.get("kickoff"),
+        "kickoffUtc": meta.get("kickoffUtc"),
         "snapshot": {"props_asof": None, "game_asof": None, "fetched_at": None, "note": "No price source available. Prices left blank."},
         "dashboard": {
             "favorite": favorite,
@@ -1185,8 +1245,8 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
             "marginSource": margin_source,
             "boardMargin": round_num(abs(margin), 1) if margin_source == "board" and margin is not None else None,
             "win_prob_model": round_num(win_prob, 4) if win_prob is not None else None,
-            "awayPoints": round_num(shown_points(away, away_pts) if resolved is not None else away_pts, 1),
-            "homePoints": round_num(shown_points(home, home_pts) if resolved is not None else home_pts, 1),
+            "awayPoints": round_num(shown_points(away, away_pts) if resolved is not None else away_pts, 2 if market and away in market else 1),
+            "homePoints": round_num(shown_points(home, home_pts) if resolved is not None else home_pts, 2 if market and home in market else 1),
             "note": margin_note,
         },
         "market": None,
@@ -1355,7 +1415,7 @@ def _stamp_leg_features(game, features):
         leg["boost"] = row.get("boost", 1.0)
 
 
-def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None, features=None, board_margins=None):
+def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, only_keys: set[str] | None = None, unavailable: dict | None = None, drop_backup_qbs: bool = False, starters_path=None, parlay_skip=None, espn_ids=None, features=None, board_margins=None, market_points=None):
     adjustments = adjustments or {}
     stats, schedule, pbp = _season_slice(stats, schedule, pbp, season)
     stats, schedule, pbp = prepare(stats, schedule, pbp)
@@ -1509,13 +1569,18 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             scatter_games.setdefault(key, {"players": []})
             scatter_games[key]["players"].append(scatter_row)
         margin = None if not board_margins else board_margins.get(key)
-        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter, features=features, board_points=None if not margin else margin.get("points"))
+        touchdown = touchdown_game(
+            away, home, meta, roster, factors, scoring, hist, adjustments,
+            depth_roles=depth_roles, starters=qb_starter, features=features,
+            market=market_points, board_points=None if not margin else margin.get("points"),
+        )
         parlay = parlay_game(
             away, home, meta,
             [player for player in roster if not player.get("skipParlay")],
             scoring,
             margins=margins,
             board_margin=margin,
+            market=market_points,
         )
         _stamp_leg_features(parlay, features)
         if parlay_held:

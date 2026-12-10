@@ -149,6 +149,10 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
     from nflboard.value import load_board_margins
 
     features = build_features(stats, schedule, pbp, _load_snaps(root, season), season, week)
+    from nflboard.logic import market_points_from_odds
+    from nflboard.store import data_dir, read_json
+
+    market_points = market_points_from_odds(read_json(data_dir(root) / f"team-odds-wk{week}.json") or {})
     bundle = build_week(
         stats, schedule, pbp, season, week, adjustments,
         unavailable=availability,
@@ -157,6 +161,7 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
         espn_ids=espn_ids,
         features=features,
         board_margins=load_board_margins(root, week),
+        market_points=market_points,
     )
     if not bundle["slate"]:
         raise SystemExit(f"No {season} week {week} games in the nflverse schedule. Nothing was written.")

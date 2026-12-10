@@ -95,6 +95,7 @@ def odds_for(team_odds: dict | None, away: str, home: str) -> dict | None:
     if not isinstance(row, dict):
         return None
     spread = row.get("spread") if isinstance(row.get("spread"), dict) else {}
+    total = row.get("total") if isinstance(row.get("total"), dict) else {}
     away_names = [away, espn_abbr(away)]
     home_names = [home, espn_abbr(home)]
     return {
@@ -110,6 +111,7 @@ def odds_for(team_odds: dict | None, away: str, home: str) -> dict | None:
             "awayPrice": _quote_price(row, "spread", away_names),
             "homePrice": _quote_price(row, "spread", home_names),
         },
+        "total": total.get("line"),
     }
 
 

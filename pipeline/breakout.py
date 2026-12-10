@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from nflboard.breakout import build_breakout, load_weights  # noqa: E402
 from nflboard.fetch import paths_for  # noqa: E402
 from nflboard.logic import select_weeks  # noqa: E402
-from nflboard.store import data_dir, write_json  # noqa: E402
+from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 STAT_COLUMNS = [
     "player_id", "player_display_name", "position", "season", "week", "season_type", "game_id",
@@ -50,7 +50,10 @@ def load(season: int, root: Path, cache: Path | None):
 
 
 def write_week(root: Path, stats, schedule, pbp, snaps, season: int, week: int, weights: dict, unavailable=None) -> Path:
-    payload = build_breakout(stats, schedule, pbp, snaps, season, week, weights)
+    from nflboard.logic import market_points_from_odds
+
+    market_points = market_points_from_odds(read_json(data_dir(root) / f"team-odds-wk{week}.json") or {})
+    payload = build_breakout(stats, schedule, pbp, snaps, season, week, weights, market_points=market_points)
     path = data_dir(root) / f"breakout-wk{week}.json"
     # A failed injury fetch must not replace a file that already dropped Out players.
     if unavailable is None and path.exists():

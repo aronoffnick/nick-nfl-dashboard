@@ -90,6 +90,19 @@ export function parseInjuryReport(payload) {
   return rows
 }
 
+export function parseInjuryActive(payload) {
+  const rows = []
+  for (const team of payload?.injuries || []) {
+    for (const injury of team?.injuries || []) {
+      const status = String(injury?.status || '').trim().toLowerCase()
+      if (status !== 'active' && status !== 'probable') continue
+      const row = playerRow(injury.athlete, null, 'Active', injury.date)
+      if (row) rows.push(row)
+    }
+  }
+  return rows
+}
+
 function summaryStatus(injury) {
   const fantasy = injury?.details?.fantasyStatus?.description || injury?.details?.fantasyStatus?.abbreviation || ''
   if (/inactive/i.test(String(fantasy))) return 'Inactive'
@@ -110,8 +123,25 @@ export function parseSummaryOut(payload) {
   return rows
 }
 
-function injuryText(item) {
-  return (item?.injuries || [])
+// A dated injury older than this is a leftover designation. ESPN keeps it on
+// the roster after the player is Active, Day-To-Day, or on the practice squad.
+// Undated injuries still count. A designation from the last 10 days counts,
+// which is how Drake Maye's Dec 9 Out stays Out while an October practice-squad
+// Out does not.
+export const INJURY_FRESH_MS = 10 * 24 * 60 * 60 * 1000
+
+export function injuryIsCurrent(injury, now = Date.now()) {
+  const stamp = Date.parse(injury?.date || '')
+  if (!Number.isFinite(stamp)) return true
+  return now - stamp <= INJURY_FRESH_MS
+}
+
+export function freshInjuries(injuries, now = Date.now()) {
+  return (injuries || []).filter(injury => injuryIsCurrent(injury, now))
+}
+
+function injuryText(item, now = Date.now()) {
+  return freshInjuries(item?.injuries, now)
     .map(injury => injury?.status || injury?.type?.description || injury?.type?.abbreviation || '')
     .filter(Boolean)
     .join(' ')
@@ -218,7 +248,7 @@ export function parseDepthOut(payload) {
   for (const chart of payload?.depthchart || []) {
     for (const pos of Object.values(chart?.positions || {})) {
       for (const athlete of pos?.athletes || []) {
-        for (const injury of athlete?.injuries || []) {
+        for (const injury of freshInjuries(athlete?.injuries)) {
           const status = injury?.status || injury?.type?.description || ''
           if (!ruledOut(status)) continue
           const row = playerRow(athlete, abbr, status, injury.date || payload.timestamp)
@@ -367,6 +397,7 @@ export function assembleStatus(sources = {}) {
   if (!gotSource) return emptyStatus('ESPN injury feed is unavailable.')
 
   const buckets = new Map()
+  const actives = new Map()
   const add = row => {
     if (!row?.team || !row.name) return
     for (const key of abbrKeys(row.team)) {
@@ -376,6 +407,13 @@ export function assembleStatus(sources = {}) {
     }
   }
   for (const row of parseInjuryReport(injuries)) add(row)
+  for (const row of parseInjuryActive(injuries)) {
+    for (const key of abbrKeys(row.team)) {
+      const list = actives.get(key) || []
+      list.push(row)
+      actives.set(key, list)
+    }
+  }
   for (const roster of rosters) for (const row of parseRosterOut(roster)) add(row)
   for (const chart of depthCharts) for (const row of parseDepthOut(chart)) add(row)
   for (const summary of summaries) for (const row of parseSummaryOut(summary)) add(row)
@@ -391,10 +429,10 @@ export function assembleStatus(sources = {}) {
   }
 
   const teams = {}
-  for (const abbr of new Set([...buckets.keys(), ...qbs.keys()])) {
+  for (const abbr of new Set([...buckets.keys(), ...qbs.keys(), ...actives.keys()])) {
     const out = dedupe(buckets.get(abbr) || [])
     const choice = chooseStarter(qbs.get(abbr) || [], out)
-    teams[abbr] = { abbr, starter: choice.starter, expected: choice.expected, out }
+    teams[abbr] = { abbr, starter: choice.starter, expected: choice.expected, out, active: dedupe(actives.get(abbr) || []) }
   }
   if (!Object.keys(teams).length) {
     return { ...emptyStatus('ESPN returned no injury data.'), updatedAt: null }

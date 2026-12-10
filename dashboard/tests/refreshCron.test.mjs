@@ -66,12 +66,16 @@ test('monday and thursday afternoon each have two eastern ticks', () => {
   // Mon Nov 30 2026 1:23 PM EST and 4:23 PM EST.
   assert.equal(refreshPlan(new Date('2026-11-30T18:23:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-11-30T21:23:00Z')).mode, 'gameday')
-  assert.equal(refreshPlan(new Date('2026-11-30T18:53:00Z')), null)
-  assert.equal(refreshPlan(new Date('2026-11-30T21:53:00Z')), null)
+  assert.equal(refreshPlan(new Date('2026-11-30T18:53:00Z')).mode, 'gameday')
+  assert.equal(refreshPlan(new Date('2026-11-30T21:53:00Z')).mode, 'gameday')
   // Thu Dec 3 1:23 PM EST and 4:23 PM EST. Monday 11:00 AM EST stays outside.
   assert.equal(refreshPlan(new Date('2026-12-03T18:23:00Z')).mode, 'gameday')
   assert.equal(refreshPlan(new Date('2026-12-03T21:23:00Z')).mode, 'gameday')
-  assert.equal(refreshPlan(new Date('2026-12-03T18:53:00Z')), null)
+  assert.equal(refreshPlan(new Date('2026-12-03T18:53:00Z')).mode, 'gameday')
+  // Thu Dec 10 12:23 PM EST is the standard-time copy of the 1:23 PM tick.
+  assert.equal(refreshPlan(new Date('2026-12-10T17:23:00Z')).mode, 'gameday')
+  // A Thursday 11:08 UTC weekly cron that arrives an hour late is still a rebuild.
+  assert.equal(refreshPlan(new Date('2026-12-10T12:13:00Z')).mode, 'weekly')
   assert.equal(refreshPlan(new Date('2026-11-30T16:00:00Z')), null)
   // Mon Sep 14 2026 1:23 PM EDT and Thu Sep 17 2026 1:23 PM EDT.
   assert.equal(refreshPlan(new Date('2026-09-14T17:23:00Z')).mode, 'gameday')
@@ -130,7 +134,7 @@ test('the route dispatches only inside the window and skips a run that already s
     return { ok: true, status: 204, json: async () => ({}) }
   }
   const skipped = await runRefresh({
-    now: new Date('2026-11-29T12:00:00Z'),
+    now: new Date('2026-11-29T06:00:00Z'),
     env,
     fetch: fetchImpl,
     authorization: `Bearer ${SECRET}`,

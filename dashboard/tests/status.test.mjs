@@ -450,3 +450,40 @@ test('the indicator uses Eastern time and game day follows the slate', () => {
   assert.equal(isGameDay(slate, new Date('2026-11-28T15:00:00.000Z')), false)
   assert.equal(isGameDay([{ date: '2026-11-28T18:00:00.000Z', started: true, final: null }], new Date('2026-11-29T15:00:00.000Z')), true)
 })
+
+test('a stale roster Out does not override Day-To-Day, Active, or the practice squad', () => {
+  const rows = parseRosterOut({
+    team: { abbreviation: 'NE' },
+    athletes: [
+      { position: 'injuredReserveOrOut', items: [
+        { id: 'landry', displayName: 'Harold Landry III', position: { abbreviation: 'LB' }, status: { name: 'Day-To-Day' }, injuries: [{ status: 'Out', date: '2026-08-31T18:30Z' }] },
+      ] },
+      { position: 'offense', items: [
+        { id: 'maye', displayName: 'Drake Maye', position: { abbreviation: 'QB' }, status: { name: 'Active' }, injuries: [{ status: 'Out', date: '2026-12-09T19:52Z' }] },
+        { id: 'douglas', displayName: 'DeMario Douglas', position: { abbreviation: 'WR' }, status: { name: 'Active' }, injuries: [] },
+      ] },
+      { position: 'practiceSquad', items: [
+        { id: 'briscoe', displayName: 'Michael Briscoe', position: { abbreviation: 'WR' }, status: { name: 'Practice Squad' }, injuries: [{ status: 'Out', date: '2026-10-28T23:37Z' }] },
+      ] },
+    ],
+  })
+  const byName = Object.fromEntries(rows.map(row => [row.name, row.status]))
+  assert.equal(byName['Harold Landry III'], undefined)
+  assert.equal(byName['Michael Briscoe'], undefined)
+  assert.equal(byName['DeMario Douglas'], undefined)
+  assert.equal(byName['Drake Maye'], 'Out')
+})
+
+test('an Active injury-report row is not an Out and is listed as active', () => {
+  const payload = assembleStatus({
+    injuries: {
+      injuries: [{ displayName: 'Minnesota Vikings', injuries: [
+        { status: 'Active', date: '2026-12-09T00:47Z', athlete: { displayName: 'Jordan Addison', team: { abbreviation: 'MIN' } } },
+        { status: 'Out', date: '2026-12-09T19:52Z', athlete: { displayName: 'Drake Maye', team: { abbreviation: 'NE' } } },
+      ] }],
+    },
+  })
+  assert.equal(payload.teams.MIN.out.some(row => row.name === 'Jordan Addison'), false)
+  assert.equal(payload.teams.MIN.active.some(row => row.name === 'Jordan Addison'), true)
+  assert.equal(payload.teams.NE.out.some(row => row.name === 'Drake Maye'), true)
+})

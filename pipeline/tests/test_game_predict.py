@@ -56,9 +56,18 @@ class GamePredictTest(unittest.TestCase):
             home_id="KC",
             away_id="LAC",
         )
-        self.assertAlmostEqual(pick["modelMargin"], 7.0)
-        self.assertAlmostEqual(pick["blendedMargin"], 0.25 * 7 + 0.75 * 3)
+        self.assertAlmostEqual(pick["modelMargin"], 4.0)
+        self.assertAlmostEqual(pick["blendedMargin"], 0.25 * 4 + 0.75 * 3)
         self.assertEqual(pick["qb1Out"]["away"], 3.0)
+        bare = apply_pick(
+            {"modelMargin": 4.0, "awayPoints": 20, "homePoints": 24, "source": "pre-kickoff"},
+            "LAC",
+            "KC",
+            12,
+            games,
+            None,
+        )
+        self.assertAlmostEqual(bare["modelMargin"], 7.0)
         self.assertEqual(pick["spreadAtPick"], "KC -3")
         self.assertEqual(pick["rulesVersion"], "v3-2026-12-04")
 

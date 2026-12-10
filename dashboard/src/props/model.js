@@ -1,4 +1,5 @@
 import { classifyPlayerFields } from '../availability.js'
+import { freshInjuries } from '../../api/statusCore.js'
 import { injuryInfo, nameKey } from './roleEligibility.js'
 import rb12 from './rb-starters-week12.json' with { type: 'json' }
 import rb13 from './rb-starters-week13.json' with { type: 'json' }
@@ -95,7 +96,7 @@ export function rosterPlayers(payload, teamId) {
     const groupName = typeof group?.position === 'string' ? group.position : ''
     const items = group.items || (group.id ? [group] : [])
     return items.map(a => {
-      const listed = (a.injuries || []).map(i => i.status || i.type?.description || '').filter(Boolean)
+      const listed = freshInjuries(a.injuries).map(i => i.status || i.type?.description || '').filter(Boolean)
       let status = a.status?.name || 'Unknown'
       let injury = listed.join(', ')
       const soft = /^(day-to-day|day to day|questionable|probable)$/i.test(status)

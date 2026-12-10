@@ -12,6 +12,7 @@ the Touchdowns tab uses. It does not invent splits: a failed download stops the 
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import tempfile
@@ -68,8 +69,8 @@ def shrink(tds: float, targets: float, league: float) -> float:
     return (tds + K * league) / (targets + K)
 
 
-def main() -> None:
-    out = Path(__file__).resolve().parents[1] / "src" / "data" / f"td-coverage-wk{WEEK}.json"
+def build_week(week: int) -> None:
+    out = Path(__file__).resolve().parents[1] / "src" / "data" / f"td-coverage-wk{week}.json"
     with tempfile.TemporaryDirectory(prefix="td-coverage-") as tmp:
         folder = Path(tmp)
         paths = {}
@@ -157,7 +158,7 @@ def main() -> None:
         }
 
     payload = {
-        "week": WEEK,
+        "week": week,
         "source": SOURCES,
         "built": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "K": K,
@@ -169,6 +170,27 @@ def main() -> None:
     print(f"wrote {out} ({len(rows)} players)", file=sys.stderr)
     for pos in ("WR", "TE", "RB"):
         print(f"{pos} man {league[pos]['man']:.4%} on {league[pos]['tgtMan']} zone {league[pos]['zone']:.4%} on {league[pos]['tgtZone']}", file=sys.stderr)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build td-coverage-wkN.json from 2025 nflverse participation")
+    parser.add_argument("--week", type=int)
+    parser.add_argument("--auto", action="store_true")
+    parser.add_argument("--season", type=int, default=2026)
+    args = parser.parse_args()
+    weeks = []
+    if args.week:
+        weeks = [args.week]
+    elif args.auto:
+        root = Path(__file__).resolve().parents[2]
+        sys.path.insert(0, str(root / "pipeline"))
+        from team_odds import current_and_next
+
+        weeks = current_and_next(args.season)[:1]
+    else:
+        weeks = [WEEK]
+    for week in weeks:
+        build_week(week)
 
 
 if __name__ == "__main__":

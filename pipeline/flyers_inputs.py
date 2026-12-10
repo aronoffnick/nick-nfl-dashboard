@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from flyers_books import book_key  # noqa: E402
 from nflboard.distribution import dispersion  # noqa: E402
 from nflboard.game_predict import qb1_situation  # noqa: E402
-from nflboard.logic import CARRY_HALF_LIFE, RECENT_USAGE_GAMES, _game_weight, name_key  # noqa: E402
+from nflboard.logic import CARRY_HALF_LIFE, RECENT_USAGE_GAMES, _game_weight, market_implied_points, name_key  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
@@ -31,14 +31,7 @@ SKILL = {"QB", "RB", "WR", "TE", "FB"}
 
 def implied_points(total, home_line, side: str):
     """ESPN homeLine is negative when the home team is favored."""
-    try:
-        total = float(total)
-        home_line = float(home_line)
-    except (TypeError, ValueError):
-        return None
-    if side == "home":
-        return total / 2 - home_line / 2
-    return total / 2 + home_line / 2
+    return market_implied_points(total, home_line, side)
 
 
 def redistribute(outs: list[dict], actives: list[dict]) -> dict[str, dict]:
@@ -309,6 +302,12 @@ def _statuses(fetch):
     for abbr, players in (parse_questionable(payload) or {}).items():
         for name, status in (players or {}).items():
             out.setdefault((name_key(name), abbr), {"state": "questionable", "label": status or "Questionable"})
+    from nflboard.availability import reported_active
+
+    # An Active line on the current injury report clears a stale Questionable tag.
+    for abbr, players in (reported_active(payload) or {}).items():
+        for name, status in (players or {}).items():
+            out[(name_key(name), abbr)] = {"state": "active", "label": status or "Active"}
     return out
 
 

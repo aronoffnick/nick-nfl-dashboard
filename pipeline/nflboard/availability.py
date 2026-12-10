@@ -137,6 +137,23 @@ def parse_injuries(payload) -> dict[str, dict[str, str]]:
     return table
 
 
+def reported_active(payload) -> dict[str, dict[str, str]]:
+    """Players the current injury report lists as Active or Probable.
+
+    Those rows are not questionable and are not out. A later merge uses them
+    to drop a stale Questionable or Out tag.
+    """
+    table: dict[str, dict[str, str]] = {}
+    for abbr, row in _rows(payload):
+        status = str(row.get("status") or "").strip()
+        if status.lower() not in {"active", "probable"}:
+            continue
+        if unavailable_reason(status, _fantasy(row)) or questionable_label(status, _fantasy(row)):
+            continue
+        _put(table, abbr, row.get("athlete") or {}, "Active")
+    return table
+
+
 def parse_questionable(payload) -> dict[str, dict[str, str]]:
     """Questionable rows from an injury payload, keyed by name and ESPN id."""
     table: dict[str, dict[str, str]] = {}
@@ -157,9 +174,36 @@ def merge_availability(*tables: dict) -> dict[str, dict[str, str]]:
     return merged
 
 
+# A dated injury older than this is last month's designation. ESPN leaves it
+# on the roster after the player is Active, Day-To-Day, or on the practice squad.
+# An undated injury still counts, and a designation from the last 10 days counts.
+INJURY_FRESH_SECONDS = 10 * 24 * 60 * 60
+
+
+def _injury_is_current(injury: dict | None, now=None) -> bool:
+    from datetime import datetime, timezone
+
+    stamp = (injury or {}).get("date")
+    if not stamp:
+        return True
+    text = str(stamp).replace("Z", "+00:00")
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return True
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    moment = now or datetime.now(timezone.utc)
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return (moment - parsed).total_seconds() <= INJURY_FRESH_SECONDS
+
+
 def _injury_text(item: dict | None) -> str:
     bits = []
     for injury in (item or {}).get("injuries") or []:
+        if not _injury_is_current(injury):
+            continue
         bits.append(str(injury.get("status") or ""))
         kind = injury.get("type") or {}
         if isinstance(kind, dict):
@@ -250,6 +294,8 @@ def parse_depth(payload) -> dict[str, dict[str, str]]:
         for block in (chart.get("positions") or {}).values():
             for athlete in (block or {}).get("athletes") or []:
                 for injury in athlete.get("injuries") or []:
+                    if not _injury_is_current(injury):
+                        continue
                     status = injury.get("status") or ((injury.get("type") or {}).get("description") or "")
                     _put(table, abbr, athlete, unavailable_reason(status))
     return table
