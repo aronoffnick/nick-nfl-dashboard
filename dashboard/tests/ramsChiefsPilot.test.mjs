@@ -13,6 +13,9 @@ import {
   profileForLeg,
   quantile,
   recentWeekRows,
+  notableBreakoutLabel,
+  notableFlyerLabel,
+  notablePropLabel,
   selectNotableBreakouts,
   selectNotableFlyers,
   selectView,
@@ -419,4 +422,25 @@ test('a bye week still resolves when the log uses a different team abbreviation'
     { id: 'g9', week: 9, away: { id: 'jax', abbr: 'JAX' }, home: { id: 'chi', abbr: 'CHI' } },
   ])
   assert.equal(jags.find(row => row.week === 9).label, 'DNP')
+})
+
+test('a notable prop label is the player, the stored line, and the stat', () => {
+  assert.equal(notablePropLabel('Rhamondre Stevenson', 100, 'Rush yards'), 'Rhamondre Stevenson 100+ rush yards')
+  assert.equal(notablePropLabel('Jordan Addison', 100.5, 'Receiving yards'), 'Jordan Addison 100.5+ receiving yards')
+  assert.equal(notablePropLabel('Justin Jefferson', 1, 'Touchdowns'), 'Justin Jefferson 1+ touchdowns')
+  assert.equal(notablePropLabel('', 100, 'Rush yards'), '')
+  assert.equal(notablePropLabel('Name', null, 'Rush yards'), '')
+  assert.equal(notableFlyerLabel({ name: 'Rhamondre Stevenson', line: 100, title: 'Rush yards' }), 'Rhamondre Stevenson 100+ rush yards')
+  assert.equal(notableFlyerLabel({ name: 'Rhamondre Stevenson', title: 'Rush yards' }), '')
+  const ceiling = notableBreakoutLabel({
+    profile: { name: 'Hunter Henry' },
+    view: { metric: 'recYds', band: { topMin: 48.2 } },
+  })
+  assert.equal(ceiling, 'Hunter Henry 48+ receiving yards')
+  const score = notableBreakoutLabel({
+    profile: { name: 'Hunter Henry' },
+    view: { metric: 'td', band: { topMin: 0.84 } },
+  })
+  assert.equal(score, 'Hunter Henry 0.8+ touchdowns')
+  assert.equal(notableBreakoutLabel({ profile: { name: 'Hunter Henry' }, view: { metric: 'recYds', band: {} } }), '')
 })

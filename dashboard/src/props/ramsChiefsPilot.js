@@ -790,3 +790,28 @@ export function metricLabel(metric) {
   if (metric === 'td') return 'Touchdowns'
   return 'Stat'
 }
+
+/** Display line only. Does not choose who qualifies or which number the model stored. */
+export function notablePropLabel(name, line, title) {
+  const who = String(name || '').trim()
+  const what = String(title || '').trim().toLowerCase()
+  if (line == null || line === '') return ''
+  const numeric = typeof line === 'number' ? line : Number(line)
+  if (!who || !what || !Number.isFinite(numeric)) return ''
+  const rounded = Math.round(numeric * 10) / 10
+  const shown = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)
+  return `${who} ${shown}+ ${what}`
+}
+
+export function notableFlyerLabel(flyer) {
+  if (flyer?.line == null) return ''
+  return notablePropLabel(flyer.name, flyer.line, flyer.title)
+}
+
+export function notableBreakoutLabel(row) {
+  const metric = row?.view?.metric
+  const top = row?.view?.band?.topMin
+  if (!isNum(top)) return ''
+  const line = metric === 'td' ? Math.round(top * 10) / 10 : Math.round(top)
+  return notablePropLabel(row?.profile?.name, line, metricLabel(metric))
+}
