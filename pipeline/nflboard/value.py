@@ -1,8 +1,9 @@
 """Board-margin moneyline probability and de-vigged value annotations.
 
 The season-scoring logistic (scale 3.5) is the fallback when the frozen
-board has no usable margin. A board margin uses the same curve as the
-dashboard pick: ``1 / (1 + exp(-margin / 7))``. Leg ids stay ``ml:{abbr}``.
+board has no usable margin. A board pick that carries ``pWin`` uses that
+probability for both moneyline legs. A board margin with no ``pWin`` uses
+``1 / (1 + exp(-margin / 7))``. Leg ids stay ``ml:{abbr}``.
 
 ``annotate_value`` reads a price that is already on the leg. It never writes
 ``price`` or ``oppositePrice``, and a missing or one-sided quote is left
@@ -112,7 +113,14 @@ def parse_board_margin(board_margin, away, home, season_margin=None):
             return {"margin": magnitude, "favorite": None, "tie": True, "points": points}
         if favorite not in {away_abbr, home_abbr}:
             return None
-        return {"margin": magnitude, "favorite": favorite, "tie": False, "points": points}
+        packed = {"margin": magnitude, "favorite": favorite, "tie": False, "points": points}
+        # The board's own pWin is the one win chance. A logistic of the margin
+        # is only the fallback when the pick did not carry pWin.
+        if isinstance(board_margin, dict):
+            p_win = _finite(board_margin.get("pWin"))
+            if p_win is not None and 0 < p_win < 1:
+                packed["pWin"] = p_win
+        return packed
 
     if isinstance(board_margin, bool) or board_margin is None:
         return None
@@ -177,9 +185,16 @@ def resolve_moneyline(away, home, season_margin, board_margin=None):
             probs = {away_abbr: 0.5, home_abbr: 0.5}
             favorite = None
             favorite_prob = 0.5
+            prob_source = "tie"
         else:
             favorite = parsed["favorite"]
-            favorite_prob = logistic_win_prob(parsed["margin"], BOARD_SCALE)
+            p_win = parsed.get("pWin")
+            if p_win is not None:
+                favorite_prob = p_win
+                prob_source = "pWin"
+            else:
+                favorite_prob = logistic_win_prob(parsed["margin"], BOARD_SCALE)
+                prob_source = "logistic"
             probs = {
                 abbr: favorite_prob if abbr == favorite else 1 - favorite_prob
                 for abbr in (away_abbr, home_abbr)
@@ -190,6 +205,7 @@ def resolve_moneyline(away, home, season_margin, board_margin=None):
             "probs": probs,
             "margin": parsed["margin"],
             "source": "board",
+            "probSource": prob_source,
             "points": parsed["points"],
         }
     if signed is None:
@@ -205,6 +221,7 @@ def resolve_moneyline(away, home, season_margin, board_margin=None):
         },
         "margin": abs(signed),
         "source": "season",
+        "probSource": "season",
         "points": {},
     }
 
@@ -367,17 +384,22 @@ def restamp_moneylines(game, board_margin) -> dict:
         team = leg.get("team")
         if team not in (resolved.get("probs") or {}):
             continue
-        prob = round(float(resolved["probs"][team]), 3)
+        places = 4 if resolved.get("probSource") == "pWin" else 3
+        prob = round(float(resolved["probs"][team]), places)
         leg["p"] = prob
         leg["rating"] = int(round(prob * 100))
         if team in points:
             leg["center"] = round(float(points[team]), 1)
+        annotate_value(leg)
     if resolved["source"] == "board":
         if away in points:
             dash["awayPoints"] = round(float(points[away]), 1)
         if home in points:
             dash["homePoints"] = round(float(points[home]), 1)
-        dash["note"] = "Win chance is a logistic of the board margin, not a sportsbook price."
+        if resolved.get("probSource") == "pWin":
+            dash["note"] = "Win chance is the board pWin, the same number as the pre-kickoff board, not a sportsbook price."
+        else:
+            dash["note"] = "Win chance is a logistic of the board margin, not a sportsbook price."
     dash["favorite"] = resolved["favorite"]
     dash["margin"] = round(abs(float(resolved["margin"])), 1)
     dash["marginSource"] = resolved["source"]

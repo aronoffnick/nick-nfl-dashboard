@@ -10,6 +10,7 @@ import {FLYER_MIN_HIT_RATE,MIN_SIMILARITY,flyersEmptyNote,qualifyClosest,selectF
 import {decorateProjection,playerIsOut,removedLabel} from '../availability.js'
 import {useAvailability} from './statusContext.js'
 import AvailTag from '../AvailTag.jsx'
+import ColorLegend from './ColorLegend.jsx'
 import './flyers.css'
 
 export {FLYER_MIN_HIT_RATE,MIN_SIMILARITY}
@@ -165,6 +166,26 @@ export function buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,boo
   }
   return rows.sort((a,b)=>(b.rate??-1)-(a.rate??-1)||b.hits-a.hits|| (a.tier==='Safe'?-1:1)||a.position.localeCompare(b.position)||a.spec.title.localeCompare(b.spec.title))
 }
+// Every defense × position × stat × tier, including a defense that never allowed the line.
+export function defenseAllowanceTable(data, matchup, roster, lookbackWindow) {
+  const table = new Map()
+  if (!matchup?.away || !matchup?.home) return table
+  const sides = [{ defense: matchup.home }, { defense: matchup.away }]
+  for (const side of sides) {
+    const games = recentDefenseGames(data, side.defense, lookbackWindow, matchup)
+    for (const position of Object.keys(THRESHOLDS)) for (const spec of THRESHOLDS[position]) for (const tier of ['Safe', 'Breakout']) {
+      const threshold = tier === 'Safe' ? spec.safe : spec.breakout
+      const result = rateForTheme(games, side.defense, position, spec, threshold, roster)
+      table.set(`${side.defense.abbr}|${position}|${spec.key}|${tier}`, {
+        defense: side.defense.abbr,
+        hits: result.hits,
+        n: result.n,
+        rate: result.rate,
+      })
+    }
+  }
+  return table
+}
 // Breakout rows for one game, using the same hit-rate and role-match filter as the in-game board.
 export function breakoutFlyerRows(data,matchup,roster,halfLife,lookbackWindow,book=null,includeBackups=false,filters={}){
   const themes=buildFlyerThemes(data,matchup,roster,halfLife,lookbackWindow,book,includeBackups)
@@ -193,7 +214,8 @@ export default function Flyers({data,matchup,roster,halfLife,lookbackWindow,incl
       <button type="button" onClick={()=>{setTeamFilter('all');setPositionFilter('all')}}>Reset</button>
     </div>
     {removedNote&&<p className="removed-out">{removedNote}</p>}
-    <div className="flyers-legend"><span className="flyer-breakout-swatch">Breakout · green</span><span>Safe thresholds remain as background support for PARLAYS overlap ranges. RB and WR lines use the higher of the sheet threshold and that player’s Week {data.week} scatter projection.</span></div>
+    <ColorLegend />
+    <div className="flyers-legend"><span className="flyer-breakout-swatch">Breakout line</span><span>Safe thresholds remain as background support for PARLAYS overlap ranges. RB and WR lines use the higher of the sheet threshold and that player’s Week {data.week} scatter projection. Green, amber, and grey on a flag follow the legend above.</span></div>
     {!items.length?<p className="prop-warning">{emptyNote}</p>:<div className="flyers-board">{items.map(({theme,view},index)=><FlyerTheme key={`${theme.defense.id}:${theme.position}:${theme.spec.key}:${theme.tier}`} theme={theme} view={view} index={index} lookbackWindow={lookbackWindow}/>)}</div>}
     <details className="prop-method"><summary>Threshold rules and data sources</summary>
       <p>Thresholds come from your supplied reference: QB pass yards 260/300, pass TDs 2/3, rush yards 20/35, rushing TDs 1/2; RB rush yards 80/100, receptions 4/6, receiving yards 20/40, total TDs 1/2; WR receptions 6/8, receiving yards 80/100, total TDs 1/2; TE receptions 4/6, receiving yards 40/60, total TDs 1/2. “Safe” and “Breakout” list first and second values respectively.</p>

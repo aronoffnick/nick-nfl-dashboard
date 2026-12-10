@@ -323,8 +323,14 @@ def backfill_parlay_game(existing, generated=None) -> dict:
             continue
         source = by_id.get(leg.get("id")) or by_key.get(_leg_identity(leg))
         _copy_model_fields(leg, source)
-        if source and (leg.get("kind") == "ml" or leg.get("market") == "ML") and source.get("center") is not None:
-            leg["center"] = source["center"]
+        if source and (leg.get("kind") == "ml" or leg.get("market") == "ML"):
+            # A priced week used to keep the old moneyline p after the board
+            # moved. The fresh build is the source of that probability.
+            if source.get("p") is not None:
+                leg["p"] = source["p"]
+                leg["rating"] = source.get("rating") if source.get("rating") is not None else int(round(float(source["p"]) * 100))
+            if source.get("center") is not None:
+                leg["center"] = source["center"]
     fill_sibling_opposite(updated)
     for leg in updated.get("legs") or []:
         if isinstance(leg, dict):

@@ -22,7 +22,7 @@
       "priceSnapshot": {
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/vikings-patriots-2026-12-10/props",
-        "asOf": "Dec 10, 12:02 PM ET",
+        "asOf": "Dec 10, 12:34 PM ET",
         "playersPriced": 25,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
@@ -31,6 +31,7 @@
           "offense": "MIN",
           "defense": "NE",
           "impliedTeamPoints": 22.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -70,7 +71,7 @@
                   "role": "WR1",
                   "prop": "2+ TDs",
                   "modelProb": 0.199,
-                  "price": "+900",
+                  "price": "+950",
                   "book": "BetRivers",
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
@@ -100,7 +101,7 @@
                   "role": "WR2",
                   "prop": "Anytime TD",
                   "modelProb": 0.209,
-                  "price": "+316",
+                  "price": "+325",
                   "book": "Novig",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 8 games (0.22 expected this week). NE allowed 16 WR TDs in 12 games.",
@@ -115,8 +116,8 @@
                   "role": "WR3",
                   "prop": "Anytime TD",
                   "modelProb": 0.175,
-                  "price": "+950",
-                  "book": "DraftKings",
+                  "price": "+925",
+                  "book": "Novig",
                   "estimate": false,
                   "reason": "0 rushing plus receiving TDs in 8 games. No touchdowns yet, so this uses the league WR touchdown-per-touch rate shrunk by the touches already played (0.18 expected this week). NE allowed 16 WR TDs in 12 games.",
                   "status": null,
@@ -153,8 +154,8 @@
                 "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.304,
-                "price": "+200",
-                "book": "Fanatics",
+                "price": "+197",
+                "book": "Novig",
                 "estimate": false,
                 "reason": "3 rushing plus receiving TDs in 8 games (0.41 expected this week). NE allowed 10 RB TDs in 12 games.",
                 "status": null,
@@ -252,7 +253,7 @@
                   "role": "TE2",
                   "prop": "Anytime TD",
                   "modelProb": 0.056,
-                  "price": "+2700",
+                  "price": "+2500",
                   "book": "FanDuel",
                   "estimate": false,
                   "reason": "0 rushing plus receiving TDs in 5 games. No touchdowns yet, so this uses the league TE touchdown-per-touch rate shrunk by the touches already played (0.05 expected this week). NE allowed 3 TE TDs in 12 games.",
@@ -292,6 +293,7 @@
           "offense": "NE",
           "defense": "MIN",
           "impliedTeamPoints": 17.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 1,
@@ -315,7 +317,7 @@
                 "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.377,
-                "price": "+121",
+                "price": "+118",
                 "book": "Novig",
                 "estimate": false,
                 "reason": "8 rushing plus receiving TDs in 12 games (0.54 expected this week). MIN allowed 7 RB TDs in 12 games.",
@@ -331,7 +333,7 @@
                   "role": "RB1",
                   "prop": "2+ TDs",
                   "modelProb": 0.114,
-                  "price": "+680",
+                  "price": "+712",
                   "book": "Novig",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
@@ -346,8 +348,8 @@
                   "role": "RB3",
                   "prop": "Anytime TD",
                   "modelProb": 0.13,
-                  "price": "+3500",
-                  "book": "Fanatics",
+                  "price": "+2500",
+                  "book": "FanDuel",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 6 games (0.13 expected this week). MIN allowed 7 RB TDs in 12 games.",
                   "status": null,
@@ -444,8 +446,8 @@
                   "role": "WR5",
                   "prop": "Anytime TD",
                   "modelProb": 0.194,
-                  "price": "+2600",
-                  "book": "Novig",
+                  "price": "+3000",
+                  "book": "Fanatics",
                   "estimate": false,
                   "reason": "2 rushing plus receiving TDs in 9 games (0.20 expected this week). MIN allowed 7 WR TDs in 12 games.",
                   "status": null,
@@ -599,6 +601,7 @@
           "offense": "ATL",
           "defense": "CLE",
           "impliedTeamPoints": 16.25,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 0,
@@ -816,6 +819,7 @@
           "offense": "CLE",
           "defense": "ATL",
           "impliedTeamPoints": 19.25,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -1134,6 +1138,7 @@
           "offense": "CHI",
           "defense": "MIA",
           "impliedTeamPoints": 28.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -1378,6 +1383,7 @@
           "offense": "MIA",
           "defense": "CHI",
           "impliedTeamPoints": 12.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 4,
@@ -1675,6 +1681,7 @@
           "offense": "DEN",
           "defense": "NYJ",
           "impliedTeamPoints": 22.75,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 5,
@@ -1950,6 +1957,7 @@
           "offense": "NYJ",
           "defense": "DEN",
           "impliedTeamPoints": 19.75,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 1,
@@ -2246,6 +2254,7 @@
           "offense": "HOU",
           "defense": "WAS",
           "impliedTeamPoints": 23.75,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -2476,6 +2485,7 @@
           "offense": "WAS",
           "defense": "HOU",
           "impliedTeamPoints": 20.75,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 4,
@@ -2839,6 +2849,7 @@
           "offense": "IND",
           "defense": "PHI",
           "impliedTeamPoints": 19.75,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 4,
@@ -3090,6 +3101,7 @@
           "offense": "PHI",
           "defense": "IND",
           "impliedTeamPoints": 22.75,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 3,
@@ -3456,6 +3468,7 @@
           "offense": "KC",
           "defense": "CIN",
           "impliedTeamPoints": 24.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -3716,6 +3729,7 @@
           "offense": "CIN",
           "defense": "KC",
           "impliedTeamPoints": 22.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 0,
@@ -4019,6 +4033,7 @@
           "offense": "NO",
           "defense": "CAR",
           "impliedTeamPoints": 20.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -4279,6 +4294,7 @@
           "offense": "CAR",
           "defense": "NO",
           "impliedTeamPoints": 25.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 1,
@@ -4608,6 +4624,7 @@
           "offense": "TB",
           "defense": "BAL",
           "impliedTeamPoints": 20.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 3,
@@ -4854,6 +4871,7 @@
           "offense": "BAL",
           "defense": "TB",
           "impliedTeamPoints": 23.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 0,
@@ -5178,6 +5196,7 @@
           "offense": "TEN",
           "defense": "DET",
           "impliedTeamPoints": 22.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -5425,6 +5444,7 @@
           "offense": "DET",
           "defense": "TEN",
           "impliedTeamPoints": 31.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 6,
@@ -5742,6 +5762,7 @@
           "offense": "LAC",
           "defense": "LV",
           "impliedTeamPoints": 20.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 3,
@@ -5961,6 +5982,7 @@
           "offense": "LV",
           "defense": "LAC",
           "impliedTeamPoints": 23.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 3,
@@ -6294,6 +6316,7 @@
           "offense": "LAR",
           "defense": "SF",
           "impliedTeamPoints": 20.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 3,
@@ -6525,6 +6548,7 @@
           "offense": "SF",
           "defense": "LAR",
           "impliedTeamPoints": 26.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 2,
@@ -6859,6 +6883,7 @@
           "offense": "NYG",
           "defense": "SEA",
           "impliedTeamPoints": 16.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 1,
@@ -7092,6 +7117,7 @@
           "offense": "SEA",
           "defense": "NYG",
           "impliedTeamPoints": 24.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 4,
@@ -7425,6 +7451,7 @@
           "offense": "BUF",
           "defense": "GB",
           "impliedTeamPoints": 26.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 0,
@@ -7715,6 +7742,7 @@
           "offense": "GB",
           "defense": "BUF",
           "impliedTeamPoints": 23.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 0,
@@ -8021,6 +8049,7 @@
           "offense": "PIT",
           "defense": "JAX",
           "impliedTeamPoints": 16.0,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 3,
@@ -8266,6 +8295,7 @@
           "offense": "JAX",
           "defense": "PIT",
           "impliedTeamPoints": 22.5,
+          "impliedPointsSource": "market",
           "defenseGames": 12,
           "tdsAllowedByPosition": {
             "QB": 0,

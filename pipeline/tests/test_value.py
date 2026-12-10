@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from nflboard.logic import parlay_game  # noqa: E402
+from nflboard.logic import apply_board_implied_points, implied_team_points, parlay_game  # noqa: E402
 from nflboard.value import (  # noqa: E402
     BOARD_SCALE,
     annotate_value,
@@ -84,6 +84,19 @@ class BoardMarginTest(unittest.TestCase):
         self.assertIn("ml:KC|ml:LAR", priced["corr"])
         self.assertEqual(priced["dashboard"]["marginSource"], "board")
 
+    def test_board_pwin_is_the_only_win_chance_when_the_pick_has_one(self):
+        board = parlay_game("BUF", "GB", {}, [], SCORING, board_margin={
+            "margin": 3.862, "winnerAbbr": "BUF", "pWin": 0.6213,
+            "awayPoints": 23, "homePoints": 22,
+        })
+        legs = _mls(board)
+        self.assertEqual(legs["BUF"]["p"], 0.6213)
+        self.assertEqual(legs["GB"]["p"], round(1 - 0.6213, 4))
+        self.assertEqual(board["dashboard"]["win_prob_model"], 0.6213)
+        self.assertIn("board pWin", board["dashboard"]["note"])
+        logistic = logistic_win_prob(3.862, BOARD_SCALE)
+        self.assertNotEqual(legs["BUF"]["p"], round(logistic, 3))
+
     def test_a_bare_number_borrows_the_season_favorite(self):
         resolved = resolve_moneyline("KC", "LAR", -20, 2.5)
         self.assertEqual(resolved["source"], "board")
@@ -103,6 +116,22 @@ class BoardMarginTest(unittest.TestCase):
         self.assertEqual(list(table), ["WAS-TEN"])
         self.assertEqual(table["WAS-TEN"]["favorite"], "WAS")
         self.assertEqual(table["WAS-TEN"]["margin"], 3)
+
+    def test_board_points_replace_the_season_touchdown_total(self):
+        points, source = implied_team_points(SCORING, "KC", "LAR", {"KC": 23, "LAR": 22})
+        self.assertEqual(points, 23)
+        self.assertEqual(source, "board")
+        season, season_source = implied_team_points(SCORING, "KC", "LAR", None)
+        self.assertEqual(season, 30)
+        self.assertEqual(season_source, "season")
+        game = {"sides": [
+            {"offense": "BUF", "impliedTeamPoints": 25.7},
+            {"offense": "GB", "impliedTeamPoints": 21.5},
+        ]}
+        self.assertTrue(apply_board_implied_points(game, {"BUF": 23, "GB": 22}))
+        self.assertEqual(game["sides"][0]["impliedTeamPoints"], 23.0)
+        self.assertEqual(game["sides"][1]["impliedTeamPoints"], 22.0)
+        self.assertEqual(game["sides"][0]["impliedPointsSource"], "board")
 
     def test_load_board_margins_is_empty_when_the_file_is_missing(self):
         with tempfile.TemporaryDirectory() as folder:

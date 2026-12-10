@@ -38,10 +38,9 @@
 .pilot-band-empty{color:#8ea0ad;font-size:.75rem}
 .pilot-signal{min-width:0;max-width:100%}
 .pilot-flag{display:inline-block;max-width:100%;box-sizing:border-box;padding:4px 8px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.03em;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
-.pilot-flag-green{background:#143728;color:#b9f6d0;border:1px solid #2f8f5b}
-.pilot-flag-up{background:#123246;color:#9ad7ff;border:1px solid #2a749c}
-.pilot-flag-down{background:#3a2e14;color:#f3cc74;border:1px solid #8a6a22}
-.pilot-flag-steady{background:#1b2833;color:#c5d5e0;border:1px solid #3d5262}
+.pilot-flag-green,.pilot-flag-up{background:#143728;color:#b9f6d0;border:1px solid #2f8f5b}
+.pilot-flag-amber,.pilot-flag-down{background:#3a2e14;color:#f3cc74;border:1px solid #8a6a22}
+.pilot-flag-neutral,.pilot-flag-steady{background:#1b2833;color:#c5d5e0;border:1px solid #3d5262}
 .pilot-flag-detail{display:block;max-width:100%;margin-top:6px;color:#9fb3c2;font-size:.7rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
 .pilot-drawer td{padding:0 10px 14px 4px;background:#121e28;border-bottom:1px solid #223240}
 .pilot-drawer-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:12px;align-items:stretch;width:100%;min-width:0;max-width:100%}

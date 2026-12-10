@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "season": 2026,
   "week": 14,
-  "generatedAt": "2026-12-10T17:31:25.909Z",
+  "generatedAt": "2026-12-10T17:37:46.061Z",
   "disclaimer": "Model estimates for research and entertainment, not advice. Prices are static snapshots from regulated US sportsbooks, not live quotes. Nothing here places a bet.",
   "config": {
     "version": "fly-1",
@@ -48,9 +48,9 @@
   "state": "ready",
   "counts": {
     "shown": 1,
-    "droppedNoPrice": 334,
+    "droppedNoPrice": 333,
     "droppedStale": 0,
-    "modelOnly": 334
+    "modelOnly": 333
   },
   "rows": [
     {
@@ -68,35 +68,35 @@
       "threshold": null,
       "lineType": "plus",
       "pushAt": null,
-      "price": 900,
+      "price": 950,
       "book": "BetRivers",
       "bookKey": "betrivers",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "BetRivers",
           "bookKey": "betrivers",
-          "price": 900,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "price": 950,
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
-      "impBook": 0.1,
-      "mktP": 0.087,
+      "impBook": 0.0952,
+      "mktP": 0.0828,
       "pModel": 0.1324,
-      "fairP": 0.1029,
-      "edgePp": 0.29,
-      "evPct": 2.9,
-      "modelGapPp": 4.54,
+      "fairP": 0.1002,
+      "edgePp": 0.49,
+      "evPct": 5.2,
+      "modelGapPp": 4.96,
       "components": {
         "M": 91.7,
         "V": 45.6,
         "S": 50,
         "T": 35.7,
-        "P": 42.9
+        "P": 50.6
       },
       "roleCertainty": 0.81,
-      "score": 43.2,
+      "score": 45.1,
       "tierGrade": "C",
       "flags": [
         "single-book",
@@ -109,6 +109,7 @@
       "frozen": false,
       "drivers": [
         "NE give up +35% TDs to WRs vs avg",
+        "Model 13.2% vs market 8.3% at +950 BetRivers (+5.2% EV)",
         "Snaps 50"
       ],
       "rank": 1
@@ -131,14 +132,14 @@
       "price": 650,
       "book": "DraftKings",
       "bookKey": "draftkings",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "DraftKings",
           "bookKey": "draftkings",
           "price": 650,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.1333,
@@ -175,6 +176,67 @@
       "rank": 2
     },
     {
+      "id": "wk14:401873109:4695193:atd:null",
+      "gameId": "401873109",
+      "kickoffUtc": "2026-12-11T01:15Z",
+      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
+      "espnId": "4695193",
+      "name": "Efton Chism III",
+      "team": "NE",
+      "opp": "MIN",
+      "pos": "WR",
+      "tier": "WR4",
+      "market": "atd",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 3000,
+      "book": "Fanatics",
+      "bookKey": "fanatics",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
+      "books": [
+        {
+          "book": "Fanatics",
+          "bookKey": "fanatics",
+          "price": 3000,
+          "asOf": "Dec 10, 12:34 PM ET"
+        }
+      ],
+      "impBook": 0.0323,
+      "mktP": 0.0288,
+      "pModel": 0.148,
+      "fairP": 0.0705,
+      "edgePp": 3.83,
+      "evPct": 118.6,
+      "modelGapPp": 11.92,
+      "components": {
+        "M": 0,
+        "V": 61.4,
+        "S": 50,
+        "T": 3.6,
+        "P": 100
+      },
+      "roleCertainty": 0.69,
+      "score": 31.3,
+      "tierGrade": null,
+      "flags": [
+        "single-book",
+        "cov-stale",
+        "no-snaps"
+      ],
+      "status": "Active",
+      "priced": true,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Model 14.8% vs market 2.9% at +3000 Fanatics (+118.6% EV)",
+        "1 WR out (A.J. Brown) frees ~0.9 touches/g (+25%)",
+        "Snaps 50"
+      ],
+      "rank": 3
+    },
+    {
       "id": "wk14:401873109:2991662:atd:null",
       "gameId": "401873109",
       "kickoffUtc": "2026-12-11T01:15Z",
@@ -192,14 +254,14 @@
       "price": 525,
       "book": "Fanatics",
       "bookKey": "fanatics",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "Fanatics",
           "bookKey": "fanatics",
           "price": 525,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.16,
@@ -232,66 +294,6 @@
         "1 WR out (A.J. Brown) frees ~1.7 touches/g (+37%)",
         "Snaps 50"
       ],
-      "rank": 3
-    },
-    {
-      "id": "wk14:401873109:4565185:atd:null",
-      "gameId": "401873109",
-      "kickoffUtc": "2026-12-11T01:15Z",
-      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
-      "espnId": "4565185",
-      "name": "Tai Felton",
-      "team": "MIN",
-      "opp": "NE",
-      "pos": "WR",
-      "tier": "WR3",
-      "market": "atd",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 950,
-      "book": "DraftKings",
-      "bookKey": "draftkings",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
-      "books": [
-        {
-          "book": "DraftKings",
-          "bookKey": "draftkings",
-          "price": 950,
-          "asOf": "Dec 10, 12:02 PM ET"
-        }
-      ],
-      "impBook": 0.0952,
-      "mktP": 0.085,
-      "pModel": 0.026,
-      "fairP": 0.0644,
-      "edgePp": -3.08,
-      "evPct": -32.4,
-      "modelGapPp": -5.9,
-      "components": {
-        "M": 91.7,
-        "V": 27.7,
-        "S": 50,
-        "T": 35.7,
-        "P": 0
-      },
-      "roleCertainty": 0.81,
-      "score": 29.8,
-      "tierGrade": null,
-      "flags": [
-        "single-book",
-        "cov-stale",
-        "no-snaps"
-      ],
-      "status": "Active",
-      "priced": true,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "NE give up +35% TDs to WRs vs avg",
-        "Snaps 50"
-      ],
       "rank": 4
     },
     {
@@ -312,14 +314,14 @@
       "price": 2800,
       "book": "DraftKings",
       "bookKey": "draftkings",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "DraftKings",
           "bookKey": "draftkings",
           "price": 2800,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.0345,
@@ -372,14 +374,14 @@
       "price": 280,
       "book": "DraftKings",
       "bookKey": "draftkings",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "DraftKings",
           "bookKey": "draftkings",
           "price": 280,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.2632,
@@ -432,14 +434,14 @@
       "price": 475,
       "book": "DraftKings",
       "bookKey": "draftkings",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "DraftKings",
           "bookKey": "draftkings",
           "price": 475,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.1739,
@@ -492,14 +494,14 @@
       "price": 1400,
       "book": "DraftKings",
       "bookKey": "draftkings",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "DraftKings",
           "bookKey": "draftkings",
           "price": 1400,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.0667,
@@ -552,14 +554,14 @@
       "price": 800,
       "book": "FanDuel",
       "bookKey": "fanduel",
-      "priceAsOf": "Dec 10, 12:02 PM ET",
-      "priceAsOfEt": "Dec 10, 12:02 PM ET",
+      "priceAsOf": "Dec 10, 12:34 PM ET",
+      "priceAsOfEt": "Dec 10, 12:34 PM ET",
       "books": [
         {
           "book": "FanDuel",
           "bookKey": "fanduel",
           "price": 800,
-          "asOf": "Dec 10, 12:02 PM ET"
+          "asOf": "Dec 10, 12:34 PM ET"
         }
       ],
       "impBook": 0.1111,
@@ -13601,62 +13603,6 @@
       "inTop10AtFreeze": false
     },
     {
-      "id": "wk14:401873109:4695193:atd:null",
-      "gameId": "401873109",
-      "kickoffUtc": "2026-12-11T01:15Z",
-      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
-      "espnId": "4695193",
-      "name": "Efton Chism III",
-      "team": "NE",
-      "opp": "MIN",
-      "pos": "WR",
-      "tier": "WR4",
-      "market": "atd",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 576,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.148,
-      "mktP": 0.148,
-      "pModel": 0.148,
-      "fairP": 0.148,
-      "edgePp": 0,
-      "evPct": 0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 0,
-        "V": 61.4,
-        "S": 50,
-        "T": 3.6,
-        "P": 33.5
-      },
-      "roleCertainty": 0.73,
-      "score": 22.1,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "1 WR out (A.J. Brown) frees ~0.9 touches/g (+25%)",
-        "Snaps 50"
-      ],
-      "rank": 233,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
       "id": "wk14:401873117:3916148:rushYds:100",
       "gameId": "401873117",
       "kickoffUtc": "2026-12-13T18:00Z",
@@ -13708,7 +13654,7 @@
         "Weak: Fair 14.3% vs 14.3% implied at +601 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 234,
+      "rank": 233,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13765,7 +13711,7 @@
         "Weak: Fair 19% vs 19% implied at +425 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 235,
+      "rank": 234,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13822,7 +13768,7 @@
         "Snaps 50",
         "SEA implied 24 pts"
       ],
-      "rank": 236,
+      "rank": 235,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13878,7 +13824,7 @@
         "Weak: Fair 8.2% vs 8.2% implied at +1120 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 237,
+      "rank": 236,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13934,7 +13880,7 @@
         "Weak: Fair 5.8% vs 5.8% implied at +1631 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 238,
+      "rank": 237,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13990,7 +13936,7 @@
         "Weak: Fair 14.5% vs 14.5% implied at +591 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 239,
+      "rank": 238,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14046,7 +13992,7 @@
         "Weak: Fair 16.1% vs 16.1% implied at +519 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 240,
+      "rank": 239,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14102,7 +14048,7 @@
         "Weak: Fair 8.2% vs 8.2% implied at +1120 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 241,
+      "rank": 240,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14158,7 +14104,7 @@
         "Weak: Fair 3% vs 3% implied at +3189 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 242,
+      "rank": 241,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14214,7 +14160,7 @@
         "KC implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 243,
+      "rank": 242,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14269,7 +14215,7 @@
         "Weak: Fair 3.3% vs 3.3% implied at +2936 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 244,
+      "rank": 243,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14324,7 +14270,7 @@
         "Weak: Fair 3.5% vs 3.5% implied at +2728 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 245,
+      "rank": 244,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14380,7 +14326,7 @@
         "KC implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 246,
+      "rank": 245,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14437,7 +14383,7 @@
         "Weak: Fair 5.6% vs 5.6% implied at +1687 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 247,
+      "rank": 246,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14493,7 +14439,7 @@
         "Weak: Fair 3.6% vs 3.6% implied at +2657 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 248,
+      "rank": 247,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14549,7 +14495,7 @@
         "Weak: Fair 24.4% vs 24.4% implied at +310 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 249,
+      "rank": 248,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14605,7 +14551,7 @@
         "Weak: Fair 14.9% vs 14.9% implied at +572 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 250,
+      "rank": 249,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14662,7 +14608,7 @@
         "Weak: Fair 10.6% vs 10.6% implied at +845 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 251,
+      "rank": 250,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14718,7 +14664,7 @@
         "Weak: Fair 8.9% vs 8.9% implied at +1019 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 252,
+      "rank": 251,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14774,7 +14720,7 @@
         "Weak: Fair 18.6% vs 18.6% implied at +438 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 253,
+      "rank": 252,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14830,7 +14776,7 @@
         "Weak: Fair 4.1% vs 4.1% implied at +2363 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 254,
+      "rank": 253,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14885,7 +14831,7 @@
         "Weak: Fair 12.2% vs 12.2% implied at +718 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 255,
+      "rank": 254,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14942,7 +14888,7 @@
         "Weak: Fair 6.4% vs 6.4% implied at +1464 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 256,
+      "rank": 255,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14999,7 +14945,7 @@
         "Weak: Fair 25.3% vs 25.3% implied at +295 Model",
         "Weak: Matchup 43.3"
       ],
-      "rank": 257,
+      "rank": 256,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15056,7 +15002,7 @@
         "Snaps 50",
         "SEA implied 24 pts"
       ],
-      "rank": 258,
+      "rank": 257,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15112,7 +15058,7 @@
         "Weak: Fair 16.4% vs 16.4% implied at +510 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 259,
+      "rank": 258,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15168,7 +15114,7 @@
         "Weak: Fair 12.7% vs 12.7% implied at +686 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 260,
+      "rank": 259,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15224,7 +15170,7 @@
         "Weak: Fair 6.6% vs 6.6% implied at +1419 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 261,
+      "rank": 260,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15279,7 +15225,7 @@
         "Weak: Fair 5.5% vs 5.5% implied at +1730 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 262,
+      "rank": 261,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15335,7 +15281,7 @@
         "Weak: Fair 13.5% vs 13.5% implied at +643 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 263,
+      "rank": 262,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15392,7 +15338,7 @@
         "Weak: Fair 6.6% vs 6.6% implied at +1418 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 264,
+      "rank": 263,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15448,7 +15394,7 @@
         "Weak: Fair 4.7% vs 4.7% implied at +2022 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 265,
+      "rank": 264,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15505,7 +15451,7 @@
         "Weak: Fair 9% vs 9% implied at +1005 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 266,
+      "rank": 265,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15562,7 +15508,7 @@
         "Weak: Fair 23.2% vs 23.2% implied at +331 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 267,
+      "rank": 266,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15618,7 +15564,7 @@
         "Weak: Fair 14.2% vs 14.2% implied at +603 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 268,
+      "rank": 267,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15675,7 +15621,7 @@
         "Weak: Fair 17.1% vs 17.1% implied at +485 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 269,
+      "rank": 268,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15731,7 +15677,7 @@
         "Weak: Fair 24.4% vs 24.4% implied at +310 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 270,
+      "rank": 269,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15787,7 +15733,7 @@
         "Weak: Fair 17.2% vs 17.2% implied at +480 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 271,
+      "rank": 270,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15843,7 +15789,7 @@
         "Weak: Fair 19% vs 19% implied at +426 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 272,
+      "rank": 271,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15900,7 +15846,7 @@
         "Weak: Fair 22.2% vs 22.2% implied at +351 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 273,
+      "rank": 272,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15956,7 +15902,7 @@
         "Weak: Fair 6.7% vs 6.7% implied at +1396 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 274,
+      "rank": 273,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16012,7 +15958,7 @@
         "Weak: Fair 18.7% vs 18.7% implied at +434 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 275,
+      "rank": 274,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16069,7 +16015,7 @@
         "Weak: Fair 10.2% vs 10.2% implied at +883 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 276,
+      "rank": 275,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16125,7 +16071,7 @@
         "Weak: Fair 4.5% vs 4.5% implied at +2138 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 277,
+      "rank": 276,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16182,7 +16128,7 @@
         "Weak: Fair 10.6% vs 10.6% implied at +845 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 278,
+      "rank": 277,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16238,7 +16184,7 @@
         "Weak: Fair 15% vs 15% implied at +568 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 279,
+      "rank": 278,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16294,7 +16240,7 @@
         "Weak: Fair 12.7% vs 12.7% implied at +689 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 280,
+      "rank": 279,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16350,7 +16296,7 @@
         "Weak: Fair 20.1% vs 20.1% implied at +398 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 281,
+      "rank": 280,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16407,7 +16353,7 @@
         "Weak: Fair 4.6% vs 4.6% implied at +2098 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 282,
+      "rank": 281,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16463,7 +16409,7 @@
         "Weak: Fair 7.2% vs 7.2% implied at +1298 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 283,
+      "rank": 282,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16519,7 +16465,7 @@
         "Weak: Fair 14.8% vs 14.8% implied at +575 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 284,
+      "rank": 283,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16575,7 +16521,7 @@
         "Weak: Fair 20.8% vs 20.8% implied at +380 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 285,
+      "rank": 284,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16632,7 +16578,7 @@
         "Weak: Fair 7.1% vs 7.1% implied at +1303 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 286,
+      "rank": 285,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16689,7 +16635,7 @@
         "Weak: Fair 9.5% vs 9.5% implied at +959 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 287,
+      "rank": 286,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16745,7 +16691,7 @@
         "Weak: Fair 6% vs 6% implied at +1574 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 288,
+      "rank": 287,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16801,7 +16747,7 @@
         "Weak: Fair 10.5% vs 10.5% implied at +856 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 289,
+      "rank": 288,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16858,7 +16804,7 @@
         "Weak: Fair 5.7% vs 5.7% implied at +1648 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 290,
+      "rank": 289,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16914,7 +16860,7 @@
         "Weak: Fair 26.6% vs 26.6% implied at +276 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 291,
+      "rank": 290,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16971,7 +16917,7 @@
         "Weak: Fair 25.4% vs 25.4% implied at +293 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 292,
+      "rank": 291,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17027,7 +16973,7 @@
         "Weak: Fair 5.8% vs 5.8% implied at +1617 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 293,
+      "rank": 292,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17084,7 +17030,7 @@
         "Weak: Fair 6.7% vs 6.7% implied at +1388 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 294,
+      "rank": 293,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17140,7 +17086,7 @@
         "Weak: Fair 5.8% vs 5.8% implied at +1637 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 295,
+      "rank": 294,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17196,7 +17142,7 @@
         "Weak: Fair 9.8% vs 9.8% implied at +926 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 296,
+      "rank": 295,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17252,7 +17198,7 @@
         "Weak: Fair 20.5% vs 20.5% implied at +387 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 297,
+      "rank": 296,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17308,7 +17254,7 @@
         "Weak: Fair 4.4% vs 4.4% implied at +2154 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 298,
+      "rank": 297,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17364,7 +17310,7 @@
         "Weak: Fair 27.5% vs 27.5% implied at +264 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 299,
+      "rank": 298,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17420,7 +17366,7 @@
         "Weak: Fair 4.2% vs 4.2% implied at +2294 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 300,
+      "rank": 299,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17477,7 +17423,7 @@
         "Weak: Fair 6.8% vs 6.8% implied at +1369 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 301,
+      "rank": 300,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17534,7 +17480,7 @@
         "Weak: Fair 25.9% vs 25.9% implied at +287 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 302,
+      "rank": 301,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17591,7 +17537,7 @@
         "Weak: Fair 16.9% vs 16.9% implied at +490 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 303,
+      "rank": 302,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17647,7 +17593,7 @@
         "Weak: Fair 6.7% vs 6.7% implied at +1399 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 304,
+      "rank": 303,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17702,7 +17648,7 @@
         "Weak: Fair 3.7% vs 3.7% implied at +2641 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 305,
+      "rank": 304,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17758,7 +17704,7 @@
         "Weak: Fair 15% vs 15% implied at +566 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 306,
+      "rank": 305,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17814,7 +17760,7 @@
         "Weak: Fair 6.3% vs 6.3% implied at +1490 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 307,
+      "rank": 306,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17871,7 +17817,7 @@
         "Weak: Fair 4.1% vs 4.1% implied at +2345 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 308,
+      "rank": 307,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17927,7 +17873,7 @@
         "Weak: Fair 7.6% vs 7.6% implied at +1218 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 309,
+      "rank": 308,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17983,7 +17929,7 @@
         "Weak: Fair 11.8% vs 11.8% implied at +748 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 310,
+      "rank": 309,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18039,7 +17985,7 @@
         "Weak: Fair 6.1% vs 6.1% implied at +1528 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 311,
+      "rank": 310,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18095,7 +18041,7 @@
         "Weak: Fair 7% vs 7% implied at +1332 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 312,
+      "rank": 311,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18152,7 +18098,7 @@
         "Weak: Fair 3.6% vs 3.6% implied at +2717 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 313,
+      "rank": 312,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18209,7 +18155,7 @@
         "Weak: Fair 4.5% vs 4.5% implied at +2136 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 314,
+      "rank": 313,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18265,7 +18211,7 @@
         "Weak: Fair 9.2% vs 9.2% implied at +986 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 315,
+      "rank": 314,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18321,7 +18267,7 @@
         "Weak: Fair 3.2% vs 3.2% implied at +3070 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 316,
+      "rank": 315,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18378,7 +18324,7 @@
         "Weak: Fair 10.2% vs 10.2% implied at +880 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 317,
+      "rank": 316,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18434,7 +18380,7 @@
         "Weak: Fair 21.4% vs 21.4% implied at +368 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 318,
+      "rank": 317,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18491,7 +18437,7 @@
         "Weak: Fair 6% vs 6% implied at +1556 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 319,
+      "rank": 318,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18548,7 +18494,7 @@
         "Weak: Fair 3.7% vs 3.7% implied at +2620 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 320,
+      "rank": 319,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18604,7 +18550,7 @@
         "Weak: Fair 17.3% vs 17.3% implied at +478 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 321,
+      "rank": 320,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18661,7 +18607,7 @@
         "Weak: Fair 13.9% vs 13.9% implied at +619 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 322,
+      "rank": 321,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18718,7 +18664,7 @@
         "Weak: Fair 19.9% vs 19.9% implied at +402 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 323,
+      "rank": 322,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18775,7 +18721,7 @@
         "Weak: Fair 16.7% vs 16.7% implied at +500 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 324,
+      "rank": 323,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18831,7 +18777,7 @@
         "Weak: Fair 5% vs 5% implied at +1885 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 325,
+      "rank": 324,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18887,7 +18833,7 @@
         "Weak: Fair 15% vs 15% implied at +569 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 326,
+      "rank": 325,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18943,7 +18889,7 @@
         "Weak: Fair 7.9% vs 7.9% implied at +1172 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 327,
+      "rank": 326,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18999,7 +18945,7 @@
         "Weak: Fair 15.7% vs 15.7% implied at +536 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 328,
+      "rank": 327,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19056,7 +19002,7 @@
         "Weak: Fair 13.1% vs 13.1% implied at +665 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 329,
+      "rank": 328,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19113,7 +19059,7 @@
         "Weak: Fair 8.2% vs 8.2% implied at +1119 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 330,
+      "rank": 329,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19170,7 +19116,7 @@
         "Weak: Fair 4.1% vs 4.1% implied at +2336 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 331,
+      "rank": 330,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19227,7 +19173,7 @@
         "Weak: Fair 3.2% vs 3.2% implied at +3005 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 332,
+      "rank": 331,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19283,7 +19229,7 @@
         "Weak: Fair 11.3% vs 11.3% implied at +784 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 333,
+      "rank": 332,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19340,7 +19286,7 @@
         "Weak: Fair 8.9% vs 8.9% implied at +1030 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 334,
+      "rank": 333,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     }
@@ -19560,12 +19506,6 @@
       "name": "Efton Chism III",
       "team": "NE",
       "reason": "no price",
-      "market": "atd"
-    },
-    {
-      "name": "Efton Chism III",
-      "team": "NE",
-      "reason": "no price",
       "market": "td2"
     },
     {
@@ -26201,7 +26141,7 @@
     {
       "name": "Jordan Mason",
       "team": "MIN",
-      "reason": "odds",
+      "reason": "no price",
       "market": "atd"
     },
     {
@@ -26251,6 +26191,12 @@
       "team": "MIN",
       "reason": "no price",
       "market": "rec"
+    },
+    {
+      "name": "Tai Felton",
+      "team": "MIN",
+      "reason": "no price",
+      "market": "atd"
     },
     {
       "name": "Tai Felton",

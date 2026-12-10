@@ -4,6 +4,7 @@ import { fileForWeek } from '../data/weekFiles.js'
 import AvailTag from '../AvailTag.jsx'
 import { useAvailability } from './statusContext.js'
 import { bindHistoryPlayers } from './bindHistory.js'
+import ColorLegend from './ColorLegend.jsx'
 import { signalForTouchdownCard, touchdownFlagClass, touchdownFlagDetail, touchdownSignalsFromGames } from './ramsChiefsPilot.js'
 import { chanceText, displayFlavor, priceText } from './tdRiskBoard.js'
 import { aggregateWeekTouchdowns, filterWeekTouchdowns } from './weekTouchdowns.js'
@@ -88,8 +89,9 @@ export default function WeeklyTouchdowns({ data, matchups, roster, onOpenGame })
 
   return <section className="weekly-flyers" aria-label="Week Touchdowns">
     <p className="weekly-flyers-disclaimer">{disclaimer}</p>
+    <ColorLegend />
     <p className="weekly-flyers-intro">Every player on this week’s Touchdowns boards, prepared the same way as the in-game tab. One row per player, at that player’s highest touchdown probability. Out, inactive, doubtful, and backup quarterbacks are left off.</p>
-    {(stale?.stale || stale?.copyNote) ? <p className="td-stale" role="status"><strong>Stale touchdown coverage</strong><span>{stale.copyNote || stale.staleNote || 'This week’s touchdown coverage file is marked stale.'}</span></p> : null}
+    {(stale?.stale || stale?.copyNote) ? <p className="td-stale" role="status"><strong>Stale coverage is off.</strong><span>2025 man/zone rates and the carried-forward defensive mix are not applied to these chances.</span></p> : null}
     {!risk.matched ? <p className="weekly-empty">Touchdown board for Week {week ?? '—'} is coming soon.</p> : <>
       <div className="weekly-flyers-strip">
         <span>Week {week ?? 'n/a'} · {matchups?.length || 0} games</span>
