@@ -169,6 +169,31 @@ class ParlayIntegrityTest(unittest.TestCase):
         kamara = next(leg for leg in game["legs"] if leg["id"] == "prop:kamara")
         self.assertEqual(kamara["mu"], 72.4)
 
+    def test_backfill_replaces_a_stale_moneyline_probability(self):
+        existing = {
+            "game": "BUF-GB",
+            "legs": [
+                {"id": "ml:BUF", "kind": "ml", "team": "BUF", "market": "ML", "player": "Bills moneyline", "p": 0.819, "rating": 82, "price": -148, "priced": True},
+            ],
+            "safe_overlap_cards": [],
+            "corr": {},
+            "dashboard": {"marginSource": "season"},
+        }
+        generated = {
+            "legs": [
+                {"id": "ml:BUF", "kind": "ml", "team": "BUF", "market": "ML", "player": "Bills moneyline", "p": 0.6213, "rating": 62, "center": 23.0},
+            ],
+            "dashboard": {"marginSource": "board", "favorite": "BUF", "win_prob_model": 0.6213, "awayPoints": 23.0, "homePoints": 22.0, "margin": 3.9, "boardMargin": 3.9, "note": "board pWin"},
+            "corr": {},
+            "dropped": [],
+        }
+        filled = backfill_parlay_game(existing, generated)
+        buf = next(leg for leg in filled["legs"] if leg["id"] == "ml:BUF")
+        self.assertEqual(buf["p"], 0.6213)
+        self.assertEqual(buf["rating"], 62)
+        self.assertEqual(buf["price"], -148)
+        self.assertEqual(filled["dashboard"]["win_prob_model"], 0.6213)
+
     def test_backfill_without_a_generated_game_still_scores_cards(self):
         game = {
             "game": "BUF-MIA",

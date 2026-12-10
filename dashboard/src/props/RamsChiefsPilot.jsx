@@ -1,5 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import AvailTag from '../AvailTag.jsx'
+import { breakoutRating } from './breakout.js'
+import ColorLegend from './ColorLegend.jsx'
 import {
   buildPilotProfile,
   cellTone,
@@ -9,13 +11,19 @@ import {
   selectNotableBreakouts,
   selectNotableFlyers,
   selectView,
+  supportFlagClass,
   tdTotal,
   weekCell,
 } from './ramsChiefsPilot.js'
 import './ramsChiefsPilot.css'
 
+function bandUnit(metric) {
+  if (metric === 'td') return 'TD'
+  if (metric === 'rec') return 'rec'
+  return 'yd'
+}
 function bandAria(band, metric) {
-  const unit = metric === 'td' ? 'TD' : 'yd'
+  const unit = bandUnit(metric)
   return `P26 ${formatStat(band.p26, metric)}, median ${formatStat(band.median, metric)}, P75 ${formatStat(band.p75, metric)}, breakout average ${formatStat(band.breakoutAvg, metric)} ${unit}`
 }
 
@@ -27,7 +35,7 @@ function bandDetail(band, metric) {
 
 function BreakoutBand({ band, metric, compact = false }) {
   if (!band) return <span className="pilot-band-empty">Fewer than 4 games</span>
-  const unit = metric === 'td' ? 'TD' : 'yd'
+  const unit = bandUnit(metric)
   const pct = value => {
     const scale = band.scale || 1
     return Math.max(0, Math.min(100, (value / scale) * 100))
@@ -65,10 +73,11 @@ function BreakoutBand({ band, metric, compact = false }) {
   </div>
 }
 
-function SignalFlag({ signal }) {
-  if (!signal) return null
+function SignalFlag({ signal, side = 'over' }) {
+  const flag = supportFlagClass(signal, side)
+  if (!flag) return null
   return <div className="pilot-signal">
-    <span className={`pilot-flag pilot-flag-${signal.tone}`}>{signal.label}</span>
+    <span className={flag}>{signal.label}</span>
     {signal.detail ? <span className="pilot-flag-detail">{signal.detail}</span> : null}
   </div>
 }
@@ -125,7 +134,7 @@ function WeekDrawer({ profile, metric, band, signal, onOpen, player }) {
 
 function ProjectionCell({ view }) {
   const metric = view?.metric
-  const unit = metric === 'td' ? 'TD' : 'yd'
+  const unit = bandUnit(metric)
   const digits = metric === 'td' ? 2 : 1
   const value = view?.projection
   const shown = formatStat(value ?? view?.seasonAvg, metric, digits)
@@ -167,6 +176,7 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
     })
   }
   return <section className="pilot-board" aria-label={title}>
+    <ColorLegend />
     <div className="pilot-head">
       <div>
         <span className="pilot-pill">Pilot</span>
@@ -203,7 +213,7 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
                   <button type="button" className="pilot-chevron" aria-expanded={open} aria-controls={drawerId} onClick={() => toggle(id)}>{open ? '▾' : '▸'}</button>
                   <div className="pilot-player-copy">
                     <strong>{player.name}<AvailTag tag={player.availabilityTag} />{(player.gate?.note==='Shared role'||player.gate?.note==='Backup')&&<em className={player.gate.note==='Shared role'?'role-shared':'role-backup'}>{player.gate.note}</em>}</strong>
-                    <small>{profile.team} · {profile.position} · {profile.gamesPlayed} GP{player.availabilityState === 'out' ? ` · ${player.injury || 'Out'}` : ''}</small>
+                    <small>{profile.team} · {profile.position} · {profile.gamesPlayed} GP{(() => { const index = player.breakoutScore ?? breakoutRating(player); return index == null ? '' : ` · breakout index ${index}` })()}{player.availabilityState === 'out' ? ` · ${player.injury || 'Out'}` : ''}</small>
                   </div>
                 </div>
               </td>
@@ -296,7 +306,7 @@ export function NotableFlyers({ flyers, profiles, scorers }) {
             </div>
           </div>
           <div className="pilot-pills">
-            {signal ? <span className={`pilot-flag pilot-flag-${signal.tone}`}>{signal.label}</span> : null}
+            {signal ? <span className={supportFlagClass(signal) || 'pilot-flag pilot-flag-neutral'}>{signal.label}</span> : null}
             <span className="pilot-mini">In Flyers tab</span>
             <span className="pilot-mini is-tab">{tabPill(match.tabs)}</span>
           </div>
@@ -307,15 +317,16 @@ export function NotableFlyers({ flyers, profiles, scorers }) {
   </section>
 }
 
-export function PilotLegContext({ profile, view }) {
+export function PilotLegContext({ profile, view, side = 'over' }) {
   const shown = view || profile?.yards
   if (!shown) return null
   const signal = shown.signal
   const note = signal?.detail || signal?.note || ''
   const title = [signal?.detail, signal?.note].filter((value, index, list) => value && list.indexOf(value) === index).join(' — ')
+  const flag = supportFlagClass(signal, side)
   return <div className="pilot-leg-context">
     <BreakoutBand band={shown.band} metric={shown.metric} compact />
-    {signal?.label ? <span className={`pilot-flag pilot-flag-${signal.tone || 'steady'}`}>{signal.label}</span> : null}
+    {flag ? <span className={flag}>{signal.label}</span> : null}
     {note ? <span className="pilot-leg-note" title={title}>{note}</span> : null}
   </div>
 }

@@ -8,6 +8,8 @@ import {
   isRepeatableCeiling,
   legMatchesPilotFilters,
   legStatFamily,
+  legView,
+  supportTone,
   profileForLeg,
   quantile,
   recentWeekRows,
@@ -136,7 +138,8 @@ test('parlay leg filters use the leg market and the matching signal', () => {
   const receptions = { player: 'Kyren Williams', team: 'LAR', market: 'Receptions' }
   assert.equal(legStatFamily(rush), 'rushYds')
   assert.equal(legStatFamily(rec), 'recYds')
-  assert.equal(legStatFamily(receptions), 'other')
+  assert.equal(legStatFamily(receptions), 'rec')
+  assert.equal(legView({ ...profile, receptions: { metric: 'rec', signal: { breakout: false } } }, receptions).metric, 'rec')
   assert.equal(legMatchesPilotFilters(profile, rush, { status: 'all', stat: 'all' }), true)
   assert.equal(legMatchesPilotFilters(profile, rush, { status: 'all', stat: 'passYds' }), false)
   assert.equal(legMatchesPilotFilters(profile, rush, { status: 'breakout', stat: 'rushYds' }), true)
@@ -285,17 +288,20 @@ test('touchdown risk-scale cards take the touchdown signal and its flag color', 
   const steady = signalForTouchdownCard(flags, { player: 'Davante Adams', team: 'LAR' })
   assert.equal(explosion.label, 'ROLE SHIFT ↑ TD EXPLOSION')
   assert.equal(explosion.tone, 'up')
-  assert.equal(touchdownFlagClass(explosion), 'pilot-flag pilot-flag-up')
+  assert.equal(touchdownFlagClass(explosion), 'pilot-flag pilot-flag-green')
+  assert.equal(supportTone(explosion, 'under'), 'against')
   assert.match(touchdownFlagDetail(explosion), /Last 3/)
   assert.equal(drought.label, 'TD DROUGHT')
   assert.equal(drought.tone, 'down')
-  assert.equal(touchdownFlagClass(drought), 'pilot-flag pilot-flag-down')
+  assert.equal(touchdownFlagClass(drought), 'pilot-flag pilot-flag-amber')
+  assert.equal(touchdownFlagClass(drought, 'under'), 'pilot-flag pilot-flag-green')
+  assert.equal(supportTone(drought, 'under'), 'support')
   assert.equal(floor.label, 'ELITE TD FLOOR')
   assert.equal(floor.tone, 'green')
   assert.equal(touchdownFlagClass(floor), 'pilot-flag pilot-flag-green')
   assert.equal(steady.label, 'STEADY ROLE')
   assert.equal(steady.tone, 'steady')
-  assert.equal(touchdownFlagClass(steady), 'pilot-flag pilot-flag-steady')
+  assert.equal(touchdownFlagClass(steady), 'pilot-flag pilot-flag-neutral')
   assert.equal(touchdownFlagDetail(steady), '')
   const yards = buildPilotProfile({
     id: 'kyren',
@@ -359,7 +365,7 @@ test('week 13 touchdown cards resolve a saved-game flag for every matchup', () =
     assert.ok(flagged.length >= minimum, `expected ${key} anytime cards to carry a flag, got ${flagged.length}`)
     for (const row of flagged) {
       assert.notEqual(row.signal.kind, 'limited')
-      assert.match(touchdownFlagClass(row.signal), /^pilot-flag pilot-flag-(up|green|down|steady)$/)
+      assert.match(touchdownFlagClass(row.signal), /^pilot-flag pilot-flag-(green|amber|neutral)$/)
       assert.match(row.signal.label, /ROLE SHIFT|ELITE|REPEATABLE|TD DROUGHT|TD DIP|STEADY ROLE/)
     }
     return flagged

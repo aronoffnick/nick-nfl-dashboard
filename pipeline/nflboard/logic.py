@@ -628,6 +628,36 @@ def implied_points(scoring, offense, defense):
     return 0.5 * (off + allowed)
 
 
+def implied_team_points(scoring, offense, defense, board_points=None):
+    """Board projected points when that side has them, otherwise the season blend.
+
+    The touchdown caption and the team touchdown scale both read this so a
+    board total of 23.0 is not shown beside a season blend of 25.7.
+    """
+    if isinstance(board_points, dict) and board_points.get(offense) is not None:
+        return board_points.get(offense), "board"
+    return implied_points(scoring, offense, defense), "season"
+
+
+def apply_board_implied_points(game, points) -> bool:
+    """Write board projected points onto a saved touchdown game's captions."""
+    if not isinstance(game, dict) or not isinstance(points, dict):
+        return False
+    changed = False
+    for side in game.get("sides") or []:
+        if not isinstance(side, dict):
+            continue
+        offense = side.get("offense")
+        if offense not in points or points.get(offense) is None:
+            continue
+        shown = round_num(points[offense], 1)
+        if side.get("impliedTeamPoints") != shown or side.get("impliedPointsSource") != "board":
+            side["impliedTeamPoints"] = shown
+            side["impliedPointsSource"] = "board"
+            changed = True
+    return changed
+
+
 def _td_allowed(stats: pd.DataFrame, defense: str) -> dict:
     block = stats[stats["opponent_team"] == defense]
     games = int(block["game_id"].nunique()) if len(block) else 0
@@ -766,7 +796,7 @@ def _usage_td_multiplier(player, features):
     return feature_multiplier(weight, direction)
 
 
-def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None, features=None):
+def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustments, depth_roles=None, starters=None, features=None, board_points=None):
     allowed = {
         away: _td_allowed(stats, home),
         home: _td_allowed(stats, away),
@@ -792,7 +822,7 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
             if mult is not None:
                 lam *= mult
             lambdas.append((player, lam))
-        implied = implied_points(scoring, offense, defense)
+        implied, implied_source = implied_team_points(scoring, offense, defense, board_points)
         implied_tds = None if implied is None else implied / 7
         total_lambda = sum(lam for _, lam in lambdas)
         team_scale = 1.0
@@ -869,6 +899,7 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
             "offense": offense,
             "defense": defense,
             "impliedTeamPoints": round_num(implied, 1),
+            "impliedPointsSource": None if implied is None else implied_source,
             "defenseGames": info["games"],
             "tdsAllowedByPosition": info["byPos"],
             "positionsSkipped": skipped,
@@ -1106,6 +1137,7 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
             side_p = resolved["probs"][abbr]
             center = shown_points(abbr, pts)
             record = scoring.get(abbr, {}).get("record") or ""
+            places = 4 if resolved.get("probSource") == "pWin" else 3
             legs.append({
                 "id": f"ml:{abbr}",
                 "kind": "ml",
@@ -1117,7 +1149,7 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
                 "line": None,
                 "label": f"{nickname(abbr)} moneyline",
                 "card_label": f"{nickname(abbr)} moneyline",
-                "p": round_num(side_p, 3),
+                "p": round_num(side_p, places),
                 "center": round_num(center, 1),
                 "center_kind": "implied points",
                 "season": record,
@@ -1135,7 +1167,9 @@ def parlay_game(away, home, meta, players, scoring, margins=None, board_margin=N
         annotate_value(leg)
     prop_legs = [leg for leg in legs if leg["kind"] == "prop"]
     corr, detail = build_corr(legs, players, margins)
-    if margin_source == "board":
+    if resolved is not None and resolved.get("probSource") == "pWin":
+        margin_note = "Win chance is the board pWin, the same number as the pre-kickoff board, not a sportsbook price."
+    elif margin_source == "board":
         margin_note = "Win chance is a logistic of the board margin, not a sportsbook price."
     else:
         margin_note = "Win chance is a logistic of the season-scoring margin, not a sportsbook price."
@@ -1474,13 +1508,14 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
                     scatter_row["careerAttempts"] = spec.get("careerAttempts")
             scatter_games.setdefault(key, {"players": []})
             scatter_games[key]["players"].append(scatter_row)
-        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter, features=features)
+        margin = None if not board_margins else board_margins.get(key)
+        touchdown = touchdown_game(away, home, meta, roster, factors, scoring, hist, adjustments, depth_roles=depth_roles, starters=qb_starter, features=features, board_points=None if not margin else margin.get("points"))
         parlay = parlay_game(
             away, home, meta,
             [player for player in roster if not player.get("skipParlay")],
             scoring,
             margins=margins,
-            board_margin=None if not board_margins else board_margins.get(key),
+            board_margin=margin,
         )
         _stamp_leg_features(parlay, features)
         if parlay_held:
