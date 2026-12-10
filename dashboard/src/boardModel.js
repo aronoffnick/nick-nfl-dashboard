@@ -1,7 +1,7 @@
 import { kickedOff } from '../api/picksCore.js'
 import { teamFeed } from './props/availability.js'
 import { applyTeamStarter } from './props/qbStarter.js'
-import { HFA, marketHomeMargin, pointDiffs, predictMargin, qb1Situation } from './props/gamePredict.js'
+import { HFA, marketHomeMargin, marketImpliedPoints, pointDiffs, predictMargin, qb1Situation } from './props/gamePredict.js'
 import { scatterGameKey } from './props/scatterCheck.js'
 
 const metrics = [
@@ -61,12 +61,14 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null, mark
     const homeScored = applyTeamStarter(home, data.week, teamFeed(liveStatus, home?.abbr), undefined, data.games)
     const hfa = g.neutral ? 0 : advantage
     const halfPoint = value => Math.round(value * 2) / 2
-    const awayPoints = halfPoint(Math.max(0, expected(awayScored, home) - hfa / 2))
-    const homePoints = halfPoint(Math.max(0, expected(homeScored, away) + hfa / 2))
+    const line = postedHomeLine(marketOdds, away?.abbr, home?.abbr)
+    const implied = marketImpliedPoints(line?.total, line?.homeLine)
+    const round2 = value => Math.round(value * 100) / 100
+    const awayPoints = implied ? round2(implied.away) : halfPoint(Math.max(0, expected(awayScored, home) - hfa / 2))
+    const homePoints = implied ? round2(implied.home) : halfPoint(Math.max(0, expected(homeScored, away) + hfa / 2))
     const signedMargin = homePoints - awayPoints
     const awayQb = qb1Situation(away?.abbr, data.week, data.games, teamFeed(liveStatus, away?.abbr))
     const homeQb = qb1Situation(home?.abbr, data.week, data.games, teamFeed(liveStatus, home?.abbr))
-    const line = postedHomeLine(marketOdds, away?.abbr, home?.abbr)
     const predicted = predictMargin({
       awayDiffs: pointDiffs(data.games, away?.id),
       homeDiffs: pointDiffs(data.games, home?.id),
@@ -113,8 +115,13 @@ export function compute(data, halfLife, advantage, mode, liveStatus = null, mark
 function postedHomeLine(marketOdds, awayAbbr, homeAbbr) {
   const games = marketOdds?.games || {}
   const row = games[scatterGameKey(awayAbbr, homeAbbr)]
-  if (row?.spread && row.spread.homeLine != null) return { homeLine: row.spread.homeLine, asOf: row.asOf || marketOdds.asOf || null }
-  return null
+  if (!row?.spread || row.spread.homeLine == null) return null
+  const total = row.total?.line
+  return {
+    homeLine: row.spread.homeLine,
+    total: total == null || total === '' ? null : Number(total),
+    asOf: row.asOf || marketOdds.asOf || null,
+  }
 }
 
 /**

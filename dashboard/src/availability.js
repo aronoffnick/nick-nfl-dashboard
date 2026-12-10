@@ -132,6 +132,34 @@ function liveRows(status) {
   return rows
 }
 
+function activeRows(status) {
+  const rows = []
+  for (const [abbr, team] of Object.entries(status?.teams || {})) {
+    for (const player of team?.active || []) {
+      rows.push({
+        name: player?.name,
+        team: player?.team || team?.abbr || abbr,
+        id: player?.id,
+        state: 'active',
+        status: 'Active',
+      })
+    }
+  }
+  return rows
+}
+
+function forget(index, row) {
+  const name = normName(row?.name)
+  if (!name) return
+  const id = espnId(row.id)
+  if (id && index.byId.get(id) && normName(index.byId.get(id).name) === name) index.byId.delete(id)
+  for (const team of abbrKeys(row.team).length ? abbrKeys(row.team) : ['']) {
+    const key = `${team}|${name}`
+    const prior = index.byKey.get(key)
+    if (prior && normName(prior.name) === name) index.byKey.delete(key)
+  }
+}
+
 function rosterRows(roster, teams) {
   const abbrById = new Map()
   for (const team of Object.values(teams || {})) {
@@ -173,6 +201,8 @@ export function availabilityBook({ status = null, roster = null, teams = null, s
   const names = learnNames(lists, teams)
   const index = blankIndex()
   for (const row of [...liveRows(status), ...rosterRows(roster, teams), ...savedRows(lists, names)]) remember(index, row)
+  // The injury report's Active line wins over a stale Questionable or Out tag.
+  for (const row of activeRows(status)) forget(index, row)
   return { kind: 'availability', byId: index.byId, byKey: index.byKey }
 }
 

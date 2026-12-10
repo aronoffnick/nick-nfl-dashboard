@@ -52,21 +52,56 @@ def week_has_priced_board(root: Path, week: int) -> bool:
     return any(game_has_price(game) for game in games)
 
 
+def _future_kickoff(game, now=None) -> bool:
+    """True only when the game has a kickoff timestamp that is still ahead.
+
+    A missing or human-readable kickoff is not enough. Callers then keep the
+    saved priced game, which is what the fill tests cover.
+    """
+    from datetime import datetime, timezone
+
+    now = now or datetime.now(timezone.utc)
+    raw = (game or {}).get("kickoffUtc") or ""
+    text = str(raw).replace("Z", "+00:00")
+    if len(text) == 16:
+        text += ":00+00:00"
+    try:
+        stamp = datetime.fromisoformat(text) if text else None
+    except ValueError:
+        stamp = None
+    if stamp is None:
+        return False
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=timezone.utc)
+    return stamp > now
+
+
 def _merge_td(existing, generated):
     if not existing:
         return generated
+    from nflboard.gameday import carry_touchdown_prices
+
+    incoming = {game.get("key"): game for game in (generated or {}).get("games") or []}
     kept, keys = [], set()
     for game in existing.get("games") or []:
-        if game_has_price(game):
+        key = game.get("key")
+        fresh = incoming.get(key)
+        # A priced game that has not kicked off takes the new model and keeps
+        # saved prices. Leaving it untouched is why a later refresh never moved
+        # implied points, injuries, or the spread-driven totals.
+        if game_has_price(game) and fresh is not None and (_future_kickoff(game) or _future_kickoff(fresh)):
+            kept.append(carry_touchdown_prices(game, fresh))
+            keys.add(key)
+        elif game_has_price(game):
             kept.append(game)
-            keys.add(game.get("key"))
-    for game in generated.get("games") or []:
+            keys.add(key)
+    for game in (generated or {}).get("games") or []:
         if game.get("key") not in keys:
             kept.append(game)
     kept.sort(key=lambda game: game.get("kickoffUtc") or game.get("key") or "")
     merged = dict(existing)
     merged["games"] = kept
-    merged["pipeline"] = {"keptPricedGames": sorted(keys), "gameCount": len(kept)}
+    merged["pipeline"] = {"keptPricedGames": sorted(key for key in keys if key), "gameCount": len(kept)}
     return merged
 
 
@@ -312,11 +347,16 @@ def backfill_parlay_game(existing, generated=None) -> dict:
 def _merge_parlays(existing, generated):
     if not existing or int(existing.get("version") or 0) < 2:
         return generated
+    from nflboard.gameday import carry_parlay_prices
+
     games = {}
     generated_games = (generated or {}).get("games") or {}
     for key, game in (existing.get("games") or {}).items():
-        if game_has_price(game):
-            games[key] = backfill_parlay_game(game, generated_games.get(key))
+        fresh = generated_games.get(key)
+        if game_has_price(game) and fresh is not None and (_future_kickoff(game) or _future_kickoff(fresh)):
+            games[key] = carry_parlay_prices(game, fresh)
+        elif game_has_price(game):
+            games[key] = backfill_parlay_game(game, fresh)
     for key, game in generated_games.items():
         games.setdefault(key, game)
     for game in games.values():

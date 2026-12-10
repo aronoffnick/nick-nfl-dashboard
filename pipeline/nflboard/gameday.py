@@ -356,6 +356,9 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
         saved_features = read_json(feature_path)
         if saved_features is None:
             print(f"no features-wk{week_number}.json; game-day rebuild will not attach feature tags.")
+        from nflboard.logic import market_points_from_odds
+
+        market_points = market_points_from_odds(read_json(data_dir(root) / f"team-odds-wk{week_number}.json") or {})
         bundle = build_week(
             stats, schedule, pbp, season, week_number,
             load_adjustments(root, week_number),
@@ -367,6 +370,7 @@ def refresh_today(root, stats, schedule, pbp, season: int, week: int | None = No
             espn_ids=espn_ids,
             features=load_features(saved_features),
             board_margins=_board_margins(root, week_number),
+            market_points=market_points,
         )
         from team_odds import apply_saved_team_odds
 

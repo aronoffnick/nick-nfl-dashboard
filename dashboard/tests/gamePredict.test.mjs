@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { normalCdf, predictMargin, qb1Situation } from '../src/props/gamePredict.js'
+import { marketImpliedPoints, normalCdf, predictMargin, qb1Situation } from '../src/props/gamePredict.js'
 
 function game(abbr, passer, attempts, pointsFor, pointsAgainst) {
   return {
@@ -32,6 +32,32 @@ test('phi of zero is one half and the blend follows v3', () => {
   const bare = predictMargin({ awayDiffs: [-2], homeDiffs: [6], homeAbbr: 'H', awayAbbr: 'A', homeId: 'h', awayId: 'a' })
   assert.equal(bare.modelOnly, true)
   assert.equal(bare.pickType, 'no-pick')
+})
+
+test('a posted spread is not stacked with the quarterback downgrade', () => {
+  const withLine = predictMargin({
+    awayDiffs: [0], homeDiffs: [4], marketHomeMargin: 4.5, homeLine: -4.5,
+    homeQbOut: 3, homeAbbr: 'NE', awayAbbr: 'MIN',
+  })
+  const lineOnly = predictMargin({
+    awayDiffs: [0], homeDiffs: [4], marketHomeMargin: 4.5, homeLine: -4.5,
+    homeAbbr: 'NE', awayAbbr: 'MIN',
+  })
+  assert.equal(withLine.modelMargin, lineOnly.modelMargin)
+  assert.equal(withLine.blendedMargin, lineOnly.blendedMargin)
+  const model = predictMargin({ awayDiffs: [0], homeDiffs: [4], homeAbbr: 'NE', awayAbbr: 'MIN' })
+  const downgraded = predictMargin({ awayDiffs: [0], homeDiffs: [4], homeQbOut: 3, homeAbbr: 'NE', awayAbbr: 'MIN' })
+  assert.ok(downgraded.modelMargin < model.modelMargin)
+})
+
+test('implied team points follow total/2 ± spread/2', () => {
+  const minNe = marketImpliedPoints(39.5, 4.5)
+  assert.ok(Math.abs(minNe.away - 22) < 1e-9)
+  assert.ok(Math.abs(minNe.home - 17.5) < 1e-9)
+  const homeFav = marketImpliedPoints(47.5, -3)
+  assert.ok(Math.abs(homeFav.home - 25.25) < 1e-9)
+  assert.ok(Math.abs(homeFav.away - 22.25) < 1e-9)
+  assert.equal(marketImpliedPoints(null, 3), null)
 })
 
 test('LAC week 12 downgrades Herbert and week 13 does not', () => {

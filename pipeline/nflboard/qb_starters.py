@@ -168,12 +168,19 @@ def scale_projection(player: dict, projected: dict, spec: dict, starter_weeks: s
         triple = updated.get("passYds") or [None, None, None]
         factor = triple[2] if len(triple) > 2 and triple[2] is not None else spec.get("defenseFactor")
         yards = round(base * float(factor), 1) if factor is not None else float(spec["passYds"])
-        updated["passYds"] = [round(base, 1), yards, factor]
+        # Index 0 is the season average the scatter chart labels as 2026 avg.
+        # The override is a projection, so it replaces index 1 only.
+        season = None if not triple or triple[0] is None else round(float(triple[0]), 1)
+        updated["passYds"] = [season, yards, factor]
     elif player.get("pos") in {"WR", "TE", "RB"}:
         for stat in ("recYds", "td"):
             triple = updated.get(stat)
             if not triple or triple[1] is None:
                 continue
-            updated[stat] = [None if triple[0] is None else round(float(triple[0]) * ratio, 2 if stat == "td" else 1),
-                             round(float(triple[1]) * ratio, 2 if stat == "td" else 1), triple[2]]
+            places = 2 if stat == "td" else 1
+            updated[stat] = [
+                None if triple[0] is None else round(float(triple[0]), places),
+                round(float(triple[1]) * ratio, places),
+                triple[2],
+            ]
     return updated

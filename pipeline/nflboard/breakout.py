@@ -146,7 +146,7 @@ def _spike(prior, game) -> bool:
     return rec >= max(2 * rec_avg, 60) or scrim >= max(2 * scrim_avg, 80) or tds >= max(2 * td_avg, 2)
 
 
-def build_breakout(stats, schedule, pbp, snaps, season: int, week: int, weights: dict | None = None) -> dict:
+def build_breakout(stats, schedule, pbp, snaps, season: int, week: int, weights: dict | None = None, market_points=None) -> dict:
     weights = weights or load_weights()
     rb_rule = weights["rb"]
     stats, schedule, pbp = prepare(stats, schedule, pbp)
@@ -190,8 +190,8 @@ def build_breakout(stats, schedule, pbp, snaps, season: int, week: int, weights:
             continue
         rows = [row for row in by_id.get(player["id"], []) if row.team == player["team"]]
         defense = opponents[player["team"]]
-        off = implied_points(scoring, player["team"], defense)
-        other = implied_points(scoring, defense, player["team"])
+        off = implied_points(scoring, player["team"], defense, market_points)
+        other = implied_points(scoring, defense, player["team"], market_points)
         margin = None if off is None or other is None else off - other
         if player["pos"] == "RB":
             ranked_row = _rb_row(player, rows, defense, off, other, margin, red_share, inside_share, snap_rows, qb_week, rb_rule, weights["negative"])

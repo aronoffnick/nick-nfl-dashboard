@@ -86,6 +86,14 @@ def _game(week, away, home, away_score, home_score):
 
 
 class LogicTest(unittest.TestCase):
+    def test_touchdown_allowed_counts_the_defense_being_faced(self):
+        stats, schedule = frames()
+        built = build_week(stats, schedule, None, 2026, 5, {})
+        sides = {side["offense"]: side for side in built["td"]["games"][0]["sides"]}
+        self.assertEqual(sides["BUF"]["defense"], "MIA")
+        self.assertEqual(sides["BUF"]["tdsAllowedByPosition"]["WR"], 2)
+        self.assertEqual(sides["MIA"]["tdsAllowedByPosition"]["WR"], 0)
+        self.assertGreater(sides["BUF"]["tdsAllowedByPosition"]["RB"], sides["MIA"]["tdsAllowedByPosition"]["RB"])
     def test_shrink_and_scale_stay_inside_bounds(self):
         self.assertAlmostEqual(shrink_factor(100, 4, 25), 1.0, places=6)
         self.assertEqual(shrink_factor(0, 0, 25), None)
@@ -507,9 +515,9 @@ class LogicTest(unittest.TestCase):
             built = build_week(stats, schedule, None, 2026, 5, {}, starters_path=path)
         row = next(player for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["n"] == "Zero Touchdown")
         before, yards, factor = row["s"]["passYds"]
-        self.assertEqual(before, 211.2)
+        self.assertEqual(before, 100.0)
         self.assertEqual(yards, round(211.2 * factor, 1))
-        self.assertNotEqual(before, 100.0)
+        self.assertNotEqual(yards, 100.0)
         self.assertGreater(row["s"]["td"][1], 0)
 
     def test_week_14_override_pass_yards_keep_the_formula(self):

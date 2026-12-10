@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { applyOutToGame, availabilityBook, decorateProjection, dropOutLegs, dropOutPlayers, isOutPlayer, removedLabel, stripTouchdownGame } from '../src/props/availability.js'
+import { applyOutToGame, availabilityBook, decorateProjection, dropOutLegs, dropOutPlayers, isOutPlayer, removedLabel, stripTouchdownGame, tagTouchdownGame } from '../src/props/availability.js'
+import { picksFromTouchdownGame } from '../src/props/weekTouchdowns.js'
 import { generatorPool } from '../src/props/betGenerator.js'
 import { buildTdScorers } from '../src/props/tdScorers.js'
 
@@ -230,4 +231,60 @@ test('josh palmer drops by espn id and by alias, and two aliases drop nobody', (
   }, both)
   assert.equal(kept.game.sides[0].rows[0].confident.player, 'Rob Smith')
   assert.equal(dropOutPlayers([{ n: 'Rob Smith', t: 'BUF' }], both, { name: 'n', team: 't', id: 'e' }).players.length, 1)
+})
+
+test('rendered pick lists omit Out and Inactive players and keep an Active player', () => {
+  const book = availabilityBook({
+    status: {
+      teams: {
+        MIN: {
+          abbr: 'MIN',
+          out: [{ name: 'Jordan Addison', status: 'Out' }],
+          active: [{ name: 'Jordan Addison', status: 'Active' }],
+        },
+        NE: {
+          abbr: 'NE',
+          out: [{ name: 'Drake Maye', status: 'Out' }, { name: 'Harold Landry III', status: 'Inactive' }],
+          active: [{ name: 'DeMario Douglas', status: 'Active' }],
+        },
+      },
+    },
+    sheets: { rb: [{ name: 'DeMario Douglas', team: 'NE', injury: 'Questionable' }], usage: [] },
+  })
+  const game = {
+    sides: [{
+      offense: 'NE',
+      rows: [{
+        position: 'QB',
+        confident: { player: 'Drake Maye', team: 'NE', position: 'QB', role: 'QB1', prop: 'Anytime TD', modelProb: 0.2 },
+        relativelySafe: { player: 'Tommy DeVito', team: 'NE', position: 'QB', role: 'QB1', prop: 'Anytime TD', modelProb: 0.1 },
+        upside: [{ player: 'Harold Landry III', team: 'NE', position: 'LB', prop: 'Anytime TD', modelProb: 0.05 }],
+      }],
+    }, {
+      offense: 'MIN',
+      rows: [{
+        position: 'WR',
+        confident: { player: 'Jordan Addison', team: 'MIN', prop: 'Anytime TD', modelProb: 0.3 },
+        relativelySafe: { player: 'Justin Jefferson', team: 'MIN', prop: 'Anytime TD', modelProb: 0.4 },
+        upside: [],
+      }],
+    }],
+  }
+  const stripped = stripTouchdownGame(game, book)
+  const tagged = tagTouchdownGame(stripped.game, book)
+  const rendered = picksFromTouchdownGame(tagged).map(pick => pick.player)
+  for (const name of ['Drake Maye', 'Harold Landry III']) assert.equal(rendered.includes(name), false)
+  for (const name of ['Tommy DeVito', 'Jordan Addison', 'Justin Jefferson']) assert.equal(rendered.includes(name), true)
+  const addison = picksFromTouchdownGame(tagged).find(pick => pick.player === 'Jordan Addison')
+  assert.equal(/questionable/i.test(addison.status || ''), false)
+  const parlay = applyOutToGame({
+    legs: [
+      { id: 'maye', kind: 'prop', player: 'Drake Maye', team: 'NE', market: 'Pass yds' },
+      { id: 'devito', kind: 'prop', player: 'Tommy DeVito', team: 'NE', market: 'Pass yds' },
+      { id: 'landry', kind: 'prop', player: 'Harold Landry III', team: 'NE', market: 'Tackles' },
+      { id: 'addison', kind: 'prop', player: 'Jordan Addison', team: 'MIN', market: 'Rec yds' },
+      { id: 'doug', kind: 'prop', player: 'DeMario Douglas', team: 'NE', market: 'Rec yds' },
+    ],
+  }, book)
+  assert.deepEqual(parlay.game.legs.map(leg => leg.player), ['Tommy DeVito', 'Jordan Addison', 'DeMario Douglas'])
 })

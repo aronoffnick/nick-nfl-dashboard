@@ -162,10 +162,12 @@ export function predictMargin({
   const homeRating = teamRating(homeDiffs)
   if (awayRating == null || homeRating == null) return null
   const hfa = neutral ? NEUTRAL_HFA : HFA
-  const qbAdj = (Number(awayQbOut) || 0) - (Number(homeQbOut) || 0)
-  const modelMargin = (homeRating - awayRating) * RATING_DIFF_MULTIPLIER + hfa + qbAdj
   const market = marketHomeMargin == null || marketHomeMargin === '' ? NaN : Number(marketHomeMargin)
   const hasMarket = Number.isFinite(market)
+  // A posted spread already prices the quarterback news. The 3-point
+  // downgrade applies only when there is no market line to anchor to.
+  const qbAdj = hasMarket ? 0 : (Number(awayQbOut) || 0) - (Number(homeQbOut) || 0)
+  const modelMargin = (homeRating - awayRating) * RATING_DIFF_MULTIPLIER + hfa + qbAdj
   const blended = hasMarket ? MODEL_WEIGHT * modelMargin + MARKET_WEIGHT * market : modelMargin
   const modelOnly = !hasMarket
   const tossup = Math.abs(blended) < TOSSUP_MARGIN
@@ -197,6 +199,15 @@ export function predictMargin({
 
 function round3(value) {
   return Math.round(value * 1000) / 1000
+}
+
+/** Implied team points. Home spread is negative when the home team is favored. */
+export function marketImpliedPoints(total, homeLine) {
+  if (total == null || total === '' || homeLine == null || homeLine === '') return null
+  const t = Number(total)
+  const h = Number(homeLine)
+  if (!Number.isFinite(t) || !Number.isFinite(h)) return null
+  return { away: t / 2 + h / 2, home: t / 2 - h / 2 }
 }
 
 /** Market home margin is the opposite of the home spread. */

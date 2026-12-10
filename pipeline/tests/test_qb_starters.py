@@ -44,7 +44,7 @@ class QbStarterTest(unittest.TestCase):
             {"passYds": [224.1, 234.9, 1.05]},
             spec,
         )
-        self.assertEqual(updated["passYds"], [242.9, 255.0, 1.05])
+        self.assertEqual(updated["passYds"], [224.1, 255.0, 1.05])
         named_only = scale_projection(
             {"team": "ARI", "pos": "QB", "name": "Kedon Slovis"},
             {"passYds": [180.0, 190.0, 1.02]},
@@ -56,7 +56,9 @@ class QbStarterTest(unittest.TestCase):
             {"recYds": [43.4, 47.5, 1.11], "td": [0.2, 0.2, 0.99]},
             spec,
         )
+        self.assertEqual(catcher["recYds"][0], 43.4)
         self.assertEqual(catcher["recYds"][1], round(47.5 * 0.9305, 1))
+        self.assertEqual(catcher["td"][0], 0.2)
         self.assertEqual(catcher["td"][1], round(0.2 * 0.9305, 2))
 
     def test_backup_recent_starts_are_not_scaled_again(self):

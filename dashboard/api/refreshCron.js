@@ -17,14 +17,18 @@ const WEEKDAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
 
 // Same UTC hours as the weekly GitHub crons. Those instants are morning
 // in both Eastern Standard Time and Eastern Daylight Time.
+// A GitHub cron often arrives one or more hours after its minute. `grace` is
+// how many extra UTC hours after the scheduled hour still count as that
+// rebuild. Sunday's hour-11 grace stops before 13:00 UTC, which is 9:00 AM
+// Eastern in the summer and has to stay a game-day tick.
 const WEEKLY_UTC = [
   // Sunday 04:00 UTC is 11:00 PM Saturday EST and 12:00 AM Sunday EDT.
   // Both are before Sunday 1:00 AM Eastern.
-  { day: 0, hour: 4 },
-  { day: 0, hour: 11 },
-  { day: 2, hour: 11 },
-  { day: 4, hour: 11 },
-  { day: 5, hour: 15 },
+  { day: 0, hour: 4, grace: 1 },
+  { day: 0, hour: 11, grace: 1 },
+  { day: 2, hour: 11, grace: 4 },
+  { day: 4, hour: 11, grace: 5 },
+  { day: 5, hour: 15, grace: 3 },
 ]
 
 export function easternParts(date) {
@@ -51,7 +55,7 @@ export function refreshPlan(now) {
   if (Number.isNaN(date.getTime())) return null
   const utcDay = date.getUTCDay()
   const utcHour = date.getUTCHours()
-  if (WEEKLY_UTC.some(slot => slot.day === utcDay && slot.hour === utcHour)) return plan('weekly')
+  if (WEEKLY_UTC.some(slot => slot.day === utcDay && utcHour >= slot.hour && utcHour <= slot.hour + (slot.grace || 0))) return plan('weekly')
 
   const et = easternParts(date)
   const minute = et.hour * 60 + et.minute
@@ -63,13 +67,12 @@ export function refreshPlan(now) {
   if (et.day === 0 && minute >= 9 * 60) return plan('gameday')
   // Saturday 11:00 AM–11:14 PM Eastern. Week 13 and later have Saturday games.
   if (et.day === 6 && minute >= 11 * 60) return plan('gameday')
-  // Monday and Thursday 1:23 PM and 4:23 PM Eastern. The window covers the
-  // :23 tick and jitter. The :53 ticks stay outside so the afternoon is one
-  // dispatch per hour. Thursday afternoon used to return null, so those
-  // daytime ticks never dispatched.
-  if ((et.day === 1 || et.day === 4) && ((minute >= 13 * 60 + 15 && minute < 13 * 60 + 45) || (minute >= 16 * 60 + 15 && minute < 16 * 60 + 45))) return plan('gameday')
-  // Monday and Thursday 6:00–11:59 PM Eastern.
-  if ((et.day === 1 || et.day === 4) && minute >= 18 * 60) return plan('gameday')
+  // Monday and Thursday from 12:15 PM Eastern through midnight. The old
+  // windows were 1:15–1:45 and 4:15–4:45, then 6:00 PM. A cron scheduled for
+  // 1:23 or 4:23 that GitHub delivered an hour late, and the 12:23 PM Eastern
+  // standard-time copy of the 1:23 PM daylight tick, returned null and the
+  // job exited before it wrote anything.
+  if ((et.day === 1 || et.day === 4) && minute >= 12 * 60 + 15) return plan('gameday')
   return null
 }
 

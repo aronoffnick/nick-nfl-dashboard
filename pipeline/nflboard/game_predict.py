@@ -146,12 +146,27 @@ def apply_pick(pick: dict, away: str, home: str, week: int, games, odds: dict | 
         model = float(pick["modelMargin"]) if pick.get("modelMargin") is not None else float(pick["homePoints"]) - float(pick["awayPoints"])
     except (TypeError, ValueError, KeyError):
         return pick
-    model = model + away_qb["downgrade"] - home_qb["downgrade"]
     spread = (odds or {}).get("spread") if isinstance(odds, dict) else None
     home_line = spread.get("homeLine") if isinstance(spread, dict) else None
+    try:
+        posted = None if home_line is None else float(home_line)
+    except (TypeError, ValueError):
+        posted = None
+    # A posted spread already moved for the quarterback news. Adding the
+    # 3-point downgrade on top of that line double-counts it.
+    if posted is None or not math.isfinite(posted):
+        model = model + away_qb["downgrade"] - home_qb["downgrade"]
     finished = finish_margin(model, home_line, home, away, home_id or pick.get("homeId"), away_id or pick.get("awayId"), (odds or {}).get("asOf") if isinstance(odds, dict) else None)
     updated = dict(pick)
     updated.update(finished)
     updated["qb1Out"] = {"away": away_qb["downgrade"], "home": home_qb["downgrade"]}
+    from nflboard.logic import market_implied_points
+
+    total = (odds or {}).get("total") if isinstance(odds, dict) else None
+    away_pts = market_implied_points(total, home_line, "away")
+    home_pts = market_implied_points(total, home_line, "home")
+    if away_pts is not None and home_pts is not None:
+        updated["awayPoints"] = round(away_pts, 2)
+        updated["homePoints"] = round(home_pts, 2)
     updated["source"] = pick.get("source") or "pre-kickoff"
     return updated
