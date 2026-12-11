@@ -2,6 +2,8 @@
 """Save a static ESPN moneyline and spread snapshot.
 
 Fills blank team prices only. A getoddy price already on a parlay leg stays.
+A moved total and spread is copied onto touchdown, parlay, and breakout
+implied points, including games that are not kicking off today.
 """
 from __future__ import annotations
 
@@ -413,6 +415,128 @@ def same_odds(left: dict | None, right: dict | None) -> bool:
     return odds_signature(left) == odds_signature(right)
 
 
+def _assign_number(row: dict, key: str, value: float) -> bool:
+    current = row.get(key)
+    try:
+        if current is not None and abs(float(current) - value) < 0.001:
+            return False
+    except (TypeError, ValueError):
+        pass
+    row[key] = value
+    return True
+
+
+def _market_points(odds: dict | None) -> dict[str, tuple[str, str, float, float]]:
+    from nflboard.logic import market_implied_points
+
+    games = (odds or {}).get("games") if isinstance(odds, dict) else None
+    if not isinstance(games, dict):
+        return {}
+    found = {}
+    for key, game in games.items():
+        if not isinstance(game, dict) or "-" not in str(key):
+            continue
+        spread = game.get("spread") if isinstance(game.get("spread"), dict) else {}
+        total = game.get("total") if isinstance(game.get("total"), dict) else {}
+        away, home = str(key).split("-", 1)
+        away_pts = market_implied_points(total.get("line"), spread.get("homeLine"), "away")
+        home_pts = market_implied_points(total.get("line"), spread.get("homeLine"), "home")
+        if away_pts is None or home_pts is None:
+            continue
+        found[str(key)] = (away, home, round(float(away_pts), 2), round(float(home_pts), 2))
+    return found
+
+
+def sync_market_implied_points(root: Path, week: int, odds: dict | None = None) -> int:
+    """Write the posted total and spread onto touchdowns, parlays, and breakouts.
+
+    Game-day rebuilds only the games kicking off today. A line that moves on a
+    later game still updates team odds and the board. The old team total then
+    stays on the other files, and the week implied-points check fails.
+    """
+    folder = data_dir(root)
+    if odds is None:
+        odds = read_json(folder / f"team-odds-wk{week}.json")
+    points = _market_points(odds)
+    if not points:
+        return 0
+    changed: set[str] = set()
+
+    td_path = folder / f"td-riskscale-wk{week}.json"
+    td = read_json(td_path)
+    td_changed = False
+    for game in (td or {}).get("games") or []:
+        if not isinstance(game, dict):
+            continue
+        key = str(game.get("key") or "")
+        pair = key.replace("@", "-", 1)
+        row = points.get(pair)
+        if not row:
+            continue
+        _away, _home, away_pts, home_pts = row
+        by_offense = {_away: away_pts, _home: home_pts}
+        moved = False
+        for side in game.get("sides") or []:
+            if not isinstance(side, dict) or side.get("offense") not in by_offense:
+                continue
+            if _assign_number(side, "impliedTeamPoints", by_offense[side["offense"]]):
+                side["impliedPointsSource"] = "market"
+                moved = True
+        if moved:
+            td_changed = True
+            changed.add(pair)
+    if td_changed:
+        write_json(td_path, td)
+
+    parlay_path = folder / f"parlays-wk{week}.json"
+    parlays = read_json(parlay_path)
+    parlay_changed = False
+    for key, game in ((parlays or {}).get("games") or {}).items():
+        row = points.get(str(key))
+        if not row or not isinstance(game, dict):
+            continue
+        away, home, away_pts, home_pts = row
+        moved = False
+        dashboard = game.get("dashboard")
+        if isinstance(dashboard, dict):
+            moved = _assign_number(dashboard, "awayPoints", away_pts) or moved
+            moved = _assign_number(dashboard, "homePoints", home_pts) or moved
+        for leg in game.get("legs") or []:
+            if not isinstance(leg, dict) or not _is_moneyline(leg) or leg.get("center") is None:
+                continue
+            target = away_pts if leg.get("team") == away else home_pts if leg.get("team") == home else None
+            # Leg centers are stored to one decimal, the same rounding build_week uses.
+            if target is not None and _assign_number(leg, "center", round(target, 1)):
+                moved = True
+        if moved:
+            parlay_changed = True
+            changed.add(str(key))
+    if parlay_changed:
+        write_json(parlay_path, parlays)
+
+    breakout_path = folder / f"breakout-wk{week}.json"
+    breakout = read_json(breakout_path)
+    by_side = {}
+    for key, (away, home, away_pts, home_pts) in points.items():
+        by_side[(away, home)] = (key, away_pts)
+        by_side[(home, away)] = (key, home_pts)
+    breakout_changed = False
+    for bucket in ("players", "candidates"):
+        for row in (breakout or {}).get(bucket) or []:
+            if not isinstance(row, dict):
+                continue
+            found = by_side.get((row.get("team"), row.get("opponent")))
+            if not found:
+                continue
+            key, implied = found
+            if _assign_number(row, "implied", implied):
+                breakout_changed = True
+                changed.add(key)
+    if breakout_changed:
+        write_json(breakout_path, breakout)
+    return len(changed)
+
+
 def save_week(root: Path, season: int, week: int, fetched: str, board: dict | None = None, refresh: bool = False) -> dict:
     payload = board if board is not None else fetch_board(season, week)
     snapshot = parse_board(payload, season, week, fetched)
@@ -434,6 +558,9 @@ def save_week(root: Path, season: int, week: int, fetched: str, board: dict | No
         print(f"wrote {path.relative_to(root)} ({note})")
     filled = fill_parlay_moneylines(root, week, snapshot, refresh=refresh)
     print(f"{filled} moneylines filled" if refresh else f"{filled} blank moneylines filled")
+    synced = sync_market_implied_points(root, week, snapshot)
+    if synced:
+        print(f"implied points updated on {synced} games")
     return snapshot
 
 

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 from team_odds import (
     LIVE_URL, PRICED_PARLAY_DISCLAIMER, apply_saved_team_odds, close_odds, current_and_next,
-    fill_parlay_moneylines, parse_board, same_odds, save_week,
+    fill_parlay_moneylines, parse_board, same_odds, save_week, sync_market_implied_points,
 )
 
 
@@ -142,6 +142,123 @@ class TeamOddsTest(unittest.TestCase):
         self.assertEqual(game["snapshot"]["game_asof"], "Nov 29, 12:45 PM ET")
         self.assertEqual(game["market"]["moneyline"]["NE"]["price"], -178)
         self.assertIn("NE -3 -118 at DraftKings", game["market"]["spread"])
+
+    def test_a_moved_total_updates_implied_points_on_later_games(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = root / "dashboard" / "src" / "data"
+            data.mkdir(parents=True)
+            odds = {"games": {
+                "KC-CIN": {
+                    "away": "KC", "home": "CIN",
+                    "total": {"line": 47.5},
+                    "spread": {"homeLine": 2.5},
+                },
+                "MIN-NE": {
+                    "away": "MIN", "home": "NE",
+                    "spread": {"homeLine": 4.5},
+                },
+                "ATL-CLE": {
+                    "away": "ATL", "home": "CLE",
+                    "total": {"line": 35.5},
+                    "spread": {"homeLine": 3.0},
+                },
+            }}
+            (data / "td-riskscale-wk14.json").write_text(json.dumps({"games": [
+                {"key": "KC@CIN", "sides": [
+                    {"offense": "KC", "impliedTeamPoints": 24.5, "impliedPointsSource": "market"},
+                    {"offense": "CIN", "impliedTeamPoints": 22.0, "impliedPointsSource": "market"},
+                ]},
+                {"key": "MIN@NE", "sides": [
+                    {"offense": "MIN", "impliedTeamPoints": 22.0, "impliedPointsSource": "market"},
+                    {"offense": "NE", "impliedTeamPoints": 17.5, "impliedPointsSource": "market"},
+                ]},
+            ]}))
+            (data / "parlays-wk14.json").write_text(json.dumps({"games": {
+                "KC-CIN": {
+                    "dashboard": {"awayPoints": 24.5, "homePoints": 22.0, "margin": 3.1},
+                    "legs": [
+                        {"kind": "ml", "market": "ML", "team": "KC", "center": 24.5, "center_kind": "implied points"},
+                        {"kind": "ml", "market": "ML", "team": "CIN", "center": 22.0, "center_kind": "implied points"},
+                        {"kind": "prop", "market": "Rec yds", "team": "KC", "player": "Rashee Rice", "line": 70.5, "center": 70.5},
+                    ],
+                },
+                "ATL-CLE": {
+                    "dashboard": {"awayPoints": 19.25, "homePoints": 16.25},
+                    "legs": [
+                        {"kind": "ml", "market": "ML", "team": "ATL", "center": 19.2, "center_kind": "implied points"},
+                        {"kind": "ml", "market": "ML", "team": "CLE", "center": 16.2, "center_kind": "implied points"},
+                    ],
+                },
+            }}))
+            (data / "breakout-wk14.json").write_text(json.dumps({
+                "players": [
+                    {"name": "Kenneth Walker III", "team": "KC", "opponent": "CIN", "implied": 24.5, "score": 4},
+                    {"name": "Chase Brown", "team": "CIN", "opponent": "KC", "implied": 22.0, "score": 3},
+                ],
+                "candidates": [
+                    {"name": "Kenneth Walker III", "team": "KC", "opponent": "CIN", "implied": 24.5, "score": 4},
+                ],
+                "unvalidated": [
+                    {"name": "Rashee Rice", "team": "KC", "opponent": "CIN", "points": 1, "flags": ["implied total"]},
+                ],
+            }))
+            self.assertEqual(sync_market_implied_points(root, 14, odds), 1)
+            td = json.loads((data / "td-riskscale-wk14.json").read_text())
+            chiefs = {side["offense"]: side for side in td["games"][0]["sides"]}
+            self.assertEqual(chiefs["KC"]["impliedTeamPoints"], 25.0)
+            self.assertEqual(chiefs["CIN"]["impliedTeamPoints"], 22.5)
+            self.assertEqual(chiefs["KC"]["impliedPointsSource"], "market")
+            vikings = {side["offense"]: side["impliedTeamPoints"] for side in td["games"][1]["sides"]}
+            self.assertEqual(vikings, {"MIN": 22.0, "NE": 17.5})
+            parlay = json.loads((data / "parlays-wk14.json").read_text())["games"]["KC-CIN"]
+            self.assertEqual(parlay["dashboard"]["awayPoints"], 25.0)
+            self.assertEqual(parlay["dashboard"]["homePoints"], 22.5)
+            self.assertEqual(parlay["dashboard"]["margin"], 3.1)
+            self.assertEqual(parlay["legs"][0]["center"], 25.0)
+            self.assertEqual(parlay["legs"][1]["center"], 22.5)
+            self.assertEqual(parlay["legs"][2]["center"], 70.5)
+            falcons = json.loads((data / "parlays-wk14.json").read_text())["games"]["ATL-CLE"]
+            self.assertEqual(falcons["dashboard"]["awayPoints"], 19.25)
+            self.assertEqual(falcons["legs"][0]["center"], 19.2)
+            self.assertEqual(falcons["legs"][1]["center"], 16.2)
+            breakout = json.loads((data / "breakout-wk14.json").read_text())
+            self.assertEqual(breakout["players"][0]["implied"], 25.0)
+            self.assertEqual(breakout["players"][1]["implied"], 22.5)
+            self.assertEqual(breakout["candidates"][0]["implied"], 25.0)
+            self.assertEqual(breakout["unvalidated"][0]["flags"], ["implied total"])
+            self.assertNotIn("implied", breakout["unvalidated"][0])
+            saved = (data / "td-riskscale-wk14.json").read_text()
+            self.assertEqual(sync_market_implied_points(root, 14, odds), 0)
+            self.assertEqual((data / "td-riskscale-wk14.json").read_text(), saved)
+
+    def test_saving_odds_stamps_implied_points(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dashboard" / "src" / "data" / "parlays-wk14.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps({"games": {"KC-CIN": {
+                "dashboard": {"awayPoints": 24.5, "homePoints": 22.0},
+                "legs": [],
+            }}}))
+            board = {"events": [{"competitions": [{
+                "status": {"type": {"state": "pre"}},
+                "competitors": [
+                    {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                    {"homeAway": "home", "team": {"abbreviation": "CIN"}},
+                ],
+                "odds": [{
+                    "spread": 2.5,
+                    "overUnder": 47.5,
+                    "provider": {"displayName": "DraftKings"},
+                    "moneyline": {"away": {"close": {"odds": "-130"}}, "home": {"close": {"odds": "+110"}}},
+                    "pointSpread": {"away": {"close": {"odds": "-110"}}, "home": {"close": {"odds": "-110"}}},
+                }],
+            }]}]}
+            save_week(root, 2026, 14, "Dec 10, 11:21 PM ET", board=board)
+            saved = json.loads(path.read_text())["games"]["KC-CIN"]
+            self.assertEqual(saved["dashboard"]["awayPoints"], 25.0)
+            self.assertEqual(saved["dashboard"]["homePoints"], 22.5)
 
     def test_a_year_only_scoreboard_is_not_the_live_week(self):
         def get_json(url):
