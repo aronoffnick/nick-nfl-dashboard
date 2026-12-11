@@ -1,16 +1,26 @@
-// Gated same-game parlays. Safe keeps the current overlap screen plus the
-// team win. Balanced and Upside quote the Flyers Safe or Breakout line and
-// keep a leg only when the projection, that line, and the last-10 hit rate
-// all pass. Upside also needs a breakout index of 70 or more. The moneyline
-// uses the board pWin, never a second probability stored on the parlay file.
+// Gated same-game parlays.
+// Safe quotes the Flyers Safe line and keeps a leg only when the projection
+// clears that line and the last-10 hit rate is at least 60%.
+// Balanced is the broader overlap screen plus the team moneyline. A guard
+// keeps Safe's hit probability at or above Balanced whenever both have legs.
+// Upside quotes the Flyers Breakout line, needs a breakout index of 70 or
+// more and a 40% last-10 hit rate at that line, and only requires the
+// projection to clear the Safe line.
+// The moneyline uses the board pWin, never a second probability stored on the parlay file.
 
 import { breakoutRating } from './breakout.js'
 import { valid } from './model.js'
 import { THRESHOLDS } from './thresholds.js'
 
 export const HIT_RATE_MIN = 0.6
+export const UPSIDE_HIT_RATE_MIN = 0.4
 export const RECENT_GAME_CAP = 10
 export const BREAKOUT_INDEX_MIN = 70
+export const CORRELATION_NOTE = 'Correlated legs move together, so sportsbook odds will price slightly tighter than straight multiplication.'
+
+const PASS_KEYS = new Set(['passYds', 'passTD'])
+const CATCH_KEYS = new Set(['rec', 'recYds', 'totalTD'])
+const RUSH_VOLUME_KEYS = new Set(['rushYds', 'rushTD', 'totalTD'])
 
 export function statValue(log, key) {
   if (!log) return null
@@ -118,16 +128,18 @@ export function defenseGate(line, threshold, allowed) {
   }
 }
 
-export function hitGate(logs, key, line) {
+export function hitGate(logs, key, line, minimum = HIT_RATE_MIN) {
   const values = lastRecorded(logs, key)
   const hits = values.filter(value => value >= line).length
   const n = values.length
   const rate = n ? hits / n : null
+  const floor = Number.isFinite(Number(minimum)) ? Number(minimum) : HIT_RATE_MIN
   return {
-    pass: rate != null && rate + 1e-9 >= HIT_RATE_MIN,
+    pass: rate != null && rate + 1e-9 >= floor,
     hits,
     n,
     rate,
+    minimum: floor,
     text: `${hits}/${n}`,
   }
 }
@@ -155,13 +167,14 @@ function breakoutIndexFor(player) {
 }
 
 export function evaluatePropLeg({ player, position, spec, tier, allowed, breakoutIndex }) {
-  const line = tier === 'upside' ? spec.breakout : spec.safe
+  const upside = tier === 'upside'
+  const line = upside ? spec.breakout : spec.safe
   const index = breakoutIndex === undefined ? breakoutRating(player) : breakoutIndex
   const gates = {
-    projection: projectionGate(projectionValue(player, spec.key), line),
+    projection: projectionGate(projectionValue(player, spec.key), spec.safe),
     defense: defenseGate(line, line, allowed),
-    hitRate: hitGate(player?.logs, spec.key, line),
-    breakout: indexGate(index, tier === 'upside'),
+    hitRate: hitGate(player?.logs, spec.key, line, upside ? UPSIDE_HIT_RATE_MIN : HIT_RATE_MIN),
+    breakout: indexGate(index, upside),
   }
   const team = player?.team?.abbr || player?.offense?.abbr || ''
   return {
@@ -197,7 +210,10 @@ export function failReason(leg) {
     const name = leg.tier === 'upside' ? 'Breakout' : 'Safe'
     reasons.push(`line ${formatLine(gates.defense.line)} is not the Flyers ${name} line ${formatLine(gates.defense.threshold)}`)
   }
-  if (!gates.hitRate.pass) reasons.push(`hit rate ${gates.hitRate.text} is under 60% of the last ${RECENT_GAME_CAP} recorded games`)
+  if (!gates.hitRate.pass) {
+    const floor = Math.round((gates.hitRate.minimum ?? HIT_RATE_MIN) * 100)
+    reasons.push(`hit rate ${gates.hitRate.text} is under ${floor}% of the last ${RECENT_GAME_CAP} recorded games`)
+  }
   if (!gates.breakout.pass) reasons.push(`breakout index ${gates.breakout.index ?? '—'} is under ${BREAKOUT_INDEX_MIN}`)
   return reasons.join('; ')
 }
@@ -248,8 +264,8 @@ export function moneylineLeg(boardRow, parlayGame) {
     playerId: `ml:${winner}`,
     team: winner,
     label: `${name} win`,
-    tier: 'safe',
-    tiers: ['safe'],
+    tier: 'balanced',
+    tiers: ['balanced'],
     side: 'yes',
     pass: true,
     chance,
@@ -275,13 +291,13 @@ export function shapeSafeLeg(leg) {
     player: name || '',
     playerId: String(leg?.player?.id || name || ''),
     team: leg?.theme?.offense?.abbr || leg?.team || '',
-    position: leg?.player?.position || leg?.pos || '',
+    position: leg?.player?.position || leg?.pos || leg?.position || '',
     stat,
-    statKey: leg?.theme?.spec?.key || '',
+    statKey: leg?.theme?.spec?.key || leg?.statKey || '',
     line: leg?.line,
     label: `${name || 'Player'} ${formatLine(leg?.line)}+ ${String(stat).toLowerCase()}`.trim(),
-    tier: 'safe',
-    source: 'safe',
+    tier: 'balanced',
+    source: 'overlap',
     side: leg?.side || 'over',
     chance,
     pass: chance != null,
@@ -309,28 +325,223 @@ function assemble(tier, legs) {
   }
 }
 
+function legIdentity(leg) {
+  return `${String(leg?.player || '').trim().toLowerCase()}|${leg?.statKey || leg?.kind || ''}|${leg?.line ?? ''}`
+}
+
+function productOf(legs) {
+  return (legs || []).reduce((product, leg) => product * Number(leg.chance), 1)
+}
+
+/**
+ * Balanced is the broader book. When its hit probability would land above
+ * Safe, cap any shared leg at Safe's chance and add the lowest Safe legs
+ * until the product is back at or under Safe.
+ */
+export function guardRiskOrder(safeCard, balancedCard) {
+  if (!safeCard?.legs?.length || !balancedCard?.legs?.length) return { safe: safeCard, balanced: balancedCard }
+  if (safeCard.chance == null || balancedCard.chance == null) return { safe: safeCard, balanced: balancedCard }
+  if (safeCard.chance + 1e-9 >= balancedCard.chance) return { safe: safeCard, balanced: balancedCard }
+
+  const safeBy = new Map()
+  for (const leg of safeCard.legs) {
+    if (!(leg?.chance > 0 && leg.chance < 1)) continue
+    safeBy.set(legIdentity(leg), leg)
+  }
+  const seen = new Set()
+  const legs = []
+  let changed = false
+  for (const leg of balancedCard.legs) {
+    if (!(leg?.chance > 0 && leg.chance < 1)) continue
+    const id = legIdentity(leg)
+    seen.add(id)
+    const strict = safeBy.get(id)
+    if (strict && strict.chance < leg.chance) {
+      legs.push({ ...leg, chance: strict.chance, guarded: true })
+      changed = true
+    } else {
+      legs.push(leg)
+    }
+  }
+  const missing = [...safeBy.values()]
+    .filter(leg => !seen.has(legIdentity(leg)))
+    .sort((a, b) => a.chance - b.chance || String(a.player).localeCompare(String(b.player)) || String(a.statKey || '').localeCompare(String(b.statKey || '')))
+  let chance = productOf(legs)
+  for (const leg of missing) {
+    if (chance + 1e-9 <= safeCard.chance) break
+    legs.push({ ...leg, id: `${leg.id}:guard`, tier: 'balanced', source: 'risk-guard', guarded: true })
+    chance *= leg.chance
+    changed = true
+  }
+  if (!changed && chance + 1e-9 <= safeCard.chance) return { safe: safeCard, balanced: balancedCard }
+  let guard = 'broadened'
+  if (chance + 1e-9 > safeCard.chance) {
+    chance = safeCard.chance
+    guard = 'capped'
+  }
+  return {
+    safe: safeCard,
+    balanced: {
+      ...balancedCard,
+      legs,
+      chance,
+      odds: fairAmerican(chance),
+      oddsLabel: 'model fair odds',
+      empty: legs.length === 0,
+      guard,
+    },
+  }
+}
+
+function stackPool(legs) {
+  const seen = new Set()
+  const pool = []
+  for (const leg of legs || []) {
+    if (!leg?.id || seen.has(leg.id)) continue
+    if (!(leg.chance > 0 && leg.chance < 1)) continue
+    if (leg.pass === false && leg.chance + 1e-9 < UPSIDE_HIT_RATE_MIN) continue
+    seen.add(leg.id)
+    pool.push(leg)
+  }
+  return pool
+}
+
+function sameTeam(a, b) {
+  const left = String(a?.team || '').trim().toUpperCase()
+  const right = String(b?.team || '').trim().toUpperCase()
+  return Boolean(left) && left === right
+}
+
+function samePlayer(a, b) {
+  const left = String(a?.player || '').trim().toLowerCase()
+  const right = String(b?.player || '').trim().toLowerCase()
+  return Boolean(left) && left === right
+}
+
+function role(position) {
+  if (!position) return null
+  return position === 'FB' ? 'RB' : position
+}
+
+export function stackPartner(anchor, candidate) {
+  if (!anchor || !candidate || samePlayer(anchor, candidate) || !sameTeam(anchor, candidate)) return null
+  const anchorRole = role(anchor.position)
+  const candidateRole = role(candidate.position)
+  const anchorPass = PASS_KEYS.has(anchor.statKey) && (anchorRole === 'QB' || anchorRole == null)
+  const candidateCatch = CATCH_KEYS.has(candidate.statKey) && (candidateRole === 'WR' || candidateRole === 'TE')
+  const candidatePass = PASS_KEYS.has(candidate.statKey) && (candidateRole === 'QB' || candidateRole == null)
+  const anchorCatch = CATCH_KEYS.has(anchor.statKey) && (anchorRole === 'WR' || anchorRole === 'TE')
+  if ((anchorPass && candidateCatch) || (candidatePass && anchorCatch)) return 'pass-catch'
+  const anchorMl = anchor.kind === 'ml'
+  const candidateRb = candidateRole === 'RB' && RUSH_VOLUME_KEYS.has(candidate.statKey)
+  const candidateMl = candidate.kind === 'ml'
+  const anchorRb = anchorRole === 'RB' && RUSH_VOLUME_KEYS.has(anchor.statKey)
+  if ((anchorMl && candidateRb) || (candidateMl && anchorRb)) return 'win-rush'
+  return null
+}
+
+export function correlatedStackOptions(anchors, pool, hiddenIds = []) {
+  const hidden = new Set(hiddenIds || [])
+  const seen = new Set()
+  const options = []
+  for (const anchor of anchors || []) {
+    const partners = []
+    for (const candidate of pool || []) {
+      if (!candidate?.id || hidden.has(candidate.id) || seen.has(candidate.id)) continue
+      if (!(candidate.chance > 0 && candidate.chance < 1)) continue
+      const kind = stackPartner(anchor, candidate)
+      if (!kind) continue
+      partners.push({ candidate, kind })
+    }
+    partners.sort((a, b) => (
+      (b.candidate.chance ?? 0) - (a.candidate.chance ?? 0)
+      || String(a.candidate.label || '').localeCompare(String(b.candidate.label || ''))
+    ))
+    const taken = new Set()
+    for (const row of partners) {
+      const stat = row.candidate.statKey || row.candidate.stat || row.candidate.id
+      if (taken.has(stat)) continue
+      taken.add(stat)
+      seen.add(row.candidate.id)
+      options.push({
+        ...row.candidate,
+        stackKind: row.kind,
+        stacksWith: anchor.id,
+        stackNote: row.kind === 'win-rush' ? 'Win + RB volume' : 'QB + receiver',
+      })
+      if (taken.size >= 3) break
+    }
+  }
+  return options
+}
+
+export function summarizeSelection(card, extraLegs = []) {
+  const base = card?.legs || []
+  const seen = new Set(base.map(leg => leg.id))
+  const extras = []
+  for (const leg of extraLegs || []) {
+    if (!leg?.id || seen.has(leg.id) || !(leg.chance > 0 && leg.chance < 1)) continue
+    seen.add(leg.id)
+    extras.push(leg)
+  }
+  const legs = [...base, ...extras]
+  if (!legs.length) {
+    return {
+      legs,
+      extras,
+      chance: null,
+      odds: null,
+      oddsLabel: card?.oddsLabel || 'model fair odds',
+      empty: true,
+      correlated: false,
+    }
+  }
+  if (!extras.length) {
+    return {
+      legs,
+      extras,
+      chance: card?.chance ?? null,
+      odds: card?.odds ?? null,
+      oddsLabel: card?.oddsLabel || 'model fair odds',
+      empty: Boolean(card?.empty),
+      correlated: false,
+    }
+  }
+  const chance = productOf(legs)
+  return {
+    legs,
+    extras,
+    chance,
+    odds: fairAmerican(chance),
+    oddsLabel: 'model fair odds',
+    empty: false,
+    correlated: true,
+  }
+}
+
 export function buildGatedParlays({ players, allowanceFor, safeLegs, moneyline }) {
-  const balanced = []
-  const upside = []
+  const safeEval = []
+  const upsideEval = []
   for (const player of players || []) {
     const position = player?.position === 'FB' ? 'RB' : player?.position
     const specs = THRESHOLDS[position] || []
     const index = breakoutIndexFor(player)
     for (const spec of specs) {
-      for (const tier of ['balanced', 'upside']) {
+      for (const tier of ['safe', 'upside']) {
         const allowed = typeof allowanceFor === 'function' ? allowanceFor(player, position, spec, tier) : null
         const leg = evaluatePropLeg({ player, position, spec, tier, allowed, breakoutIndex: index })
-        if (tier === 'balanced') balanced.push(leg)
-        else upside.push(leg)
+        if (tier === 'safe') safeEval.push(leg)
+        else upsideEval.push(leg)
       }
     }
   }
-  const safe = (safeLegs || []).map(shapeSafeLeg).filter(leg => leg.player)
-  if (moneyline) safe.unshift(moneyline)
+  const overlap = (safeLegs || []).map(shapeSafeLeg).filter(leg => leg.player)
+  if (moneyline) overlap.unshift(moneyline)
+  const ordered = guardRiskOrder(assemble('safe', safeEval), assemble('balanced', overlap))
   return {
-    safe: assemble('safe', safe),
-    balanced: assemble('balanced', balanced),
-    upside: assemble('upside', upside),
+    safe: { ...ordered.safe, pool: stackPool(safeEval) },
+    balanced: { ...ordered.balanced, pool: stackPool([...safeEval, ...overlap]) },
+    upside: { ...assemble('upside', upsideEval), pool: stackPool(upsideEval) },
   }
 }
 

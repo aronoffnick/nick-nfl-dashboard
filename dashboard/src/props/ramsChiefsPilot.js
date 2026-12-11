@@ -6,7 +6,7 @@
 // LA/LAR, WAS/WSH, and JAC/JAX collapse to one key before logs, sheets, and signals are joined.
 import rbSheet from './rb-starters-week13.json' with { type: 'json' }
 
-export const PILOT_WEEKS = [7, 8, 9, 10, 11, 12]
+export const RECENT_WEEK_COUNT = 6
 export const NOTABLE_CAP = 3
 const MIN_BAND_GAMES = 4
 
@@ -436,7 +436,49 @@ export function selectView(profile, { mode = 'yards', stat = 'all', status = 'al
   return { visible: true, view, breakout, metric: view.metric }
 }
 
-export function recentWeekRows(profile, games) {
+export function latestCompletedWeek(games) {
+  let max = 0
+  for (const game of games || []) {
+    const week = Number(game?.week)
+    if (Number.isInteger(week) && week > max) max = week
+  }
+  return max || null
+}
+
+/** Six completed weeks ending at `throughWeek`, for example 8–13 when the archive ends at 13. */
+export function pilotWeeks(throughWeek) {
+  const end = Number(throughWeek)
+  if (!Number.isInteger(end) || end < 1) return []
+  const start = Math.max(1, end - (RECENT_WEEK_COUNT - 1))
+  const weeks = []
+  for (let week = start; week <= end; week += 1) weeks.push(week)
+  return weeks
+}
+
+export function recentWeekSpan(games, throughWeek) {
+  const explicit = Number(throughWeek)
+  const end = Number.isInteger(explicit) && explicit >= 1 ? explicit : latestCompletedWeek(games)
+  return pilotWeeks(end)
+}
+
+export function recentWeeksTitle(weeks) {
+  if (!weeks?.length) return 'Recent weeks'
+  if (weeks.length === 1) return `Recent week ${weeks[0]}`
+  return `Recent weeks ${weeks[0]}\u2013${weeks[weeks.length - 1]}`
+}
+
+export function projectionCaption({ metric, projection, band, week } = {}) {
+  if (metric === 'td') {
+    if (band?.onePlus) return `1+ TD: ${band.onePlus.hits}/${band.onePlus.n} (${band.onePlus.pct}%)`
+    return 'Touchdown projection'
+  }
+  if (projection == null) return 'Season avg · no adjusted projection'
+  const number = Number(week)
+  if (Number.isInteger(number) && number >= 1) return `Week ${number} projection`
+  return 'Week projection'
+}
+
+export function recentWeekRows(profile, games, throughWeek) {
   const teamGames = new Map()
   const playerTeamId = profile?.teamId
   const wanted = playerTeamId != null ? String(playerTeamId) : null
@@ -461,7 +503,8 @@ export function recentWeekRows(profile, games) {
   for (const log of profile?.logs || []) {
     if (log.week != null) byWeek.set(Number(log.week), log)
   }
-  return PILOT_WEEKS.map(week => {
+  const weeks = recentWeekSpan(games, throughWeek ?? profile?.throughWeek)
+  return weeks.map(week => {
     const log = byWeek.get(week) || null
     if (log) {
       return { week, missing: false, label: null, log, opponent: log.opponent || teamGames.get(week) || '' }

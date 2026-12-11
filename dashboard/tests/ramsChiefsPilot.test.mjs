@@ -11,8 +11,11 @@ import {
   legView,
   supportTone,
   profileForLeg,
+  pilotWeeks,
+  projectionCaption,
   quantile,
   recentWeekRows,
+  recentWeeksTitle,
   selectNotableBreakouts,
   selectNotableFlyers,
   selectView,
@@ -184,7 +187,7 @@ test('an injured-reserve player is left off notable breakouts', () => {
   assert.equal(rows.length, 0)
 })
 
-test('weeks 7–12 mark a team bye separately from a player who did not play', () => {
+test('recent weeks follow the latest completed week and still separate a bye from a player who did not play', () => {
   const games = [7, 9, 10, 11, 12].map(week => ({
     id: `g${week}`,
     week,
@@ -203,9 +206,20 @@ test('weeks 7–12 mark a team bye separately from a player who did not play', (
     ],
     stats: { rushYds: { projection: 70 } },
   }, games)
-  const rows = recentWeekRows(profile, games)
-  assert.deepEqual(rows.map(row => row.label), [null, 'BYE', null, 'DNP', 'DNP', null])
-  assert.equal(rows[0].log.rushYds, 40)
+  const through12 = recentWeekRows(profile, games, 12)
+  assert.deepEqual(through12.map(row => row.week), pilotWeeks(12))
+  assert.deepEqual(through12.map(row => row.label), [null, 'BYE', null, 'DNP', 'DNP', null])
+  assert.equal(through12[0].log.rushYds, 40)
+  const through13 = recentWeekRows(profile, [
+    ...games,
+    { id: 'g13', week: 13, away: { id: 'lar', abbr: 'LAR' }, home: { id: 'opp', abbr: 'GB' } },
+  ], 13)
+  assert.deepEqual(through13.map(row => row.week), [8, 9, 10, 11, 12, 13])
+  assert.equal(through13[0].label, 'BYE')
+  assert.equal(through13.at(-1).label, 'DNP')
+  assert.equal(recentWeeksTitle(through13.map(row => row.week)), 'Recent weeks 8–13')
+  assert.equal(projectionCaption({ metric: 'recYds', projection: 82.2, week: 14 }), 'Week 14 projection')
+  assert.equal(projectionCaption({ metric: 'recYds', projection: null, week: 14 }), 'Season avg · no adjusted projection')
   const hidden = selectView(profile, { mode: 'yards', stat: 'passYds', status: 'all' })
   assert.equal(hidden.visible, false)
   const rush = selectView(profile, { mode: 'yards', stat: 'rushYds', status: 'all' })
@@ -413,10 +427,23 @@ test('a bye week still resolves when the log uses a different team abbreviation'
     logs: [],
   }
   const rows = recentWeekRows(profile, games)
+  assert.deepEqual(rows.map(row => row.week), pilotWeeks(8))
   assert.equal(rows.find(row => row.week === 8).label, 'DNP')
   assert.equal(rows.find(row => row.week === 7).label, 'BYE')
   const jags = recentWeekRows({ team: 'JAC', teamId: null, position: 'QB', logs: [] }, [
     { id: 'g9', week: 9, away: { id: 'jax', abbr: 'JAX' }, home: { id: 'chi', abbr: 'CHI' } },
   ])
+  assert.deepEqual(jags.map(row => row.week), pilotWeeks(9))
   assert.equal(jags.find(row => row.week === 9).label, 'DNP')
+})
+
+test('the bundled history throughWeek sets the recent window instead of a fixed week list', () => {
+  const history = JSON.parse(readFileSync(new URL('../src/data/history-2026.json', import.meta.url)))
+  const weeks = pilotWeeks(history.throughWeek)
+  assert.ok(history.throughWeek > 12)
+  assert.equal(weeks.at(-1), history.throughWeek)
+  assert.equal(weeks[0], history.throughWeek - 5)
+  assert.equal(weeks.length, 6)
+  assert.equal(recentWeeksTitle(weeks), `Recent weeks ${weeks[0]}\u2013${weeks.at(-1)}`)
+  assert.equal(projectionCaption({ metric: 'recYds', projection: 82.2, week: history.throughWeek + 1 }), `Week ${history.throughWeek + 1} projection`)
 })

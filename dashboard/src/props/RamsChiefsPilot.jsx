@@ -7,7 +7,10 @@ import {
   cellTone,
   formatStat,
   metricLabel,
+  projectionCaption,
   recentWeekRows,
+  recentWeekSpan,
+  recentWeeksTitle,
   selectNotableBreakouts,
   selectNotableFlyers,
   selectView,
@@ -104,11 +107,11 @@ export function PilotFilters({ status, stat, onStatus, onStat, shown, total, nou
   </div>
 }
 
-function WeekDrawer({ profile, metric, band, signal, onOpen, player }) {
-  const rows = recentWeekRows(profile, profile.games)
+function WeekDrawer({ profile, metric, band, signal, onOpen, player, throughWeek }) {
+  const rows = recentWeekRows(profile, profile.games, throughWeek)
   return <div className="pilot-drawer-grid">
     <div>
-      <p className="pilot-drawer-kicker">Recent weeks 7–12 · {metricLabel(metric)}</p>
+      <p className="pilot-drawer-kicker">{recentWeeksTitle(rows.map(row => row.week))} · {metricLabel(metric)}</p>
       <div className="pilot-weeks">
         {rows.map(row => {
           const cell = weekCell(row.log, profile.position, metric)
@@ -132,22 +135,20 @@ function WeekDrawer({ profile, metric, band, signal, onOpen, player }) {
   </div>
 }
 
-function ProjectionCell({ view }) {
+function ProjectionCell({ view, week }) {
   const metric = view?.metric
   const unit = bandUnit(metric)
   const digits = metric === 'td' ? 2 : 1
   const value = view?.projection
   const shown = formatStat(value ?? view?.seasonAvg, metric, digits)
-  const caption = metric === 'td'
-    ? (view?.band?.onePlus ? `1+ TD: ${view.band.onePlus.hits}/${view.band.onePlus.n} (${view.band.onePlus.pct}%)` : 'Touchdown projection')
-    : value == null ? 'Season avg · no adjusted projection' : 'W1–12 cum. avg'
+  const caption = projectionCaption({ metric, projection: value, band: view?.band, week })
   return <div className="pilot-proj">
     <b>{shown} {unit}</b>
     <small>{caption}</small>
   </div>
 }
 
-export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
+export default function PilotBoard({ players, games, mode = 'yards', onOpen, week, throughWeek }) {
   const [status, setStatus] = useState('all')
   const [stat, setStat] = useState('all')
   const [openIds, setOpenIds] = useState(() => new Set())
@@ -160,6 +161,8 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
   const title = mode === 'td'
     ? 'Touchdowns — breakout band, role-shift & recent weeks'
     : 'Projections — breakout band, role-shift & recent weeks'
+  const activeWeek = week ?? players?.find(player => player?.week)?.week
+  const recentTitle = recentWeeksTitle(recentWeekSpan(games, throughWeek)).replace(/^Recent /, '')
   const empty = status === 'breakout'
     ? 'No breakout candidates match these filters.'
     : status === 'non'
@@ -181,7 +184,7 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
       <div>
         <span className="pilot-pill">Pilot</span>
         <h3>{title}</h3>
-        <p>Blue bar is P26–P75. White tick is the median. Green dot is the top-25% breakout average. ▸ and ▾ open weeks 7–12.</p>
+        <p>Blue bar is P26–P75. White tick is the median. Green dot is the top-25% breakout average. ▸ and ▾ open {recentTitle}.</p>
       </div>
     </div>
     <PilotFilters status={status} stat={stat} onStatus={setStatus} onStat={setStat} shown={visible.length} total={profiles.length} />
@@ -217,12 +220,12 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen }) {
                   </div>
                 </div>
               </td>
-              <td><ProjectionCell view={view} /></td>
+              <td><ProjectionCell view={view} week={activeWeek} /></td>
               <td><BreakoutBand band={view.band} metric={view.metric} /></td>
               <td><SignalFlag signal={view.signal} /></td>
             </tr>
             {open ? <tr id={drawerId} className="pilot-drawer">
-              <td colSpan={4}><WeekDrawer profile={profile} metric={view.metric} band={view.band} signal={view.signal} onOpen={onOpen} player={player} /></td>
+              <td colSpan={4}><WeekDrawer profile={profile} metric={view.metric} band={view.band} signal={view.signal} onOpen={onOpen} player={player} throughWeek={throughWeek} /></td>
             </tr> : null}
           </Fragment>
         })}

@@ -210,6 +210,7 @@ async function loadData(progress) {
     teams, games, matchups, historicalWeeks, updated: new Date().toISOString(),
     cutoff: new Date(firstKickoff).toISOString(),
     historyAsOf: history?.asOf || null,
+    throughWeek: Number.isInteger(Number(history?.throughWeek)) ? Number(history.throughWeek) : null,
   }
   await preloadWeek(WEEK)
   if (weeksOnDisk('scatter').includes(13) && Number(WEEK) !== 13) await preloadWeek(13)

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import ColorLegend from './ColorLegend.jsx'
-import { edgePoints, failReason, formatAmerican, formatLine, ladderRows, percentText } from './gatedParlay.js'
+import { CORRELATION_NOTE, correlatedStackOptions, edgePoints, failReason, formatAmerican, formatLine, ladderRows, percentText, summarizeSelection } from './gatedParlay.js'
 
 const TIERS = [
   ['safe', 'Safe'],
@@ -18,7 +18,7 @@ function GateRow({ pass, label }) {
 
 function PropGates({ leg }) {
   const gates = leg.gates
-  if (!gates) return <span className="gated-gate is-neutral">Current Safe screen</span>
+  if (!gates) return <span className="gated-gate is-neutral">Overlap screen</span>
   return <>
     <GateRow pass={gates.projection.pass} label={gates.projection.projection == null ? 'Projection —' : `Projection ${gates.projection.projection}`} />
     <GateRow pass={gates.defense.pass} label={`${leg.tier === 'upside' ? 'Breakout' : 'Safe'} line ${formatLine(gates.defense.threshold)}`} />
@@ -38,59 +38,126 @@ function MoneylineFacts({ leg }) {
   return <span className="gated-ml">{bits.join(' · ')}</span>
 }
 
-function LegRow({ leg, alternates }) {
+function rateLabel(leg) {
+  const fraction = leg.gates?.hitRate?.text
+  const percent = percentText(leg.chance)
+  if (fraction && percent !== '—') return `${fraction} · ${percent}`
+  return percent
+}
+
+function ExtraToggle({ leg, checked, onToggle }) {
+  return <label className={`gated-extra${checked ? ' is-on' : ''}`}>
+    <input type="checkbox" checked={checked} onChange={() => onToggle(leg.id)} />
+    <span>{leg.label}{leg.stackNote ? <small> · {leg.stackNote}</small> : null}</span>
+    <span className="gated-extra-rate">{rateLabel(leg)}</span>
+  </label>
+}
+
+function LegRow({ leg, alternates, extraIds, onToggle }) {
   const mine = alternates.filter(item => item.alternateOf === leg.id)
   return <li className="gated-leg">
     <div className="gated-leg-copy">
       <strong>{leg.label}</strong>
       {leg.kind === 'ml' ? <MoneylineFacts leg={leg} /> : <span className="gated-gates"><PropGates leg={leg} /></span>}
-      {mine.length ? <span className="gated-alt">Alternate{mine.length === 1 ? '' : 's'}: {mine.map(item => `${item.label} · ${item.gates?.hitRate?.text || percentText(item.chance)}`).join('; ')}. One player per parlay, so the higher chance stays.</span> : null}
+      {mine.length ? <div className="gated-extras" role="group" aria-label={`Alternates for ${leg.player}`}>
+        {mine.map(item => <ExtraToggle key={item.id} leg={item} checked={extraIds.has(item.id)} onToggle={onToggle} />)}
+      </div> : null}
     </div>
     <b>{percentText(leg.chance)}</b>
   </li>
 }
 
 function emptyCopy(tier) {
-  if (tier === 'upside') return 'No upside leg passed. A leg needs the Flyers Breakout line, a projection that reaches it, a 60% hit rate over the last 10 recorded games, and a breakout index of 70 or more. Nothing was added.'
-  if (tier === 'balanced') return 'No balanced leg passed the projection, Flyers Safe line, and 60% hit-rate gates. Nothing was added.'
-  return 'No Safe leg passed the current screen, and this game has no board win probability. Nothing was added.'
+  if (tier === 'upside') return 'No upside leg passed. A leg needs the Flyers Breakout line, a projection that reaches the Safe line, a 40% hit rate over the last 10 recorded games, and a breakout index of 70 or more. Nothing was added.'
+  if (tier === 'safe') return 'No safe leg passed the projection, Flyers Safe line, and 60% hit-rate gates. Nothing was added.'
+  return 'No balanced leg passed the overlap screen, and this game has no board win probability. Nothing was added.'
 }
 
 export default function GatedParlay({ cards }) {
   const [tier, setTier] = useState('balanced')
+  const [extraIds, setExtraIds] = useState(() => new Set())
+  const [showStacks, setShowStacks] = useState(false)
   if (!cards) return null
   const selected = cards[tier] || cards.safe
   const rows = ladderRows(cards)
-  const names = selected.legs.map(leg => leg.kind === 'ml' ? leg.label : leg.label).join(' + ')
-  const odds = formatAmerican(selected.odds)
-  const banner = selected.empty
-    ? `${TIERS.find(item => item[0] === tier)?.[1] || 'Parlay'} · no legs passed`
-    : `${TIERS.find(item => item[0] === tier)?.[1]} · ${names} · ${odds || '—'}${selected.oddsLabel === 'model fair odds' ? ' model fair odds' : ''}`
+  const alternates = selected.alternates || []
+  const pool = selected.pool || []
+  const checkedAlternates = alternates.filter(leg => extraIds.has(leg.id))
+  const hiddenIds = [...selected.legs, ...alternates].map(leg => leg.id)
+  const anchors = [
+    ...selected.legs,
+    ...checkedAlternates,
+    ...pool.filter(leg => extraIds.has(leg.id) && !hiddenIds.includes(leg.id)),
+  ]
+  const stackOptions = correlatedStackOptions(anchors, pool, hiddenIds)
+  const listedStacks = [...stackOptions]
+  for (const leg of pool) {
+    if (!extraIds.has(leg.id) || hiddenIds.includes(leg.id)) continue
+    if (listedStacks.some(item => item.id === leg.id)) continue
+    listedStacks.push(leg)
+  }
+  const checkedStacks = listedStacks.filter(leg => extraIds.has(leg.id))
+  const summary = summarizeSelection(selected, [...checkedAlternates, ...checkedStacks])
+  const odds = formatAmerican(summary.odds)
+  const tierName = TIERS.find(item => item[0] === tier)?.[1] || 'Parlay'
+  const names = summary.legs.map(leg => leg.label).join(' + ')
+  const banner = summary.empty
+    ? `${tierName} · no legs passed`
+    : `${tierName} · ${names} · ${odds || '—'}${summary.oddsLabel === 'model fair odds' ? ' model fair odds' : ''}`
+  function chooseTier(id) {
+    setTier(id)
+    setExtraIds(new Set())
+  }
+  function toggleExtra(id) {
+    setExtraIds(current => {
+      const next = new Set(current)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+  const extrasOn = summary.correlated
   return <section className="gated" aria-label="Gated parlay">
     <p className="gated-banner"><span>Best parlay</span> {banner}</p>
     <ColorLegend />
     <div className="gated-layout">
       <article className="gated-card">
         <header>
-          <h3>Your parlay</h3>
+          <div className="gated-card-title">
+            <h3>Your parlay</h3>
+            <div className="gated-tools">
+              <label className="gated-check">
+                <input type="checkbox" checked={showStacks} onChange={event => setShowStacks(event.target.checked)} />
+                Show correlated stacks
+              </label>
+              {extrasOn ? <button type="button" className="gated-reset" onClick={() => setExtraIds(new Set())}>Reset extras</button> : null}
+            </div>
+          </div>
           <div className="gated-toggle" role="group" aria-label="Parlay tier">
-            {TIERS.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => setTier(id)}>{label}</button>)}
+            {TIERS.map(([id, label]) => <button key={id} type="button" aria-pressed={tier === id} onClick={() => chooseTier(id)}>{label}</button>)}
           </div>
         </header>
         {selected.empty ? <p className="gated-empty" data-gated-empty={tier}>{emptyCopy(tier)}</p> : <ol className="gated-legs">
-          {selected.legs.map(leg => <LegRow key={leg.id} leg={leg} alternates={selected.alternates} />)}
+          {selected.legs.map(leg => <LegRow key={leg.id} leg={leg} alternates={alternates} extraIds={extraIds} onToggle={toggleExtra} />)}
         </ol>}
+        {showStacks ? <div className="gated-stacks">
+          <h4>Correlated stacks</h4>
+          {listedStacks.length ? <div className="gated-extras" role="group" aria-label="Correlated stack legs">
+            {listedStacks.map(leg => <ExtraToggle key={leg.id} leg={leg} checked={extraIds.has(leg.id)} onToggle={toggleExtra} />)}
+          </div> : <p className="gated-empty">No correlated stack legs for this parlay.</p>}
+        </div> : null}
         <footer>
           <div>
-            <small>{selected.oddsLabel === 'sportsbook' ? 'Sportsbook odds' : 'Combined odds · model fair'}</small>
-            <b data-odds-label={selected.oddsLabel}>{selected.empty ? '—' : (odds || '—')}</b>
+            <small>{summary.oddsLabel === 'sportsbook' ? 'Sportsbook odds' : 'Combined odds · model fair'}</small>
+            <b data-odds-label={summary.oddsLabel}>{summary.empty ? '—' : (odds || '—')}</b>
           </div>
           <div>
             <small>Model chance</small>
-            <b className="gated-chance">{selected.empty ? '—' : percentText(selected.chance)}</b>
+            <b className="gated-chance">{summary.empty ? '—' : percentText(summary.chance)}</b>
           </div>
         </footer>
-        <p className="gated-note">{selected.oddsLabel === 'model fair odds' && !selected.empty ? 'Model fair odds come from the model chance. No sportsbook price is saved for every leg.' : 'Only legs that passed are in the chance.'} Legs are treated as independent. The team win uses the board win probability. A second leg for the same player is an alternate and is not in the price.</p>
+        <p className="gated-note">{summary.oddsLabel === 'model fair odds' && !summary.empty ? 'Model fair odds come from the model chance. No sportsbook price is saved for every leg.' : 'Only legs that passed are in the chance.'} The team win uses the board win probability.</p>
+        {extrasOn ? <p className="gated-note is-live">{CORRELATION_NOTE}</p> : null}
       </article>
       <aside className="gated-ladder" aria-label="What each added leg does">
         <h3>What each added leg does</h3>
@@ -109,7 +176,7 @@ export default function GatedParlay({ cards }) {
             })}
           </tbody>
         </table>
-        <p>Each extra leg that passes pays more and hits less often. An empty tier stays empty.</p>
+        <p>Safe stays at least as likely to hit as Balanced when both have legs. An empty tier stays empty.</p>
       </aside>
     </div>
     {selected.failed.length ? <details className="gated-failed">
