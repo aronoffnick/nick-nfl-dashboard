@@ -138,9 +138,8 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
     const viewed=themes.filter(theme=>theme.tier==='Breakout').map(theme=>({theme,view:breakoutView(theme,matchup)}))
     return flyerEntries(selectFlyerRows(viewed).shown)
   },[themes,matchup])
-  const scorers=useMemo(()=>{
-    return touchdownScorers(findTdGame(fileForWeek('tdRisk',data.week).data,matchup.away.abbr,matchup.home.abbr))
-  },[data.week,matchup.away.abbr,matchup.home.abbr])
+  const tdGame=useMemo(()=>findTdGame(fileForWeek('tdRisk',data.week).data,matchup.away.abbr,matchup.home.abbr),[data.week,matchup.away.abbr,matchup.home.abbr])
+  const scorers=useMemo(()=>touchdownScorers(tdGame),[tdGame])
   const [legStatus,setLegStatus]=useState('all')
   const [legStat,setLegStat]=useState('all')
   const scatterGroups={
@@ -165,11 +164,13 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
       return allowance.get(`${defense}|${position}|${spec.key}|${name}`)||{defense,hits:0,n:0}
     }
     const board=lookupBoardGame(fileForWeek('board',data.week),matchup)
+    const sampleLabel=isSeasonWindow(window)?'Season':`Last ${window}`
     return buildGatedParlays({
       players:eligible,
       allowanceFor,
       safeLegs:legs,
       moneyline:moneylineLeg(board,game),
+      sampleLabel,
     })
   },[data,matchup,roster,halfLife,window,book,includeBackups,legs,game])
   const shownLegs=candidates.filter(leg=>legMatchesPilotFilters(profileForLeg(profiles,leg),leg,{status:legStatus,stat:legStat}))
@@ -181,7 +182,7 @@ export default function Parlays({data,matchup,roster,halfLife,window,includeBack
   return <><section className="parlays-section pilot-parlay-stack" aria-label="Parlays">
     <FavoritePosition data={data} matchup={matchup} roster={roster} halfLife={halfLife} lookback={window}/>
     <p className="prop-help">The bet generator is kept in the app and is not mounted on the matchups page.</p>
-    <GatedParlay cards={gated}/>
+    <GatedParlay cards={gated} seasonYear={data.year} tdGame={tdGame}/>
     <NotableBreakouts profiles={profiles}/>
     <NotableFlyers flyers={flyerHits} profiles={profiles} scorers={scorers}/>
     <details className="gated-more">

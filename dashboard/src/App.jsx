@@ -4,7 +4,7 @@ import PickTracker from './PickTracker.jsx'
 import { loadBundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek, preloadWeek, subscribeWeekFiles, weeksOnDisk } from './data/weekFiles.js'
-import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
+import { frozenPick, gradeOfficialPick, officialPickText, winnerOutputLabel, winnerProbText } from './boardFile.js'
 import { compute, gradePick, nextSavedSnapshot, preKickoffPick, usableSnapshot } from './boardModel.js'
 import { lockedWeekRows } from './data/lockedWeek.js'
 import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
@@ -15,6 +15,8 @@ import WeeklyFlyers from './props/WeeklyFlyers.jsx'
 import WeeklyTouchdowns from './props/WeeklyTouchdowns.jsx'
 import { isWeeklyRankingHash } from './props/flyersWeekly.js'
 import { isWeekTouchdownsHash } from './props/weekTouchdowns.js'
+import { findMatchup, formatMatchupHash, gameSlug, isSharedMatchupHash, matchupViewLabel, parseMatchupHash, sundayMatchups } from './props/matchupTabs.js'
+import AccuracyCalibration from './props/AccuracyCalibration.jsx'
 import { parsePlayers } from './props/model.js'
 import { getRosters } from './props/data.js'
 import { AvailabilityContext, StatusContext } from './props/statusContext.js'
@@ -55,6 +57,31 @@ const kickoffHeading = d => {
   }).replace(':00', '')
   return `${day}, ${time}`
 }
+function MatchupPicker({ hash, matchups, selected, viewName, onOpen }) {
+  if (viewName !== 'matchups' || selected || !isSharedMatchupHash(hash)) return null
+  const parsed = parseMatchupHash(hash)
+  const linked = parsed.game ? findMatchup(matchups, parsed.game) : null
+  if (parsed.game && linked) return null
+  const sunday = sundayMatchups(matchups)
+  const games = sunday.length ? sunday : matchups
+  const label = matchupViewLabel(parsed.view)
+  if (!games.length) return <p className="notice">Loading this week’s games for the {label} link…</p>
+  return <section className="matchup-picker" aria-label="Choose a matchup">
+    <h2>Choose a Sunday matchup</h2>
+    <p>{parsed.game ? `No game on this week matches ${parsed.game}.` : `This link opens ${label} and does not name a game, so no card is selected.`} Pick a Sunday game to open its {label} card.</p>
+    {!sunday.length ? <p>This slate has no Sunday game, so every game this week is listed.</p> : null}
+    <ul>
+      {games.map(game => <li key={game.id}>
+        <button type="button" onClick={() => onOpen(game.id, { tab: parsed.tab, view: parsed.view })}>
+          <strong>{game.away.abbr} at {game.home.abbr}</strong>
+          <small>{game.away.name} at {game.home.name}</small>
+          <small>{kickoffHeading(game.date)}</small>
+        </button>
+      </li>)}
+    </ul>
+  </section>
+}
+
 function matchupStatus(row) {
   if (row.final) return null
   if (row.started) return 'In progress'
@@ -271,7 +298,8 @@ export default function App() {
     if (isWeekTouchdownsHash(window.location.hash)) return 'touchdowns'
     return 'matchups'
   })
-  const gamePlace = useRef({ id: null, view: 'matchups' })
+  const [hash, setHash] = useState(() => (typeof window === 'undefined' ? '' : window.location.hash))
+  const gamePlace = useRef({ id: null, view: 'matchups', fromShared: false })
   const [sort, setSort] = useState({ key: 'date', ascending: true })
   const [selected, setSelected] = useState(null)
   const [props, setProps] = useState(() => {
@@ -284,19 +312,20 @@ export default function App() {
   useEffect(() => subscribeWeekFiles(() => setWeekFilesTick(tick => tick + 1)), [])
   useEffect(() => {
     function onHash() {
-      const hash = window.location.hash
-      if (isWeeklyRankingHash(hash)) {
+      const next = window.location.hash
+      setHash(next)
+      if (isWeeklyRankingHash(next)) {
         setView('flyers')
         setSelected(null)
         return
       }
-      if (isWeekTouchdownsHash(hash)) {
+      if (isWeekTouchdownsHash(next)) {
         setView('touchdowns')
         setSelected(null)
         return
       }
-      const path = hash.replace(/^#/, '').split('?')[0].toLowerCase()
-      if ((path.startsWith('bets/') || path.startsWith('stats/')) && gamePlace.current.id) {
+      const path = next.replace(/^#/, '').split('?')[0].toLowerCase()
+      if ((path.startsWith('bets/') || path.startsWith('stats/') || path.startsWith('matchup/')) && gamePlace.current.id) {
         setView(gamePlace.current.view || 'matchups')
         setSelected(gamePlace.current.id)
       }
@@ -318,9 +347,32 @@ export default function App() {
     if ((view === 'flyers' && flyers) || (view === 'touchdowns' && touchdowns) || (!flyers && !touchdowns)) return
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
   }, [view])
-  function openGame(id) {
-    gamePlace.current = { id, view }
+  function openGame(id, spec) {
+    const currentHash = typeof window === 'undefined' ? '' : window.location.hash
+    const parsed = parseMatchupHash(currentHash)
+    const fromShared = isSharedMatchupHash(currentHash)
+    gamePlace.current = { id, view, fromShared }
     setSelected(id)
+    const game = result?.matchups.find(row => row.id === id)
+    if (!game || typeof window === 'undefined') return
+    const tab = spec?.tab || (fromShared ? parsed.tab : 'bets')
+    const viewName = spec?.view || (fromShared ? parsed.view : 'parlays')
+    const next = formatMatchupHash(tab, viewName, gameSlug(game.away.abbr, game.home.abbr))
+    if (window.location.hash !== next) window.history.replaceState(null, '', next)
+    setHash(next)
+  }
+  function closeGame() {
+    setSelected(null)
+    if (typeof window === 'undefined') return
+    const current = window.location.hash
+    if (isWeeklyRankingHash(current) || isWeekTouchdownsHash(current)) return
+    const parsed = parseMatchupHash(current)
+    const next = gamePlace.current.fromShared
+      ? formatMatchupHash(parsed.tab || 'bets', parsed.view || 'parlays')
+      : ''
+    const url = next || `${window.location.pathname}${window.location.search}`
+    if (window.location.hash !== next) window.history.replaceState(null, '', url)
+    setHash(next)
   }
   function saveProp(key, record) {
     const next = { ...props, [key]: record }
@@ -400,6 +452,14 @@ export default function App() {
     return fileForWeek('teamOdds', data?.week)
   }, [data?.week, weekFilesTick])
   const result = useMemo(() => compute(data, halfLife, advantage, mode, feed, oddsFile.data), [data, halfLife, advantage, mode, feed, oddsFile.data])
+  useEffect(() => {
+    if (!result?.matchups) return
+    const parsed = parseMatchupHash(hash)
+    if (!parsed.game || isWeeklyRankingHash(hash) || isWeekTouchdownsHash(hash)) return
+    const game = findMatchup(result.matchups, parsed.game)
+    if (!game || selected === game.id) return
+    openGame(game.id)
+  }, [result, hash, selected])
   const boardFile = useMemo(() => {
     void weekFilesTick
     return fileForWeek('board', data?.week)
@@ -520,7 +580,7 @@ export default function App() {
       <div><p className="eyebrow">NICK'S MATCHUP DASHBOARD</p><h1>Find the edge.<br /><span>Know the matchup.</span></h1>
       <p>{data ? `${data.year} regular season · Week ${data.week}` : 'Finding the current week…'} · All kickoff times Eastern</p>
       <p className="injury-feed">{injuryFeedLabel(feed)}</p></div>
-      <div className="hero-card"><small>INDEPENDENT MODEL</small><strong>Recent form.<br />Both sides of the ball.</strong><p>Exponential weighting + venue adjustment.<br />No sportsbook lines used.</p></div>
+      <div className="hero-card"><small>TWO OUTPUTS</small><strong>Score is independent.<br />Winner margin uses the market.</strong><p>Projected score: weighted form and venue. No sportsbook line.</p><p>Winner margin and win probability: 25% model and 75% DraftKings spread, then a 12.5-point scale.</p></div>
     </section>
     <section className="summary">
       <div><strong>{data?.matchups.length ?? '—'}</strong><span>{data ? `Week ${data.week} matchups` : 'Current matchups'}</span></div>
@@ -543,13 +603,14 @@ export default function App() {
       <button disabled={busy} onClick={refresh}>{busy ? 'Loading…' : 'Refresh data'}</button>
     </section>
     {view === 'flyers'
-      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} roster={rosterPack?.roster} onOpenGame={id => { openGame(id); window.location.hash = '#bets/flyers' }} />
+      ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} roster={rosterPack?.roster} onOpenGame={id => openGame(id, { tab: 'bets', view: 'flyers' })} />
       : view === 'touchdowns'
-      ? <WeeklyTouchdowns data={data} matchups={result?.matchups || []} roster={rosterPack?.roster} onOpenGame={id => { openGame(id); window.location.hash = '#bets/touchdowns' }} />
+      ? <WeeklyTouchdowns data={data} matchups={result?.matchups || []} roster={rosterPack?.roster} onOpenGame={id => openGame(id, { tab: 'bets', view: 'touchdowns' })} />
       : view === 'positions'
       ? <PositionRankings week={data?.week} query={query} />
       : <>
-    <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · Pre-kickoff card ${card.wins}–${card.losses}` : ''}
+    <MatchupPicker hash={hash} matchups={result?.matchups || []} selected={selected} viewName={view} onOpen={openGame} />
+    <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · This week’s pre-kickoff card ${card.wins}–${card.losses}. That running score is not a calibration sample.` : ''}
       {view === 'matchups' && result && <ValueHelp meta={values.meta} matchups={result.matchups} byId={values.byId} />}
     </div>
     {result && <div className="table-wrap"><table>
@@ -559,7 +620,7 @@ export default function App() {
         <th>{header('Away team', 'name')}</th><th>{header('Kickoff ET', 'date')}</th><th>Home team</th>
         <th>{header('Home pass D', 'home.passD')}</th><th>{header('Home rush D', 'home.rushD')}</th>
         <th>{header('Home pass O', 'home.passO')}</th><th>{header('Home rush O', 'home.rushO')}</th>
-        <th>{header('Model pick / margin', 'margin')}</th>
+        <th>{header('Winner margin', 'margin')}</th>
         <th>Explore</th>
       </tr> : <tr><th>{header('Team', 'name')}</th>{metrics.map(([k, name]) => <th key={k}>{header(name, k)}</th>)}<th>Points / game</th><th>Allowed / game</th></tr>}</thead>
       <tbody>{rows.map(row => {
@@ -574,11 +635,12 @@ export default function App() {
         <td><Team team={row.home} /></td>
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
-        <td className={pickClass}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}</span></td>
+        <td className={pickClass}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}{winnerProbText(frozen) ? ` · ${winnerProbText(frozen)}` : ''}</span><small>{winnerOutputLabel(frozen)}</small></td>
         <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => openGame(row.id)}>Explore</button></td>
       </tr>})}</tbody>
     </table>{!rows.length && <p className="notice">No teams or games match these filters.</p>}</div>}
     </>}
+    <AccuracyCalibration finals={data?.games} weekFilesTick={weekFilesTick} />
     <section className="method">
       <div><p className="eyebrow">MODEL SETTINGS</p><h2>Recent games count more.</h2>
         <label>Weight half-life: {halfLife} games<input type="range" min="1" max="6" step=".5" value={halfLife} onChange={e => setHalfLife(Number(e.target.value))} /></label>
@@ -599,6 +661,6 @@ export default function App() {
         <p>Last fetched: {data ? kickoff(data.updated) + ' ET' : 'Not yet loaded'} · Schedule and rankings refresh on opening and every 30 minutes while open. Completed box scores are cached for 24 hours. After every current-week game is final, the dashboard advances to ESPN's next valid schedule; this is a pregame model and excludes the displayed week's results.</p>
       </footer>
     </details>
-    {detail && <MatchupExplorer key={detail.id} data={data} matchup={detail} saveProp={saveProp} halfLife={halfLife} advantage={advantage} onClose={() => setSelected(null)} />}
+    {detail && <MatchupExplorer key={detail.id} data={data} matchup={detail} saveProp={saveProp} halfLife={halfLife} advantage={advantage} onClose={closeGame} />}
   </main></AvailabilityContext.Provider></StatusContext.Provider>
 }

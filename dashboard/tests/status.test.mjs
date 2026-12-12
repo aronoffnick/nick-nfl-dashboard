@@ -441,10 +441,10 @@ test('summary fetches start before roster calls and keep their own budget', { ti
 
 test('the indicator uses Eastern time and game day follows the slate', () => {
   const label = injuryFeedLabel({ ok: true, empty: false, updatedAt: '2026-11-29T18:05:00.000Z' })
-  assert.match(label, /^injury feed updated \d{1,2}:\d{2} (AM|PM) ET$/)
+  assert.equal(label, 'Injuries · ESPN · updated Nov 29, 2026, 1:05 PM ET')
   assert.equal(injuryFeedLabel({ ok: false, empty: true, updatedAt: null }), 'injury feed unavailable')
   assert.equal(injuryFeedLabel(null), 'injury feed loading')
-  assert.match(injuryFeedLabel({ ok: true, stale: true, updatedAt: '2026-11-29T18:05:00.000Z' }), /last good/)
+  assert.equal(injuryFeedLabel({ ok: true, stale: true, updatedAt: '2026-11-29T18:05:00.000Z' }), 'Injuries · ESPN · updated Nov 29, 2026, 1:05 PM ET · last good')
   const slate = [{ date: '2026-11-29T18:00:00.000Z', started: false, final: null }]
   assert.equal(isGameDay(slate, new Date('2026-11-29T15:00:00.000Z')), true)
   assert.equal(isGameDay(slate, new Date('2026-11-28T15:00:00.000Z')), false)

@@ -95,7 +95,7 @@ test('Explore keeps opening a game after Flyers, Position Rankings, and browser 
 
     await act(async () => { explore.click() })
     await waitFor(() => document.querySelector('[role="dialog"]'))
-    assert.equal(window.location.hash, '#bets/parlays')
+    assert.equal(window.location.hash, '#bets/parlays?game=KC-LAR')
     await act(async () => { document.querySelector('[role="dialog"] button.close').click() })
     await waitFor(() => !document.querySelector('[role="dialog"]'))
 
