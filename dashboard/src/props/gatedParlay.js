@@ -12,11 +12,17 @@ import { breakoutRating } from './breakout.js'
 import { valid } from './model.js'
 import { THRESHOLDS } from './thresholds.js'
 
+import { completeSavedStamp } from './stamps.js'
+
 export const HIT_RATE_MIN = 0.6
 export const UPSIDE_HIT_RATE_MIN = 0.4
 export const RECENT_GAME_CAP = 10
 export const BREAKOUT_INDEX_MIN = 70
-export const CORRELATION_NOTE = 'Correlated legs move together, so sportsbook odds will price slightly tighter than straight multiplication.'
+export const BEST_TIER = 'balanced'
+export const BEST_CRITERION = 'Best means the Balanced card, and it is the default. Balanced is the overlap-screen legs plus the team moneyline. It is not the highest hit probability. Safe keeps a leg only when the projection clears the Flyers Safe line and the last 10 recorded games hit at least 60%. Upside keeps a Flyers Breakout line when the breakout index is at least 70, the last 10 games hit at least 40%, and the projection still clears the Safe line. When both Safe and Balanced have legs, a guard holds Safe’s combined probability at or above Balanced.'
+export const INDEPENDENCE_NOTE = 'Combined chance and model fair odds are an independence estimate: the product of the individual leg probabilities. Same-game correlation is not jointly modeled, so this number does not price dependence between legs.'
+export const CORRELATION_NOTE = INDEPENDENCE_NOTE
+export const MISSING_PROP_PRICE = 'No sportsbook prop prices in the saved snapshot. The odds beside this card are model fair odds from the independence estimate, not a posted parlay price.'
 
 const PASS_KEYS = new Set(['passYds', 'passTD'])
 const CATCH_KEYS = new Set(['rec', 'recYds', 'totalTD'])
@@ -194,6 +200,9 @@ export function evaluatePropLeg({ player, position, spec, tier, allowed, breakou
     gates,
     pass: gatesPass(gates),
     price: null,
+    sampleHits: gates.hitRate.hits,
+    sampleN: gates.hitRate.n,
+    estimateMethod: `Last ${RECENT_GAME_CAP} recorded games, unweighted hit rate at this line`,
     label: `${player?.name || 'Player'} ${formatLine(line)}+ ${spec.title.toLowerCase()}`,
   }
 }
@@ -278,13 +287,18 @@ export function moneylineLeg(boardRow, parlayGame) {
     edge: devig == null ? null : chance - devig,
     breakoutIndex: null,
     gates: null,
+    priceAsOf: boardRow?.odds?.asOf || fileLeg?.asof || parlayGame?.snapshot?.game_asof || null,
+    priceSource: boardRow?.pick?.spreadSource || boardRow?.odds?.source || (price != null ? 'ESPN scoreboard' : null),
   }
 }
 
-export function shapeSafeLeg(leg) {
+export function shapeSafeLeg(leg, sampleLabel = 'Season') {
   const name = typeof leg?.player === 'string' ? leg.player : leg?.player?.name
   const stat = leg?.theme?.spec?.title || leg?.market || ''
   const chance = Number.isFinite(Number(leg?.playerRate)) ? Number(leg.playerRate) : Number.isFinite(Number(leg?.p)) ? Number(leg.p) : null
+  const sampleHits = Number.isFinite(Number(leg?.playerHits)) ? Number(leg.playerHits) : null
+  const sampleN = Number.isFinite(Number(leg?.playerN)) ? Number(leg.playerN) : null
+  const windowName = sampleLabel || 'Season'
   return {
     id: leg?.id || `${name}:${stat}`,
     kind: 'prop',
@@ -304,6 +318,9 @@ export function shapeSafeLeg(leg) {
     price: leg?.price ?? null,
     gates: null,
     breakoutIndex: Number.isFinite(Number(leg?.betsIndex)) ? Number(leg.betsIndex) : null,
+    sampleHits,
+    sampleN,
+    estimateMethod: `${windowName} hit rate: half-life weighted share of games at or above this line. The ${sampleHits == null ? 'hit count was not stored' : `${sampleHits}/${sampleN} count is unweighted`}.`,
   }
 }
 
@@ -519,7 +536,42 @@ export function summarizeSelection(card, extraLegs = []) {
   }
 }
 
-export function buildGatedParlays({ players, allowanceFor, safeLegs, moneyline }) {
+export function slipKind(count) {
+  return Number(count) === 1 ? 'single' : 'parlay'
+}
+
+export function legEstimate(leg) {
+  const hits = Number.isFinite(Number(leg?.sampleHits))
+    ? Number(leg.sampleHits)
+    : (Number.isFinite(Number(leg?.gates?.hitRate?.hits)) ? Number(leg.gates.hitRate.hits) : null)
+  const n = Number.isFinite(Number(leg?.sampleN))
+    ? Number(leg.sampleN)
+    : (Number.isFinite(Number(leg?.gates?.hitRate?.n)) ? Number(leg.gates.hitRate.n) : null)
+  const method = leg?.estimateMethod
+    || (leg?.gates
+      ? `Last ${RECENT_GAME_CAP} recorded games, unweighted hit rate at this line`
+      : 'Overlap screen. The hit count and sample size were not stored on this leg.')
+  return { hits, n, method }
+}
+
+export function touchdownGapText(leg, board) {
+  if (!board || !(Number(leg?.chance) >= 0)) return ''
+  const card = percentText(leg.chance)
+  const listed = percentText(board.prob)
+  if (card === '—' || listed === '—' || card === listed) return ''
+  const method = leg?.estimateMethod || 'a hit rate'
+  const fileStatus = board.status
+    ? ` The touchdown file status is ${board.status}.`
+    : ' The touchdown file does not store an injury on this probability.'
+  const reason = board.reason ? ` (${board.reason})` : ''
+  return `Weekly Touchdowns lists ${listed} for ${board.prop}. That figure is the Poisson chance from expected touchdowns this week${reason}.${fileStatus} This card shows ${card} from a different estimate: ${method} A questionable tag does not change either percentage.`
+}
+
+export function propsUnpriced(legs) {
+  return (legs || []).some(leg => leg?.kind !== 'ml' && (leg?.price == null || leg?.price === ''))
+}
+
+export function buildGatedParlays({ players, allowanceFor, safeLegs, moneyline, sampleLabel = 'Season' }) {
   const safeEval = []
   const upsideEval = []
   for (const player of players || []) {
@@ -535,7 +587,7 @@ export function buildGatedParlays({ players, allowanceFor, safeLegs, moneyline }
       }
     }
   }
-  const overlap = (safeLegs || []).map(shapeSafeLeg).filter(leg => leg.player)
+  const overlap = (safeLegs || []).map(leg => shapeSafeLeg(leg, sampleLabel)).filter(leg => leg.player)
   if (moneyline) overlap.unshift(moneyline)
   const ordered = guardRiskOrder(assemble('safe', safeEval), assemble('balanced', overlap))
   return {
@@ -558,15 +610,40 @@ export function ladderRows(cards) {
   })
 }
 
-export function moneylinePriceLine(boardRow, parlayGame) {
+export function moneylinePriceLine(boardRow, parlayGame, year) {
   const posted = boardRow?.odds?.moneyline
   const book = boardRow?.odds?.book || 'DraftKings'
+  const asOf = completeSavedStamp(boardRow?.odds?.asOf || parlayGame?.snapshot?.game_asof, year)
+  const source = boardRow?.pick?.spreadSource || boardRow?.odds?.source || 'ESPN scoreboard'
+  const tail = [source, asOf].filter(Boolean).join(' · ')
   if (posted && (posted.away != null || posted.home != null)) {
     const away = posted.away == null ? '—' : formatAmerican(posted.away)
     const home = posted.home == null ? '—' : formatAmerican(posted.home)
-    return `${book} ML ${boardRow.away} ${away} / ${boardRow.home} ${home}`
+    const body = `${book} ML ${boardRow.away} ${away} / ${boardRow.home} ${home}`
+    return tail ? `${body} · ${tail}` : body
   }
   const legs = (parlayGame?.legs || []).filter(leg => (leg.kind === 'ml' || leg.market === 'ML') && leg.price != null)
   if (!legs.length) return null
-  return legs.map(leg => `${leg.team} ${formatAmerican(leg.price)} ${leg.book || book}`).join(' / ')
+  const body = legs.map(leg => `${leg.team} ${formatAmerican(leg.price)} ${leg.book || book}`).join(' / ')
+  return tail ? `${body} · ${tail}` : body
+}
+
+export function priceStampLines({ year, boardRow, parlayGame, tdGame, throughWeek, historySource, historyAsOf }) {
+  const ml = moneylinePriceLine(boardRow, parlayGame, year)
+  const snap = tdGame?.priceSnapshot
+  const propsAsOf = snap?.asOf || parlayGame?.snapshot?.props_asof || null
+  const propsPriced = Number(snap?.playersPriced) > 0 || Boolean(propsAsOf)
+  const propsSource = snap?.source || 'saved snapshot'
+  const propsText = propsPriced && propsAsOf
+    ? `Prop prices · ${propsSource} · ${completeSavedStamp(propsAsOf, year)}`
+    : `Prop prices · ${snap?.note || parlayGame?.snapshot?.note || 'No sportsbook prop snapshot. Prices left blank.'}`
+  const source = historySource || 'nflverse'
+  let stats = 'Statistics · week coverage is not in the history file'
+  if (throughWeek != null) stats = `Statistics · through Week ${throughWeek} · ${source}`
+  else if (historyAsOf) stats = `Statistics · ${historyAsOf} · ${source}`
+  return [
+    { id: 'prices', text: ml ? `Sportsbook lines · ${ml}` : 'Sportsbook lines · no moneyline in the saved file' },
+    { id: 'props', text: propsText },
+    { id: 'stats', text: stats },
+  ]
 }

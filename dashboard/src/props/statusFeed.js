@@ -2,6 +2,8 @@
 // it fetches again every 5 minutes, or every 2 minutes when a kickoff is inside
 // 2 hours or a game is in progress. ESPN's own post time is the remaining lag.
 
+import { formatEtStamp } from './stamps.js'
+
 export function easternDay(value) {
   const date = value instanceof Date ? value : new Date(value)
   if (Number.isNaN(date.getTime())) return ''
@@ -26,13 +28,10 @@ export function isGameDay(matchups, now = new Date()) {
 export function injuryFeedLabel(payload) {
   if (!payload) return 'injury feed loading'
   if (payload.empty || !payload.updatedAt) return 'injury feed unavailable'
-  const time = new Date(payload.updatedAt).toLocaleTimeString('en-US', {
-    timeZone: 'America/New_York',
-    hour: 'numeric',
-    minute: '2-digit',
-  })
+  const when = formatEtStamp(payload.updatedAt)
+  const source = payload.source || 'ESPN'
   const stale = payload.stale ? ' · last good' : ''
-  return `injury feed updated ${time} ET${stale}`
+  return `Injuries · ${source} · updated ${when}${stale}`
 }
 
 export const STATUS_POLL_MS = 5 * 60 * 1000

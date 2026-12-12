@@ -39,6 +39,26 @@ export function officialPickText(game, frozen, format = value => (Number.isFinit
   return `${game.winner.abbr} by ${format(game.margin)}`
 }
 
+export function scoreOutputLabel() {
+  return 'Independent score · no sportsbook line'
+}
+
+export function winnerOutputLabel(frozen) {
+  const pick = frozen?.pick
+  if (pick?.modelOnly) return 'Model-only margin · no DraftKings spread was posted'
+  if (pick?.pickType === 'no-pick' || pick?.tie) return 'No pick · blended margin inside half a point'
+  if (pick?.winnerAbbr) return 'Market-blended margin · 75% DraftKings spread · 12.5-point scale'
+  return 'Winner margin uses a 75% DraftKings spread when one is posted, on a 12.5-point scale'
+}
+
+export function winnerProbText(frozen) {
+  const probability = Number(frozen?.pick?.pWin)
+  if (!(probability > 0 && probability < 1)) return ''
+  const pct = Math.round(probability * 1000) / 10
+  const text = Number.isInteger(pct) ? String(pct) : pct.toFixed(1)
+  return `${text}% win`
+}
+
 export function gradeOfficialPick(game, frozen) {
   if (frozen?.pick) {
     const mark = gradePick(frozen.pick, game?.final)

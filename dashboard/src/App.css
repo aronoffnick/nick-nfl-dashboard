@@ -79,6 +79,18 @@ tbody td.is-loss{box-shadow:inset 0 0 0 999px rgba(176,72,52,.18)}
 .value-empty{color:#7e8d99;font-size:12px;font-weight:600}
 .value-help{margin-top:10px;max-width:760px;white-space:normal}
 .injury-feed{margin:8px 0 0;color:#9fe2b4;font-size:12px;letter-spacing:.02em}
+.matchup-picker{margin:18px 0;padding:18px 20px;border:1px solid #3d684f;border-radius:12px;background:#122018}
+.matchup-picker h2{margin:0 0 8px;font-size:22px}
+.matchup-picker p{margin:0 0 12px;color:#b7c9be;font-size:13px;line-height:1.5}
+.matchup-picker ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.matchup-picker button{width:100%;text-align:left;background:#101c18;color:#e7f6ee;border:1px solid #2f6b4a;border-radius:8px;padding:10px 12px}
+.matchup-picker button strong{display:block}
+.matchup-picker button small{display:block;color:#9fb4c4;font-size:11px;margin-top:3px}
+.accuracy-report{margin:28px 0;padding:28px;background:#111920;border:1px solid #29323b;border-radius:12px}
+.accuracy-report h2{margin:8px 0 10px;font-size:26px}
+.accuracy-report h3{margin:18px 0 8px;font-size:16px}
+.accuracy-report p,.accuracy-report li{color:#a4b0ba;font-size:13px;line-height:1.6}
+.accuracy-report ul{margin:0;padding-left:18px}
 .removed-out{margin:8px 0;color:#efbd79;font-size:12px;line-height:1.4}
 .avail-tag{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:3px;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.04em;vertical-align:1px}
 .avail-out{background:#5c3a32;color:#ffd0c2}

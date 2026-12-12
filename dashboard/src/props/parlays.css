@@ -114,7 +114,10 @@
 .gated-card footer small{display:block;color:#8ea3b2;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase}
 .gated-card footer b{font-size:1.6rem;font-variant-numeric:tabular-nums}
 .gated-chance{color:#7dcea0}
-.gated-note,.gated-ladder p,.gated-empty{margin:8px 0 0;color:#9fb4c4;font-size:.75rem;line-height:1.45}
+.gated-note,.gated-ladder p,.gated-empty,.gated-criterion,.gated-gap,.gated-missing-price{margin:8px 0 0;color:#9fb4c4;font-size:.75rem;line-height:1.45}
+.gated-criterion{margin:0 0 10px}
+.gated-gap,.gated-missing-price{display:block;flex-basis:100%}
+.gated-missing-price{color:#e7d7a8}
 .gated-note.is-live{color:#e7d7a8}
 .gated-empty{padding:12px;border:1px dashed #3c5464;border-radius:8px}
 .gated-ladder table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.8rem}

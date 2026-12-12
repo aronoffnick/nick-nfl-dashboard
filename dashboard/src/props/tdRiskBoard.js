@@ -92,3 +92,36 @@ export function findTdGame(data, awayAbbr, homeAbbr) {
   const games = Array.isArray(data?.games) ? data.games : []
   return games.find(game => game.key === key) || null
 }
+
+function looseName(value) {
+  return String(value || '').toLowerCase().replace(/[.'’]/g, '').replace(/\b(jr|sr|ii|iii|iv|v)\b/g, '').replace(/\s+/g, ' ').trim()
+}
+
+/** Anytime / 2+ / 3+ probability stored on the weekly touchdown board for this player and line. */
+export function findPlayerTouchdown(game, playerName, statKey, line) {
+  const tdStat = statKey === 'totalTD' || statKey === 'rushTD' || statKey === 'recTD' || statKey === 'passTD'
+  if (!game || !tdStat) return null
+  const target = looseName(playerName)
+  if (!target) return null
+  const want = Number(line)
+  if (!Number.isFinite(want)) return null
+  let found = null
+  for (const side of game.sides || []) {
+    for (const row of side.rows || []) {
+      for (const slot of ['confident', 'relativelySafe', 'upside']) {
+        for (const pick of picksOf(row[slot])) {
+          if (looseName(pick?.player) !== target) continue
+          const prop = String(pick?.prop || '')
+          const anytime = /anytime/i.test(prop)
+          const plus = prop.match(/(\d+)\+/)
+          const rung = plus ? Number(plus[1]) : (anytime ? 1 : null)
+          if (rung == null || rung !== want) continue
+          const prob = Number(pick.modelProb)
+          if (!Number.isFinite(prob)) continue
+          found = { prob, prop, reason: pick.reason || '', status: pick.status || null }
+        }
+      }
+    }
+  }
+  return found
+}
