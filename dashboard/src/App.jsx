@@ -4,7 +4,7 @@ import PickTracker from './PickTracker.jsx'
 import { loadBundledHistory, remember } from './data/historyFile.js'
 import { schedulePicksSync } from './data/picksSync.js'
 import { fileForWeek, preloadWeek, subscribeWeekFiles, weeksOnDisk } from './data/weekFiles.js'
-import { frozenPick, gradeOfficialPick, officialPickText, winnerOutputLabel, winnerProbText } from './boardFile.js'
+import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
 import { compute, gradePick, nextSavedSnapshot, preKickoffPick, usableSnapshot } from './boardModel.js'
 import { lockedWeekRows } from './data/lockedWeek.js'
 import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
@@ -613,14 +613,14 @@ export default function App() {
     <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · This week’s pre-kickoff card ${card.wins}–${card.losses}. That running score is not a calibration sample.` : ''}
       {view === 'matchups' && result && <ValueHelp meta={values.meta} matchups={result.matchups} byId={values.byId} />}
     </div>
-    {result && <div className="table-wrap"><table>
+    {result && <div className="table-wrap"><table className={view === 'matchups' ? 'matchups-table' : undefined}>
       <thead>{view === 'matchups' ? <tr>
         <th>{header('Away pass O', 'away.passO')}</th><th>{header('Away rush O', 'away.rushO')}</th>
         <th>{header('Away pass D', 'away.passD')}</th><th>{header('Away rush D', 'away.rushD')}</th>
         <th>{header('Away team', 'name')}</th><th>{header('Kickoff ET', 'date')}</th><th>Home team</th>
         <th>{header('Home pass D', 'home.passD')}</th><th>{header('Home rush D', 'home.rushD')}</th>
         <th>{header('Home pass O', 'home.passO')}</th><th>{header('Home rush O', 'home.rushO')}</th>
-        <th>{header('Winner margin', 'margin')}</th>
+        <th className="margin-cell">{header('Winner margin', 'margin')}</th>
         <th>Explore</th>
       </tr> : <tr><th>{header('Team', 'name')}</th>{metrics.map(([k, name]) => <th key={k}>{header(name, k)}</th>)}<th>Points / game</th><th>Allowed / game</th></tr>}</thead>
       <tbody>{rows.map(row => {
@@ -635,7 +635,7 @@ export default function App() {
         <td><Team team={row.home} /></td>
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
-        <td className={pickClass}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}{winnerProbText(frozen) ? ` · ${winnerProbText(frozen)}` : ''}</span><small>{winnerOutputLabel(frozen)}</small></td>
+        <td className={`margin-cell ${pickClass}`}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}</span></td>
         <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => openGame(row.id)}>Explore</button></td>
       </tr>})}</tbody>
     </table>{!rows.length && <p className="notice">No teams or games match these filters.</p>}</div>}
