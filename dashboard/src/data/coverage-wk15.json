@@ -1,0 +1,505 @@
+{
+  "week": 15,
+  "estimate": true,
+  "unavailable": null,
+  "coverages": [
+    {
+      "key": "COVER_0",
+      "label": "Cover 0",
+      "scheme": "man"
+    },
+    {
+      "key": "COVER_1",
+      "label": "Cover 1",
+      "scheme": "man"
+    },
+    {
+      "key": "2_MAN",
+      "label": "2-Man",
+      "scheme": "man"
+    },
+    {
+      "key": "COVER_2",
+      "label": "Cover 2",
+      "scheme": "zone"
+    },
+    {
+      "key": "COVER_3",
+      "label": "Cover 3",
+      "scheme": "zone"
+    },
+    {
+      "key": "COVER_4",
+      "label": "Cover 4",
+      "scheme": "zone"
+    },
+    {
+      "key": "COVER_6",
+      "label": "Cover 6",
+      "scheme": "zone"
+    }
+  ],
+  "games": {
+    "SF-LAC": {
+      "offenses": {
+        "SF": {
+          "defense": "LAC",
+          "mix": {
+            "COVER_0": 0.04,
+            "COVER_1": 0.1279,
+            "2_MAN": 0.0555,
+            "COVER_2": 0.2795,
+            "COVER_3": 0.3057,
+            "COVER_4": 0.1261,
+            "COVER_6": 0.0652
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "LAC": {
+          "defense": "SF",
+          "mix": {
+            "COVER_0": 0.0266,
+            "COVER_1": 0.2182,
+            "2_MAN": 0.016,
+            "COVER_2": 0.1743,
+            "COVER_3": 0.3385,
+            "COVER_4": 0.1392,
+            "COVER_6": 0.0871
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "SEA-PHI": {
+      "offenses": {
+        "SEA": {
+          "defense": "PHI",
+          "mix": {
+            "COVER_0": 0.0,
+            "COVER_1": 0.2777,
+            "2_MAN": 0.1704,
+            "COVER_2": 0.1595,
+            "COVER_3": 0.1907,
+            "COVER_4": 0.1259,
+            "COVER_6": 0.0759
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "PHI": {
+          "defense": "SEA",
+          "mix": {
+            "COVER_0": 0.032,
+            "COVER_1": 0.1608,
+            "2_MAN": 0.0781,
+            "COVER_2": 0.3508,
+            "COVER_3": 0.2256,
+            "COVER_4": 0.0781,
+            "COVER_6": 0.0747
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "CHI-BUF": {
+      "offenses": {
+        "CHI": {
+          "defense": "BUF",
+          "mix": {
+            "COVER_0": 0.0386,
+            "COVER_1": 0.1932,
+            "2_MAN": 0.1035,
+            "COVER_2": 0.2473,
+            "COVER_3": 0.2523,
+            "COVER_4": 0.1035,
+            "COVER_6": 0.0614
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "BUF": {
+          "defense": "CHI",
+          "mix": {
+            "COVER_0": 0.0437,
+            "COVER_1": 0.2738,
+            "2_MAN": 0.0754,
+            "COVER_2": 0.3077,
+            "COVER_3": 0.2033,
+            "COVER_4": 0.0547,
+            "COVER_6": 0.0413
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "ATL-WAS": {
+      "offenses": {
+        "ATL": {
+          "defense": "WAS",
+          "mix": {
+            "COVER_0": 0.0192,
+            "COVER_1": 0.1687,
+            "2_MAN": 0.0542,
+            "COVER_2": 0.2842,
+            "COVER_3": 0.1632,
+            "COVER_4": 0.2271,
+            "COVER_6": 0.0835
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "WAS": {
+          "defense": "ATL",
+          "mix": {
+            "COVER_0": 0.0278,
+            "COVER_1": 0.3228,
+            "2_MAN": 0.0216,
+            "COVER_2": 0.1415,
+            "COVER_3": 0.2916,
+            "COVER_4": 0.1415,
+            "COVER_6": 0.0532
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "BAL-PIT": {
+      "offenses": {
+        "BAL": {
+          "defense": "PIT",
+          "mix": {
+            "COVER_0": 0.0536,
+            "COVER_1": 0.1857,
+            "2_MAN": 0.0458,
+            "COVER_2": 0.2765,
+            "COVER_3": 0.227,
+            "COVER_4": 0.1335,
+            "COVER_6": 0.078
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "PIT": {
+          "defense": "BAL",
+          "mix": null,
+          "mixNote": "unavailable"
+        }
+      }
+    },
+    "CIN-CAR": {
+      "offenses": {
+        "CIN": {
+          "defense": "CAR",
+          "mix": {
+            "COVER_0": 0.0231,
+            "COVER_1": 0.2038,
+            "2_MAN": 0.0086,
+            "COVER_2": 0.2088,
+            "COVER_3": 0.3668,
+            "COVER_4": 0.1326,
+            "COVER_6": 0.0563
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "CAR": {
+          "defense": "CIN",
+          "mix": {
+            "COVER_0": 0.0564,
+            "COVER_1": 0.2213,
+            "2_MAN": 0.0585,
+            "COVER_2": 0.2713,
+            "COVER_3": 0.2848,
+            "COVER_4": 0.0439,
+            "COVER_6": 0.0638
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "CLE-NYG": {
+      "offenses": {
+        "CLE": {
+          "defense": "NYG",
+          "mix": {
+            "COVER_0": 0.0,
+            "COVER_1": 0.2512,
+            "2_MAN": 0.1274,
+            "COVER_2": 0.2015,
+            "COVER_3": 0.1732,
+            "COVER_4": 0.1894,
+            "COVER_6": 0.0574
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "NYG": {
+          "defense": "CLE",
+          "mix": {
+            "COVER_0": 0.0467,
+            "COVER_1": 0.3944,
+            "2_MAN": 0.0164,
+            "COVER_2": 0.1573,
+            "COVER_3": 0.3089,
+            "COVER_4": 0.0498,
+            "COVER_6": 0.0265
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "IND-TEN": {
+      "offenses": {
+        "IND": {
+          "defense": "TEN",
+          "mix": {
+            "COVER_0": 0.0353,
+            "COVER_1": 0.2017,
+            "2_MAN": 0.0377,
+            "COVER_2": 0.2952,
+            "COVER_3": 0.2734,
+            "COVER_4": 0.0957,
+            "COVER_6": 0.0611
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "TEN": {
+          "defense": "IND",
+          "mix": null,
+          "mixNote": "unavailable"
+        }
+      }
+    },
+    "JAX-HOU": {
+      "offenses": {
+        "JAX": {
+          "defense": "HOU",
+          "mix": {
+            "COVER_0": 0.0194,
+            "COVER_1": 0.3076,
+            "2_MAN": 0.0109,
+            "COVER_2": 0.227,
+            "COVER_3": 0.2387,
+            "COVER_4": 0.1204,
+            "COVER_6": 0.076
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "HOU": {
+          "defense": "JAX",
+          "mix": {
+            "COVER_0": 0.0084,
+            "COVER_1": 0.1717,
+            "2_MAN": 0.0722,
+            "COVER_2": 0.1968,
+            "COVER_3": 0.3065,
+            "COVER_4": 0.1248,
+            "COVER_6": 0.1197
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "MIA-GB": {
+      "offenses": {
+        "MIA": {
+          "defense": "GB",
+          "mix": {
+            "COVER_0": 0.0515,
+            "COVER_1": 0.1031,
+            "2_MAN": 0.0103,
+            "COVER_2": 0.2165,
+            "COVER_3": 0.2474,
+            "COVER_4": 0.268,
+            "COVER_6": 0.1031
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "GB": {
+          "defense": "MIA",
+          "mix": {
+            "COVER_0": 0.0242,
+            "COVER_1": 0.1954,
+            "2_MAN": 0.0513,
+            "COVER_2": 0.3835,
+            "COVER_3": 0.2331,
+            "COVER_4": 0.0776,
+            "COVER_6": 0.035
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "NO-TB": {
+      "offenses": {
+        "NO": {
+          "defense": "TB",
+          "mix": {
+            "COVER_0": 0.0562,
+            "COVER_1": 0.2062,
+            "2_MAN": 0.058,
+            "COVER_2": 0.1766,
+            "COVER_3": 0.3702,
+            "COVER_4": 0.0912,
+            "COVER_6": 0.0415
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "TB": {
+          "defense": "NO",
+          "mix": {
+            "COVER_0": 0.0355,
+            "COVER_1": 0.183,
+            "2_MAN": 0.0219,
+            "COVER_2": 0.1448,
+            "COVER_3": 0.4481,
+            "COVER_4": 0.0876,
+            "COVER_6": 0.079
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "NYJ-ARI": {
+      "offenses": {
+        "NYJ": {
+          "defense": "ARI",
+          "mix": null,
+          "mixNote": "unavailable"
+        },
+        "ARI": {
+          "defense": "NYJ",
+          "mix": null,
+          "mixNote": "unavailable"
+        }
+      }
+    },
+    "DAL-LAR": {
+      "offenses": {
+        "DAL": {
+          "defense": "LAR",
+          "mix": {
+            "COVER_0": 0.0418,
+            "COVER_1": 0.1364,
+            "2_MAN": 0.0669,
+            "COVER_2": 0.3,
+            "COVER_3": 0.2167,
+            "COVER_4": 0.1401,
+            "COVER_6": 0.0979
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "LAR": {
+          "defense": "DAL",
+          "mix": null,
+          "mixNote": "unavailable"
+        }
+      }
+    },
+    "DEN-LV": {
+      "offenses": {
+        "DEN": {
+          "defense": "LV",
+          "mix": null,
+          "mixNote": "unavailable"
+        },
+        "LV": {
+          "defense": "DEN",
+          "mix": {
+            "COVER_0": 0.0541,
+            "COVER_1": 0.2572,
+            "2_MAN": 0.0982,
+            "COVER_2": 0.2195,
+            "COVER_3": 0.1939,
+            "COVER_4": 0.12,
+            "COVER_6": 0.0573
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "DET-MIN": {
+      "offenses": {
+        "DET": {
+          "defense": "MIN",
+          "mix": {
+            "COVER_0": 0.0413,
+            "COVER_1": 0.0615,
+            "2_MAN": 0.0652,
+            "COVER_2": 0.44,
+            "COVER_3": 0.1951,
+            "COVER_4": 0.1423,
+            "COVER_6": 0.0546
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "MIN": {
+          "defense": "DET",
+          "mix": {
+            "COVER_0": 0.0192,
+            "COVER_1": 0.243,
+            "2_MAN": 0.1339,
+            "COVER_2": 0.2133,
+            "COVER_3": 0.243,
+            "COVER_4": 0.093,
+            "COVER_6": 0.0546
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    },
+    "NE-KC": {
+      "offenses": {
+        "NE": {
+          "defense": "KC",
+          "mix": {
+            "COVER_0": 0.0615,
+            "COVER_1": 0.1796,
+            "2_MAN": 0.085,
+            "COVER_2": 0.3108,
+            "COVER_3": 0.1713,
+            "COVER_4": 0.1457,
+            "COVER_6": 0.0461
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        },
+        "KC": {
+          "defense": "NE",
+          "mix": {
+            "COVER_0": 0.0263,
+            "COVER_1": 0.2195,
+            "2_MAN": 0.0213,
+            "COVER_2": 0.3308,
+            "COVER_3": 0.2542,
+            "COVER_4": 0.1178,
+            "COVER_6": 0.0301
+          },
+          "mixNote": "stale",
+          "staleFrom": "week 14"
+        }
+      }
+    }
+  },
+  "stale": true,
+  "staleFromWeek": 14,
+  "staleNote": "2026 participation is not published. Mixes are the week 14 defensive mix, carried forward and labeled stale. Defenses with no earlier mix stay blank."
+}

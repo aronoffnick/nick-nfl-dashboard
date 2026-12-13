@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "season": 2026,
-  "updatedAt": "2026-12-11T04:21:32.255Z",
+  "updatedAt": "2026-12-13T04:27:54.117Z",
   "weeks": {
     "13": {
       "final": true,
-      "gradedAt": "2026-12-11T04:21:32.220Z",
+      "gradedAt": "2026-12-13T04:27:54.023Z",
       "rows": [
         {
           "id": "wk13:401873105:3915416:td2:null",
@@ -216,26 +216,121 @@
       }
     },
     "14": {
-      "final": false,
-      "gradedAt": "2026-12-11T04:21:32.254Z",
+      "final": true,
+      "gradedAt": "2026-12-13T04:27:54.093Z",
       "rows": [
         {
           "id": "wk14:401873109:4262921:td2:null",
-          "result": "pending",
-          "actual": null,
+          "result": "miss",
+          "actual": {
+            "rushTD": 0,
+            "recTD": 0,
+            "td": 0
+          },
           "price": 900,
-          "units": 0,
+          "units": -1,
           "voidReason": null
         }
       ],
       "summary": {
         "all": {
           "n": 1,
+          "settled": 1,
+          "hits": 0,
+          "misses": 1,
+          "voids": 0,
+          "pending": 0,
+          "hitRate": null,
+          "wilson90": null,
+          "units": -1,
+          "roi": -1,
+          "avgImpliedPct": 0.1,
+          "avgFairPct": 0.1029,
+          "smallSample": true,
+          "countsOnly": true
+        },
+        "top10": {
+          "n": 1,
+          "settled": 1,
+          "hits": 0,
+          "misses": 1,
+          "voids": 0,
+          "pending": 0,
+          "hitRate": null,
+          "wilson90": null,
+          "units": -1,
+          "roi": -1,
+          "avgImpliedPct": 0.1,
+          "avgFairPct": 0.1029,
+          "smallSample": true,
+          "countsOnly": true
+        },
+        "tierA": {
+          "n": 0,
           "settled": 0,
           "hits": 0,
           "misses": 0,
           "voids": 0,
-          "pending": 1,
+          "pending": 0,
+          "hitRate": null,
+          "wilson90": null,
+          "units": 0,
+          "roi": null,
+          "avgImpliedPct": null,
+          "avgFairPct": null,
+          "smallSample": false,
+          "countsOnly": false
+        },
+        "byMarket": {
+          "td2": {
+            "n": 1,
+            "settled": 1,
+            "hits": 0,
+            "misses": 1,
+            "voids": 0,
+            "pending": 0,
+            "hitRate": null,
+            "wilson90": null,
+            "units": -1,
+            "roi": -1,
+            "avgImpliedPct": 0.1,
+            "avgFairPct": 0.1029,
+            "smallSample": true,
+            "countsOnly": true
+          }
+        },
+        "byPos": {
+          "WR": {
+            "n": 1,
+            "settled": 1,
+            "hits": 0,
+            "misses": 1,
+            "voids": 0,
+            "pending": 0,
+            "hitRate": null,
+            "wilson90": null,
+            "units": -1,
+            "roi": -1,
+            "avgImpliedPct": 0.1,
+            "avgFairPct": 0.1029,
+            "smallSample": true,
+            "countsOnly": true
+          }
+        }
+      }
+    },
+    "15": {
+      "final": false,
+      "gradedAt": "2026-12-13T04:27:54.117Z",
+      "rows": [],
+      "summary": {
+        "all": {
+          "n": 0,
+          "settled": 0,
+          "hits": 0,
+          "misses": 0,
+          "voids": 0,
+          "pending": 0,
           "hitRate": null,
           "wilson90": null,
           "units": 0,
@@ -246,12 +341,12 @@
           "countsOnly": false
         },
         "top10": {
-          "n": 1,
+          "n": 0,
           "settled": 0,
           "hits": 0,
           "misses": 0,
           "voids": 0,
-          "pending": 1,
+          "pending": 0,
           "hitRate": null,
           "wilson90": null,
           "units": 0,
@@ -277,57 +372,23 @@
           "smallSample": false,
           "countsOnly": false
         },
-        "byMarket": {
-          "td2": {
-            "n": 1,
-            "settled": 0,
-            "hits": 0,
-            "misses": 0,
-            "voids": 0,
-            "pending": 1,
-            "hitRate": null,
-            "wilson90": null,
-            "units": 0,
-            "roi": null,
-            "avgImpliedPct": null,
-            "avgFairPct": null,
-            "smallSample": false,
-            "countsOnly": false
-          }
-        },
-        "byPos": {
-          "WR": {
-            "n": 1,
-            "settled": 0,
-            "hits": 0,
-            "misses": 0,
-            "voids": 0,
-            "pending": 1,
-            "hitRate": null,
-            "wilson90": null,
-            "units": 0,
-            "roi": null,
-            "avgImpliedPct": null,
-            "avgFairPct": null,
-            "smallSample": false,
-            "countsOnly": false
-          }
-        }
+        "byMarket": {},
+        "byPos": {}
       }
     }
   },
   "seasonToDate": {
     "all": {
       "n": 7,
-      "settled": 6,
+      "settled": 7,
       "hits": 1,
-      "misses": 5,
+      "misses": 6,
       "voids": 0,
-      "pending": 1,
+      "pending": 0,
       "hitRate": null,
       "wilson90": null,
-      "units": -2,
-      "roi": -0.3333,
+      "units": -3,
+      "roi": -0.4286,
       "avgImpliedPct": null,
       "avgFairPct": null,
       "smallSample": true,
@@ -335,15 +396,15 @@
     },
     "top10": {
       "n": 7,
-      "settled": 6,
+      "settled": 7,
       "hits": 1,
-      "misses": 5,
+      "misses": 6,
       "voids": 0,
-      "pending": 1,
+      "pending": 0,
       "hitRate": null,
       "wilson90": null,
-      "units": -2,
-      "roi": -0.3333,
+      "units": -3,
+      "roi": -0.4286,
       "avgImpliedPct": null,
       "avgFairPct": null,
       "smallSample": true,
@@ -351,15 +412,15 @@
     },
     "tierA": {
       "n": 7,
-      "settled": 6,
+      "settled": 7,
       "hits": 1,
-      "misses": 5,
+      "misses": 6,
       "voids": 0,
-      "pending": 1,
+      "pending": 0,
       "hitRate": null,
       "wilson90": null,
-      "units": -2,
-      "roi": -0.3333,
+      "units": -3,
+      "roi": -0.4286,
       "avgImpliedPct": null,
       "avgFairPct": null,
       "smallSample": true,

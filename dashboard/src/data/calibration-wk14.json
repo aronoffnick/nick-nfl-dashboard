@@ -1,0 +1,3385 @@
+{
+  "season": 2026,
+  "week": 14,
+  "partial": true,
+  "gamesScored": 1,
+  "gamesOnSlate": 15,
+  "matchedPlayers": 18,
+  "byStat": {
+    "QB:passYds": {
+      "n": 2,
+      "mae": 12.7,
+      "bias": -12.7,
+      "meanPred": 227.2,
+      "meanActual": 214.5,
+      "clearedProjection": 0.0
+    },
+    "QB:rushYds": {
+      "n": 2,
+      "mae": 6.05,
+      "bias": -6.05,
+      "meanPred": 7.05,
+      "meanActual": 1.0,
+      "clearedProjection": 0.0
+    },
+    "RB:rec": {
+      "n": 6,
+      "mae": 0.82,
+      "bias": 0.62,
+      "meanPred": 0.88,
+      "meanActual": 1.5,
+      "clearedProjection": 0.667
+    },
+    "RB:recYds": {
+      "n": 6,
+      "mae": 7.87,
+      "bias": 1.33,
+      "meanPred": 6.67,
+      "meanActual": 8.0,
+      "clearedProjection": 0.5
+    },
+    "RB:rushYds": {
+      "n": 6,
+      "mae": 11.97,
+      "bias": -10.9,
+      "meanPred": 31.4,
+      "meanActual": 20.5,
+      "clearedProjection": 0.167
+    },
+    "TE:rec": {
+      "n": 3,
+      "mae": 1.37,
+      "bias": 1.37,
+      "meanPred": 2.3,
+      "meanActual": 3.67,
+      "clearedProjection": 1.0
+    },
+    "TE:recYds": {
+      "n": 3,
+      "mae": 15.93,
+      "bias": 15.93,
+      "meanPred": 23.73,
+      "meanActual": 39.67,
+      "clearedProjection": 1.0
+    },
+    "TE:rushYds": {
+      "n": 3,
+      "mae": 0.0,
+      "bias": 0.0,
+      "meanPred": 0.0,
+      "meanActual": 0.0,
+      "clearedProjection": 1.0
+    },
+    "WR:rec": {
+      "n": 7,
+      "mae": 1.34,
+      "bias": -0.2,
+      "meanPred": 3.06,
+      "meanActual": 2.86,
+      "clearedProjection": 0.571
+    },
+    "WR:recYds": {
+      "n": 7,
+      "mae": 17.76,
+      "bias": -1.9,
+      "meanPred": 39.33,
+      "meanActual": 37.43,
+      "clearedProjection": 0.429
+    },
+    "WR:rushYds": {
+      "n": 7,
+      "mae": 0.8,
+      "bias": -0.54,
+      "meanPred": 0.54,
+      "meanActual": 0.0,
+      "clearedProjection": 0.429
+    }
+  },
+  "touchdowns": {
+    "anytime": {
+      "n": 18,
+      "predictedRate": 0.173,
+      "actualRate": 0.056,
+      "brier": 0.0695,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 0.2,
+          "n": 12,
+          "hits": 0,
+          "sumPred": 1.1982200114967978,
+          "predicted": 0.1,
+          "actual": 0.0
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 5,
+          "hits": 1,
+          "sumPred": 1.4471007956961703,
+          "predicted": 0.289,
+          "actual": 0.2
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 1,
+          "hits": 0,
+          "sumPred": 0.4674081989931028,
+          "predicted": 0.467,
+          "actual": 0.0
+        }
+      ]
+    },
+    "byTier": {
+      "confident": {
+        "n": 7,
+        "hits": 0,
+        "predicted": 0.275
+      },
+      "relativelySafe": {
+        "n": 3,
+        "hits": 1,
+        "predicted": 0.252
+      },
+      "upside": {
+        "n": 8,
+        "hits": 0,
+        "predicted": 0.134
+      }
+    },
+    "bySlot": {
+      "slot": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "boundary": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "unknown": {
+        "n": 7,
+        "hits": 0,
+        "predicted": 0.206
+      }
+    }
+  },
+  "coverage": {
+    "compared": 15,
+    "brierBase": 0.0826,
+    "brierAdjusted": 0.0817,
+    "helped": true,
+    "damp": 1.0
+  },
+  "adjustments": {
+    "projection": {
+      "QB": {
+        "passYds": 0.999,
+        "rushYds": 1.08
+      },
+      "RB": {
+        "rushYds": 1.002,
+        "recYds": 0.938,
+        "rec": 0.915
+      },
+      "WR": {
+        "rushYds": 1.1,
+        "recYds": 1.055,
+        "rec": 0.97
+      },
+      "TE": {
+        "rushYds": 0.9,
+        "recYds": 0.911,
+        "rec": 0.9
+      }
+    },
+    "tdLambda": {
+      "QB": 1.066,
+      "RB": 0.946,
+      "WR": 0.996,
+      "TE": 1.054
+    },
+    "tiers": {
+      "relativelySafe": 0.9,
+      "upside": 0.927,
+      "confident": 0.908
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "scale": 1.1
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "scale": 0.956
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "scale": 0.9
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "scale": 0.956
+      }
+    ],
+    "coverageDamp": 1.0
+  },
+  "rollup": {
+    "weeks": [
+      12,
+      13,
+      14
+    ],
+    "byStat": {
+      "QB:passYds": {
+        "n": 58,
+        "sumPred": 13270.700000000003,
+        "sumActual": 13250.0,
+        "sumAbs": 3656.5
+      },
+      "QB:rushYds": {
+        "n": 58,
+        "sumPred": 742.4,
+        "sumActual": 843.0,
+        "sumAbs": 755.4
+      },
+      "QB:td": {
+        "n": 58,
+        "sumPred": 8.990000000000002,
+        "sumActual": 10.0,
+        "sumAbs": 15.770000000000005
+      },
+      "RB:rushYds": {
+        "n": 139,
+        "sumPred": 5603.999999999998,
+        "sumActual": 5619.0,
+        "sumAbs": 3241.4000000000005
+      },
+      "RB:recYds": {
+        "n": 139,
+        "sumPred": 1912.5000000000005,
+        "sumActual": 1760.0,
+        "sumAbs": 1384.1000000000004
+      },
+      "RB:rec": {
+        "n": 139,
+        "sumPred": 254.90000000000003,
+        "sumActual": 227.0,
+        "sumAbs": 150.29999999999998
+      },
+      "RB:td": {
+        "n": 139,
+        "sumPred": 58.0,
+        "sumActual": 54.0,
+        "sumAbs": 64.82
+      },
+      "WR:rushYds": {
+        "n": 199,
+        "sumPred": 82.89999999999999,
+        "sumActual": 102.0,
+        "sumAbs": 240.90000000000003
+      },
+      "WR:recYds": {
+        "n": 199,
+        "sumPred": 8059.600000000002,
+        "sumActual": 8595.0,
+        "sumAbs": 5131.2
+      },
+      "WR:rec": {
+        "n": 199,
+        "sumPred": 614.3,
+        "sumActual": 592.0,
+        "sumAbs": 320.29999999999995
+      },
+      "WR:td": {
+        "n": 199,
+        "sumPred": 43.22,
+        "sumActual": 43.0,
+        "sumAbs": 67.92
+      },
+      "TE:rushYds": {
+        "n": 110,
+        "sumPred": 6.6,
+        "sumActual": 1.0,
+        "sumAbs": 12.8
+      },
+      "TE:recYds": {
+        "n": 110,
+        "sumPred": 2904.7999999999993,
+        "sumActual": 2554.0,
+        "sumAbs": 1661.8
+      },
+      "TE:rec": {
+        "n": 110,
+        "sumPred": 289.29999999999995,
+        "sumActual": 235.0,
+        "sumAbs": 147.1
+      },
+      "TE:td": {
+        "n": 110,
+        "sumPred": 20.500000000000004,
+        "sumActual": 22.0,
+        "sumAbs": 31.3
+      }
+    },
+    "tiers": {
+      "relativelySafe": {
+        "n": 68,
+        "hits": 16,
+        "sumPred": 20.451
+      },
+      "upside": {
+        "n": 139,
+        "hits": 18,
+        "sumPred": 19.859999999999996
+      },
+      "confident": {
+        "n": 219,
+        "hits": 66,
+        "sumPred": 74.017
+      }
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "n": 285,
+        "hits": 40,
+        "sumPred": 24.529861480076054
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 156,
+        "hits": 41,
+        "sumPred": 43.37841714213259
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 48,
+        "hits": 15,
+        "sumPred": 23.312167532083098
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "n": 17,
+        "hits": 10,
+        "sumPred": 11.7466500589911
+      }
+    ]
+  },
+  "picks": {
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "hitRate": null,
+    "byKey": {},
+    "tiers": {},
+    "bands": [],
+    "winners": {
+      "n": 1,
+      "wins": 1,
+      "losses": 0,
+      "pushes": 0,
+      "hitRate": 1.0
+    },
+    "line": "Saved winners went 1\u20130. Winner picks are recorded and do not move projection scales."
+  },
+  "pickRollup": {
+    "weeks": [
+      14
+    ],
+    "byStat": {},
+    "tiers": {},
+    "bands": []
+  },
+  "lines": [
+    "Week 14 check (1 of 15 games final).",
+    "Anytime chance from expected touchdowns: predicted 17% versus actual 6% on 18 players (Brier 0.0695).",
+    "Touchdown-board tiers that scored: confident 0/7, relatively safe 1/3, upside 0/8.",
+    "Receiver touchdowns by listed slot: slot unknown 0/7.",
+    "Poisson bins: 0\u201320% predicted 10% actual 0% (n=12); 20\u201340% predicted 29% actual 20% (n=5); 40\u201360% predicted 47% actual 0% (n=1).",
+    "Coverage multiplier Brier 0.0817 versus 0.0826 without it on 15 players.",
+    "Next week uses bounded scales: QB rushYds \u00d71.08, RB recYds \u00d70.94, RB rec \u00d70.92, WR rushYds \u00d71.10, WR recYds \u00d71.05, WR rec \u00d70.97, TE rushYds \u00d70.90, TE recYds \u00d70.91, TE rec \u00d70.90, QB TDs \u00d71.07, RB TDs \u00d70.95, TE TDs \u00d71.05."
+  ],
+  "_feature_block": {
+    "version": 1,
+    "present": true,
+    "season": 2026,
+    "week": 14,
+    "rows": 70,
+    "attached": 70,
+    "missing": 0,
+    "skipped": 0,
+    "caps": {
+      "perFeature": 0.05,
+      "feature": [
+        0.95,
+        1.05
+      ],
+      "combined": [
+        0.9,
+        1.1
+      ],
+      "momentumNet": 0.08,
+      "momentumMultiple": [
+        0.92,
+        1.08
+      ]
+    },
+    "signals": {
+      "signal_score": {
+        "n": 70,
+        "missing": 0,
+        "mean": 2.634624,
+        "hitRate": 0.4,
+        "baselineHitRate": 0.4,
+        "lift": -0.269048,
+        "residualLift": -6.591595,
+        "brier": 0.224966,
+        "logLoss": 0.641206,
+        "baselineBrier": 0.24,
+        "baselineLogLoss": 0.673012,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 28,
+            "hits": 15,
+            "hitRate": 0.535714,
+            "meanValue": 0.332536,
+            "meanResidual": 2.153929
+          },
+          {
+            "label": "mid",
+            "n": 12,
+            "hits": 5,
+            "hitRate": 0.416667,
+            "meanValue": 2.515503,
+            "meanResidual": 1.031667
+          },
+          {
+            "label": "high",
+            "n": 30,
+            "hits": 8,
+            "hitRate": 0.266667,
+            "meanValue": 4.830888,
+            "meanResidual": -4.437667
+          }
+        ],
+        "touchdown": {
+          "n": 18,
+          "hits": 1,
+          "hitRate": 0.055556,
+          "baselineHitRate": 0.055556,
+          "lift": 0.125,
+          "brier": 0.048611,
+          "logLoss": 0.167454,
+          "baselineBrier": 0.052469,
+          "baselineLogLoss": 0.214559,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 7,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.332536,
+              "meanResidual": -0.141429
+            },
+            {
+              "label": "mid",
+              "n": 3,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 2.515503,
+              "meanResidual": -0.173333
+            },
+            {
+              "label": "high",
+              "n": 8,
+              "hits": 1,
+              "hitRate": 0.125,
+              "meanValue": 4.778957,
+              "meanResidual": -0.14125
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendUsage": {
+        "n": 70,
+        "missing": 0,
+        "mean": -0.028571,
+        "hitRate": 0.4,
+        "baselineHitRate": 0.4,
+        "lift": -0.320261,
+        "residualLift": -6.926993,
+        "brier": 0.214379,
+        "logLoss": 0.618298,
+        "baselineBrier": 0.24,
+        "baselineLogLoss": 0.673012,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 36,
+            "hits": 20,
+            "hitRate": 0.555556,
+            "meanValue": -1.0,
+            "meanResidual": 2.501111
+          },
+          {
+            "label": "up",
+            "n": 34,
+            "hits": 8,
+            "hitRate": 0.235294,
+            "meanValue": 1.0,
+            "meanResidual": -4.425882
+          }
+        ],
+        "touchdown": {
+          "n": 18,
+          "hits": 1,
+          "hitRate": 0.055556,
+          "baselineHitRate": 0.055556,
+          "lift": 0.111111,
+          "brier": 0.049383,
+          "logLoss": 0.174417,
+          "baselineBrier": 0.052469,
+          "baselineLogLoss": 0.214559,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 9,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -1.0,
+              "meanResidual": -0.162222
+            },
+            {
+              "label": "up",
+              "n": 9,
+              "hits": 1,
+              "hitRate": 0.111111,
+              "meanValue": 1.0,
+              "meanResidual": -0.131111
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendOutput": {
+        "n": 70,
+        "missing": 0,
+        "mean": -0.028571,
+        "hitRate": 0.4,
+        "baselineHitRate": 0.4,
+        "lift": -0.148693,
+        "residualLift": -5.219886,
+        "brier": 0.234477,
+        "logLoss": 0.661439,
+        "baselineBrier": 0.24,
+        "baselineLogLoss": 0.673012,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 36,
+            "hits": 17,
+            "hitRate": 0.472222,
+            "meanValue": -1.0,
+            "meanResidual": 1.671944
+          },
+          {
+            "label": "up",
+            "n": 34,
+            "hits": 11,
+            "hitRate": 0.323529,
+            "meanValue": 1.0,
+            "meanResidual": -3.547941
+          }
+        ],
+        "touchdown": {
+          "n": 18,
+          "hits": 1,
+          "hitRate": 0.055556,
+          "baselineHitRate": 0.055556,
+          "lift": 0.111111,
+          "brier": 0.049383,
+          "logLoss": 0.174417,
+          "baselineBrier": 0.052469,
+          "baselineLogLoss": 0.214559,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 9,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -1.0,
+              "meanResidual": -0.134444
+            },
+            {
+              "label": "up",
+              "n": 9,
+              "hits": 1,
+              "hitRate": 0.111111,
+              "meanValue": 1.0,
+              "meanResidual": -0.158889
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "momentum": {
+        "n": 70,
+        "missing": 0,
+        "mean": -0.003286,
+        "hitRate": 0.4,
+        "baselineHitRate": 0.4,
+        "lift": -0.150538,
+        "residualLift": -2.488763,
+        "brier": 0.234409,
+        "logLoss": 0.661364,
+        "baselineBrier": 0.24,
+        "baselineLogLoss": 0.673012,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 31,
+            "hits": 15,
+            "hitRate": 0.483871,
+            "meanValue": -0.02,
+            "meanResidual": 1.077097
+          },
+          {
+            "label": "mid",
+            "n": 27,
+            "hits": 9,
+            "hitRate": 0.333333,
+            "meanValue": 0.004074,
+            "meanResidual": -2.847778
+          },
+          {
+            "label": "high",
+            "n": 12,
+            "hits": 4,
+            "hitRate": 0.333333,
+            "meanValue": 0.023333,
+            "meanResidual": -1.411667
+          }
+        ],
+        "touchdown": {
+          "n": 18,
+          "hits": 1,
+          "hitRate": 0.055556,
+          "baselineHitRate": 0.055556,
+          "lift": 0.0,
+          "brier": 0.047619,
+          "logLoss": 0.15949,
+          "baselineBrier": 0.052469,
+          "baselineLogLoss": 0.214559,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 8,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.02,
+              "meanResidual": -0.16375
+            },
+            {
+              "label": "mid",
+              "n": 7,
+              "hits": 1,
+              "hitRate": 0.142857,
+              "meanValue": 0.004286,
+              "meanResidual": -0.055714
+            },
+            {
+              "label": "high",
+              "n": 3,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.023333,
+              "meanResidual": -0.313333
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "stocks": {
+        "n": 70,
+        "missing": 0,
+        "mean": 0.117586,
+        "hitRate": 0.4,
+        "baselineHitRate": 0.4,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.218163,
+        "logLoss": 0.623254,
+        "baselineBrier": 0.24,
+        "baselineLogLoss": 0.673012,
+        "buckets": [
+          {
+            "label": "mid",
+            "n": 51,
+            "hits": 25,
+            "hitRate": 0.490196,
+            "meanValue": 0.036078,
+            "meanResidual": -0.157843
+          },
+          {
+            "label": "high",
+            "n": 19,
+            "hits": 3,
+            "hitRate": 0.157895,
+            "meanValue": 0.336368,
+            "meanResidual": -2.757368
+          }
+        ],
+        "touchdown": {
+          "n": 18,
+          "hits": 1,
+          "hitRate": 0.055556,
+          "baselineHitRate": 0.055556,
+          "lift": null,
+          "brier": 0.051282,
+          "logLoss": 0.195859,
+          "baselineBrier": 0.052469,
+          "baselineLogLoss": 0.214559,
+          "buckets": [
+            {
+              "label": "mid",
+              "n": 13,
+              "hits": 1,
+              "hitRate": 0.076923,
+              "meanValue": 0.035615,
+              "meanResidual": -0.157692
+            },
+            {
+              "label": "high",
+              "n": 5,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.35,
+              "meanResidual": -0.118
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "breakout": {
+        "n": 16,
+        "missing": 54,
+        "mean": 4.0,
+        "hitRate": 0.375,
+        "baselineHitRate": 0.375,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.234375,
+        "logLoss": 0.661563,
+        "baselineBrier": 0.234375,
+        "baselineLogLoss": 0.661563,
+        "buckets": [
+          {
+            "label": "high",
+            "n": 16,
+            "hits": 6,
+            "hitRate": 0.375,
+            "meanValue": 4.0,
+            "meanResidual": -3.7825
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": null,
+          "brier": 0.1875,
+          "logLoss": 0.562335,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "high",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 4.0,
+              "meanResidual": -0.055
+            }
+          ],
+          "missing": 14
+        }
+      },
+      "boost": {
+        "n": 70,
+        "missing": 0,
+        "mean": 1.0,
+        "hitRate": 0.4,
+        "baselineHitRate": 0.4,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.24,
+        "logLoss": 0.673012,
+        "baselineBrier": 0.24,
+        "baselineLogLoss": 0.673012,
+        "buckets": [
+          {
+            "label": "mid",
+            "n": 70,
+            "hits": 28,
+            "hitRate": 0.4,
+            "meanValue": 1.0,
+            "meanResidual": -0.863429
+          }
+        ],
+        "touchdown": {
+          "n": 18,
+          "hits": 1,
+          "hitRate": 0.055556,
+          "baselineHitRate": 0.055556,
+          "lift": null,
+          "brier": 0.052469,
+          "logLoss": 0.214559,
+          "baselineBrier": 0.052469,
+          "baselineLogLoss": 0.214559,
+          "buckets": [
+            {
+              "label": "mid",
+              "n": 18,
+              "hits": 1,
+              "hitRate": 0.055556,
+              "meanValue": 1.0,
+              "meanResidual": -0.146667
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "rbNegative.underdogBy3": {
+        "n": 16,
+        "missing": 54,
+        "mean": 1.0,
+        "hitRate": 0.375,
+        "baselineHitRate": 0.375,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.234375,
+        "logLoss": 0.661563,
+        "baselineBrier": 0.234375,
+        "baselineLogLoss": 0.661563,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 16,
+            "hits": 6,
+            "hitRate": 0.375,
+            "meanValue": 1.0,
+            "meanResidual": -3.7825
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": null,
+          "brier": 0.1875,
+          "logLoss": 0.562335,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 1.0,
+              "meanResidual": -0.055
+            }
+          ],
+          "missing": 14
+        }
+      },
+      "rbNegative.priorSpike": {
+        "n": 16,
+        "missing": 54,
+        "mean": 1.0,
+        "hitRate": 0.375,
+        "baselineHitRate": 0.375,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.234375,
+        "logLoss": 0.661563,
+        "baselineBrier": 0.234375,
+        "baselineLogLoss": 0.661563,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 16,
+            "hits": 6,
+            "hitRate": 0.375,
+            "meanValue": 1.0,
+            "meanResidual": -3.7825
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": null,
+          "brier": 0.1875,
+          "logLoss": 0.562335,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 1.0,
+              "meanResidual": -0.055
+            }
+          ],
+          "missing": 14
+        }
+      },
+      "rbNegative.qbChange": {
+        "n": 16,
+        "missing": 54,
+        "mean": 0.865,
+        "hitRate": 0.375,
+        "baselineHitRate": 0.375,
+        "lift": -0.5,
+        "residualLift": -1.733333,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.234375,
+        "baselineLogLoss": 0.661563,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 1.0,
+            "meanResidual": -2.4825
+          },
+          {
+            "label": "on",
+            "n": 12,
+            "hits": 3,
+            "hitRate": 0.25,
+            "meanValue": 0.82,
+            "meanResidual": -4.215833
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 1,
+          "hitRate": 0.25,
+          "baselineHitRate": 0.25,
+          "lift": -1.0,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.1875,
+          "baselineLogLoss": 0.562335,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 1,
+              "hits": 1,
+              "hitRate": 1.0,
+              "meanValue": 1.0,
+              "meanResidual": 0.67
+            },
+            {
+              "label": "on",
+              "n": 3,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.82,
+              "meanResidual": -0.296667
+            }
+          ],
+          "missing": 14
+        }
+      },
+      "receiverFlags": {
+        "n": 24,
+        "missing": 46,
+        "mean": 1.166667,
+        "hitRate": 0.375,
+        "baselineHitRate": 0.375,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.234375,
+        "logLoss": 0.661563,
+        "baselineBrier": 0.234375,
+        "baselineLogLoss": 0.661563,
+        "buckets": [
+          {
+            "label": "on",
+            "n": 24,
+            "hits": 9,
+            "hitRate": 0.375,
+            "meanValue": 1.166667,
+            "meanResidual": -0.3725
+          }
+        ],
+        "touchdown": {
+          "n": 6,
+          "hits": 0,
+          "hitRate": 0.0,
+          "baselineHitRate": 0.0,
+          "lift": null,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.0,
+          "baselineLogLoss": 1e-06,
+          "buckets": [
+            {
+              "label": "on",
+              "n": 6,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.166667,
+              "meanResidual": -0.156667
+            }
+          ],
+          "missing": 12
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Kirk Cousins",
+        "team": "MIN",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 284.3,
+        "actual": 266.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -18.30000000000001,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.012,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.012,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Kirk Cousins",
+        "team": "MIN",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 3.5,
+        "actual": -1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -4.5,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.012,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.012,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Kirk Cousins",
+        "team": "MIN",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.04,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.04,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.012,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.012,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Hunter Henry",
+        "team": "NE",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.3187299656309772,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.194,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3187299656309772,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.194,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Hunter Henry",
+        "team": "NE",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 2.7,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.2999999999999998,
+        "attached": true,
+        "signal_score": 0.3187299656309772,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.194,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3187299656309772,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.194,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Hunter Henry",
+        "team": "NE",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 26.5,
+        "actual": 43.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 16.5,
+        "attached": true,
+        "signal_score": 0.3187299656309772,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.194,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3187299656309772,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.194,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Hunter Henry",
+        "team": "NE",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.19,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.19,
+        "attached": true,
+        "signal_score": 0.3187299656309772,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.194,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.3187299656309772,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.194,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Aaron Jones",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 54.6,
+        "actual": 34.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -20.6,
+        "attached": true,
+        "signal_score": 4.704351789744582,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.073,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.704351789744582,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.073,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Aaron Jones",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 1.6,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.4,
+        "attached": true,
+        "signal_score": 4.704351789744582,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.073,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.704351789744582,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.073,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Aaron Jones",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 13.2,
+        "actual": 33.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 19.8,
+        "attached": true,
+        "signal_score": 4.704351789744582,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.073,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.704351789744582,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.073,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Aaron Jones",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.44,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.44,
+        "attached": true,
+        "signal_score": 4.704351789744582,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.073,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.704351789744582,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.073,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Mack Hollins",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.31677936121558403,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.149,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.31677936121558403,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.149,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Mack Hollins",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.5,
+        "actual": 2.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.5,
+        "attached": true,
+        "signal_score": 0.31677936121558403,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.149,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.31677936121558403,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.149,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Mack Hollins",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 38.0,
+        "actual": 14.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -24.0,
+        "attached": true,
+        "signal_score": 0.31677936121558403,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.149,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.31677936121558403,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.149,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Mack Hollins",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.16,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.16,
+        "attached": true,
+        "signal_score": 0.31677936121558403,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.149,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.31677936121558403,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.149,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "T.J. Hockenson",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.359355214070611,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.022,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.359355214070611,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.022,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "T.J. Hockenson",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 3.6,
+        "actual": 5.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.4,
+        "attached": true,
+        "signal_score": 2.359355214070611,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.022,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.359355214070611,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.022,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "T.J. Hockenson",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 36.6,
+        "actual": 48.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 11.399999999999999,
+        "attached": true,
+        "signal_score": 2.359355214070611,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.022,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.359355214070611,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.022,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "T.J. Hockenson",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.3,
+        "attached": true,
+        "signal_score": 2.359355214070611,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.022,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.359355214070611,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.022,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Justin Jefferson",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": -0.9,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.9,
+        "attached": true,
+        "signal_score": 6.361118540007271,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": -0.139,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 6.361118540007271,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": -0.139,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Justin Jefferson",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 6.4,
+        "actual": 7.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.5999999999999996,
+        "attached": true,
+        "signal_score": 6.361118540007271,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": -0.139,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 6.361118540007271,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": -0.139,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Justin Jefferson",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 90.1,
+        "actual": 83.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -7.099999999999994,
+        "attached": true,
+        "signal_score": 6.361118540007271,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": -0.139,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 6.361118540007271,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": -0.139,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Justin Jefferson",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.63,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.63,
+        "attached": true,
+        "signal_score": 6.361118540007271,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": -0.139,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 6.361118540007271,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": -0.139,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeeJay Dallas",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 1.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.2,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.047,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.047,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeeJay Dallas",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 0.5,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.5,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.047,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.047,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeeJay Dallas",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 4.6,
+        "actual": 12.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 7.4,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.047,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.047,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeeJay Dallas",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.02,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.02,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.047,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.047,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Rhamondre Stevenson",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 52.8,
+        "actual": 34.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -18.799999999999997,
+        "attached": true,
+        "signal_score": 4.43231480748198,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.192,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.43231480748198,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.192,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Rhamondre Stevenson",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 2.2,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.7999999999999998,
+        "attached": true,
+        "signal_score": 4.43231480748198,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.192,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.43231480748198,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.192,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Rhamondre Stevenson",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 17.0,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -16.0,
+        "attached": true,
+        "signal_score": 4.43231480748198,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.192,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.43231480748198,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.192,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Rhamondre Stevenson",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.4,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.4,
+        "attached": true,
+        "signal_score": 4.43231480748198,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.192,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.43231480748198,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.192,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Mason",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 49.6,
+        "actual": 38.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -11.600000000000001,
+        "attached": true,
+        "signal_score": 4.4877978176268325,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.133,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.4877978176268325,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.133,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Mason",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 0.4,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.6,
+        "attached": true,
+        "signal_score": 4.4877978176268325,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.133,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.4877978176268325,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.133,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Mason",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 1.6,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.3999999999999999,
+        "attached": true,
+        "signal_score": 4.4877978176268325,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.133,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.4877978176268325,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.133,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Mason",
+        "team": "MIN",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.33,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.6699999999999999,
+        "attached": true,
+        "signal_score": 4.4877978176268325,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.133,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.4877978176268325,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.133,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Romeo Doubs",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.33295671874384586,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.264,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.33295671874384586,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.264,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Romeo Doubs",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.9,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 2.1,
+        "attached": true,
+        "signal_score": 0.33295671874384586,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.264,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.33295671874384586,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.264,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Romeo Doubs",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 30.0,
+        "actual": 54.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 24.0,
+        "attached": true,
+        "signal_score": 0.33295671874384586,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.264,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.33295671874384586,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.264,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Romeo Doubs",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.25,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.25,
+        "attached": true,
+        "signal_score": 0.33295671874384586,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.264,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.33295671874384586,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.264,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeMario Douglas",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.2,
+        "attached": true,
+        "signal_score": 0.18600519390023726,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.207,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.18600519390023726,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.207,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeMario Douglas",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.9,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.10000000000000009,
+        "attached": true,
+        "signal_score": 0.18600519390023726,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.207,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.18600519390023726,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.207,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeMario Douglas",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 35.9,
+        "actual": 51.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 15.100000000000001,
+        "attached": true,
+        "signal_score": 0.18600519390023726,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.207,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.18600519390023726,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.207,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "DeMario Douglas",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.22,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.22,
+        "attached": true,
+        "signal_score": 0.18600519390023726,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": 0.207,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.18600519390023726,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.207,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Addison",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.2,
+        "attached": true,
+        "signal_score": 2.0771270045407464,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0771270045407464,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Addison",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.8,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.2000000000000002,
+        "attached": true,
+        "signal_score": 2.0771270045407464,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0771270045407464,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Addison",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 43.6,
+        "actual": 60.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 16.4,
+        "attached": true,
+        "signal_score": 2.0771270045407464,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0771270045407464,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Jordan Addison",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.17,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.17,
+        "attached": true,
+        "signal_score": 2.0771270045407464,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0771270045407464,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Corey Kiner",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 27.4,
+        "actual": 11.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -16.4,
+        "attached": true,
+        "signal_score": 3.1100263861418136,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.257,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.1100263861418136,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.257,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Corey Kiner",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 3.1100263861418136,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.257,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.1100263861418136,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.257,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Corey Kiner",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 0.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.8,
+        "attached": true,
+        "signal_score": 3.1100263861418136,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.257,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.1100263861418136,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.257,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Corey Kiner",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.05,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.05,
+        "attached": true,
+        "signal_score": 3.1100263861418136,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.257,
+        "breakout": 4.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.1100263861418136,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.257,
+          "breakout": 4.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Lan Larison",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 2.8,
+        "actual": 6.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 3.2,
+        "attached": true,
+        "signal_score": 1.1732806999299155,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.018,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.1732806999299155,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.018,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Lan Larison",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 0.5,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.5,
+        "attached": true,
+        "signal_score": 1.1732806999299155,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.018,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.1732806999299155,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.018,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Lan Larison",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 2.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.8,
+        "attached": true,
+        "signal_score": 1.1732806999299155,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.018,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.1732806999299155,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.018,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Lan Larison",
+        "team": "NE",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.11,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.11,
+        "attached": true,
+        "signal_score": 1.1732806999299155,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": 0.018,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.1732806999299155,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.018,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Efton Chism III",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.2,
+        "attached": true,
+        "signal_score": 4.246074136617872,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.256,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.246074136617872,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.256,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Efton Chism III",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.0,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.0,
+        "attached": true,
+        "signal_score": 4.246074136617872,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.256,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.246074136617872,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.256,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Efton Chism III",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 15.9,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -15.9,
+        "attached": true,
+        "signal_score": 4.246074136617872,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.256,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.246074136617872,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.256,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Efton Chism III",
+        "team": "NE",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.13,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.13,
+        "attached": true,
+        "signal_score": 4.246074136617872,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.256,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.246074136617872,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.256,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tommy DeVito",
+        "team": "NE",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 170.1,
+        "actual": 163.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -7.099999999999994,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.609,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.609,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tommy DeVito",
+        "team": "NE",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 10.6,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -7.6,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.609,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.609,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tommy DeVito",
+        "team": "NE",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.02,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.02,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.609,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.609,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tai Felton",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 4.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -4.1,
+        "attached": true,
+        "signal_score": 6.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.364,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 6.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.364,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tai Felton",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.9,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.9,
+        "attached": true,
+        "signal_score": 6.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.364,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 6.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.364,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tai Felton",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 21.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -21.8,
+        "attached": true,
+        "signal_score": 6.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.364,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 6.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.364,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Tai Felton",
+        "team": "MIN",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.14,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.14,
+        "attached": true,
+        "signal_score": 6.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.364,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 6.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.364,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Ben Yurosek",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.095,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.095,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Ben Yurosek",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 0.6,
+        "actual": 3.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 2.4,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.095,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.095,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Ben Yurosek",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 8.1,
+        "actual": 28.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 19.9,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.095,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.095,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 14,
+        "game": "MIN-NE",
+        "name": "Ben Yurosek",
+        "team": "MIN",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.04,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.04,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.095,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.095,
+          "breakout": null
+        }
+      }
+    ],
+    "note": "Diagnostic only. Scales, lines, leg ids, and hit probabilities ignore this block. A player with no feature row is counted in missing and left out of every signal."
+  },
+  "note": "Scored only where a final score and a player stat row both exist. The rollup adds this week to every earlier calibration. Scales shrink toward 1 and are clipped to 0.90\u20131.10. They feed the next week, not this one."
+}
