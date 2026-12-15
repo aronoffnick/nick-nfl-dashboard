@@ -95244,7 +95244,7 @@
         "props_asof": "Dec 14, 6:00 PM ET",
         "game_asof": "Dec 14, 6:06 PM ET",
         "fetched_at": "Dec 14, 6:00 PM ET",
-        "note": "Refreshed from a static getoddy snapshot. Not a live price."
+        "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
       "dashboard": {
         "favorite": "JAX",
@@ -96055,10 +96055,10 @@
           "defense": "PIT",
           "espnId": "4360310",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5127,
-            "edge": 0.1153,
-            "ev": 0.1938,
+            "implied": 0.5,
+            "devig": 0.5,
+            "edge": 0.078,
+            "ev": 0.156,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -96108,7 +96108,7 @@
           "oppositePrice": -100,
           "priceSource": "odds-api",
           "source": "odds-api",
-          "market_p": 0.5127,
+          "market_p": 0.5,
           "asOf": "Dec 14, 6:06 PM ET"
         },
         {
@@ -96146,18 +96146,18 @@
           "defense": "JAX",
           "espnId": "4569987",
           "value": {
-            "implied": 0.5305,
-            "devig": 0.5246,
-            "edge": 0.1674,
-            "ev": 0.3044,
+            "implied": 0.3817,
+            "devig": 0.4426,
+            "edge": 0.1334,
+            "ev": 0.5091,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.1674039817873404,
-              "ratio": 1.3191102791014295,
-              "bookProb": 0.5245960182126596,
+              "edge": 0.13344680851063823,
+              "ratio": 1.3015384615384613,
+              "bookProb": 0.44255319148936173,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -96227,7 +96227,7 @@
           "oppositePrice": 108,
           "priceSource": "odds-api",
           "source": "odds-api",
-          "market_p": 0.5246,
+          "market_p": 0.4426,
           "asOf": "Dec 14, 6:06 PM ET"
         },
         {
@@ -96265,10 +96265,10 @@
           "defense": "PIT",
           "espnId": "4879194",
           "value": {
-            "implied": 0.6124,
-            "devig": 0.5931,
-            "edge": -0.2461,
-            "ev": -0.4334,
+            "implied": 0.8261,
+            "devig": 0.6629,
+            "edge": -0.0889,
+            "ev": -0.3052,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -96329,7 +96329,7 @@
           "oppositePrice": 138,
           "priceSource": "odds-api",
           "source": "odds-api",
-          "market_p": 0.5931,
+          "market_p": 0.6629,
           "asOf": "Dec 14, 6:05 PM ET"
         },
         {
@@ -96563,12 +96563,12 @@
           "defense": "PIT",
           "espnId": "4430539",
           "value": {
-            "implied": 0.4367,
-            "devig": 0.4311,
-            "edge": -0.0821,
-            "ev": -0.2008,
+            "implied": 0.6774,
+            "devig": 0.5403,
+            "edge": 0.0137,
+            "ev": -0.1822,
             "vigRemoved": true,
-            "value": false,
+            "value": true,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -96625,7 +96625,7 @@
           "oppositePrice": -136,
           "priceSource": "odds-api",
           "source": "odds-api",
-          "market_p": 0.4311,
+          "market_p": 0.5403,
           "asOf": "Dec 14, 6:05 PM ET"
         },
         {
@@ -97237,22 +97237,15 @@
           "defense": "JAX",
           "espnId": "4430802",
           "value": {
-            "implied": 0.5074,
-            "devig": 0.4931,
-            "edge": 0.1249,
-            "ev": 0.218,
+            "implied": 0.3704,
+            "devig": 0.4153,
+            "edge": 0.1037,
+            "ev": 0.4013,
             "vigRemoved": true,
             "value": true,
-            "mismatch": true,
-            "tag": "big",
-            "gap": {
-              "edge": 0.1248722224767489,
-              "ratio": 1.2532248803827748,
-              "bookProb": 0.4931277775232511,
-              "vigRemoved": true,
-              "likely": true,
-              "big": true
-            }
+            "mismatch": false,
+            "tag": null,
+            "gap": null
           },
           "features": {
             "signal": 0.2038363717175356,
@@ -97297,7 +97290,7 @@
           "oppositePrice": -109,
           "priceSource": "odds-api",
           "source": "odds-api",
-          "market_p": 0.4931,
+          "market_p": 0.4153,
           "asOf": "Dec 14, 6:06 PM ET"
         },
         {
@@ -97637,12 +97630,12 @@
           "defense": "PIT",
           "espnId": "4432773",
           "value": {
-            "implied": 0.5192,
-            "devig": 0.4967,
-            "edge": 0.0043,
-            "ev": -0.0351,
+            "implied": 0.5261,
+            "devig": 0.5,
+            "edge": -0.018,
+            "ev": -0.0838,
             "vigRemoved": true,
-            "value": true,
+            "value": false,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -97701,7 +97694,7 @@
           "oppositePrice": -111,
           "priceSource": "odds-api",
           "source": "odds-api",
-          "market_p": 0.4967,
+          "market_p": 0.5,
           "asOf": "Dec 14, 6:06 PM ET"
         },
         {
@@ -97836,13 +97829,13 @@
           "defense": "JAX",
           "espnId": "4047650",
           "value": {
-            "implied": null,
+            "implied": 0.4132,
             "devig": null,
-            "edge": null,
-            "ev": null,
+            "edge": 0.0508,
+            "ev": 0.1229,
             "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
+            "value": true,
+            "mismatch": false,
             "tag": null,
             "gap": null
           },
@@ -97888,7 +97881,8 @@
           "boost": 1.0,
           "asOf": "Dec 14, 6:06 PM ET",
           "priceSource": "odds-api",
-          "source": "odds-api"
+          "source": "odds-api",
+          "market_p": 0.4132
         },
         {
           "id": "prop:josh cameron:Rec yds:Over:27.5",
@@ -98391,8 +98385,8 @@
           "flags": "",
           "value": {
             "implied": 0.3226,
-            "devig": 0.3137,
-            "edge": -0.0083,
+            "devig": 0.3101,
+            "edge": -0.0047,
             "ev": -0.0533,
             "vigRemoved": true,
             "value": false,
@@ -98402,9 +98396,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": -240,
+          "oppositePrice": -254,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.3137
+          "market_p": 0.3101
         },
         {
           "id": "ml:JAX",
@@ -98431,20 +98425,20 @@
           "flags": "",
           "value": {
             "implied": 0.7175,
-            "devig": 0.7031,
-            "edge": -0.0085,
+            "devig": 0.6899,
+            "edge": 0.0047,
             "ev": -0.0319,
             "vigRemoved": true,
-            "value": false,
+            "value": true,
             "mismatch": false,
             "tag": null,
             "gap": null
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": 230,
+          "oppositePrice": 210,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.7031
+          "market_p": 0.6899
         }
       ],
       "safe_overlap_cards": [
