@@ -32,7 +32,7 @@ export default function PickTracker({ data, matchups, historicalPicks, lockedRow
     setRecords(previous => {
       const next = { ...previous }
       for (const game of matchups) {
-        if (next[game.id] || game.started || kickedOff(game.date)) continue
+        if (next[game.id] || game.started || kickedOff(game.date) || !game.winner) continue
         next[game.id] = {
           week: currentWeek, date: game.date, kickoff: game.date, team: game.winner.abbr, teamId: game.winner.id,
           matchup: `${game.away.abbr} @ ${game.home.abbr}`, result: 'Pending', odds: '', margin: game.margin,

@@ -69,7 +69,16 @@ test('the Week 13 panel reads 8-6 from the locked board, and the season total fo
     document.body.appendChild(mount)
     const props = {
       data: { year: 2026, week: 13, games: [], matchups: [] },
-      matchups: [],
+      matchups: [{
+        id: 'toss',
+        date: '2026-12-20T18:00:00Z',
+        started: false,
+        winner: null,
+        pickType: 'no-pick',
+        margin: 0.2,
+        away: { id: '1', abbr: 'NO', name: 'Saints' },
+        home: { id: '2', abbr: 'CAR', name: 'Panthers' },
+      }],
       historicalPicks: [['week12-b', { week: '2026 Week 12', matchup: 'PHI @ DAL', teams: '', result: 'Loss', margin: 3 }]],
       lockedRows: locked,
       props: {},

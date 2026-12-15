@@ -1,9 +1,8 @@
 import {useMemo,useState} from 'react'
 import {historyFor,sides,positionOf,valid,weighted,sampleRows,isSeasonWindow} from './model.js'
 import {THRESHOLDS,boardFor} from './gameBoard.js'
-import {rbStarter} from './roleData.js'
+import {depthLabel,rbStarter} from './roleData.js'
 import {findRb,roleDecision} from './roleEligibility.js'
-import RoleTags from './RoleTags.jsx'
 import {fileForWeek,roleBookForWeek} from '../data/weekFiles.js'
 import {raisedBreakoutLine,scatterProjection} from './scatterCheck.js'
 import {FLYER_MIN_HIT_RATE,MIN_SIMILARITY,flyersEmptyNote,qualifyClosest,selectFlyerRows} from './flyersView.js'
@@ -68,7 +67,7 @@ function rbRoleSimilarity(a,b){
   if(a.glRole in GL_ORDER&&b.glRole in GL_ORDER){score+=Math.max(0,1-Math.abs(GL_ORDER[a.glRole]-GL_ORDER[b.glRole])/3)*.25;weight+=.25}
   return weight?score/weight:null
 }
-const rbEvidence=r=>`${r.depth} · ${r.primary} · ${r.glLabel}`
+const rbEvidence=r=>[r.primary, r.glRole!=='none'?r.glLabel:''].filter(Boolean).join(' · ')
 export function closestPlayer(candidates,theme,pos,week){
   if(!candidates.length)return null
   const referenceUsage=mean(theme.hitPlayers.map(row=>row.usage))
@@ -99,7 +98,10 @@ export function closestPlayer(candidates,theme,pos,week){
 export function matchEvidence(theme,closest){
   const pos=theme.position
   if(pos==='RB'&&closest.role)return rbEvidence(closest.role)
-  if(pos==='WR'&&closest.role)return `${closest.role.rank}${closest.role.slot?' · slot':''} · ${closest.role.alignment}/${closest.role.side}`
+  if(pos==='WR'&&closest.role){
+    const place=[closest.role.alignment, closest.role.side].filter(Boolean).join('/')
+    return [closest.role.slot?'slot':'', place].filter(Boolean).join(' · ')
+  }
   return `Recent ${theme.spec.usage==='passAtt'?'pass attempts':theme.spec.usage} role`
 }
 export function breakoutView(theme,matchup){
@@ -121,23 +123,25 @@ export function breakoutView(theme,matchup){
 function FlyerTheme({theme,index,lookbackWindow,view}){
   const pos=theme.position
   const closest=view.closest
+  const chip=closest?depthLabel({name:closest.name,position:pos==='RB'?'RB':pos},theme.week)||roleName(pos):''
+  const evidence=closest?matchEvidence(theme,closest):''
   return <article className={`flyer-theme flyer-${theme.tier.toLowerCase()} flyer-player-prop`}>
     <div className="flyer-rank">#{index+1}</div>
     <div className="flyer-player-side">
-      <div className="flyer-theme-top"><span className="flyer-tier">{theme.tier}</span><span className="flyer-position">{roleName(pos)}</span></div>
+      <div className="flyer-theme-top"><span className="flyer-tier">{theme.tier}</span></div>
       {closest?<>
         <h4>{closest.name}{(closest.availabilityTag==='Q'||/^Questionable/i.test(view.decision?.flag||''))?<AvailTag tag="Q"/>:null}{view.decision?.flag?<em className="role-flag">{view.decision.flag}</em>:null}{view.decision?.note?<em className="role-note">{view.decision.note}</em>:null}</h4>
-        <span className="flyer-player-meta">{closest.team?.abbr||theme.offense.abbr} · {closest.position}</span>
-        <RoleTags player={{name:closest.name,pos:pos==='RB'?'RB':closest.position}} week={theme.week}/>
-        <small>Closest role match · {Math.round(closest.similarity*100)}% similarity · {matchEvidence(theme,closest)}</small>
+        <span className="flyer-player-meta">{closest.team?.abbr||theme.offense.abbr}</span>
+        <span className="flyer-pos-slot">{chip?<span className="flyer-position">{chip}</span>:null}</span>
+        <small title={evidence}>Closest role match · {Math.round(closest.similarity*100)}% similarity{evidence?` · ${evidence}`:''}</small>
       </>:<p className="flyers-no-player">No current active player with a recent role was identified for this position.</p>}
     </div>
     <div className="flyer-prop-side">
       <h4>{theme.spec.title} · {fmt(view.line)}+</h4>
       <strong className="flyer-rate">{view.rate==null?'—':`${Math.round(view.rate*100)}%`}</strong>
       <span className="flyer-count">{view.hits}/{view.n} recent opponent games</span>
-      <small>Defense: {theme.defense.name} · {isSeasonWindow(lookbackWindow)?'this season':'the most recent '+lookbackWindow+' games'} with this stat data</small>
-      {view.note?<small className="flyer-line-note">{view.note}</small>:null}
+      <small title={`Defense: ${theme.defense.name}`}>Defense: {theme.defense.name} · {isSeasonWindow(lookbackWindow)?'this season':'the most recent '+lookbackWindow+' games'} with this stat data</small>
+      <small className="flyer-line-note" title={view.note || ''}>{view.note || '\u00a0'}</small>
     </div>
   </article>
 }

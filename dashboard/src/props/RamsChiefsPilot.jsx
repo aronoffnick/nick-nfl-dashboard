@@ -8,6 +8,8 @@ import {
   formatStat,
   metricLabel,
   projectionCaption,
+  notableBreakoutLabel,
+  notableFlyerLabel,
   recentWeekRows,
   recentWeekSpan,
   recentWeeksTitle,
@@ -234,6 +236,11 @@ export default function PilotBoard({ players, games, mode = 'yards', onOpen, wee
   </section>
 }
 
+function PropRecommendation({ label }) {
+  if (!label) return null
+  return <p className="notable-prop">{label}</p>
+}
+
 function tabPill(tabs) {
   if (tabs === 'Both') return 'In Projections + Touchdowns'
   if (tabs === 'Projections') return 'In Projections'
@@ -256,6 +263,7 @@ export function NotableBreakouts({ profiles }) {
         const signal = row.view?.signal
         const band = row.view?.band
         return <article key={row.profile.id || row.profile.name} className="pilot-flyer-card is-green">
+          <PropRecommendation label={notableBreakoutLabel(row)} />
           <div className="pilot-flyer-top">
             <div>
               <h4>{row.profile.name}</h4>
@@ -298,10 +306,11 @@ export function NotableFlyers({ flyers, profiles, scorers }) {
         const signal = view?.signal
         const band = view?.band
         return <article key={match.flyer.id} className={`pilot-flyer-card${match.onProj ? ' is-green' : ''}`}>
+          <PropRecommendation label={notableFlyerLabel(match.flyer)} />
           <div className="pilot-flyer-top">
             <div>
               <h4>{match.flyer.name}</h4>
-              <small>{match.flyer.team} · {match.flyer.position} · {match.profile?.gamesPlayed ?? '—'} GP · Flyers {match.flyer.title}{match.flyer.line == null ? '' : ` ${match.flyer.line}+`} · {Math.round((match.flyer.rate || 0) * 100)}%</small>
+              <small>{match.flyer.team} · {match.flyer.position} · {match.profile?.gamesPlayed ?? '—'} GP · {Math.round((match.flyer.rate || 0) * 100)}% hit rate</small>
             </div>
             <div className="pilot-flyer-avg">
               {formatStat(band?.breakoutAvg, view?.metric)}

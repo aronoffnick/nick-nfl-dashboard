@@ -18,7 +18,7 @@ import {
   keepFlyerRow,
   kickoffEt,
 } from './weekFlyers.js'
-import RoleTags from './RoleTags.jsx'
+import { depthLabel } from './roleData.js'
 import './weeklyFlyers.css'
 
 const PRICED_COLUMNS = [
@@ -98,6 +98,24 @@ function lineText(row) {
 
 function roleName(pos) {
   return pos === 'RB' ? 'RB/FB' : pos
+}
+
+function positionChip(row, week) {
+  if (row.tier && /^(WR|RB|TE)\d/.test(row.tier)) return row.tier
+  return depthLabel({
+    name: row.player || row.name,
+    pos: row.pos || (row.position === 'RB' ? 'RB' : row.position),
+    position: row.pos || row.position,
+  }, week) || row.position || row.pos || ''
+}
+
+function PlayerCell({ name, chip, extra, evidence }) {
+  const title = [name, chip, evidence].filter(Boolean).join(' · ')
+  return <td className="flyer-player-cell" title={title}>
+    <span className="flyer-player-name"><strong>{name || 'No current player'}</strong>{extra}</span>
+    <span className="flyer-pos-slot">{chip ? <span className="flyer-pos-chip">{chip}</span> : null}</span>
+    <small className="weekly-evidence">{evidence || '\u00a0'}</small>
+  </td>
 }
 
 function compareHitRows(a, b, key, dir) {
@@ -242,13 +260,22 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
     </div>
     {!roster || building ? <p className="notice">{roster ? 'Building the week board…' : 'Loading rosters for the week board…'}</p> : null}
     {empty ? <p className="weekly-empty">{empty}</p> : null}
-    {visible.length ? <div className="weekly-flyers-table"><table>
+    {visible.length ? <div className="weekly-flyers-table weekly-hit-table"><table>
       <thead><tr>{HIT_COLUMNS.map(([key, label]) => hitHeader(key, label))}</tr></thead>
       <tbody>{visible.map(row => {
         const price = flyerPriceText(row)
         return <tr key={`${row.gameId}:${row.position}:${row.player || row.teamId}:${row.statKey}:${row.line}`} data-player={row.player} data-stat={row.statKey} data-rate={row.rate ?? ''}>
           <td className="num">{row.rank}</td>
-          <td className="wrap"><strong>{row.player || 'No current player'}</strong> {row.position ? <small>{row.position}</small> : null} {row.availabilityTag === 'Q' || /^Questionable/i.test(row.flag) ? <AvailTag tag="Q" /> : null} {row.flag ? <em className="weekly-flag">{row.flag}</em> : null} {row.roleNote ? <em className="weekly-flag">{row.roleNote}</em> : null} <RoleTags player={{ name: row.player, pos: row.position === 'RB' ? 'RB' : row.position }} week={data?.week} /> {row.evidence ? <small className="weekly-evidence">{row.evidence}</small> : null}</td>
+          <PlayerCell
+            name={row.player}
+            chip={positionChip(row, data?.week)}
+            evidence={row.evidence}
+            extra={<>
+              {row.availabilityTag === 'Q' || /^Questionable/i.test(row.flag) ? <AvailTag tag="Q" /> : null}
+              {row.flag ? <em className="weekly-flag">{row.flag}</em> : null}
+              {row.roleNote ? <em className="weekly-flag">{row.roleNote}</em> : null}
+            </>}
+          />
           <td>{row.team}</td>
           <td className="num weekly-hit">{hitPct(row.rate)}</td>
           <td>{lineText(row)}{row.note ? <small className="weekly-evidence">{row.note}</small> : null}</td>
@@ -288,7 +315,16 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
           const grade = gradedById.get(row.id)
           return <tr key={row.id}>
             <td className="num">{row.rank}</td>
-            <td><strong>{row.name}</strong> <small>{row.team} {row.pos}</small> {row.tier ? <em className="weekly-flag">{row.tier}</em> : null} <RoleTags player={row} week={data?.week} /> {row.flags?.includes('Q') ? <AvailTag tag="Q" /> : null} {(row.flags || []).filter(flag => flag !== 'Q').map(flag => <em key={flag} className="weekly-flag">{flag}</em>)} {extra[row.espnId] > 2 && !openPlayers[row.espnId] ? <button type="button" className="weekly-more" onClick={() => setOpenPlayers(current => ({ ...current, [row.espnId]: true }))}>+{extra[row.espnId] - 2} more</button> : null}</td>
+            <PlayerCell
+              name={row.name}
+              chip={positionChip(row, data?.week)}
+              extra={<>
+                <small className="flyer-player-team">{row.team}</small>
+                {row.flags?.includes('Q') ? <AvailTag tag="Q" /> : null}
+                {(row.flags || []).filter(flag => flag !== 'Q').map(flag => <em key={flag} className="weekly-flag">{flag}</em>)}
+                {extra[row.espnId] > 2 && !openPlayers[row.espnId] ? <button type="button" className="weekly-more" onClick={() => setOpenPlayers(current => ({ ...current, [row.espnId]: true }))}>+{extra[row.espnId] - 2} more</button> : null}
+              </>}
+            />
             <td>{marketLabel(row.market, row.threshold)}</td>
             <td><button type="button" className="linkish" onClick={() => onOpenGame?.(row.gameId)}>{row.team} at {row.opp}<br />{row.kickoffEt || 'n/a'}</button></td>
             <td>{odds(row.price)} {row.book || 'n/a'}</td>

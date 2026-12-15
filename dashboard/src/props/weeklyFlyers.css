@@ -5,7 +5,15 @@
 .weekly-evidence{display:block;margin-top:4px;color:#92a9ad;font-size:.72rem;line-height:1.35;white-space:normal}
 .weekly-priced{border:1px solid #344b58;border-radius:10px;padding:12px 14px;background:#101c24}
 .weekly-priced>summary{cursor:pointer;color:#d5e4ea;font-weight:700}
-.weekly-flyers-table td.wrap{white-space:normal;min-width:160px;max-width:280px}
+.weekly-hit-table tbody tr{height:76px}
+.weekly-hit-table tbody td{height:76px;overflow:hidden;vertical-align:middle}
+.flyer-player-cell{display:grid;grid-template-rows:2.5em 1.35em 1.15em;align-content:center;width:240px;max-width:240px;white-space:normal}
+.flyer-player-name{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;line-height:1.25;white-space:nowrap}
+.flyer-player-name strong{overflow:hidden;text-overflow:ellipsis}
+.flyer-player-team{color:#9fb1ba;font-size:.72rem}
+.flyer-pos-slot{display:flex;align-items:center;height:1.35em}
+.flyer-pos-chip{display:inline-flex;align-items:center;padding:0 6px;border-radius:999px;background:#24323c;color:#d5e4ea;font-size:.66rem;font-weight:800;line-height:1.35;white-space:nowrap}
+.weekly-flyers-table .weekly-evidence{display:block;margin:0;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .weekly-flyers-switch{display:flex;gap:8px}
 .weekly-flyers-switch button,.weekly-flyers button{font:inherit;cursor:pointer}
 .weekly-flyers-switch button{border:1px solid #48616d;background:#13222c;color:#d5e4ea;border-radius:999px;padding:7px 12px}

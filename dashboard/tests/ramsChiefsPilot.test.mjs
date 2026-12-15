@@ -14,6 +14,9 @@ import {
   pilotWeeks,
   projectionCaption,
   quantile,
+  notableBreakoutLabel,
+  notableFlyerLabel,
+  notablePropLabel,
   recentWeekRows,
   recentWeeksTitle,
   selectNotableBreakouts,
@@ -386,10 +389,13 @@ test('week 13 touchdown cards resolve a saved-game flag for every matchup', () =
   }
   const chiefs = expectFlags('KC@LAR', 8)
   const tones = new Set(chiefs.map(row => row.signal.tone))
-  assert.ok(tones.has('up') && tones.has('down') && tones.has('steady'))
+  // Week 14 finals shifted the six-week window. The role-shift-up cards are steady, and Kenneth Walker III is elite.
+  assert.ok(tones.has('green') && tones.has('down') && tones.has('steady'))
+  assert.equal(tones.has('up'), false)
   const labels = new Set(chiefs.map(row => row.signal.label))
-  assert.ok([...labels].some(label => label.startsWith('ROLE SHIFT ↑')))
+  assert.ok([...labels].some(label => label.startsWith('ELITE') || label.startsWith('REPEATABLE')))
   assert.ok([...labels].some(label => label === 'TD DROUGHT' || label.startsWith('TD DIP') || label.startsWith('ROLE SHIFT ↓')))
+  assert.equal(chiefs.find(row => row.player === 'Kenneth Walker III')?.signal?.label, 'ELITE MULTI-TD CEILING')
   assert.ok(chiefs.find(row => row.player === 'Kyren Williams')?.signal?.label)
   assert.ok(chiefs.find(row => row.player === 'Travis Kelce')?.signal?.label)
   expectFlags('DET@ATL', 4)
@@ -446,4 +452,25 @@ test('the bundled history throughWeek sets the recent window instead of a fixed 
   assert.equal(weeks.length, 6)
   assert.equal(recentWeeksTitle(weeks), `Recent weeks ${weeks[0]}\u2013${weeks.at(-1)}`)
   assert.equal(projectionCaption({ metric: 'recYds', projection: 82.2, week: history.throughWeek + 1 }), `Week ${history.throughWeek + 1} projection`)
+})
+
+test('a notable prop label is the player, the stored line, and the stat', () => {
+  assert.equal(notablePropLabel('Rhamondre Stevenson', 100, 'Rush yards'), 'Rhamondre Stevenson 100+ rush yards')
+  assert.equal(notablePropLabel('Jordan Addison', 100.5, 'Receiving yards'), 'Jordan Addison 100.5+ receiving yards')
+  assert.equal(notablePropLabel('Justin Jefferson', 1, 'Touchdowns'), 'Justin Jefferson 1+ touchdowns')
+  assert.equal(notablePropLabel('', 100, 'Rush yards'), '')
+  assert.equal(notablePropLabel('Name', null, 'Rush yards'), '')
+  assert.equal(notableFlyerLabel({ name: 'Rhamondre Stevenson', line: 100, title: 'Rush yards' }), 'Rhamondre Stevenson 100+ rush yards')
+  assert.equal(notableFlyerLabel({ name: 'Rhamondre Stevenson', title: 'Rush yards' }), '')
+  const ceiling = notableBreakoutLabel({
+    profile: { name: 'Hunter Henry' },
+    view: { metric: 'recYds', band: { topMin: 48.2 } },
+  })
+  assert.equal(ceiling, 'Hunter Henry 48+ receiving yards')
+  const score = notableBreakoutLabel({
+    profile: { name: 'Hunter Henry' },
+    view: { metric: 'td', band: { topMin: 0.84 } },
+  })
+  assert.equal(score, 'Hunter Henry 0.8+ touchdowns')
+  assert.equal(notableBreakoutLabel({ profile: { name: 'Hunter Henry' }, view: { metric: 'recYds', band: {} } }), '')
 })

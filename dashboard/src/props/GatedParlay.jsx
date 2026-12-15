@@ -95,12 +95,21 @@ function ExtraToggle({ leg, checked, onToggle }) {
   </label>
 }
 
+function LegDetails({ leg, tdGame, book, year }) {
+  return <details className="gated-leg-details">
+    <summary aria-label={`Details for ${leg.label}`}>
+      <span className="gated-leg-chevron" aria-hidden="true" />
+    </summary>
+    {leg.kind === 'ml' ? <MoneylineFacts leg={leg} year={year} /> : <PropFacts leg={leg} tdGame={tdGame} book={book} />}
+  </details>
+}
+
 function LegRow({ leg, alternates, extraIds, onToggle, tdGame, book, year }) {
   const mine = alternates.filter(item => item.alternateOf === leg.id)
   return <li className="gated-leg">
     <div className="gated-leg-copy">
       <strong>{leg.label}</strong>
-      {leg.kind === 'ml' ? <MoneylineFacts leg={leg} year={year} /> : <PropFacts leg={leg} tdGame={tdGame} book={book} />}
+      <LegDetails leg={leg} tdGame={tdGame} book={book} year={year} />
       {mine.length ? <div className="gated-extras" role="group" aria-label={`Alternates for ${leg.player}`}>
         {mine.map(item => <ExtraToggle key={item.id} leg={item} checked={extraIds.has(item.id)} onToggle={onToggle} />)}
       </div> : null}
