@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "season": 2026,
   "week": 14,
-  "generatedAt": "2026-12-17T21:21:10.025Z",
+  "generatedAt": "2026-12-17T23:14:02.766Z",
   "disclaimer": "Model estimates for research and entertainment, not advice. Prices are static snapshots from regulated US sportsbooks, not live quotes. Nothing here places a bet.",
   "config": {
     "version": "fly-1",
@@ -48,9 +48,9 @@
   "state": "ready",
   "counts": {
     "shown": 15,
-    "droppedNoPrice": 254,
+    "droppedNoPrice": 255,
     "droppedStale": 93,
-    "modelOnly": 254
+    "modelOnly": 255
   },
   "rows": [
     {
@@ -4573,6 +4573,118 @@
       "inTop10AtFreeze": false
     },
     {
+      "id": "wk14:401873115:4695883:td2:null",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4695883",
+      "name": "Jalen Coker",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1632,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0577,
+      "mktP": 0.0577,
+      "pModel": 0.0577,
+      "fairP": 0.0577,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 36.7,
+        "V": 24.1,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 36.8,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 23,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4685472:td2:null",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4685472",
+      "name": "Tetairoa McMillan",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1324,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0702,
+      "mktP": 0.0702,
+      "pModel": 0.0702,
+      "fairP": 0.0702,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 36.7,
+        "V": 24.1,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 36.8,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 24,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
       "id": "wk14:401873122:3915416:rec:8",
       "gameId": "401873122",
       "kickoffUtc": "2026-12-14T01:20Z",
@@ -4624,7 +4736,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 23,
+      "rank": 25,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4680,7 +4792,63 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 24,
+      "rank": 26,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4695883:recYds:100",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4695883",
+      "name": "Jalen Coker",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "recYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 389,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.2047,
+      "mktP": 0.2047,
+      "pModel": 0.2047,
+      "fairP": 0.2047,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 31.7,
+        "V": 24.1,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.6
+      },
+      "roleCertainty": 0.95,
+      "score": 35.9,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 27,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4736,7 +4904,63 @@
         "KC give up +20% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 25,
+      "rank": 28,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4241416:rec:6",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4241416",
+      "name": "Chuba Hubbard",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "rec",
+      "threshold": 6,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 697,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1255,
+      "mktP": 0.1255,
+      "pModel": 0.1255,
+      "fairP": 0.1255,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 30,
+        "V": 24,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.5
+      },
+      "roleCertainty": 0.95,
+      "score": 35.6,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 29,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4792,7 +5016,7 @@
         "DET implied 31.5 pts",
         "Snaps 50"
       ],
-      "rank": 26,
+      "rank": 30,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4848,7 +5072,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 27,
+      "rank": 31,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4904,7 +5128,7 @@
         "HOU implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 28,
+      "rank": 32,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4960,7 +5184,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 29,
+      "rank": 33,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5016,7 +5240,7 @@
         "1 WR out (Chimere Dike) frees ~0.6 touches/g (+20%)",
         "Snaps 50"
       ],
-      "rank": 30,
+      "rank": 34,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5072,7 +5296,7 @@
         "CAR give up +14% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 31,
+      "rank": 35,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5128,7 +5352,7 @@
         "DET give up +19% rush yds to QBs vs avg",
         "Snaps 50"
       ],
-      "rank": 32,
+      "rank": 36,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5183,7 +5407,7 @@
         "Weak: Fair 14.1% vs 14.1% implied at +611 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 33,
+      "rank": 37,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5239,7 +5463,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 34,
+      "rank": 38,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5295,7 +5519,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 35,
+      "rank": 39,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5351,7 +5575,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 36,
+      "rank": 40,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5407,7 +5631,7 @@
         "KC give up +13% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 37,
+      "rank": 41,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5463,7 +5687,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 38,
+      "rank": 42,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5519,7 +5743,7 @@
         "GB implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 39,
+      "rank": 43,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5576,7 +5800,7 @@
         "HOU implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 40,
+      "rank": 44,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5632,7 +5856,7 @@
         "CHI implied 28 pts",
         "Snaps 50"
       ],
-      "rank": 41,
+      "rank": 45,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5687,7 +5911,120 @@
         "Weak: Fair 13.4% vs 13.4% implied at +646 Model",
         "Weak: Matchup 46.7"
       ],
-      "rank": 42,
+      "rank": 46,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4372780:recYds:60",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4372780",
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "TE",
+      "tier": "TE2",
+      "market": "recYds",
+      "threshold": 60,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 2191,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0436,
+      "mktP": 0.0436,
+      "pModel": 0.0436,
+      "fairP": 0.0436,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 50,
+        "V": 24,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.3
+      },
+      "roleCertainty": 0.81,
+      "score": 33.4,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "NO give up +10% rec yds to TEs vs avg",
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 47,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4685472:rec:8",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4685472",
+      "name": "Tetairoa McMillan",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "rec",
+      "threshold": 8,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 503,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1658,
+      "mktP": 0.1658,
+      "pModel": 0.1658,
+      "fairP": 0.1658,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 18.3,
+        "V": 24.1,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.4
+      },
+      "roleCertainty": 0.95,
+      "score": 33.3,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 48,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5742,7 +6079,7 @@
         "Weak: Fair 12.3% vs 12.3% implied at +710 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 43,
+      "rank": 49,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5797,7 +6134,7 @@
         "NYJ give up +11% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 44,
+      "rank": 50,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5852,7 +6189,7 @@
         "2 TE out (Dallas Goedert, Darius Cooper) frees ~1.1 targets/g (+25%)",
         "Snaps 50"
       ],
-      "rank": 45,
+      "rank": 51,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5908,7 +6245,7 @@
         "SEA implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 46,
+      "rank": 52,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5964,7 +6301,7 @@
         "DET implied 31.5 pts",
         "Snaps 50"
       ],
-      "rank": 47,
+      "rank": 53,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6021,7 +6358,7 @@
         "LAC give up +30% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 48,
+      "rank": 54,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6078,7 +6415,7 @@
         "LAC give up +30% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 49,
+      "rank": 55,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6136,7 +6473,7 @@
         "GB implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 50,
+      "rank": 56,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6192,7 +6529,7 @@
         "1 RB out (Devin Singletary) frees ~4.7 touches/g (+25%)",
         "Snaps 50"
       ],
-      "rank": 51,
+      "rank": 57,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6247,7 +6584,7 @@
         "2 TE out (Dallas Goedert, Darius Cooper) frees ~0.7 touches/g (+25%)",
         "Snaps 50"
       ],
-      "rank": 52,
+      "rank": 58,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6303,7 +6640,63 @@
         "TB give up +12% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 53,
+      "rank": 59,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4372780:atd:null",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4372780",
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "TE",
+      "tier": "TE2",
+      "market": "atd",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 314,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.2417,
+      "mktP": 0.2417,
+      "pModel": 0.2417,
+      "fairP": 0.2417,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 45,
+        "V": 24,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.5
+      },
+      "roleCertainty": 0.81,
+      "score": 32.7,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 60,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6358,7 +6751,7 @@
         "Weak: Fair 19.1% vs 19.1% implied at +424 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 54,
+      "rank": 61,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6414,63 +6807,7 @@
         "1 WR out (Chimere Dike) frees ~0.7 touches/g (+20%)",
         "Snaps 50"
       ],
-      "rank": 55,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4685472:td2:null",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4685472",
-      "name": "Tetairoa McMillan",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1470,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0637,
-      "mktP": 0.0637,
-      "pModel": 0.0637,
-      "fairP": 0.0637,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 36.7,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.4
-      },
-      "roleCertainty": 0.95,
-      "score": 32.3,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 56,
+      "rank": 62,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6526,7 +6863,7 @@
         "CAR give up +35% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 57,
+      "rank": 63,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6582,63 +6919,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 58,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4695883:td2:null",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4695883",
-      "name": "Jalen Coker",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1812,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0523,
-      "mktP": 0.0523,
-      "pModel": 0.0523,
-      "fairP": 0.0523,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 36.7,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 32.2,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 59,
+      "rank": 64,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6694,7 +6975,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 60,
+      "rank": 65,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6750,7 +7031,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 61,
+      "rank": 66,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6807,7 +7088,7 @@
         "MIA give up +12% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 62,
+      "rank": 67,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6865,7 +7146,7 @@
         "GB implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 63,
+      "rank": 68,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6921,7 +7202,63 @@
         "GB implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 64,
+      "rank": 69,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873122:4248528:rec:8",
+      "gameId": "401873122",
+      "kickoffUtc": "2026-12-14T01:20Z",
+      "kickoffEt": "Sun Dec 13, 8:20 PM ET",
+      "espnId": "4248528",
+      "name": "Christian Watson",
+      "team": "GB",
+      "opp": "BUF",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "rec",
+      "threshold": 8,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 681,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1281,
+      "mktP": 0.1281,
+      "pModel": 0.1281,
+      "fairP": 0.1281,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 26.7,
+        "V": 12.9,
+        "S": 50,
+        "T": 53.6,
+        "P": 33.4
+      },
+      "roleCertainty": 0.95,
+      "score": 31.8,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "GB implied 24.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 70,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6977,7 +7314,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 65,
+      "rank": 71,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7033,7 +7370,63 @@
         "Weak: Fair 8.2% vs 8.2% implied at +1120 Model",
         "Weak: Matchup 45"
       ],
-      "rank": 66,
+      "rank": 72,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4372780:rec:6",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4372780",
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "TE",
+      "tier": "TE2",
+      "market": "rec",
+      "threshold": 6,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1414,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.066,
+      "mktP": 0.066,
+      "pModel": 0.066,
+      "fairP": 0.066,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 38.3,
+        "V": 24,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.3
+      },
+      "roleCertainty": 0.81,
+      "score": 31.6,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 73,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7089,63 +7482,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 67,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4695883:recYds:100",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4695883",
-      "name": "Jalen Coker",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 435,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1871,
-      "mktP": 0.1871,
-      "pModel": 0.1871,
-      "fairP": 0.1871,
-      "edgePp": 0,
-      "evPct": 0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 31.7,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.6
-      },
-      "roleCertainty": 0.95,
-      "score": 31.4,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 68,
+      "rank": 74,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7201,7 +7538,7 @@
         "SF implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 69,
+      "rank": 75,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7256,63 +7593,7 @@
         "LV give up +27% TDs to QBs vs avg",
         "Snaps 50"
       ],
-      "rank": 70,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4685472:recYds:100",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4685472",
-      "name": "Tetairoa McMillan",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 263,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.2755,
-      "mktP": 0.2755,
-      "pModel": 0.2755,
-      "fairP": 0.2755,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 31.7,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 31.3,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 71,
+      "rank": 76,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7368,7 +7649,7 @@
         "CAR give up +14% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 72,
+      "rank": 77,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7424,7 +7705,7 @@
         "SF give up +13% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 73,
+      "rank": 78,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7481,63 +7762,7 @@
         "GB implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 74,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873121:4426385:rushYds:100",
-      "gameId": "401873121",
-      "kickoffUtc": "2026-12-13T21:25Z",
-      "kickoffEt": "Sun Dec 13, 4:25 PM ET",
-      "espnId": "4426385",
-      "name": "Zach Charbonnet",
-      "team": "SEA",
-      "opp": "NYG",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "rushYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 366,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.2147,
-      "mktP": 0.2147,
-      "pModel": 0.2147,
-      "fairP": 0.2147,
-      "edgePp": 0,
-      "evPct": 0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 35,
-        "V": 0,
-        "S": 50,
-        "T": 53.6,
-        "P": 33.6
-      },
-      "roleCertainty": 0.95,
-      "score": 31,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "SEA implied 24.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 75,
+      "rank": 79,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7594,63 +7819,7 @@
         "PIT give up +28% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 76,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4241416:rec:6",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4241416",
-      "name": "Chuba Hubbard",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "rec",
-      "threshold": 6,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 864,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1037,
-      "mktP": 0.1037,
-      "pModel": 0.1037,
-      "fairP": 0.1037,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 30,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.2
-      },
-      "roleCertainty": 0.95,
-      "score": 31,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 77,
+      "rank": 80,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7705,7 +7874,7 @@
         "BAL give up +14% rush yds to QBs vs avg",
         "Snaps 50"
       ],
-      "rank": 78,
+      "rank": 81,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7761,7 +7930,7 @@
         "Weak: Fair 12% vs 12% implied at +732 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 79,
+      "rank": 82,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7817,7 +7986,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 80,
+      "rank": 83,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7873,7 +8042,7 @@
         "1 RB out (Devin Singletary) frees ~4.5 carries/g (+30%)",
         "Snaps 50"
       ],
-      "rank": 81,
+      "rank": 84,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7929,7 +8098,7 @@
         "NE give up +10% rec yds to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 82,
+      "rank": 85,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -7985,7 +8154,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 83,
+      "rank": 86,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8041,7 +8210,7 @@
         "Weak: Fair 17.8% vs 17.8% implied at +460 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 84,
+      "rank": 87,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8098,7 +8267,7 @@
         "PIT give up +26% rec yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 85,
+      "rank": 88,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8154,7 +8323,7 @@
         "CAR give up +16% receptions to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 86,
+      "rank": 89,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8210,7 +8379,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 87,
+      "rank": 90,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8266,7 +8435,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 88,
+      "rank": 91,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8322,7 +8491,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 89,
+      "rank": 92,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8378,7 +8547,7 @@
         "Weak: Fair 7.6% vs 7.6% implied at +1224 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 90,
+      "rank": 93,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8434,7 +8603,7 @@
         "CAR give up +16% receptions to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 91,
+      "rank": 94,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8489,7 +8658,7 @@
         "Weak: Fair 8.6% vs 8.6% implied at +1056 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 92,
+      "rank": 95,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8545,7 +8714,7 @@
         "SF implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 93,
+      "rank": 96,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8602,7 +8771,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 94,
+      "rank": 97,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8657,7 +8826,63 @@
         "2 TE out (Dallas Goedert, Darius Cooper) frees ~0.8 targets/g (+30%)",
         "Snaps 50"
       ],
-      "rank": 95,
+      "rank": 98,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4695883:rec:8",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4695883",
+      "name": "Jalen Coker",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "rec",
+      "threshold": 8,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 2825,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0342,
+      "mktP": 0.0342,
+      "pModel": 0.0342,
+      "fairP": 0.0342,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 18.3,
+        "V": 24.1,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 30,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 99,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8713,7 +8938,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 96,
+      "rank": 100,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8769,7 +8994,7 @@
         "GB implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 97,
+      "rank": 101,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8825,7 +9050,63 @@
         "1 RB out (Devin Singletary) frees ~4.7 touches/g (+25%)",
         "Snaps 50"
       ],
-      "rank": 98,
+      "rank": 102,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873115:4372780:td2:null",
+      "gameId": "401873115",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4372780",
+      "name": "Tommy Tremble",
+      "team": "CAR",
+      "opp": "NO",
+      "pos": "TE",
+      "tier": "TE2",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 3036,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0319,
+      "mktP": 0.0319,
+      "pModel": 0.0319,
+      "fairP": 0.0319,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 45,
+        "V": 24,
+        "S": 50,
+        "T": 60.7,
+        "P": 33.3
+      },
+      "roleCertainty": 0.81,
+      "score": 29.4,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CAR implied 25.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 103,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8881,7 +9162,7 @@
         "Weak: Fair 24.4% vs 24.4% implied at +310 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 99,
+      "rank": 104,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8938,7 +9219,7 @@
         "HOU implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 100,
+      "rank": 105,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -8994,7 +9275,7 @@
         "SF implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 101,
+      "rank": 106,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9050,7 +9331,7 @@
         "BUF implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 102,
+      "rank": 107,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9106,7 +9387,7 @@
         "Weak: Fair 4.6% vs 4.6% implied at +2096 Model",
         "Weak: Matchup 43.3"
       ],
-      "rank": 103,
+      "rank": 108,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9161,119 +9442,7 @@
         "IND give up +12% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 104,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4372780:atd:null",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4372780",
-      "name": "Tommy Tremble",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "TE",
-      "tier": "TE2",
-      "market": "atd",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 335,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.2301,
-      "mktP": 0.2301,
-      "pModel": 0.2301,
-      "fairP": 0.2301,
-      "edgePp": 0,
-      "evPct": 0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 45,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.7
-      },
-      "roleCertainty": 0.81,
-      "score": 28.8,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 105,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4685472:rec:8",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4685472",
-      "name": "Tetairoa McMillan",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "rec",
-      "threshold": 8,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 647,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1339,
-      "mktP": 0.1339,
-      "pModel": 0.1339,
-      "fairP": 0.1339,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 18.3,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.4
-      },
-      "roleCertainty": 0.95,
-      "score": 28.8,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 106,
+      "rank": 109,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9329,7 +9498,7 @@
         "Weak: Fair 3.1% vs 3.1% implied at +3097 Model",
         "Weak: Matchup 46.7"
       ],
-      "rank": 107,
+      "rank": 110,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9385,63 +9554,7 @@
         "SEA implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 108,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873121:4426385:td2:null",
-      "gameId": "401873121",
-      "kickoffUtc": "2026-12-13T21:25Z",
-      "kickoffEt": "Sun Dec 13, 4:25 PM ET",
-      "espnId": "4426385",
-      "name": "Zach Charbonnet",
-      "team": "SEA",
-      "opp": "NYG",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1483,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0632,
-      "mktP": 0.0632,
-      "pModel": 0.0632,
-      "fairP": 0.0632,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 23.3,
-        "V": 0,
-        "S": 50,
-        "T": 53.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 28.7,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "SEA implied 24.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 109,
+      "rank": 111,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9497,7 +9610,7 @@
         "ATL give up +35% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 110,
+      "rank": 112,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9553,7 +9666,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 111,
+      "rank": 113,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9609,7 +9722,7 @@
         "Weak: Fair 4.6% vs 4.6% implied at +2100 Model",
         "Weak: Matchup 46.7"
       ],
-      "rank": 112,
+      "rank": 114,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9665,7 +9778,7 @@
         "SEA implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 113,
+      "rank": 115,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9721,7 +9834,7 @@
         "Weak: Fair 8.6% vs 8.6% implied at +1070 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 114,
+      "rank": 116,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9776,7 +9889,7 @@
         "Weak: Fair 10.2% vs 10.2% implied at +882 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 115,
+      "rank": 117,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9832,63 +9945,7 @@
         "Weak: Fair 3.9% vs 3.9% implied at +2440 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 116,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873115:4372780:rec:6",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4372780",
-      "name": "Tommy Tremble",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "TE",
-      "tier": "TE2",
-      "market": "rec",
-      "threshold": 6,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1774,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0534,
-      "mktP": 0.0534,
-      "pModel": 0.0534,
-      "fairP": 0.0534,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 38.3,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.4
-      },
-      "roleCertainty": 0.81,
-      "score": 27.7,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 117,
+      "rank": 118,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9944,7 +10001,7 @@
         "Weak: Fair 20.3% vs 20.3% implied at +392 Model",
         "Weak: Matchup 40"
       ],
-      "rank": 118,
+      "rank": 119,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -9999,7 +10056,7 @@
         "Weak: Fair 20.6% vs 20.6% implied at +384 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 119,
+      "rank": 120,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10054,7 +10111,7 @@
         "Weak: Fair 11.1% vs 11.1% implied at +798 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 120,
+      "rank": 121,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10110,7 +10167,7 @@
         "Weak: Fair 4.4% vs 4.4% implied at +2194 Model",
         "Weak: 1 RB out (Kenny Gainwell) frees ~0.5 targets/g (+18%)"
       ],
-      "rank": 121,
+      "rank": 122,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10166,7 +10223,7 @@
         "Weak: Fair 4.6% vs 4.6% implied at +2082 Model",
         "Weak: Matchup 40"
       ],
-      "rank": 122,
+      "rank": 123,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10222,7 +10279,7 @@
         "Weak: Fair 4.1% vs 4.1% implied at +2354 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 123,
+      "rank": 124,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10278,7 +10335,7 @@
         "Weak: Fair 25.2% vs 25.2% implied at +297 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 124,
+      "rank": 125,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10334,7 +10391,7 @@
         "Weak: Fair 26.1% vs 26.1% implied at +284 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 125,
+      "rank": 126,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10391,7 +10448,7 @@
         "SF give up +16% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 126,
+      "rank": 127,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10447,7 +10504,7 @@
         "CAR give up +14% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 127,
+      "rank": 128,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10502,7 +10559,7 @@
         "Weak: Fair 8.2% vs 8.2% implied at +1122 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 128,
+      "rank": 129,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10556,63 +10613,6 @@
       "frozen": false,
       "drivers": [
         "SF implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 129,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873122:4248528:rec:8",
-      "gameId": "401873122",
-      "kickoffUtc": "2026-12-14T01:20Z",
-      "kickoffEt": "Sun Dec 13, 8:20 PM ET",
-      "espnId": "4248528",
-      "name": "Christian Watson",
-      "team": "GB",
-      "opp": "BUF",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "rec",
-      "threshold": 8,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 681,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1281,
-      "mktP": 0.1281,
-      "pModel": 0.1281,
-      "fairP": 0.1281,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 26.7,
-        "V": 12.9,
-        "S": 50,
-        "T": 53.6,
-        "P": 33.4
-      },
-      "roleCertainty": 0.81,
-      "score": 27,
-      "tierGrade": null,
-      "flags": [
-        "Q",
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Questionable",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "GB implied 24.5 pts",
         "Snaps 50"
       ],
       "rank": 130,
@@ -10844,63 +10844,6 @@
       "inTop10AtFreeze": false
     },
     {
-      "id": "wk14:401873115:4372780:recYds:60",
-      "gameId": "401873115",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4372780",
-      "name": "Tommy Tremble",
-      "team": "CAR",
-      "opp": "NO",
-      "pos": "TE",
-      "tier": "TE2",
-      "market": "recYds",
-      "threshold": 60,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 2643,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0365,
-      "mktP": 0.0365,
-      "pModel": 0.0365,
-      "fairP": 0.0365,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 50,
-        "V": 0,
-        "S": 50,
-        "T": 60.7,
-        "P": 33.3
-      },
-      "roleCertainty": 0.81,
-      "score": 26.6,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "NO give up +10% rec yds to TEs vs avg",
-        "CAR implied 25.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 135,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
       "id": "wk14:401873120:4242557:rec:6",
       "gameId": "401873120",
       "kickoffUtc": "2026-12-13T21:25Z",
@@ -10952,7 +10895,7 @@
         "SF give up +13% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 136,
+      "rank": 135,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11007,6 +10950,63 @@
       "drivers": [
         "Weak: Fair 4.8% vs 4.8% implied at +1968 Model",
         "Weak: Snaps 50"
+      ],
+      "rank": 136,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873121:4426385:rushYds:100",
+      "gameId": "401873121",
+      "kickoffUtc": "2026-12-13T21:25Z",
+      "kickoffEt": "Sun Dec 13, 4:25 PM ET",
+      "espnId": "4426385",
+      "name": "Zach Charbonnet",
+      "team": "SEA",
+      "opp": "NYG",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "rushYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 366,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.2147,
+      "mktP": 0.2147,
+      "pModel": 0.2147,
+      "fairP": 0.2147,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 35,
+        "V": 0,
+        "S": 50,
+        "T": 53.6,
+        "P": 33.6
+      },
+      "roleCertainty": 0.81,
+      "score": 26.3,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "SEA implied 24.5 pts",
+        "Snaps 50"
       ],
       "rank": 137,
       "rankAtFreeze": null,
@@ -11856,62 +11856,6 @@
       "inTop10AtFreeze": false
     },
     {
-      "id": "wk14:401873119:3116389:recYds:40",
-      "gameId": "401873119",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "3116389",
-      "name": "Samaje Perine",
-      "team": "CIN",
-      "opp": "KC",
-      "pos": "RB",
-      "tier": "RB2",
-      "market": "recYds",
-      "threshold": 40,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 905,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0995,
-      "mktP": 0.0995,
-      "pModel": 0.0995,
-      "fairP": 0.0995,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 31.7,
-        "V": 0,
-        "S": 50,
-        "T": 46.4,
-        "P": 33.2
-      },
-      "roleCertainty": 0.81,
-      "score": 24.8,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 10% vs 10% implied at +905 Model",
-        "Weak: Snaps 50"
-      ],
-      "rank": 153,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
       "id": "wk14:401873113:4366031:rec:8",
       "gameId": "401873113",
       "kickoffUtc": "2026-12-13T18:00Z",
@@ -11964,7 +11908,7 @@
         "HOU implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 154,
+      "rank": 153,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12021,7 +11965,7 @@
         "Weak: Fair 20.8% vs 20.8% implied at +380 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 155,
+      "rank": 154,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12077,7 +12021,7 @@
         "Weak: Fair 9.3% vs 9.3% implied at +974 Model",
         "Weak: Matchup 46.7"
       ],
-      "rank": 156,
+      "rank": 155,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12133,7 +12077,7 @@
         "Weak: Fair 6.5% vs 6.5% implied at +1443 Model",
         "Weak: 1 RB out (Kenny Gainwell) frees ~0.5 targets/g (+18%)"
       ],
-      "rank": 157,
+      "rank": 156,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12189,7 +12133,7 @@
         "Weak: Fair 9% vs 9% implied at +1005 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 158,
+      "rank": 157,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12246,7 +12190,7 @@
         "SF give up +22% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 159,
+      "rank": 158,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12302,7 +12246,7 @@
         "Weak: Fair 10.2% vs 10.2% implied at +883 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 160,
+      "rank": 159,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12351,6 +12295,63 @@
         "model-only"
       ],
       "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "SEA implied 24.5 pts",
+        "Snaps 50"
+      ],
+      "rank": 160,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873121:4426385:td2:null",
+      "gameId": "401873121",
+      "kickoffUtc": "2026-12-13T21:25Z",
+      "kickoffEt": "Sun Dec 13, 4:25 PM ET",
+      "espnId": "4426385",
+      "name": "Zach Charbonnet",
+      "team": "SEA",
+      "opp": "NYG",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1483,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0632,
+      "mktP": 0.0632,
+      "pModel": 0.0632,
+      "fairP": 0.0632,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 23.3,
+        "V": 0,
+        "S": 50,
+        "T": 53.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.81,
+      "score": 24.4,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -12811,6 +12812,62 @@
       "inTop10AtFreeze": false
     },
     {
+      "id": "wk14:401873112:4597500:recYds:100",
+      "gameId": "401873112",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4597500",
+      "name": "Adonai Mitchell",
+      "team": "NYJ",
+      "opp": "DEN",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "recYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 806,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1104,
+      "mktP": 0.1104,
+      "pModel": 0.1104,
+      "fairP": 0.1104,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 20,
+        "V": 0,
+        "S": 50,
+        "T": 23.2,
+        "P": 33.4
+      },
+      "roleCertainty": 0.95,
+      "score": 23.8,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 11% vs 11% implied at +806 Model",
+        "Weak: Snaps 50"
+      ],
+      "rank": 170,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
       "id": "wk14:401873123:4047650:recYds:100",
       "gameId": "401873123",
       "kickoffUtc": "2026-12-15T01:15Z",
@@ -12862,7 +12919,7 @@
         "JAX give up +11% rec yds to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 170,
+      "rank": 171,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12918,7 +12975,7 @@
         "Weak: Fair 10.6% vs 10.6% implied at +845 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 171,
+      "rank": 172,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12974,7 +13031,7 @@
         "Weak: Fair 13.8% vs 13.8% implied at +624 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 172,
+      "rank": 173,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13031,7 +13088,7 @@
         "SF implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 173,
+      "rank": 174,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13087,7 +13144,7 @@
         "ATL give up +14% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 174,
+      "rank": 175,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13143,7 +13200,7 @@
         "Weak: Fair 11.9% vs 11.9% implied at +739 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 175,
+      "rank": 176,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13199,7 +13256,7 @@
         "Weak: Fair 7.9% vs 7.9% implied at +1167 Model",
         "Weak: Matchup 40"
       ],
-      "rank": 176,
+      "rank": 177,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13255,7 +13312,7 @@
         "Weak: Fair 11.4% vs 11.4% implied at +781 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 177,
+      "rank": 178,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13311,7 +13368,7 @@
         "Weak: Fair 3.9% vs 3.9% implied at +2475 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 178,
+      "rank": 179,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13367,7 +13424,7 @@
         "Weak: Fair 6.5% vs 6.5% implied at +1443 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 179,
+      "rank": 180,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13423,7 +13480,7 @@
         "Weak: Fair 7.5% vs 7.5% implied at +1228 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 180,
+      "rank": 181,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13479,7 +13536,7 @@
         "Weak: Fair 17.1% vs 17.1% implied at +483 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 181,
+      "rank": 182,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13536,7 +13593,7 @@
         "SF implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 182,
+      "rank": 183,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13593,7 +13650,7 @@
         "Weak: Fair 23.9% vs 23.9% implied at +318 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 183,
+      "rank": 184,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13649,7 +13706,7 @@
         "Weak: Fair 5.9% vs 5.9% implied at +1582 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 184,
+      "rank": 185,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13705,7 +13762,7 @@
         "KC implied 26 pts",
         "Snaps 50"
       ],
-      "rank": 185,
+      "rank": 186,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13761,7 +13818,7 @@
         "Weak: Fair 5% vs 5% implied at +1896 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 186,
+      "rank": 187,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13817,7 +13874,7 @@
         "Weak: Fair 7.1% vs 7.1% implied at +1303 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 187,
+      "rank": 188,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13872,62 +13929,6 @@
       "drivers": [
         "Weak: Fair 13.9% vs 13.9% implied at +619 Model",
         "Weak: Snaps 50"
-      ],
-      "rank": 188,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873109:4569173:rushYds:100",
-      "gameId": "401873109",
-      "kickoffUtc": "2026-12-11T01:15Z",
-      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
-      "espnId": "4569173",
-      "name": "Rhamondre Stevenson",
-      "team": "NE",
-      "opp": "MIN",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "rushYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1399,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0667,
-      "mktP": 0.0667,
-      "pModel": 0.0667,
-      "fairP": 0.0667,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 40,
-        "V": 0,
-        "S": 50,
-        "T": 3.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.86,
-      "score": 22.3,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "n/a",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 6.7% vs 6.7% implied at +1399 Model",
-        "Weak: Matchup 40"
       ],
       "rank": 189,
       "rankAtFreeze": null,
@@ -14269,6 +14270,62 @@
       "inTop10AtFreeze": false
     },
     {
+      "id": "wk14:401873111:4869645:recYds:100",
+      "gameId": "401873111",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "4869645",
+      "name": "Caleb Douglas",
+      "team": "MIA",
+      "opp": "CHI",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "recYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1404,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0665,
+      "mktP": 0.0665,
+      "pModel": 0.0665,
+      "fairP": 0.0665,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 36.7,
+        "V": 0,
+        "S": 50,
+        "T": 0,
+        "P": 33.3
+      },
+      "roleCertainty": 0.86,
+      "score": 21.2,
+      "tierGrade": null,
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 6.7% vs 6.7% implied at +1404 Model",
+        "Weak: Snaps 50"
+      ],
+      "rank": 196,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
       "id": "wk14:401873123:3916433:atd:null",
       "gameId": "401873123",
       "kickoffUtc": "2026-12-15T01:15Z",
@@ -14320,7 +14377,7 @@
         "Weak: Fair 10.6% vs 10.6% implied at +842 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 196,
+      "rank": 197,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14376,7 +14433,7 @@
         "Weak: Fair 15.1% vs 15.1% implied at +561 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 197,
+      "rank": 198,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14432,7 +14489,7 @@
         "Weak: Fair 14.5% vs 14.5% implied at +591 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 198,
+      "rank": 199,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14488,7 +14545,64 @@
         "Weak: Fair 18.6% vs 18.6% implied at +438 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 199,
+      "rank": 200,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873119:3116389:recYds:40",
+      "gameId": "401873119",
+      "kickoffUtc": "2026-12-13T18:00Z",
+      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
+      "espnId": "3116389",
+      "name": "Samaje Perine",
+      "team": "CIN",
+      "opp": "KC",
+      "pos": "RB",
+      "tier": "RB2",
+      "market": "recYds",
+      "threshold": 40,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 905,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0995,
+      "mktP": 0.0995,
+      "pModel": 0.0995,
+      "fairP": 0.0995,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 31.7,
+        "V": 0,
+        "S": 50,
+        "T": 46.4,
+        "P": 33.2
+      },
+      "roleCertainty": 0.69,
+      "score": 21.1,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 10% vs 10% implied at +905 Model",
+        "Weak: Snaps 50"
+      ],
+      "rank": 201,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14545,7 +14659,7 @@
         "Weak: Fair 4.7% vs 4.7% implied at +2023 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 200,
+      "rank": 202,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14602,7 +14716,7 @@
         "Weak: Fair 25.3% vs 25.3% implied at +295 Model",
         "Weak: Matchup 43.3"
       ],
-      "rank": 201,
+      "rank": 203,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14659,7 +14773,7 @@
         "Weak: Fair 6.6% vs 6.6% implied at +1418 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 202,
+      "rank": 204,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14715,7 +14829,7 @@
         "Weak: Fair 16.9% vs 16.9% implied at +490 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 203,
+      "rank": 205,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14771,7 +14885,7 @@
         "Weak: Fair 24.4% vs 24.4% implied at +310 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 204,
+      "rank": 206,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14827,7 +14941,7 @@
         "Weak: Fair 6.9% vs 6.9% implied at +1357 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 205,
+      "rank": 207,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14883,7 +14997,7 @@
         "Weak: Fair 13% vs 13% implied at +668 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 206,
+      "rank": 208,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14939,7 +15053,7 @@
         "Weak: Fair 4.1% vs 4.1% implied at +2345 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 207,
+      "rank": 209,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14995,7 +15109,7 @@
         "Weak: Fair 16.4% vs 16.4% implied at +510 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 208,
+      "rank": 210,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15051,64 +15165,7 @@
         "Weak: Fair 4.4% vs 4.4% implied at +2150 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 209,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873112:4597500:recYds:100",
-      "gameId": "401873112",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4597500",
-      "name": "Adonai Mitchell",
-      "team": "NYJ",
-      "opp": "DEN",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 806,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1104,
-      "mktP": 0.1104,
-      "pModel": 0.1104,
-      "fairP": 0.1104,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 20,
-        "V": 0,
-        "S": 50,
-        "T": 23.2,
-        "P": 33.4
-      },
-      "roleCertainty": 0.81,
-      "score": 20.2,
-      "tierGrade": null,
-      "flags": [
-        "Q",
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Questionable",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 11% vs 11% implied at +806 Model",
-        "Weak: Snaps 50"
-      ],
-      "rank": 210,
+      "rank": 211,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15164,7 +15221,7 @@
         "Weak: Fair 19.4% vs 19.4% implied at +414 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 211,
+      "rank": 212,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15220,7 +15277,7 @@
         "Weak: Fair 28.3% vs 28.3% implied at +253 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 212,
+      "rank": 213,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15276,7 +15333,7 @@
         "Weak: Fair 3.1% vs 3.1% implied at +3161 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 213,
+      "rank": 214,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15332,7 +15389,7 @@
         "Weak: Fair 26.6% vs 26.6% implied at +276 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 214,
+      "rank": 215,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15388,7 +15445,7 @@
         "Weak: Fair 19.2% vs 19.2% implied at +422 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 215,
+      "rank": 216,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15444,7 +15501,7 @@
         "Weak: Fair 4.5% vs 4.5% implied at +2136 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 216,
+      "rank": 217,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15500,7 +15557,64 @@
         "Weak: Fair 4.5% vs 4.5% implied at +2138 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 217,
+      "rank": 218,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873109:4569173:rushYds:100",
+      "gameId": "401873109",
+      "kickoffUtc": "2026-12-11T01:15Z",
+      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
+      "espnId": "4569173",
+      "name": "Rhamondre Stevenson",
+      "team": "NE",
+      "opp": "MIN",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "rushYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1399,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0667,
+      "mktP": 0.0667,
+      "pModel": 0.0667,
+      "fairP": 0.0667,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 40,
+        "V": 0,
+        "S": 50,
+        "T": 3.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.73,
+      "score": 18.9,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 6.7% vs 6.7% implied at +1399 Model",
+        "Weak: Matchup 40"
+      ],
+      "rank": 219,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15548,7 +15662,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "Active",
+      "status": "n/a",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -15556,7 +15670,7 @@
         "Weak: Fair 10.1% vs 10.1% implied at +888 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 218,
+      "rank": 220,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15612,7 +15726,7 @@
         "Weak: Fair 14.8% vs 14.8% implied at +575 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 219,
+      "rank": 221,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15668,7 +15782,7 @@
         "Weak: Fair 5.8% vs 5.8% implied at +1617 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 220,
+      "rank": 222,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15725,7 +15839,7 @@
         "Weak: Fair 4% vs 4% implied at +2383 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 221,
+      "rank": 223,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15781,7 +15895,7 @@
         "Weak: Fair 12.7% vs 12.7% implied at +686 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 222,
+      "rank": 224,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15837,7 +15951,7 @@
         "Weak: Fair 19.9% vs 19.9% implied at +402 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 223,
+      "rank": 225,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15894,63 +16008,7 @@
         "Weak: Fair 4.6% vs 4.6% implied at +2098 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 224,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873109:4427095:recYds:100",
-      "gameId": "401873109",
-      "kickoffUtc": "2026-12-11T01:15Z",
-      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
-      "espnId": "4427095",
-      "name": "DeMario Douglas",
-      "team": "NE",
-      "opp": "MIN",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 2333,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0411,
-      "mktP": 0.0411,
-      "pModel": 0.0411,
-      "fairP": 0.0411,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 16.7,
-        "V": 0,
-        "S": 50,
-        "T": 3.6,
-        "P": 33.4
-      },
-      "roleCertainty": 0.86,
-      "score": 18.3,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 4.1% vs 4.1% implied at +2333 Model",
-        "Weak: Snaps 50"
-      ],
-      "rank": 225,
+      "rank": 226,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16004,63 +16062,6 @@
       "frozen": false,
       "drivers": [
         "Weak: Fair 4.4% vs 4.4% implied at +2154 Model",
-        "Weak: Snaps 50"
-      ],
-      "rank": 226,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873111:4869645:recYds:100",
-      "gameId": "401873111",
-      "kickoffUtc": "2026-12-13T18:00Z",
-      "kickoffEt": "Sun Dec 13, 1:00 PM ET",
-      "espnId": "4869645",
-      "name": "Caleb Douglas",
-      "team": "MIA",
-      "opp": "CHI",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1404,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0665,
-      "mktP": 0.0665,
-      "pModel": 0.0665,
-      "fairP": 0.0665,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 36.7,
-        "V": 0,
-        "S": 50,
-        "T": 0,
-        "P": 33.3
-      },
-      "roleCertainty": 0.73,
-      "score": 18,
-      "tierGrade": null,
-      "flags": [
-        "Q",
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Questionable",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 6.7% vs 6.7% implied at +1404 Model",
         "Weak: Snaps 50"
       ],
       "rank": 227,
@@ -16336,7 +16337,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "Active",
+      "status": "n/a",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -16629,118 +16630,6 @@
       "inTop10AtFreeze": false
     },
     {
-      "id": "wk14:401873109:4569173:rec:6",
-      "gameId": "401873109",
-      "kickoffUtc": "2026-12-11T01:15Z",
-      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
-      "espnId": "4569173",
-      "name": "Rhamondre Stevenson",
-      "team": "NE",
-      "opp": "MIN",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "rec",
-      "threshold": 6,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 2349,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0408,
-      "mktP": 0.0408,
-      "pModel": 0.0408,
-      "fairP": 0.0408,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 6.7,
-        "V": 0,
-        "S": 50,
-        "T": 3.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.86,
-      "score": 16.6,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "n/a",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 4.1% vs 4.1% implied at +2349 Model",
-        "Weak: Snaps 50"
-      ],
-      "rank": 238,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk14:401873109:4569173:recYds:40",
-      "gameId": "401873109",
-      "kickoffUtc": "2026-12-11T01:15Z",
-      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
-      "espnId": "4569173",
-      "name": "Rhamondre Stevenson",
-      "team": "NE",
-      "opp": "MIN",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "recYds",
-      "threshold": 40,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 318,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.2394,
-      "mktP": 0.2394,
-      "pModel": 0.2394,
-      "fairP": 0.2394,
-      "edgePp": 0,
-      "evPct": 0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 5,
-        "V": 0,
-        "S": 50,
-        "T": 3.6,
-        "P": 33.6
-      },
-      "roleCertainty": 0.86,
-      "score": 16.4,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "n/a",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "Weak: Fair 23.9% vs 23.9% implied at +318 Model",
-        "Weak: Snaps 50"
-      ],
-      "rank": 239,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
       "id": "wk14:401873110:4360248:rec:6",
       "gameId": "401873110",
       "kickoffUtc": "2026-12-13T18:00Z",
@@ -16793,7 +16682,64 @@
         "Weak: Fair 6% vs 6% implied at +1556 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 240,
+      "rank": 238,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873109:4427095:recYds:100",
+      "gameId": "401873109",
+      "kickoffUtc": "2026-12-11T01:15Z",
+      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
+      "espnId": "4427095",
+      "name": "DeMario Douglas",
+      "team": "NE",
+      "opp": "MIN",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "recYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 2333,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0411,
+      "mktP": 0.0411,
+      "pModel": 0.0411,
+      "fairP": 0.0411,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 16.7,
+        "V": 0,
+        "S": 50,
+        "T": 3.6,
+        "P": 33.4
+      },
+      "roleCertainty": 0.73,
+      "score": 15.5,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 4.1% vs 4.1% implied at +2333 Model",
+        "Weak: Snaps 50"
+      ],
+      "rank": 239,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16849,7 +16795,7 @@
         "Weak: Fair 5% vs 5% implied at +1885 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 241,
+      "rank": 240,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16897,7 +16843,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "Active",
+      "status": "n/a",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -16905,7 +16851,7 @@
         "Weak: Fair 16.1% vs 16.1% implied at +520 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 242,
+      "rank": 241,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16961,7 +16907,7 @@
         "Weak: Fair 5.9% vs 5.9% implied at +1601 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 243,
+      "rank": 242,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17017,7 +16963,7 @@
         "Weak: Fair 8.7% vs 8.7% implied at +1050 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 244,
+      "rank": 243,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17073,7 +17019,7 @@
         "Weak: Fair 6.3% vs 6.3% implied at +1497 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 245,
+      "rank": 244,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17130,7 +17076,7 @@
         "Weak: Fair 10.5% vs 10.5% implied at +854 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 246,
+      "rank": 245,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17186,7 +17132,7 @@
         "Weak: Fair 15% vs 15% implied at +569 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 247,
+      "rank": 246,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17243,7 +17189,7 @@
         "Weak: Fair 8.6% vs 8.6% implied at +1070 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 248,
+      "rank": 247,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17299,7 +17245,7 @@
         "Weak: Fair 15.7% vs 15.7% implied at +536 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 249,
+      "rank": 248,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17356,7 +17302,7 @@
         "Weak: Fair 6.5% vs 6.5% implied at +1439 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 250,
+      "rank": 249,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17413,7 +17359,121 @@
         "Weak: Fair 6.1% vs 6.1% implied at +1528 Model",
         "Weak: Snaps 50"
       ],
+      "rank": 250,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873109:4569173:rec:6",
+      "gameId": "401873109",
+      "kickoffUtc": "2026-12-11T01:15Z",
+      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
+      "espnId": "4569173",
+      "name": "Rhamondre Stevenson",
+      "team": "NE",
+      "opp": "MIN",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "rec",
+      "threshold": 6,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 2349,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0408,
+      "mktP": 0.0408,
+      "pModel": 0.0408,
+      "fairP": 0.0408,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 6.7,
+        "V": 0,
+        "S": 50,
+        "T": 3.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.73,
+      "score": 14.1,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 4.1% vs 4.1% implied at +2349 Model",
+        "Weak: Snaps 50"
+      ],
       "rank": 251,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk14:401873109:4569173:recYds:40",
+      "gameId": "401873109",
+      "kickoffUtc": "2026-12-11T01:15Z",
+      "kickoffEt": "Thu Dec 10, 8:15 PM ET",
+      "espnId": "4569173",
+      "name": "Rhamondre Stevenson",
+      "team": "NE",
+      "opp": "MIN",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "recYds",
+      "threshold": 40,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 318,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.2394,
+      "mktP": 0.2394,
+      "pModel": 0.2394,
+      "fairP": 0.2394,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 5,
+        "V": 0,
+        "S": 50,
+        "T": 3.6,
+        "P": 33.6
+      },
+      "roleCertainty": 0.73,
+      "score": 13.9,
+      "tierGrade": null,
+      "flags": [
+        "Q",
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Questionable",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "Weak: Fair 23.9% vs 23.9% implied at +318 Model",
+        "Weak: Snaps 50"
+      ],
+      "rank": 252,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17470,7 +17530,7 @@
         "Weak: Fair 3.2% vs 3.2% implied at +3005 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 252,
+      "rank": 253,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17526,7 +17586,7 @@
         "Weak: Fair 13% vs 13% implied at +667 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 253,
+      "rank": 254,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17582,7 +17642,7 @@
         "Weak: Fair 11.3% vs 11.3% implied at +784 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 254,
+      "rank": 255,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     }
