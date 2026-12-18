@@ -1,0 +1,3774 @@
+{
+  "season": 2026,
+  "week": 15,
+  "partial": true,
+  "gamesScored": 1,
+  "gamesOnSlate": 16,
+  "matchedPlayers": 20,
+  "byStat": {
+    "QB:passYds": {
+      "n": 2,
+      "mae": 77.6,
+      "bias": 77.6,
+      "meanPred": 231.4,
+      "meanActual": 309.0,
+      "clearedProjection": 1.0
+    },
+    "QB:rushYds": {
+      "n": 2,
+      "mae": 9.4,
+      "bias": -9.4,
+      "meanPred": 20.9,
+      "meanActual": 11.5,
+      "clearedProjection": 0.0
+    },
+    "RB:rec": {
+      "n": 5,
+      "mae": 1.62,
+      "bias": 1.06,
+      "meanPred": 1.74,
+      "meanActual": 2.8,
+      "clearedProjection": 0.6
+    },
+    "RB:recYds": {
+      "n": 5,
+      "mae": 21.1,
+      "bias": 16.62,
+      "meanPred": 12.18,
+      "meanActual": 28.8,
+      "clearedProjection": 0.4
+    },
+    "RB:rushYds": {
+      "n": 5,
+      "mae": 9.8,
+      "bias": -9.8,
+      "meanPred": 33.8,
+      "meanActual": 24.0,
+      "clearedProjection": 0.0
+    },
+    "TE:rec": {
+      "n": 4,
+      "mae": 1.42,
+      "bias": 0.88,
+      "meanPred": 2.62,
+      "meanActual": 3.5,
+      "clearedProjection": 0.5
+    },
+    "TE:recYds": {
+      "n": 4,
+      "mae": 24.05,
+      "bias": 5.8,
+      "meanPred": 30.45,
+      "meanActual": 36.25,
+      "clearedProjection": 0.5
+    },
+    "TE:rushYds": {
+      "n": 4,
+      "mae": 0.12,
+      "bias": -0.12,
+      "meanPred": 0.12,
+      "meanActual": 0.0,
+      "clearedProjection": 0.5
+    },
+    "WR:rec": {
+      "n": 9,
+      "mae": 1.79,
+      "bias": 0.21,
+      "meanPred": 2.57,
+      "meanActual": 2.78,
+      "clearedProjection": 0.444
+    },
+    "WR:recYds": {
+      "n": 9,
+      "mae": 26.64,
+      "bias": -2.53,
+      "meanPred": 39.09,
+      "meanActual": 36.56,
+      "clearedProjection": 0.556
+    },
+    "WR:rushYds": {
+      "n": 9,
+      "mae": 3.64,
+      "bias": -0.78,
+      "meanPred": 2.78,
+      "meanActual": 2.0,
+      "clearedProjection": 0.667
+    }
+  },
+  "touchdowns": {
+    "anytime": {
+      "n": 20,
+      "predictedRate": 0.267,
+      "actualRate": 0.3,
+      "brier": 0.2023,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 0.2,
+          "n": 9,
+          "hits": 2,
+          "sumPred": 1.0602694899219738,
+          "predicted": 0.118,
+          "actual": 0.222
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 7,
+          "hits": 2,
+          "sumPred": 2.0920409303552328,
+          "predicted": 0.299,
+          "actual": 0.286
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 3,
+          "hits": 1,
+          "sumPred": 1.3784339522291176,
+          "predicted": 0.459,
+          "actual": 0.333
+        },
+        {
+          "lo": 0.6,
+          "hi": 1,
+          "n": 1,
+          "hits": 1,
+          "sumPred": 0.8040704258730906,
+          "predicted": 0.804,
+          "actual": 1.0
+        }
+      ]
+    },
+    "byTier": {
+      "confident": {
+        "n": 8,
+        "hits": 2,
+        "predicted": 0.345
+      },
+      "relativelySafe": {
+        "n": 2,
+        "hits": 1,
+        "predicted": 0.306
+      },
+      "upside": {
+        "n": 8,
+        "hits": 2,
+        "predicted": 0.164
+      }
+    },
+    "bySlot": {
+      "slot": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "boundary": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "unknown": {
+        "n": 9,
+        "hits": 1,
+        "predicted": 0.266
+      }
+    }
+  },
+  "coverage": {
+    "compared": 17,
+    "brierBase": 0.1996,
+    "brierAdjusted": 0.1991,
+    "helped": true,
+    "damp": 1.0
+  },
+  "adjustments": {
+    "projection": {
+      "QB": {
+        "passYds": 1.011,
+        "rushYds": 1.1
+      },
+      "RB": {
+        "rushYds": 1.003,
+        "recYds": 0.961,
+        "rec": 0.949
+      },
+      "WR": {
+        "rushYds": 1.021,
+        "recYds": 1.039,
+        "rec": 1.017
+      },
+      "TE": {
+        "rushYds": 0.9,
+        "recYds": 0.983,
+        "rec": 0.945
+      }
+    },
+    "tdLambda": {
+      "QB": 1.094,
+      "RB": 0.995,
+      "WR": 1.057,
+      "TE": 0.991
+    },
+    "tiers": {
+      "upside": 1.054,
+      "confident": 0.943,
+      "relativelySafe": 0.9
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "scale": 1.1
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "scale": 0.938
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "scale": 0.9
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "scale": 0.942
+      }
+    ],
+    "coverageDamp": 1.0
+  },
+  "rollup": {
+    "weeks": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "byStat": {
+      "QB:passYds": {
+        "n": 88,
+        "sumPred": 20180.5,
+        "sumActual": 20517.0,
+        "sumAbs": 5321.099999999999
+      },
+      "QB:rushYds": {
+        "n": 88,
+        "sumPred": 1193.7,
+        "sumActual": 1395.0,
+        "sumAbs": 1102.4999999999998
+      },
+      "QB:td": {
+        "n": 88,
+        "sumPred": 14.96,
+        "sumActual": 17.0,
+        "sumAbs": 25.6
+      },
+      "RB:rushYds": {
+        "n": 215,
+        "sumPred": 8177.899999999998,
+        "sumActual": 8211.0,
+        "sumAbs": 4719.1
+      },
+      "RB:recYds": {
+        "n": 215,
+        "sumPred": 2793.8000000000006,
+        "sumActual": 2666.0,
+        "sumAbs": 2052.4000000000005
+      },
+      "RB:rec": {
+        "n": 215,
+        "sumPred": 369.3,
+        "sumActual": 347.0,
+        "sumAbs": 223.09999999999997
+      },
+      "RB:td": {
+        "n": 215,
+        "sumPred": 82.50999999999999,
+        "sumActual": 82.0,
+        "sumAbs": 93.74999999999999
+      },
+      "WR:rushYds": {
+        "n": 315,
+        "sumPred": 223.70000000000002,
+        "sumActual": 229.0,
+        "sumAbs": 492.90000000000003
+      },
+      "WR:recYds": {
+        "n": 315,
+        "sumPred": 12510.700000000003,
+        "sumActual": 13058.0,
+        "sumAbs": 7812.699999999999
+      },
+      "WR:rec": {
+        "n": 315,
+        "sumPred": 919.1999999999999,
+        "sumActual": 937.0,
+        "sumAbs": 495.4
+      },
+      "WR:td": {
+        "n": 315,
+        "sumPred": 72.38,
+        "sumActual": 77.0,
+        "sumAbs": 111.93999999999997
+      },
+      "TE:rushYds": {
+        "n": 170,
+        "sumPred": 13.0,
+        "sumActual": 1.0,
+        "sumAbs": 19.6
+      },
+      "TE:recYds": {
+        "n": 170,
+        "sumPred": 4272.7,
+        "sumActual": 4183.0,
+        "sumAbs": 2579.8999999999996
+      },
+      "TE:rec": {
+        "n": 170,
+        "sumPred": 418.2,
+        "sumActual": 390.0,
+        "sumAbs": 220.0
+      },
+      "TE:td": {
+        "n": 170,
+        "sumPred": 34.38000000000001,
+        "sumActual": 34.0,
+        "sumAbs": 50.800000000000004
+      }
+    },
+    "tiers": {
+      "upside": {
+        "n": 256,
+        "hits": 38,
+        "sumPred": 35.77799999999999
+      },
+      "confident": {
+        "n": 335,
+        "hits": 103,
+        "sumPred": 110.042
+      },
+      "relativelySafe": {
+        "n": 99,
+        "hits": 23,
+        "sumPred": 29.587
+      }
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "n": 451,
+        "hits": 68,
+        "sumPred": 41.79892793313584
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 234,
+        "hits": 61,
+        "sumPred": 65.79929899386396
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 79,
+        "hits": 31,
+        "sumPred": 37.942979115456936
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "n": 24,
+        "hits": 14,
+        "sumPred": 16.574087331122517
+      }
+    ]
+  },
+  "picks": {
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "hitRate": null,
+    "byKey": {},
+    "tiers": {},
+    "bands": [],
+    "winners": {
+      "n": 1,
+      "wins": 1,
+      "losses": 0,
+      "pushes": 0,
+      "hitRate": 1.0
+    },
+    "line": "Saved winners went 1\u20130. Winner picks are recorded and do not move projection scales."
+  },
+  "pickRollup": {
+    "weeks": [
+      15
+    ],
+    "byStat": {},
+    "tiers": {},
+    "bands": []
+  },
+  "lines": [
+    "Week 15 check (1 of 16 games final).",
+    "Anytime chance from expected touchdowns: predicted 27% versus actual 30% on 20 players (Brier 0.2023).",
+    "Touchdown-board tiers that scored: confident 2/8, relatively safe 1/2, upside 2/8.",
+    "Receiver touchdowns by listed slot: slot unknown 1/9.",
+    "Receiving yards: WR bias -2.5 (n=9). Bias is actual minus projection.",
+    "Receptions: WR bias +0.2 (n=9). Bias is actual minus projection.",
+    "Rushing yards: WR bias -0.8 (n=9). Bias is actual minus projection.",
+    "Poisson bins: 0\u201320% predicted 12% actual 22% (n=9); 20\u201340% predicted 30% actual 29% (n=7); 40\u201360% predicted 46% actual 33% (n=3); 60\u2013100% predicted 80% actual 100% (n=1).",
+    "Coverage multiplier Brier 0.1991 versus 0.1996 without it on 17 players.",
+    "Next week uses bounded scales: QB passYds \u00d71.01, QB rushYds \u00d71.10, RB recYds \u00d70.96, RB rec \u00d70.95, WR rushYds \u00d71.02, WR recYds \u00d71.04, WR rec \u00d71.02, TE rushYds \u00d70.90, TE recYds \u00d70.98, TE rec \u00d70.94, QB TDs \u00d71.09, RB TDs \u00d70.99, WR TDs \u00d71.06, TE TDs \u00d70.99."
+  ],
+  "_feature_block": {
+    "version": 1,
+    "present": true,
+    "season": 2026,
+    "week": 15,
+    "rows": 78,
+    "attached": 78,
+    "missing": 0,
+    "skipped": 0,
+    "caps": {
+      "perFeature": 0.05,
+      "feature": [
+        0.95,
+        1.05
+      ],
+      "combined": [
+        0.9,
+        1.1
+      ],
+      "momentumNet": 0.08,
+      "momentumMultiple": [
+        0.92,
+        1.08
+      ]
+    },
+    "signals": {
+      "signal_score": {
+        "n": 78,
+        "missing": 0,
+        "mean": 1.499607,
+        "hitRate": 0.423077,
+        "baselineHitRate": 0.423077,
+        "lift": 0.0175,
+        "residualLift": -0.977525,
+        "brier": 0.244028,
+        "logLoss": 0.681153,
+        "baselineBrier": 0.244083,
+        "baselineLogLoss": 0.681266,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 50,
+            "hits": 21,
+            "hitRate": 0.42,
+            "meanValue": 0.244464,
+            "meanResidual": 3.4244
+          },
+          {
+            "label": "mid",
+            "n": 12,
+            "hits": 5,
+            "hitRate": 0.416667,
+            "meanValue": 2.82247,
+            "meanResidual": -3.116667
+          },
+          {
+            "label": "high",
+            "n": 16,
+            "hits": 7,
+            "hitRate": 0.4375,
+            "meanValue": 4.429778,
+            "meanResidual": 2.446875
+          }
+        ],
+        "touchdown": {
+          "n": 20,
+          "hits": 6,
+          "hitRate": 0.3,
+          "baselineHitRate": 0.3,
+          "lift": 0.096154,
+          "brier": 0.122115,
+          "logLoss": 0.391527,
+          "baselineBrier": 0.21,
+          "baselineLogLoss": 0.610864,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 13,
+              "hits": 2,
+              "hitRate": 0.153846,
+              "meanValue": 0.246175,
+              "meanResidual": -0.06
+            },
+            {
+              "label": "mid",
+              "n": 3,
+              "hits": 3,
+              "hitRate": 1.0,
+              "meanValue": 2.82247,
+              "meanResidual": 0.566667
+            },
+            {
+              "label": "high",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 4.429778,
+              "meanResidual": -0.5125
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendUsage": {
+        "n": 78,
+        "missing": 0,
+        "mean": -0.410256,
+        "hitRate": 0.423077,
+        "baselineHitRate": 0.423077,
+        "lift": 0.016601,
+        "residualLift": 4.839455,
+        "brier": 0.244026,
+        "logLoss": 0.681149,
+        "baselineBrier": 0.244083,
+        "baselineLogLoss": 0.681266,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 55,
+            "hits": 23,
+            "hitRate": 0.418182,
+            "meanValue": -1.0,
+            "meanResidual": 0.790545
+          },
+          {
+            "label": "up",
+            "n": 23,
+            "hits": 10,
+            "hitRate": 0.434783,
+            "meanValue": 1.0,
+            "meanResidual": 5.63
+          }
+        ],
+        "touchdown": {
+          "n": 20,
+          "hits": 6,
+          "hitRate": 0.3,
+          "baselineHitRate": 0.3,
+          "lift": -0.190476,
+          "brier": 0.202381,
+          "logLoss": 0.591398,
+          "baselineBrier": 0.21,
+          "baselineLogLoss": 0.610864,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 14,
+              "hits": 5,
+              "hitRate": 0.357143,
+              "meanValue": -1.0,
+              "meanResidual": 0.112857
+            },
+            {
+              "label": "up",
+              "n": 6,
+              "hits": 1,
+              "hitRate": 0.166667,
+              "meanValue": 1.0,
+              "meanResidual": -0.451667
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendOutput": {
+        "n": 78,
+        "missing": 0,
+        "mean": -0.512821,
+        "hitRate": 0.423077,
+        "baselineHitRate": 0.423077,
+        "lift": -0.002676,
+        "residualLift": 5.315709,
+        "brier": 0.244082,
+        "logLoss": 0.681263,
+        "baselineBrier": 0.244083,
+        "baselineLogLoss": 0.681266,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 59,
+            "hits": 25,
+            "hitRate": 0.423729,
+            "meanValue": -1.0,
+            "meanResidual": 0.922712
+          },
+          {
+            "label": "up",
+            "n": 19,
+            "hits": 8,
+            "hitRate": 0.421053,
+            "meanValue": 1.0,
+            "meanResidual": 6.238421
+          }
+        ],
+        "touchdown": {
+          "n": 20,
+          "hits": 6,
+          "hitRate": 0.3,
+          "baselineHitRate": 0.3,
+          "lift": -0.133333,
+          "brier": 0.206667,
+          "logLoss": 0.602486,
+          "baselineBrier": 0.21,
+          "baselineLogLoss": 0.610864,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 15,
+              "hits": 5,
+              "hitRate": 0.333333,
+              "meanValue": -1.0,
+              "meanResidual": 0.082667
+            },
+            {
+              "label": "up",
+              "n": 5,
+              "hits": 1,
+              "hitRate": 0.2,
+              "meanValue": 1.0,
+              "meanResidual": -0.474
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "momentum": {
+        "n": 78,
+        "missing": 0,
+        "mean": 0.003077,
+        "hitRate": 0.423077,
+        "baselineHitRate": 0.423077,
+        "lift": 0.1875,
+        "residualLift": 1.454375,
+        "brier": 0.240652,
+        "logLoss": 0.673841,
+        "baselineBrier": 0.244083,
+        "baselineLogLoss": 0.681266,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 8,
+            "hits": 2,
+            "hitRate": 0.25,
+            "meanValue": -0.025,
+            "meanResidual": -0.4125
+          },
+          {
+            "label": "mid",
+            "n": 54,
+            "hits": 24,
+            "hitRate": 0.444444,
+            "meanValue": 0.001481,
+            "meanResidual": 2.955556
+          },
+          {
+            "label": "high",
+            "n": 16,
+            "hits": 7,
+            "hitRate": 0.4375,
+            "meanValue": 0.0225,
+            "meanResidual": 1.041875
+          }
+        ],
+        "touchdown": {
+          "n": 20,
+          "hits": 6,
+          "hitRate": 0.3,
+          "baselineHitRate": 0.3,
+          "lift": 1.0,
+          "brier": 0.085714,
+          "logLoss": 0.287082,
+          "baselineBrier": 0.21,
+          "baselineLogLoss": 0.610864,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 2,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.025,
+              "meanResidual": -0.2
+            },
+            {
+              "label": "mid",
+              "n": 14,
+              "hits": 2,
+              "hitRate": 0.142857,
+              "meanValue": 0.001429,
+              "meanResidual": -0.128571
+            },
+            {
+              "label": "high",
+              "n": 4,
+              "hits": 4,
+              "hitRate": 1.0,
+              "meanValue": 0.0225,
+              "meanResidual": 0.2675
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "stocks": {
+        "n": 74,
+        "missing": 4,
+        "mean": 0.005203,
+        "hitRate": 0.432432,
+        "baselineHitRate": 0.432432,
+        "lift": -0.125,
+        "residualLift": 6.79875,
+        "brier": 0.239923,
+        "logLoss": 0.672836,
+        "baselineBrier": 0.245435,
+        "baselineLogLoss": 0.683988,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 8,
+            "hits": 5,
+            "hitRate": 0.625,
+            "meanValue": -0.2975,
+            "meanResidual": 3.17375
+          },
+          {
+            "label": "mid",
+            "n": 58,
+            "hits": 23,
+            "hitRate": 0.396552,
+            "meanValue": 0.009741,
+            "meanResidual": 1.752414
+          },
+          {
+            "label": "high",
+            "n": 8,
+            "hits": 4,
+            "hitRate": 0.5,
+            "meanValue": 0.275,
+            "meanResidual": 9.9725
+          }
+        ],
+        "touchdown": {
+          "n": 19,
+          "hits": 6,
+          "hitRate": 0.315789,
+          "baselineHitRate": 0.315789,
+          "lift": 0.5,
+          "brier": 0.201754,
+          "logLoss": 0.575474,
+          "baselineBrier": 0.216066,
+          "baselineLogLoss": 0.623655,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 2,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.2975,
+              "meanResidual": -0.105
+            },
+            {
+              "label": "mid",
+              "n": 15,
+              "hits": 5,
+              "hitRate": 0.333333,
+              "meanValue": 0.012467,
+              "meanResidual": 0.016
+            },
+            {
+              "label": "high",
+              "n": 2,
+              "hits": 1,
+              "hitRate": 0.5,
+              "meanValue": 0.275,
+              "meanResidual": -0.41
+            }
+          ],
+          "missing": 1
+        }
+      },
+      "breakout": {
+        "n": 16,
+        "missing": 62,
+        "mean": 2.5,
+        "hitRate": 0.3125,
+        "baselineHitRate": 0.3125,
+        "lift": 0.375,
+        "residualLift": 11.05,
+        "brier": 0.179688,
+        "logLoss": 0.534959,
+        "baselineBrier": 0.214844,
+        "baselineLogLoss": 0.621086,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 8,
+            "hits": 1,
+            "hitRate": 0.125,
+            "meanValue": 0.0,
+            "meanResidual": -2.92125
+          },
+          {
+            "label": "high",
+            "n": 8,
+            "hits": 4,
+            "hitRate": 0.5,
+            "meanValue": 5.0,
+            "meanResidual": 8.12875
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 2,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": 0.0,
+          "brier": 0.25,
+          "logLoss": 0.693147,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 2,
+              "hits": 1,
+              "hitRate": 0.5,
+              "meanValue": 0.0,
+              "meanResidual": 0.315
+            },
+            {
+              "label": "high",
+              "n": 2,
+              "hits": 1,
+              "hitRate": 0.5,
+              "meanValue": 5.0,
+              "meanResidual": -0.485
+            }
+          ],
+          "missing": 16
+        }
+      },
+      "boost": {
+        "n": 78,
+        "missing": 0,
+        "mean": 1.0,
+        "hitRate": 0.423077,
+        "baselineHitRate": 0.423077,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.244083,
+        "logLoss": 0.681266,
+        "baselineBrier": 0.244083,
+        "baselineLogLoss": 0.681266,
+        "buckets": [
+          {
+            "label": "mid",
+            "n": 78,
+            "hits": 33,
+            "hitRate": 0.423077,
+            "meanValue": 1.0,
+            "meanResidual": 2.217564
+          }
+        ],
+        "touchdown": {
+          "n": 20,
+          "hits": 6,
+          "hitRate": 0.3,
+          "baselineHitRate": 0.3,
+          "lift": null,
+          "brier": 0.21,
+          "logLoss": 0.610864,
+          "baselineBrier": 0.21,
+          "baselineLogLoss": 0.610864,
+          "buckets": [
+            {
+              "label": "mid",
+              "n": 20,
+              "hits": 6,
+              "hitRate": 0.3,
+              "meanValue": 1.0,
+              "meanResidual": -0.0565
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "rbNegative.underdogBy3": {
+        "n": 16,
+        "missing": 62,
+        "mean": 0.88,
+        "hitRate": 0.3125,
+        "baselineHitRate": 0.3125,
+        "lift": -0.125,
+        "residualLift": -6.0325,
+        "brier": 0.210938,
+        "logLoss": 0.611949,
+        "baselineBrier": 0.214844,
+        "baselineLogLoss": 0.621086,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 8,
+            "hits": 3,
+            "hitRate": 0.375,
+            "meanValue": 1.0,
+            "meanResidual": 5.62
+          },
+          {
+            "label": "on",
+            "n": 8,
+            "hits": 2,
+            "hitRate": 0.25,
+            "meanValue": 0.76,
+            "meanResidual": -0.4125
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 2,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": -1.0,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 2,
+              "hits": 2,
+              "hitRate": 1.0,
+              "meanValue": 1.0,
+              "meanResidual": 0.03
+            },
+            {
+              "label": "on",
+              "n": 2,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.76,
+              "meanResidual": -0.2
+            }
+          ],
+          "missing": 16
+        }
+      },
+      "rbNegative.priorSpike": {
+        "n": 16,
+        "missing": 62,
+        "mean": 1.0,
+        "hitRate": 0.3125,
+        "baselineHitRate": 0.3125,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.214844,
+        "logLoss": 0.621086,
+        "baselineBrier": 0.214844,
+        "baselineLogLoss": 0.621086,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 16,
+            "hits": 5,
+            "hitRate": 0.3125,
+            "meanValue": 1.0,
+            "meanResidual": 2.60375
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 2,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": null,
+          "brier": 0.25,
+          "logLoss": 0.693147,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 4,
+              "hits": 2,
+              "hitRate": 0.5,
+              "meanValue": 1.0,
+              "meanResidual": -0.085
+            }
+          ],
+          "missing": 16
+        }
+      },
+      "rbNegative.qbChange": {
+        "n": 16,
+        "missing": 62,
+        "mean": 1.0,
+        "hitRate": 0.3125,
+        "baselineHitRate": 0.3125,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.214844,
+        "logLoss": 0.621086,
+        "baselineBrier": 0.214844,
+        "baselineLogLoss": 0.621086,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 16,
+            "hits": 5,
+            "hitRate": 0.3125,
+            "meanValue": 1.0,
+            "meanResidual": 2.60375
+          }
+        ],
+        "touchdown": {
+          "n": 4,
+          "hits": 2,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": null,
+          "brier": 0.25,
+          "logLoss": 0.693147,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 4,
+              "hits": 2,
+              "hitRate": 0.5,
+              "meanValue": 1.0,
+              "meanResidual": -0.085
+            }
+          ],
+          "missing": 16
+        }
+      },
+      "receiverFlags": {
+        "n": 52,
+        "missing": 26,
+        "mean": 1.846154,
+        "hitRate": 0.461538,
+        "baselineHitRate": 0.461538,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.248521,
+        "logLoss": 0.690186,
+        "baselineBrier": 0.248521,
+        "baselineLogLoss": 0.690186,
+        "buckets": [
+          {
+            "label": "on",
+            "n": 52,
+            "hits": 24,
+            "hitRate": 0.461538,
+            "meanValue": 1.846154,
+            "meanResidual": -0.048269
+          }
+        ],
+        "touchdown": {
+          "n": 13,
+          "hits": 3,
+          "hitRate": 0.230769,
+          "baselineHitRate": 0.230769,
+          "lift": null,
+          "brier": 0.177515,
+          "logLoss": 0.540204,
+          "baselineBrier": 0.177515,
+          "baselineLogLoss": 0.540204,
+          "buckets": [
+            {
+              "label": "on",
+              "n": 13,
+              "hits": 3,
+              "hitRate": 0.230769,
+              "meanValue": 1.846154,
+              "meanResidual": -0.062308
+            }
+          ],
+          "missing": 7
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keenan Allen",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.23902961048677968,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.138,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.23902961048677968,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.138,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keenan Allen",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.9,
+        "actual": 2.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.9,
+        "attached": true,
+        "signal_score": 0.23902961048677968,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.138,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.23902961048677968,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.138,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keenan Allen",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 49.2,
+        "actual": 13.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -36.2,
+        "attached": true,
+        "signal_score": 0.23902961048677968,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.138,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.23902961048677968,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.138,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keenan Allen",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.28,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.28,
+        "attached": true,
+        "signal_score": 0.23902961048677968,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.138,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.23902961048677968,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.138,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Mike Evans",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.26071903876838914,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.071,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.26071903876838914,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.071,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Mike Evans",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.9,
+        "actual": 5.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.1,
+        "attached": true,
+        "signal_score": 0.26071903876838914,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.071,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.26071903876838914,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.071,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Mike Evans",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 65.6,
+        "actual": 106.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 40.400000000000006,
+        "attached": true,
+        "signal_score": 0.26071903876838914,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.071,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.26071903876838914,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.071,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Mike Evans",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.55,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.55,
+        "attached": true,
+        "signal_score": 0.26071903876838914,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.071,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.26071903876838914,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.071,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Demarcus Robinson",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.17101845641124852,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": null,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.17101845641124852,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": null,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Demarcus Robinson",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.2,
+        "attached": true,
+        "signal_score": 0.17101845641124852,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": null,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.17101845641124852,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": null,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Demarcus Robinson",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 31.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -31.3,
+        "attached": true,
+        "signal_score": 0.17101845641124852,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": null,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.17101845641124852,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": null,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Demarcus Robinson",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.34,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.34,
+        "attached": true,
+        "signal_score": 0.17101845641124852,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": null,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.17101845641124852,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": null,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 66.7,
+        "actual": 39.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -27.700000000000003,
+        "attached": true,
+        "signal_score": 4.769365908894329,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.289,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.769365908894329,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.289,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 3.8,
+        "actual": 7.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 3.2,
+        "attached": true,
+        "signal_score": 4.769365908894329,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.289,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.769365908894329,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.289,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 33.8,
+        "actual": 113.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 79.2,
+        "attached": true,
+        "signal_score": 4.769365908894329,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.289,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.769365908894329,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.289,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Christian McCaffrey",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 1.63,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": 1,
+        "residual": -0.6299999999999999,
+        "attached": true,
+        "signal_score": 4.769365908894329,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.289,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.769365908894329,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.289,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "George Kittle",
+        "team": "SF",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.7434652865802183,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.03,
+        "stocks": 0.223,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "snap share",
+          "game total"
+        ],
+        "scores": {
+          "signal": 2.7434652865802183,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.223,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "George Kittle",
+        "team": "SF",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 4.1,
+        "actual": 4.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.09999999999999964,
+        "attached": true,
+        "signal_score": 2.7434652865802183,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.03,
+        "stocks": 0.223,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "snap share",
+          "game total"
+        ],
+        "scores": {
+          "signal": 2.7434652865802183,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.223,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "George Kittle",
+        "team": "SF",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 64.6,
+        "actual": 38.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -26.599999999999994,
+        "attached": true,
+        "signal_score": 2.7434652865802183,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.03,
+        "stocks": 0.223,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "snap share",
+          "game total"
+        ],
+        "scores": {
+          "signal": 2.7434652865802183,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.223,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "George Kittle",
+        "team": "SF",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.55,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.44999999999999996,
+        "attached": true,
+        "signal_score": 2.7434652865802183,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.03,
+        "stocks": 0.223,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "snap share",
+          "game total"
+        ],
+        "scores": {
+          "signal": 2.7434652865802183,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.223,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "David Njoku",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.324,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.324,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "David Njoku",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 2.7,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.2999999999999998,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.324,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.324,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "David Njoku",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 25.1,
+        "actual": 48.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 22.9,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.324,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.324,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "David Njoku",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.324,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.324,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Deebo Samuel Sr.",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 23.0,
+        "actual": 4.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -19.0,
+        "attached": true,
+        "signal_score": 4.288222856254289,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.054,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 4.288222856254289,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.054,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Deebo Samuel Sr.",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.7,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.2999999999999998,
+        "attached": true,
+        "signal_score": 4.288222856254289,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.054,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 4.288222856254289,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.054,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Deebo Samuel Sr.",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 48.3,
+        "actual": 51.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 2.700000000000003,
+        "attached": true,
+        "signal_score": 4.288222856254289,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.054,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 4.288222856254289,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.054,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Deebo Samuel Sr.",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.76,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.76,
+        "attached": true,
+        "signal_score": 4.288222856254289,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.054,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 4.288222856254289,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.054,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Justin Herbert",
+        "team": "LAC",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 195.6,
+        "actual": 291.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 95.4,
+        "attached": true,
+        "signal_score": 0.4687037183693728,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.192,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.4687037183693728,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.192,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Justin Herbert",
+        "team": "LAC",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 23.7,
+        "actual": 8.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -15.7,
+        "attached": true,
+        "signal_score": 0.4687037183693728,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.192,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.4687037183693728,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.192,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Justin Herbert",
+        "team": "LAC",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.32,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.32,
+        "attached": true,
+        "signal_score": 0.4687037183693728,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.192,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.4687037183693728,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.192,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Brock Purdy",
+        "team": "SF",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 267.2,
+        "actual": 327.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 59.80000000000001,
+        "attached": true,
+        "signal_score": 0.10916000069110877,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.009,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.10916000069110877,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.009,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Brock Purdy",
+        "team": "SF",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 18.1,
+        "actual": 15.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -3.1000000000000014,
+        "attached": true,
+        "signal_score": 0.10916000069110877,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.009,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.10916000069110877,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.009,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Brock Purdy",
+        "team": "SF",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.22,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.22,
+        "attached": true,
+        "signal_score": 0.10916000069110877,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.009,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.10916000069110877,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.009,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Charlie Kolar",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.3,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.006,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.006,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Charlie Kolar",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 1.7,
+        "actual": 5.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 3.3,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.006,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.006,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Charlie Kolar",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 15.2,
+        "actual": 52.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 36.8,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.006,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.006,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Charlie Kolar",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.07,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.9299999999999999,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.006,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.006,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keaton Mitchell",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 13.3,
+        "actual": 6.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -7.300000000000001,
+        "attached": true,
+        "signal_score": 0.027506596535453367,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.065,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.027506596535453367,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.065,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keaton Mitchell",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 1.8,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.8,
+        "attached": true,
+        "signal_score": 0.027506596535453367,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.065,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.027506596535453367,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.065,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keaton Mitchell",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 9.1,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -6.1,
+        "attached": true,
+        "signal_score": 0.027506596535453367,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.065,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.027506596535453367,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.065,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Keaton Mitchell",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.06,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.06,
+        "attached": true,
+        "signal_score": 0.027506596535453367,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.97,
+        "stocks": -0.065,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.027506596535453367,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.030000000000000027,
+          "stocks": -0.065,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Quentin Johnston",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.8,
+        "attached": true,
+        "signal_score": 4.289365052255593,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.289365052255593,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Quentin Johnston",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 2.1,
+        "actual": 6.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 3.9,
+        "attached": true,
+        "signal_score": 4.289365052255593,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.289365052255593,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Quentin Johnston",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 39.2,
+        "actual": 62.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 22.799999999999997,
+        "attached": true,
+        "signal_score": 4.289365052255593,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.289365052255593,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Quentin Johnston",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.19,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.19,
+        "attached": true,
+        "signal_score": 4.289365052255593,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.261,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.289365052255593,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.261,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Derius Davis",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 0.08732800055288702,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.147,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.08732800055288702,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.147,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Derius Davis",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 0.3,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 3.7,
+        "attached": true,
+        "signal_score": 0.08732800055288702,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.147,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.08732800055288702,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.147,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Derius Davis",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 3.0,
+        "actual": 44.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 41.0,
+        "attached": true,
+        "signal_score": 0.08732800055288702,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.147,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.08732800055288702,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.147,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Derius Davis",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.1,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.9,
+        "attached": true,
+        "signal_score": 0.08732800055288702,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.147,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.08732800055288702,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.147,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Ladd McConkey",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.372159548999724,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.048,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.372159548999724,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.048,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Ladd McConkey",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.9,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.8999999999999999,
+        "attached": true,
+        "signal_score": 4.372159548999724,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.048,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.372159548999724,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.048,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Ladd McConkey",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 55.5,
+        "actual": 33.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -22.5,
+        "attached": true,
+        "signal_score": 4.372159548999724,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.048,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.372159548999724,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.048,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Ladd McConkey",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.47,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.47,
+        "attached": true,
+        "signal_score": 4.372159548999724,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": -0.048,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 4.372159548999724,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": -0.048,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Oronde Gadsden II",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.2,
+        "attached": true,
+        "signal_score": 0.2418847724218487,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.119,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.2418847724218487,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.119,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Oronde Gadsden II",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 2.0,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.0,
+        "attached": true,
+        "signal_score": 0.2418847724218487,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.119,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.2418847724218487,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.119,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Oronde Gadsden II",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 16.9,
+        "actual": 7.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -9.899999999999999,
+        "attached": true,
+        "signal_score": 0.2418847724218487,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.119,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.2418847724218487,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.119,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Oronde Gadsden II",
+        "team": "LAC",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.12,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.12,
+        "attached": true,
+        "signal_score": 0.2418847724218487,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.01,
+        "stocks": -0.119,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline",
+          "game total"
+        ],
+        "scores": {
+          "signal": 0.2418847724218487,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": -0.119,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 50.5,
+        "actual": 44.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -6.5,
+        "attached": true,
+        "signal_score": 1.4977476260139946,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.034,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.4977476260139946,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.034,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 1.3,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 2.7,
+        "attached": true,
+        "signal_score": 1.4977476260139946,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.034,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.4977476260139946,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.034,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 6.9,
+        "actual": 22.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 15.1,
+        "attached": true,
+        "signal_score": 1.4977476260139946,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.034,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.4977476260139946,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.034,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Omarion Hampton",
+        "team": "LAC",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.34,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.34,
+        "attached": true,
+        "signal_score": 1.4977476260139946,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.034,
+        "breakout": 5.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 1.4977476260139946,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.034,
+          "breakout": 5.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kaelon Black",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 38.0,
+        "actual": 31.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -7.0,
+        "attached": true,
+        "signal_score": 2.357477471616289,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.085,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.357477471616289,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.085,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kaelon Black",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 0.6,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.6,
+        "attached": true,
+        "signal_score": 2.357477471616289,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.085,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.357477471616289,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.085,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kaelon Black",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 2.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.2,
+        "attached": true,
+        "signal_score": 2.357477471616289,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.085,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.357477471616289,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.085,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kaelon Black",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.31,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.69,
+        "attached": true,
+        "signal_score": 2.357477471616289,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.085,
+        "breakout": 0.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.357477471616289,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.085,
+          "breakout": 0.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kyle Juszczyk",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 0.5,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.5,
+        "attached": true,
+        "signal_score": 3.3664681208812466,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.3664681208812466,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kyle Juszczyk",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 1.2,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.8,
+        "attached": true,
+        "signal_score": 3.3664681208812466,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.3664681208812466,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kyle Juszczyk",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 8.9,
+        "actual": 6.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.9000000000000004,
+        "attached": true,
+        "signal_score": 3.3664681208812466,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.3664681208812466,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Kyle Juszczyk",
+        "team": "SF",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.44,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.56,
+        "attached": true,
+        "signal_score": 3.3664681208812466,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.2,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 3.3664681208812466,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.2,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Jordan Watkins",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 1.1,
+        "actual": 14.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 12.9,
+        "attached": true,
+        "signal_score": 0.09717393653622368,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.1,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.09717393653622368,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.1,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Jordan Watkins",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.9,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.9,
+        "attached": true,
+        "signal_score": 0.09717393653622368,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.1,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.09717393653622368,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.1,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Jordan Watkins",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 41.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -41.3,
+        "attached": true,
+        "signal_score": 0.09717393653622368,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.1,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.09717393653622368,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.1,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "Jordan Watkins",
+        "team": "SF",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.17,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.17,
+        "attached": true,
+        "signal_score": 0.09717393653622368,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.1,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite"
+        ],
+        "scores": {
+          "signal": 0.09717393653622368,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.1,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "KeAndre Lambert-Smith",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.271,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.271,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "KeAndre Lambert-Smith",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.2,
+        "actual": 1.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.19999999999999996,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.271,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.271,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "KeAndre Lambert-Smith",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 18.4,
+        "actual": 20.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.6000000000000014,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.271,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.271,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 15,
+        "game": "SF-LAC",
+        "name": "KeAndre Lambert-Smith",
+        "team": "LAC",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.11,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.11,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": -0.271,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": -0.271,
+          "breakout": null
+        }
+      }
+    ],
+    "note": "Diagnostic only. Scales, lines, leg ids, and hit probabilities ignore this block. A player with no feature row is counted in missing and left out of every signal."
+  },
+  "note": "Scored only where a final score and a player stat row both exist. The rollup adds this week to every earlier calibration. Scales shrink toward 1 and are clipped to 0.90\u20131.10. They feed the next week, not this one."
+}
