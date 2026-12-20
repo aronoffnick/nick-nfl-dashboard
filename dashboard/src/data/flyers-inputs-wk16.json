@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "season": 2026,
   "week": 16,
-  "generatedAt": "2026-12-20T19:13:27Z",
+  "generatedAt": "2026-12-20T22:35:38Z",
   "holdByMarket": {
     "atd": 0.12,
     "td2": 0.15,
@@ -6907,8 +6907,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "questionable",
+        "label": "Questionable"
       },
       "snap": {
         "last3": null,
@@ -9973,8 +9973,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -10633,8 +10633,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -11291,8 +11291,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -11612,8 +11612,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "unknown",
-        "label": "n/a"
+        "state": "active",
+        "label": "Active"
       },
       "snap": {
         "last3": null,
@@ -12085,8 +12085,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -13488,8 +13488,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -13779,8 +13779,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -13904,7 +13904,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 1.2666666666666668,
+        "deltaTargetsPg": 0.11235955056179775,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -13912,11 +13912,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -13989,7 +13984,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 2.5333333333333337,
+        "deltaTargetsPg": 0.2247191011235955,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -13997,11 +13992,86 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
+          }
+        ]
+      },
+      "impliedPts": 20.0,
+      "impliedSource": "market",
+      "kickoffUtc": "2026-12-27T18:00Z",
+      "kickoffEt": "Sun Dec 27, 1:00 PM ET"
+    },
+    {
+      "espnId": "4426502",
+      "gsisId": "00-0037238",
+      "name": "Drake London",
+      "team": "ATL",
+      "pos": "WR",
+      "gameId": "401873146",
+      "opp": "TB",
+      "tier": "WR1",
+      "gamesPlayed": 13,
+      "starter": false,
+      "qbNotPrimary": true,
+      "qbUncertain": false,
+      "status": {
+        "state": "questionable",
+        "label": "Questionable"
+      },
+      "snap": {
+        "last3": null,
+        "season": null
+      },
+      "usage": {
+        "last3": {
+          "targetsPg": 11.0,
+          "carriesPg": 0,
+          "rzPg": 0
+        },
+        "season": {
+          "targetsPg": 8.62,
+          "carriesPg": 0.15,
+          "rzPg": 0
+        }
+      },
+      "baseline": {
+        "recYds": {
+          "mu0": 86.38,
+          "sigma": 44.8244
+        },
+        "rec": {
+          "mu0": 5.54,
+          "sigma": 2.3288
+        }
+      },
+      "tdShare": 0.0853,
+      "priorTdShare": 0.059858524355300785,
+      "coverage": {
+        "idxMan": 1.030129,
+        "idxZone": 1.209751
+      },
+      "defense": {
+        "factors": {
+          "rushYds": null,
+          "rec": 0.98,
+          "recYds": 1.01,
+          "passYds": null,
+          "td": 0.94
+        },
+        "coverage": {
+          "man": 0.3204,
+          "zone": 0.6796,
+          "stale": true
+        }
+      },
+      "vacated": {
+        "deltaTargetsPg": 0.6179775280898876,
+        "deltaCarriesPg": 0.0,
+        "deltaRzPg": 0.0,
+        "outPlayers": [
           {
-            "name": "Drake London",
+            "name": "Olamide Zaccheaus",
             "pos": "WR",
-            "status": "Out"
+            "status": "Inactive"
           }
         ]
       },
@@ -14074,7 +14144,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 2.5333333333333337,
+        "deltaTargetsPg": 0.149812734082397,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14082,11 +14152,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -14109,8 +14174,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "unknown",
-        "label": "n/a"
+        "state": "questionable",
+        "label": "Questionable"
       },
       "snap": {
         "last3": null,
@@ -14163,7 +14228,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 2.392592592592593,
+        "deltaTargetsPg": 0.21223470661672908,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14171,11 +14236,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -14245,7 +14305,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 1.4074074074074074,
+        "deltaTargetsPg": 0.12484394506866418,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14253,11 +14313,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -14330,7 +14385,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.562962962962963,
+        "deltaTargetsPg": 0.04993757802746567,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14338,11 +14393,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -14415,7 +14465,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.4222222222222222,
+        "deltaTargetsPg": 0.03745318352059925,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14423,11 +14473,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -14504,7 +14549,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.9851851851851853,
+        "deltaTargetsPg": 0.08739076154806492,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14512,11 +14557,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -14589,7 +14629,7 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.562962962962963,
+        "deltaTargetsPg": 0.04993757802746567,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
         "outPlayers": [
@@ -14597,11 +14637,6 @@
             "name": "Olamide Zaccheaus",
             "pos": "WR",
             "status": "Inactive"
-          },
-          {
-            "name": "Drake London",
-            "pos": "WR",
-            "status": "Out"
           }
         ]
       },
@@ -15704,10 +15739,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.21333333333333335,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -15778,10 +15819,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.023703703703703703,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -15856,10 +15903,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.14222222222222222,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -15930,10 +15983,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.10666666666666667,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16008,10 +16067,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.07111111111111111,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16082,10 +16147,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.15407407407407406,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16156,10 +16227,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.11851851851851852,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16227,10 +16304,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.08296296296296296,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16298,10 +16381,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.37333333333333335,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16379,7 +16468,13 @@
         "deltaTargetsPg": 0.0,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -16450,84 +16545,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.047407407407407405,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
-      },
-      "impliedPts": 22.0,
-      "impliedSource": "market",
-      "kickoffUtc": "2026-12-27T18:00Z",
-      "kickoffEt": "Sun Dec 27, 1:00 PM ET"
-    },
-    {
-      "espnId": "3134353",
-      "gsisId": "00-0033375",
-      "name": "Tim Patrick",
-      "team": "NYJ",
-      "pos": "WR",
-      "gameId": "401873151",
-      "opp": "NE",
-      "tier": "WR5+",
-      "gamesPlayed": 4,
-      "starter": false,
-      "qbNotPrimary": false,
-      "qbUncertain": false,
-      "status": {
-        "state": "active",
-        "label": "Active"
-      },
-      "snap": {
-        "last3": null,
-        "season": null
-      },
-      "usage": {
-        "last3": {
-          "targetsPg": 1.33,
-          "carriesPg": 0,
-          "rzPg": 0
-        },
-        "season": {
-          "targetsPg": 1.75,
-          "carriesPg": 0,
-          "rzPg": 0
-        }
-      },
-      "baseline": {
-        "recYds": {
-          "mu0": 11.5,
-          "sigma": 25.3804
-        },
-        "rec": {
-          "mu0": 1.0,
-          "sigma": 1.6593
-        }
-      },
-      "tdShare": 0.0117,
-      "priorTdShare": 0.059858524355300785,
-      "coverage": {
-        "idxMan": 1.191102,
-        "idxZone": 1.133781
-      },
-      "defense": {
-        "factors": {
-          "rushYds": null,
-          "rec": 1.06,
-          "recYds": 1.09,
-          "passYds": null,
-          "td": 1.27
-        },
-        "coverage": {
-          "man": 0.2671,
-          "zone": 0.7329,
-          "stale": true
-        }
-      },
-      "vacated": {
-        "deltaTargetsPg": 0.0,
-        "deltaCarriesPg": 0.0,
-        "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Tim Patrick",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 22.0,
       "impliedSource": "market",
@@ -17528,8 +17555,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -17772,8 +17799,8 @@
       "qbNotPrimary": true,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
@@ -19674,8 +19701,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "unknown",
-        "label": "n/a"
+        "state": "questionable",
+        "label": "Questionable"
       },
       "snap": {
         "last3": null,
@@ -19872,10 +19899,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.03669724770642201,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -19946,10 +19979,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.47706422018348615,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20024,10 +20063,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.11009174311926605,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20098,10 +20143,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 1.0458715596330275,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20172,10 +20223,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.5504587155963302,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20250,10 +20307,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.03669724770642201,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20328,84 +20391,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.7339449541284403,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
-      },
-      "impliedPts": 26.0,
-      "impliedSource": "market",
-      "kickoffUtc": "2026-12-27T21:05Z",
-      "kickoffEt": "Sun Dec 27, 4:05 PM ET"
-    },
-    {
-      "espnId": "4603186",
-      "gsisId": "00-0040729",
-      "name": "Jack Bech",
-      "team": "LV",
-      "pos": "WR",
-      "gameId": "401873152",
-      "opp": "TEN",
-      "tier": "WR3",
-      "gamesPlayed": 7,
-      "starter": false,
-      "qbNotPrimary": false,
-      "qbUncertain": false,
-      "status": {
-        "state": "questionable",
-        "label": "Questionable"
-      },
-      "snap": {
-        "last3": null,
-        "season": null
-      },
-      "usage": {
-        "last3": {
-          "targetsPg": 4.0,
-          "carriesPg": 0,
-          "rzPg": 0
-        },
-        "season": {
-          "targetsPg": 3.86,
-          "carriesPg": 0,
-          "rzPg": 0
-        }
-      },
-      "baseline": {
-        "recYds": {
-          "mu0": 30.29,
-          "sigma": 31.8205
-        },
-        "rec": {
-          "mu0": 2.71,
-          "sigma": 2.349
-        }
-      },
-      "tdShare": 0.0942,
-      "priorTdShare": 0.059858524355300785,
-      "coverage": {
-        "idxMan": 0.860215,
-        "idxZone": 0.833333
-      },
-      "defense": {
-        "factors": {
-          "rushYds": null,
-          "rec": 1.26,
-          "recYds": 1.27,
-          "passYds": null,
-          "td": 1.2
-        },
-        "coverage": {
-          "man": 0.2747,
-          "zone": 0.7253,
-          "stale": true
-        }
-      },
-      "vacated": {
-        "deltaTargetsPg": 0.0,
-        "deltaCarriesPg": 0.0,
-        "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20477,10 +20472,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.03669724770642201,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20551,10 +20552,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.18348623853211007,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20625,10 +20632,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.6238532110091743,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Jack Bech",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 26.0,
       "impliedSource": "market",
@@ -20800,8 +20813,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "unknown",
-        "label": "n/a"
+        "state": "active",
+        "label": "Active"
       },
       "snap": {
         "last3": null,
@@ -21593,8 +21606,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "questionable",
+        "label": "Questionable"
       },
       "snap": {
         "last3": null,
@@ -23610,10 +23623,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.2695652173913043,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -23688,10 +23707,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.05217391304347826,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -23762,10 +23787,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.13913043478260867,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -23786,8 +23817,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "questionable",
-        "label": "Questionable"
+        "state": "active",
+        "label": "Active"
       },
       "snap": {
         "last3": null,
@@ -23836,10 +23867,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.04057971014492753,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -23910,10 +23947,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.023188405797101446,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -23988,10 +24031,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.0057971014492753615,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -24062,10 +24111,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.07536231884057969,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -24136,81 +24191,16 @@
         }
       },
       "vacated": {
-        "deltaTargetsPg": 0.0,
+        "deltaTargetsPg": 0.03478260869565217,
         "deltaCarriesPg": 0.0,
         "deltaRzPg": 0.0,
-        "outPlayers": []
-      },
-      "impliedPts": 25.5,
-      "impliedSource": "market",
-      "kickoffUtc": "2026-12-28T01:20Z",
-      "kickoffEt": "Sun Dec 27, 8:20 PM ET"
-    },
-    {
-      "espnId": "4808759",
-      "gsisId": "00-0040930",
-      "name": "Camden Brown",
-      "team": "DAL",
-      "pos": "WR",
-      "gameId": "401873154",
-      "opp": "JAX",
-      "tier": "WR5+",
-      "gamesPlayed": 4,
-      "starter": false,
-      "qbNotPrimary": false,
-      "qbUncertain": false,
-      "status": {
-        "state": "unknown",
-        "label": "n/a"
-      },
-      "snap": {
-        "last3": null,
-        "season": null
-      },
-      "usage": {
-        "last3": {
-          "targetsPg": 0.67,
-          "carriesPg": 0,
-          "rzPg": 0
-        },
-        "season": {
-          "targetsPg": 0.5,
-          "carriesPg": 0,
-          "rzPg": 0
-        }
-      },
-      "baseline": {
-        "recYds": {
-          "mu0": 4.75,
-          "sigma": 24.9625
-        },
-        "rec": {
-          "mu0": 0.25,
-          "sigma": 1.5953
-        }
-      },
-      "tdShare": 0.0092,
-      "priorTdShare": 0.059858524355300785,
-      "coverage": null,
-      "defense": {
-        "factors": {
-          "rushYds": null,
-          "rec": 1.09,
-          "recYds": 1.1,
-          "passYds": null,
-          "td": 0.81
-        },
-        "coverage": {
-          "man": 0.2523,
-          "zone": 0.7477,
-          "stale": true
-        }
-      },
-      "vacated": {
-        "deltaTargetsPg": 0.0,
-        "deltaCarriesPg": 0.0,
-        "deltaRzPg": 0.0,
-        "outPlayers": []
+        "outPlayers": [
+          {
+            "name": "Camden Brown",
+            "pos": "WR",
+            "status": "Inactive"
+          }
+        ]
       },
       "impliedPts": 25.5,
       "impliedSource": "market",
@@ -25860,8 +25850,8 @@
       "qbNotPrimary": false,
       "qbUncertain": false,
       "status": {
-        "state": "active",
-        "label": "Active"
+        "state": "unknown",
+        "label": "n/a"
       },
       "snap": {
         "last3": null,
