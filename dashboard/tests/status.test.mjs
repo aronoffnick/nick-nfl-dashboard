@@ -100,6 +100,15 @@ test('parseRosterOut keeps Day-To-Day and Questionable and still flags IR, Out, 
   assert.equal(byName['Tank Dell'], undefined)
   assert.equal(byName['Active Starter'], undefined)
   assert.equal(byName['Davis Allen'], 'Injured Reserve')
+  const staleIr = parseRosterOut({
+    team: { abbreviation: 'TB' },
+    athletes: [
+      { position: 'injuredReserveOrOut', items: [
+        { id: 'gainwell', displayName: 'Kenny Gainwell', position: { abbreviation: 'RB' }, status: { name: 'Day-To-Day' }, injuries: [{ status: 'Injured Reserve', date: '2026-12-02T21:06Z' }] },
+      ] },
+    ],
+  }, Date.parse('2026-12-20T04:25:00.000Z'))
+  assert.equal(staleIr[0]?.status, 'Injured Reserve')
   assert.equal(byName['Blank Reserve'], 'Out')
   assert.equal(byName['Ruled Out'], 'Out')
   assert.equal(byName['Season Doubt'], 'Doubtful')

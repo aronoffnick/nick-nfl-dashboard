@@ -128,7 +128,15 @@ export function parseSummaryOut(payload) {
 // Undated injuries still count. A designation from the last 10 days counts.
 export const INJURY_FRESH_MS = 10 * 24 * 60 * 60 * 1000
 
+function longTermDesignation(injury) {
+  const text = `${injury?.status || ''} ${injury?.type?.description || ''} ${injury?.type?.abbreviation || ''}`.toLowerCase()
+  return text.includes('injured reserve') || text.includes('pup') || text.includes('nfi') || text.includes('physically unable') || /\bir\b/.test(text)
+}
+
 export function injuryIsCurrent(injury, now = Date.now()) {
+  // IR, PUP, and NFI stay until ESPN clears them. A December 2 IR date is
+  // still Injured Reserve on December 20, unlike a leftover weekly Out.
+  if (longTermDesignation(injury)) return true
   const stamp = Date.parse(injury?.date || '')
   if (!Number.isFinite(stamp)) return true
   return now - stamp <= INJURY_FRESH_MS

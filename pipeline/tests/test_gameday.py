@@ -79,6 +79,13 @@ class GameDayTest(unittest.TestCase):
         self.assertIsNone(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": []}, "injuredReserveOrOut"))
         self.assertIsNone(roster_reason({"status": {"name": "Questionable"}, "injuries": []}, "offense"))
         self.assertEqual(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve"}]}, "injuredReserveOrOut"), "Injured Reserve")
+        self.assertEqual(
+            roster_reason(
+                {"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve", "date": "2026-12-02T21:06Z"}]},
+                "injuredReserveOrOut",
+            ),
+            "Injured Reserve",
+        )
         self.assertEqual(roster_reason({"status": {"name": "Out"}, "injuries": []}, "offense"), "Out")
         self.assertEqual(roster_reason({"status": {"name": "Doubtful"}, "injuries": []}, "offense"), "Doubtful")
         self.assertEqual(roster_reason({"status": {"name": ""}, "injuries": []}, "injuredReserveOrOut"), "Injured Reserve")
