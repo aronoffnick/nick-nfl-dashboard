@@ -910,7 +910,13 @@ def touchdown_game(away, home, meta, players, factors, scoring, stats, adjustmen
                 continue
             role_name = {}
             for index, (player, _) in enumerate(group, start=1):
-                role_name[_role_id(player)] = _chart_role(depth_roles, offense, player) or f"{pos}{index}"
+                chart = _chart_role(depth_roles, offense, player)
+                # Backup quarterbacks are already off this row. The remaining
+                # starter is QB1 even when ESPN still lists the injured passer first.
+                if pos == "QB" and (not starter_name or player.get("name") == starter_name):
+                    role_name[_role_id(player)] = "QB1"
+                else:
+                    role_name[_role_id(player)] = chart or f"{pos}{index}"
             made = []
             for player, lam in group[:6]:
                 anytime = poisson_at_least(lam, 1)

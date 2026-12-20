@@ -438,6 +438,15 @@ class GameDayTest(unittest.TestCase):
         self.assertIn("Anthony Richardson", legs)
         self.assertNotIn(("Anthony Richardson", "not the starting quarterback"), reasons)
         self.assertIn(("Daniel Jones", "not the starting quarterback"), reasons)
+        qb_pick = next(
+            row["confident"]
+            for side in built["td"]["games"][0]["sides"]
+            if side["offense"] == "BUF"
+            for row in side["rows"]
+            if row["position"] == "QB"
+        )
+        self.assertEqual(qb_pick["player"], "Anthony Richardson")
+        self.assertEqual(qb_pick["role"], "QB1")
 
     def test_live_questionable_text_holds_parlays_only_and_an_out_player_leaves_every_board(self):
         stats, schedule = frames()
