@@ -125,9 +125,7 @@ export function parseSummaryOut(payload) {
 
 // A dated injury older than this is a leftover designation. ESPN keeps it on
 // the roster after the player is Active, Day-To-Day, or on the practice squad.
-// Undated injuries still count. A designation from the last 10 days counts,
-// which is how Drake Maye's Dec 9 Out stays Out while an October practice-squad
-// Out does not.
+// Undated injuries still count. A designation from the last 10 days counts.
 export const INJURY_FRESH_MS = 10 * 24 * 60 * 60 * 1000
 
 export function injuryIsCurrent(injury, now = Date.now()) {
@@ -164,7 +162,7 @@ function injuryDesignation(text) {
   return 'Out'
 }
 
-export function parseRosterOut(payload) {
+export function parseRosterOut(payload, now = Date.now()) {
   const abbr = payload?.team?.abbreviation || ''
   if (!abbr) return []
   const rows = []
@@ -173,7 +171,7 @@ export function parseRosterOut(payload) {
     const forced = groupName === 'injuredReserveOrOut' || groupName === 'suspended'
     for (const item of group?.items || []) {
       const named = item?.status?.name || ''
-      const injuries = injuryText(item)
+      const injuries = injuryText(item, now)
       let status = injuryDesignation(injuries)
       if (!status && ruledOut(named)) status = named
       else if (!status && (softRosterStatus(named) || /questionable/i.test(injuries))) status = ''

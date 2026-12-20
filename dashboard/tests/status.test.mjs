@@ -452,7 +452,9 @@ test('the indicator uses Eastern time and game day follows the slate', () => {
 })
 
 test('a stale roster Out does not override Day-To-Day, Active, or the practice squad', () => {
-  const rows = parseRosterOut({
+  // Pin now inside the 10-day freshness window. The Dec 9 Out is current on
+  // Dec 12 and leftover once that window expires, which is what broke CI on Dec 20.
+  const roster = {
     team: { abbreviation: 'NE' },
     athletes: [
       { position: 'injuredReserveOrOut', items: [
@@ -466,12 +468,14 @@ test('a stale roster Out does not override Day-To-Day, Active, or the practice s
         { id: 'briscoe', displayName: 'Michael Briscoe', position: { abbreviation: 'WR' }, status: { name: 'Practice Squad' }, injuries: [{ status: 'Out', date: '2026-10-28T23:37Z' }] },
       ] },
     ],
-  })
-  const byName = Object.fromEntries(rows.map(row => [row.name, row.status]))
-  assert.equal(byName['Harold Landry III'], undefined)
-  assert.equal(byName['Michael Briscoe'], undefined)
-  assert.equal(byName['DeMario Douglas'], undefined)
-  assert.equal(byName['Drake Maye'], 'Out')
+  }
+  const current = Object.fromEntries(parseRosterOut(roster, Date.parse('2026-12-12T20:00:00.000Z')).map(row => [row.name, row.status]))
+  assert.equal(current['Harold Landry III'], undefined)
+  assert.equal(current['Michael Briscoe'], undefined)
+  assert.equal(current['DeMario Douglas'], undefined)
+  assert.equal(current['Drake Maye'], 'Out')
+  const expired = Object.fromEntries(parseRosterOut(roster, Date.parse('2026-12-20T04:25:00.000Z')).map(row => [row.name, row.status]))
+  assert.equal(expired['Drake Maye'], undefined)
 })
 
 test('an Active injury-report row is not an Out and is listed as active', () => {
