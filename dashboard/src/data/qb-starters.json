@@ -350,6 +350,27 @@
         "detail": "Career 6039 attempts, 45710 yards, 303 TD, 135 INT (nflverse player_stats through 2024, stats_player_week_2025, and MIN starts in stats_player_week_2026), regressed toward the 2026 non-starter pool (2134 attempts) with a 200-attempt prior. Current-team starts, MIN weeks 10-13, are 140 attempts and 1010 yards. 2026 attempts on another team are not in this rate. Efficiency is points per attempt versus Kyler Murray's 2026 (154 attempts, 6.64 yards per attempt). Week 14 pass yards use the NE pass-defense factor already on the Kirk Cousins scatter projection (1.04). Attempts per game are Minnesota's pass attempts in weeks 10-13 (36.25), including Carson Wentz's 5 attempts in week 11. The formula gives 1.2799 because the comparison quarterback's 2026 points per attempt is low; efficiency is capped at 1.0 so the quarterback is not treated as an upgrade (no team-score boost).",
         "uncappedEfficiency": 1.2799
       }
+    },
+    "15": {
+      "MIA": null,
+      "JAX": {
+        "season": 2026,
+        "team": "JAX",
+        "qb": "Quinn Ewers",
+        "out": "Trevor Lawrence",
+        "note": "QB override: Ewers starting (Lawrence out, concussion)",
+        "careerAttempts": 3,
+        "attemptsPerGame": 31.23,
+        "yardsPerAttempt": 6.663,
+        "defenseFactor": 1.02,
+        "passYdsBeforeDefense": 208.1,
+        "passYds": 212.3,
+        "efficiency": 0.7538,
+        "outYardsPerAttempt": 7.859,
+        "backupYardsPerAttempt": 6.722,
+        "sample2026Attempts": 3,
+        "detail": "Career 3 attempts, 8 yards, 0 TD, 0 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2468 attempts) with a 200-attempt prior. 2026 alone is 3 attempts and 8 yards. Efficiency is points per attempt versus Trevor Lawrence's 2026 (403 attempts, 7.86 yards per attempt). Week 15 pass yards use the HOU pass-defense factor (1.02). Lawrence (concussion) is Out. Ewers starts. With only a handful of career NFL attempts, the 200-attempt prior dominates, so this is essentially the 2026 backup-pool rate."
+      }
     }
   }
 }

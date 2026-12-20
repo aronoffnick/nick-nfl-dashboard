@@ -180,9 +180,26 @@ def merge_availability(*tables: dict) -> dict[str, dict[str, str]]:
 INJURY_FRESH_SECONDS = 10 * 24 * 60 * 60
 
 
+def _long_term_designation(injury: dict | None) -> bool:
+    """IR, PUP, and NFI stay until ESPN clears them. Age does not make them leftover."""
+    injury = injury or {}
+    kind = injury.get("type") if isinstance(injury.get("type"), dict) else {}
+    text = f"{injury.get('status') or ''} {kind.get('description') or ''} {kind.get('abbreviation') or ''}".lower()
+    return (
+        "injured reserve" in text
+        or "pup" in text
+        or "nfi" in text
+        or "physically unable" in text
+        or text.strip() == "ir"
+        or " ir" in f" {text} "
+    )
+
+
 def _injury_is_current(injury: dict | None, now=None) -> bool:
     from datetime import datetime, timezone
 
+    if _long_term_designation(injury):
+        return True
     stamp = (injury or {}).get("date")
     if not stamp:
         return True

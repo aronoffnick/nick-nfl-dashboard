@@ -79,6 +79,13 @@ class GameDayTest(unittest.TestCase):
         self.assertIsNone(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": []}, "injuredReserveOrOut"))
         self.assertIsNone(roster_reason({"status": {"name": "Questionable"}, "injuries": []}, "offense"))
         self.assertEqual(roster_reason({"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve"}]}, "injuredReserveOrOut"), "Injured Reserve")
+        self.assertEqual(
+            roster_reason(
+                {"status": {"name": "Day-To-Day"}, "injuries": [{"status": "Injured Reserve", "date": "2026-12-02T21:06Z"}]},
+                "injuredReserveOrOut",
+            ),
+            "Injured Reserve",
+        )
         self.assertEqual(roster_reason({"status": {"name": "Out"}, "injuries": []}, "offense"), "Out")
         self.assertEqual(roster_reason({"status": {"name": "Doubtful"}, "injuries": []}, "offense"), "Doubtful")
         self.assertEqual(roster_reason({"status": {"name": ""}, "injuries": []}, "injuredReserveOrOut"), "Injured Reserve")
@@ -431,6 +438,15 @@ class GameDayTest(unittest.TestCase):
         self.assertIn("Anthony Richardson", legs)
         self.assertNotIn(("Anthony Richardson", "not the starting quarterback"), reasons)
         self.assertIn(("Daniel Jones", "not the starting quarterback"), reasons)
+        qb_pick = next(
+            row["confident"]
+            for side in built["td"]["games"][0]["sides"]
+            if side["offense"] == "BUF"
+            for row in side["rows"]
+            if row["position"] == "QB"
+        )
+        self.assertEqual(qb_pick["player"], "Anthony Richardson")
+        self.assertEqual(qb_pick["role"], "QB1")
 
     def test_live_questionable_text_holds_parlays_only_and_an_out_player_leaves_every_board(self):
         stats, schedule = frames()
