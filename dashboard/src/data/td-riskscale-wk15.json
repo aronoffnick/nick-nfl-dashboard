@@ -1020,29 +1020,6 @@
                   "flavor": "backup_1td"
                 }
               ]
-            },
-            {
-              "position": "QB",
-              "tdsAllowed": 1,
-              "byRole": {
-                "QB2+": 1
-              },
-              "confident": {
-                "player": "Joe Milton III",
-                "team": "PHI",
-                "position": "QB",
-                "role": "QB1",
-                "prop": "Anytime TD",
-                "modelProb": 0.194,
-                "price": "+500",
-                "book": "betparx",
-                "estimate": false,
-                "reason": "1 rushing plus receiving TDs in 5 games (0.21 expected this week). SEA allowed 1 QB TDs in 13 games.",
-                "status": null,
-                "espnId": "4360698"
-              },
-              "relativelySafe": null,
-              "upside": []
             }
           ]
         }
@@ -1136,6 +1113,11 @@
           "player": "Jadarian Price",
           "team": "SEA",
           "reason": "Injured Reserve"
+        },
+        {
+          "player": "Joe Milton III",
+          "team": "PHI",
+          "reason": "Doubtful"
         }
       ]
     },
@@ -8103,7 +8085,7 @@
       "priceSnapshot": {
         "source": "getoddy.com best price across books",
         "url": "https://getoddy.com/nfl/games/lions-vikings-2026-12-20/props",
-        "asOf": "Dec 20, 6:02 PM ET",
+        "asOf": "Dec 20, 8:21 PM ET",
         "playersPriced": 24,
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
@@ -8136,7 +8118,7 @@
                 "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.659,
-                "price": "-161",
+                "price": "-172",
                 "book": "Novig",
                 "estimate": false,
                 "reason": "19 rushing plus receiving TDs in 12 games (1.32 expected this week). MIN allowed 7 RB TDs in 13 games.",
@@ -8152,7 +8134,7 @@
                   "role": "RB1",
                   "prop": "2+ TDs",
                   "modelProb": 0.37,
-                  "price": "+334",
+                  "price": "+316",
                   "book": "Novig",
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
@@ -8182,7 +8164,7 @@
                   "role": "RB4",
                   "prop": "Anytime TD",
                   "modelProb": 0.012,
-                  "price": "+1300",
+                  "price": "+1500",
                   "book": "FanDuel",
                   "estimate": false,
                   "reason": "0 rushing plus receiving TDs in 12 games. No touchdowns yet, so this uses the league RB touchdown-per-touch rate shrunk by the touches already played (0.01 expected this week). MIN allowed 7 RB TDs in 13 games.",
@@ -8206,11 +8188,11 @@
                 "role": "WR1",
                 "prop": "Anytime TD",
                 "modelProb": 0.422,
-                "price": "+143",
-                "book": "ballybet",
+                "price": "+140",
+                "book": "Novig",
                 "estimate": false,
                 "reason": "9 rushing plus receiving TDs in 13 games (0.63 expected this week). MIN allowed 7 WR TDs in 13 games.",
-                "status": null,
+                "status": "Questionable",
                 "espnId": "4374302"
               },
               "relativelySafe": {
@@ -8235,11 +8217,11 @@
                   "role": "WR1",
                   "prop": "2+ TDs",
                   "modelProb": 0.146,
-                  "price": "+1000",
+                  "price": "+950",
                   "book": "ballybet",
                   "estimate": false,
                   "reason": "Same expected touchdowns, Poisson chance of two or more.",
-                  "status": null,
+                  "status": "Questionable",
                   "espnId": "4374302",
                   "flavor": "safer_2plus"
                 },
@@ -8250,8 +8232,8 @@
                   "role": "WR3",
                   "prop": "Anytime TD",
                   "modelProb": 0.15,
-                  "price": "+750",
-                  "book": "DraftKings",
+                  "price": "+800",
+                  "book": "Fanatics",
                   "estimate": false,
                   "reason": "2 rushing plus receiving TDs in 12 games (0.15 expected this week). MIN allowed 7 WR TDs in 13 games.",
                   "status": null,
@@ -8289,8 +8271,8 @@
                 "role": "TE1",
                 "prop": "Anytime TD",
                 "modelProb": 0.196,
-                "price": "+354",
-                "book": "Novig",
+                "price": "+350",
+                "book": "ballybet",
                 "estimate": false,
                 "reason": "4 rushing plus receiving TDs in 13 games (0.25 expected this week). MIN allowed 4 TE TDs in 13 games.",
                 "status": null,
@@ -8343,7 +8325,7 @@
                 "role": "QB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.143,
-                "price": "+1800",
+                "price": "+1700",
                 "book": "ballybet",
                 "estimate": false,
                 "reason": "2 rushing plus receiving TDs in 13 games (0.15 expected this week). MIN allowed 1 QB TDs in 13 games.",
@@ -8383,7 +8365,7 @@
                 "role": "RB2",
                 "prop": "Anytime TD",
                 "modelProb": 0.398,
-                "price": "+165",
+                "price": "+155",
                 "book": "BetMGM",
                 "estimate": false,
                 "reason": "6 rushing plus receiving TDs in 13 games (0.58 expected this week). DET allowed 12 RB TDs in 13 games.",
@@ -8397,7 +8379,7 @@
                 "role": "RB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.385,
-                "price": "+195",
+                "price": "+190",
                 "book": "ballybet",
                 "estimate": false,
                 "reason": "4 rushing plus receiving TDs in 9 games (0.56 expected this week). DET allowed 12 RB TDs in 13 games.",
@@ -8427,8 +8409,8 @@
                   "role": "RB3",
                   "prop": "Anytime TD",
                   "modelProb": 0.026,
-                  "price": "+4000",
-                  "book": "FanDuel",
+                  "price": "+5000",
+                  "book": "DraftKings",
                   "estimate": false,
                   "reason": "0 rushing plus receiving TDs in 13 games. No touchdowns yet, so this uses the league RB touchdown-per-touch rate shrunk by the touches already played (0.02 expected this week). DET allowed 12 RB TDs in 13 games.",
                   "status": null,
@@ -8451,7 +8433,7 @@
                 "role": "WR1",
                 "prop": "Anytime TD",
                 "modelProb": 0.392,
-                "price": "-119",
+                "price": "-124",
                 "book": "Novig",
                 "estimate": false,
                 "reason": "5 rushing plus receiving TDs in 12 games (0.57 expected this week). DET allowed 12 WR TDs in 13 games.",
@@ -8467,7 +8449,7 @@
                   "role": "WR1",
                   "prop": "2+ TDs",
                   "modelProb": 0.124,
-                  "price": "+460",
+                  "price": "+450",
                   "book": "ballybet",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
@@ -8482,8 +8464,8 @@
                   "role": "WR2",
                   "prop": "Anytime TD",
                   "modelProb": 0.153,
-                  "price": "+244",
-                  "book": "Novig",
+                  "price": "+240",
+                  "book": "BetMGM",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 9 games (0.15 expected this week). DET allowed 12 WR TDs in 13 games.",
                   "status": null,
@@ -8497,8 +8479,8 @@
                   "role": "WR4",
                   "prop": "Anytime TD",
                   "modelProb": 0.127,
-                  "price": "+1300",
-                  "book": "Fanatics",
+                  "price": "+1100",
+                  "book": "FanDuel",
                   "estimate": false,
                   "reason": "1 rushing plus receiving TDs in 11 games (0.12 expected this week). DET allowed 12 WR TDs in 13 games.",
                   "status": null,
@@ -8521,11 +8503,11 @@
                 "role": "TE1",
                 "prop": "Anytime TD",
                 "modelProb": 0.375,
-                "price": "+185",
-                "book": "BetMGM",
+                "price": "+190",
+                "book": "ballybet",
                 "estimate": false,
                 "reason": "4 rushing plus receiving TDs in 12 games (0.54 expected this week). DET allowed 11 TE TDs in 13 games.",
-                "status": "Questionable",
+                "status": null,
                 "espnId": "4036133"
               },
               "relativelySafe": null,
@@ -8537,11 +8519,11 @@
                   "role": "TE1",
                   "prop": "2+ TDs",
                   "modelProb": 0.112,
-                  "price": "+1711",
-                  "book": "Polymarket",
+                  "price": "+1600",
+                  "book": "ballybet",
                   "estimate": false,
                   "reason": "Below the upside floor. Long shot, not a relatively safe or upside look.",
-                  "status": "Questionable",
+                  "status": null,
                   "espnId": "4036133",
                   "flavor": "long_shot"
                 },
@@ -8552,8 +8534,8 @@
                   "role": "TE2",
                   "prop": "Anytime TD",
                   "modelProb": 0.112,
-                  "price": "+925",
-                  "book": "Novig",
+                  "price": "+900",
+                  "book": "ballybet",
                   "estimate": false,
                   "reason": "0 rushing plus receiving TDs in 6 games. No touchdowns yet, so this uses the league TE touchdown-per-touch rate shrunk by the touches already played (0.11 expected this week). DET allowed 11 TE TDs in 13 games.",
                   "status": null,
@@ -8575,7 +8557,7 @@
                 "role": "QB1",
                 "prop": "Anytime TD",
                 "modelProb": 0.042,
-                "price": "+1600",
+                "price": "+1500",
                 "book": "DraftKings",
                 "estimate": false,
                 "reason": "0 rushing plus receiving TDs in 5 games. No touchdowns yet, so this uses the league QB touchdown-per-touch rate shrunk by the touches already played (0.04 expected this week). DET allowed 2 QB TDs in 13 games.",
@@ -8634,7 +8616,7 @@
         {
           "player": "Jeshaun Jones",
           "team": "MIN",
-          "reason": "no offensive touches in the last 3 team games",
+          "reason": "not on the active roster",
           "label": "Jeshaun Jones"
         },
         {
@@ -8675,7 +8657,7 @@
         {
           "offense": "NE",
           "defense": "KC",
-          "impliedTeamPoints": 13.0,
+          "impliedTeamPoints": 13.5,
           "impliedPointsSource": "market",
           "defenseGames": 13,
           "tdsAllowedByPosition": {
@@ -8879,7 +8861,7 @@
         {
           "offense": "KC",
           "defense": "NE",
-          "impliedTeamPoints": 23.5,
+          "impliedTeamPoints": 24.0,
           "impliedPointsSource": "market",
           "defenseGames": 13,
           "tdsAllowedByPosition": {
