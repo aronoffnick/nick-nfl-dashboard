@@ -371,6 +371,19 @@
         "sample2026Attempts": 3,
         "detail": "Career 3 attempts, 8 yards, 0 TD, 0 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2468 attempts) with a 200-attempt prior. 2026 alone is 3 attempts and 8 yards. Efficiency is points per attempt versus Trevor Lawrence's 2026 (403 attempts, 7.86 yards per attempt). Week 15 pass yards use the HOU pass-defense factor (1.02). Lawrence (concussion) is Out. Ewers starts. With only a handful of career NFL attempts, the 200-attempt prior dominates, so this is essentially the 2026 backup-pool rate."
       }
+    },
+    "16": {
+      "PIT": {
+        "season": 2026,
+        "team": "PIT",
+        "qb": "Will Howard",
+        "out": "Aaron Rodgers",
+        "note": "QB override: Howard starting (Rodgers out; Rudolph out, hamstring)",
+        "efficiency": 1.0,
+        "detail": "Week 16 starter is Will Howard. Aaron Rodgers remains out, and Mason Rudolph (Grade 3 hamstring) is also out. This entry names the starter only and does not reuse Rudolph's pass-yard fit. Efficiency stays at 1.0, so Pittsburgh's team score is not scaled."
+      },
+      "JAX": null,
+      "ARI": null
     }
   }
 }
