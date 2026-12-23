@@ -34,10 +34,12 @@ def fetch_json(url: str):
 
 
 def unavailable_reason(status, fantasy=None) -> str | None:
-    """Out, Inactive, IR, PUP, NFI, suspension, and Doubtful. Questionable stays.
+    """Out, Inactive, IR, PUP, NFI, suspension, Exempt/CEL, and Doubtful. Questionable stays.
 
     Same labels the dashboard status route treats as ruled out, including a
-    roster row whose status is Injured Reserve, PUP, or NFI.
+    roster row whose status is Injured Reserve, PUP, NFI, or Commissioner's
+    Exempt List. ESPN files Bateman as roster status News with injury Out and
+    fantasy RESERVE-CEL; Exempt / CEL / SUSP alone must still rule the player out.
     """
     status_l = str(status or "").strip().lower()
     fantasy_l = str(fantasy or "").strip().lower()
@@ -54,7 +56,21 @@ def unavailable_reason(status, fantasy=None) -> str | None:
         or any(token in blob for token in ("injured reserve", "pup", "nfi", "non-football", "physically unable"))
     ):
         return "Injured Reserve"
-    if "suspended" in blob:
+    exempt_tokens = {"exempt", "cel", "reserve-cel", "reserve/cel", "exe"}
+    if (
+        status_l in exempt_tokens
+        or fantasy_l in exempt_tokens
+        or "exempt" in blob
+        or "commissioner" in blob
+        or "reserve-cel" in blob
+        or "reserve/cel" in blob
+    ):
+        return "Out"
+    if (
+        "suspended" in blob
+        or status_l in {"susp", "sus"}
+        or fantasy_l in {"susp", "sus"}
+    ):
         return "Inactive"
     if status_l == "doubtful" or status_l.startswith("doubtful") or fantasy_l == "doubtful":
         return "Doubtful"
@@ -190,7 +206,11 @@ def _long_term_designation(injury: dict | None) -> bool:
         or "pup" in text
         or "nfi" in text
         or "physically unable" in text
-        or text.strip() == "ir"
+        or "exempt" in text
+        or "commissioner" in text
+        or "reserve-cel" in text
+        or "reserve/cel" in text
+        or text.strip() in {"ir", "cel", "susp"}
         or " ir" in f" {text} "
     )
 

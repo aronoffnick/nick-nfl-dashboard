@@ -22,6 +22,7 @@ export function ruledOut(status) {
   if (text === 'out' || text === 'doubtful' || text === 'inactive' || text === 'ir') return true
   if (text.includes('injured reserve') || text.includes('pup') || text.includes('suspended')) return true
   if (text.includes('inactive')) return true
+  if (text.includes('exempt') || text.includes('commissioner') || text.includes('reserve-cel') || text === 'cel' || text === 'susp') return true
   return false
 }
 
@@ -165,7 +166,7 @@ function injuryDesignation(text) {
   if (!lower || !ruledOut(lower)) return ''
   if (lower.includes('injured reserve') || lower.includes('pup') || lower.includes('nfi') || lower.includes('physically unable')) return 'Injured Reserve'
   if (lower.includes('doubtful')) return 'Doubtful'
-  if (lower.includes('suspended')) return 'Suspended'
+  if (lower.includes('suspended') || lower === 'susp') return 'Suspended'
   if (lower.includes('inactive')) return 'Inactive'
   return 'Out'
 }

@@ -400,7 +400,7 @@ def filter_saved_week(root, week, unavailable) -> list[str]:
     return written
 
 
-_STATUS_PREFIXES = ("out", "inactive", "doubtful", "injured reserve", "suspended", "pup", "nfi")
+_STATUS_PREFIXES = ("out", "inactive", "doubtful", "injured reserve", "suspended", "pup", "nfi", "exempt")
 _NAME_TO_ABBR = {name.lower(): abbr for abbr, name in TEAM_NAMES.items()}
 
 
