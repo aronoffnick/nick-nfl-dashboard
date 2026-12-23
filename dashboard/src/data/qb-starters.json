@@ -383,7 +383,25 @@
         "detail": "Week 16 starter is Will Howard. Aaron Rodgers remains out, and Mason Rudolph (Grade 3 hamstring) is also out. This entry names the starter only and does not reuse Rudolph's pass-yard fit. Efficiency stays at 1.0, so Pittsburgh's team score is not scaled."
       },
       "JAX": null,
-      "ARI": null
+      "ARI": null,
+      "ATL": {
+        "season": 2026,
+        "team": "ATL",
+        "qb": "Daniel Jones",
+        "out": "Andy Dalton",
+        "note": "QB override: Jones starting (Dalton not starting; Penix on injured reserve)",
+        "careerAttempts": 2592,
+        "attemptsPerGame": 31.36,
+        "yardsPerAttempt": 6.409,
+        "defenseFactor": 1.02,
+        "passYdsBeforeDefense": 201.0,
+        "passYds": 205.0,
+        "efficiency": 0.813,
+        "outYardsPerAttempt": 6.824,
+        "backupYardsPerAttempt": 6.689,
+        "sample2026Attempts": 351,
+        "detail": "Career 2592 attempts, 16556 yards, 77 TD, 60 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2799 attempts) with a 200-attempt prior. 2026 alone is 351 attempts and 1974 yards. Efficiency is points per attempt versus Andy Dalton's 2026 (119 attempts, 6.82 yards per attempt). Week 16 pass yards use the TB pass-defense factor already on the Andy Dalton scatter projection (1.02). ESPN's Falcons depth chart lists Daniel Jones first. Andy Dalton is QB2. Michael Penix Jr. remains on injured reserve. Jones is still filed on the practice squad, so the Week 14 Andy Dalton override is replaced rather than cleared: a null entry would leave Dalton as the available volume starter."
+      }
     }
   }
 }

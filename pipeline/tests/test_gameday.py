@@ -111,7 +111,13 @@ class GameDayTest(unittest.TestCase):
         self.assertEqual(unavailable_reason("Physically Unable to Perform"), "Injured Reserve")
         self.assertEqual(unavailable_reason("Reserve/NFI"), "Injured Reserve")
         self.assertEqual(unavailable_reason("Suspended"), "Inactive")
+        self.assertEqual(unavailable_reason("SUSP"), "Inactive")
+        self.assertEqual(unavailable_reason("Exempt"), "Out")
+        self.assertEqual(unavailable_reason("Commissioner's Exempt List"), "Out")
+        self.assertEqual(unavailable_reason("Out", "RESERVE-CEL"), "Out")
+        self.assertEqual(unavailable_reason("News", "RESERVE-CEL"), "Out")
         self.assertIsNone(unavailable_reason("Questionable"))
+        self.assertIsNone(unavailable_reason("News"))
         rosters = {
             "28": {"team": {"abbreviation": "WSH", "id": "28"}, "athletes": [
                 {"position": "injuredReserveOrOut", "items": [
@@ -447,6 +453,64 @@ class GameDayTest(unittest.TestCase):
         )
         self.assertEqual(qb_pick["player"], "Anthony Richardson")
         self.assertEqual(qb_pick["role"], "QB1")
+
+    def test_a_named_starter_stays_when_espn_still_lists_him_off_the_active_roster(self):
+        stats, schedule = frames()
+        extra = []
+        for pid, name, team, opp, attempts, yards in (
+            ("dalton", "Andy Dalton", "BUF", "MIA", 40, 280),
+            ("strand", "Jack Strand", "BUF", "MIA", 8, 40),
+        ):
+            extra.extend(_row(pid, name, "QB", team, opp, week, attempts=attempts, pass_yds=yards, rush_td=1) for week in (1, 2, 3, 4))
+        stats = pd.concat([stats, pd.DataFrame(extra)], ignore_index=True)
+
+        class Feed(dict):
+            pass
+
+        feed = Feed()
+        feed.active = {"BUF": {"andy dalton", "jack strand", "alpha back", "beta wide"}, "MIA": {"delta passer"}}
+        feed.depth_roles = {"BUF": {"daniel jones": "QB1", "andy dalton": "QB2"}}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "qb-starters.json"
+            path.write_text(json.dumps({"weeks": {"5": {"BUF": {
+                "season": 2026, "team": "BUF", "qb": "Daniel Jones", "out": "Andy Dalton",
+                "note": "QB override: Jones starting",
+                "efficiency": 1.0,
+            }}}}))
+            built = build_week(
+                stats, schedule, None, 2026, 5, {},
+                unavailable=feed, drop_backup_qbs=True, starters_path=path,
+            )
+        names = [player["n"] for player in built["scatter"]["games"]["BUF-MIA"]["players"] if player["p"] == "QB" and player["t"] == "BUF"]
+        reasons = {(row["player"], row["reason"]) for row in built["parlays"]["games"]["BUF-MIA"]["dropped"]}
+        self.assertEqual(names, ["Daniel Jones"])
+        self.assertNotIn(("Daniel Jones", "not on the active roster"), reasons)
+        self.assertIn(("Jack Strand", "not the starting quarterback"), reasons)
+        qb_pick = next(
+            row["confident"]
+            for side in built["td"]["games"][0]["sides"]
+            if side["offense"] == "BUF"
+            for row in side["rows"]
+            if row["position"] == "QB"
+        )
+        self.assertEqual(qb_pick["player"], "Daniel Jones")
+        self.assertEqual(qb_pick["role"], "QB1")
+
+    def test_commissioners_exempt_and_susp_are_unavailable_on_the_roster(self):
+        self.assertEqual(
+            roster_reason({"status": {"name": "News"}, "injuries": [{"status": "Exempt"}]}, "offense"),
+            "Out",
+        )
+        self.assertEqual(
+            roster_reason({"status": {"name": "News"}, "injuries": [{"status": "Out"}]}, "offense"),
+            "Out",
+        )
+        parsed = parse_injuries({"injuries": [
+            {"team": {"abbreviation": "BAL"}, "injuries": [
+                {"status": "Out", "athlete": {"displayName": "Rashod Bateman"}, "details": {"fantasyStatus": {"abbreviation": "RESERVE-CEL"}}},
+            ]},
+        ]})
+        self.assertEqual(parsed["BAL"]["rashod bateman"], "Out")
 
     def test_live_questionable_text_holds_parlays_only_and_an_out_player_leaves_every_board(self):
         stats, schedule = frames()

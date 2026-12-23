@@ -219,6 +219,11 @@ def player_pool(stats: pd.DataFrame) -> list[dict]:
 
 
 def _include(player: dict) -> bool:
+    # A named starter can arrive by renaming the previous passer. He may have
+    # no games for this team yet, and the previous passer’s carries can sit
+    # under the thin-sample floor. Keep that starter on the touchdown board.
+    if player.get("pos") == "QB" and player.get("qbOverride"):
+        return True
     avg = player["avg"]
     volume = avg["attempts"] * player["games"] + player["carries"] + player["targets"]
     if player["games"] >= 3:
@@ -1519,11 +1524,17 @@ def build_week(stats, schedule, pbp, season: int, week: int, adjustments=None, o
             player = _with_espn(player, espn_ids)
             if spec and player.get("pos") == "QB" and player.get("name") == spec.get("qb"):
                 player = {**player, "qbOverride": player.get("qbOverride") or spec.get("note")}
-            if not _on_active_roster(active, player):
+            starter_name = qb_starter.get(player["team"]) if player.get("pos") == "QB" else None
+            named_starter = bool(spec and spec.get("qb") and player.get("name") == spec.get("qb"))
+            # ESPN can list a practice-squad elevation as depth-chart QB1 while
+            # the roster row still says Practice Squad. Keep that starter.
+            elevated_starter = player.get("pos") == "QB" and (
+                named_starter or (starter_name and player.get("name") == starter_name)
+            )
+            if not _on_active_roster(active, player) and not elevated_starter:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": "not on the active roster", "label": player["name"]})
                 continue
-            starter_name = qb_starter.get(player["team"]) if drop_backup_qbs and player.get("pos") == "QB" else None
-            if starter_name and player.get("name") != starter_name:
+            if drop_backup_qbs and starter_name and player.get("name") != starter_name:
                 dropped.append({"player": player["name"], "team": player["team"], "reason": "not the starting quarterback", "label": player["name"]})
                 continue
             reason = _unavailable_reason(unavailable, player["team"], player.get("name"), player.get("espnId"))

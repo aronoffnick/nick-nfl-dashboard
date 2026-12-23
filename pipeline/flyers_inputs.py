@@ -508,7 +508,7 @@ def _recent(series) -> bool:
 
 def _is_out(state: str) -> bool:
     text = str(state or "").lower()
-    return any(token in text for token in ("out", "ir", "doubtful", "inactive", "suspended", "pup", "nfi"))
+    return any(token in text for token in ("out", "ir", "doubtful", "inactive", "suspended", "pup", "nfi", "exempt", "cel"))
 
 
 def _quotes(td, anytime, ids):
