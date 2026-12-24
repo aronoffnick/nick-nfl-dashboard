@@ -21,9 +21,9 @@
       "kickoff": "Thu Dec 24, 8:15 PM ET",
       "kickoffUtc": "2026-12-25T01:15Z",
       "snapshot": {
-        "props_asof": "Dec 24, 1:52 PM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
-        "fetched_at": "Dec 24, 1:52 PM ET",
+        "props_asof": "Dec 24, 4:52 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
+        "fetched_at": "Dec 24, 4:52 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -39,11 +39,11 @@
       "market": {
         "moneyline": {
           "HOU": {
-            "price": -300,
+            "price": -296,
             "book": "DraftKings"
           },
           "PHI": {
-            "price": 244,
+            "price": 241,
             "book": "DraftKings"
           }
         },
@@ -51,7 +51,7 @@
       },
       "resolved": [],
       "gaps": [
-        "10 legs had no book price"
+        "11 legs had no book price"
       ],
       "dropped": [
         {
@@ -211,10 +211,10 @@
           "center": 2.8,
           "center_kind": "mean",
           "season": "Over in 9 of 14",
-          "price": -111,
-          "book": "Novig",
-          "price_str": "-111 Novig",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": -113,
+          "book": "ProphetX",
+          "price_str": "-113 ProphetX",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 59,
@@ -224,10 +224,10 @@
           "defense": "PHI",
           "espnId": "3117256",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5176,
-            "edge": 0.0704,
-            "ev": 0.1177,
+            "implied": 0.5305,
+            "devig": 0.5198,
+            "edge": 0.0682,
+            "ev": 0.1084,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -275,7 +275,7 @@
           },
           "boost": 1.0,
           "oppositePrice": 104,
-          "market_p": 0.5176
+          "market_p": 0.5198
         },
         {
           "id": "prop:cj stroud:Rush yds:Under:18.5",
@@ -303,7 +303,7 @@
           "price": 102,
           "book": "ProphetX",
           "price_str": "+102 ProphetX \u00b7 nearest line 12.5 (model 18.5, -6)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 37,
@@ -314,8 +314,8 @@
           "espnId": "4432577",
           "value": {
             "implied": 0.495,
-            "devig": 0.4827,
-            "edge": -0.1127,
+            "devig": 0.4848,
+            "edge": -0.1148,
             "ev": -0.2526,
             "vigRemoved": true,
             "value": false,
@@ -365,10 +365,10 @@
           "boost": 1.0,
           "bookLine": 12.5,
           "lineDiff": -6,
-          "oppositePrice": -113,
+          "oppositePrice": -111,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4827
+          "market_p": 0.4848
         },
         {
           "id": "prop:cj stroud:Pass yds:Under:277.5",
@@ -400,7 +400,7 @@
           "priced": false,
           "direction": "under",
           "rating": 57,
-          "flags": "getoddy snapshot line is 207.5",
+          "flags": "getoddy snapshot line is 214.5",
           "confidence": "",
           "model_edge_pct": -0.1,
           "defense": "PHI",
@@ -483,7 +483,7 @@
           "price": 174,
           "book": "FanDuel",
           "price_str": "+174 FanDuel",
-          "asof": "Dec 24, 1:52 PM ET",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 57,
@@ -579,10 +579,10 @@
           "center": 3.7,
           "center_kind": "mean",
           "season": "Over in 4 of 7",
-          "price": -107,
-          "book": "Novig",
-          "price_str": "-107 Novig \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": -111,
+          "book": "BetMGM",
+          "price_str": "-111 BetMGM \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 76,
@@ -592,18 +592,18 @@
           "defense": "PHI",
           "espnId": "4432708",
           "value": {
-            "implied": 0.5169,
-            "devig": 0.5059,
-            "edge": 0.2511,
-            "ev": 0.4645,
+            "implied": 0.5261,
+            "devig": 0.5164,
+            "edge": 0.2406,
+            "ev": 0.439,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.2511490357610935,
-              "ratio": 1.4964882020912373,
-              "bookProb": 0.5058509642389065,
+              "edge": 0.24057894254348777,
+              "ratio": 1.465858119202947,
+              "bookProb": 0.5164210574565122,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -662,10 +662,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": -102,
+          "oppositePrice": 103,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5059
+          "market_p": 0.5164
         },
         {
           "id": "prop:elijah moore:Rec yds:Under:17.5",
@@ -787,10 +787,10 @@
           "center": 1.7,
           "center_kind": "mean",
           "season": "Over in 7 of 13",
-          "price": 137,
-          "book": "Novig",
-          "price_str": "+137 Novig \u00b7 nearest line 2.5 (model 1.5, +1)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": 122,
+          "book": "ProphetX",
+          "price_str": "+122 ProphetX \u00b7 nearest line 2.5 (model 1.5, +1)",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
@@ -800,10 +800,10 @@
           "defense": "PHI",
           "espnId": "4429059",
           "value": {
-            "implied": 0.4219,
-            "devig": 0.419,
-            "edge": -0.127,
-            "ev": -0.308,
+            "implied": 0.4505,
+            "devig": 0.4427,
+            "edge": -0.1507,
+            "ev": -0.3518,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -867,10 +867,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": 1,
-          "oppositePrice": -141,
+          "oppositePrice": -131,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.419
+          "market_p": 0.4427
         },
         {
           "id": "prop:xavier hutchinson:Rec yds:Under:45.5",
@@ -902,7 +902,7 @@
           "priced": false,
           "direction": "under",
           "rating": 54,
-          "flags": "getoddy snapshot line is 28.5",
+          "flags": "getoddy snapshot line is 29.5",
           "confidence": "",
           "model_edge_pct": -0.9,
           "defense": "PHI",
@@ -993,10 +993,10 @@
           "center": 5.3,
           "center_kind": "mean",
           "season": "Under in 5 of 9",
-          "price": 121,
-          "book": "Novig",
-          "price_str": "+121 Novig \u00b7 nearest line 4.5 (model 5.5, -1)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": 123,
+          "book": "betparx",
+          "price_str": "+123 betparx \u00b7 nearest line 4.5 (model 5.5, -1)",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 40,
@@ -1006,10 +1006,10 @@
           "defense": "HOU",
           "espnId": "4241478",
           "value": {
-            "implied": 0.4525,
-            "devig": 0.4414,
-            "edge": -0.0364,
-            "ev": -0.1049,
+            "implied": 0.4484,
+            "devig": 0.4416,
+            "edge": -0.0366,
+            "ev": -0.0968,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -1067,10 +1067,10 @@
           "boost": 1.0,
           "bookLine": 4.5,
           "lineDiff": -1,
-          "oppositePrice": -134,
+          "oppositePrice": -131,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4414
+          "market_p": 0.4416
         },
         {
           "id": "prop:marvin harrison:Rec yds:Under:46.5",
@@ -1102,7 +1102,7 @@
           "priced": false,
           "direction": "under",
           "rating": 52,
-          "flags": "getoddy snapshot line is 28.5",
+          "flags": "getoddy snapshot line is 27.5",
           "confidence": "",
           "model_edge_pct": -0.9,
           "defense": "PHI",
@@ -1200,7 +1200,7 @@
           "priced": false,
           "direction": "over",
           "rating": 52,
-          "flags": "getoddy snapshot line is 173.5",
+          "flags": "getoddy snapshot line is 170.5",
           "confidence": "thin sample",
           "model_edge_pct": 0.1,
           "defense": "HOU",
@@ -1280,10 +1280,10 @@
           "center": 3.7,
           "center_kind": "mean",
           "season": "Over in 7 of 14",
-          "price": 130,
-          "book": "BetRivers",
-          "price_str": "+130 BetRivers",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": 127,
+          "book": "ProphetX",
+          "price_str": "+127 ProphetX",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 52,
@@ -1293,10 +1293,10 @@
           "defense": "HOU",
           "espnId": "4870795",
           "value": {
-            "implied": 0.4348,
-            "devig": 0.4332,
-            "edge": 0.0818,
-            "ev": 0.1845,
+            "implied": 0.4405,
+            "devig": 0.434,
+            "edge": 0.081,
+            "ev": 0.1691,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -1352,8 +1352,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -132,
-          "market_p": 0.4332
+          "oppositePrice": -135,
+          "market_p": 0.434
         },
         {
           "id": "prop:elijah moore:Receptions:Under:1.5",
@@ -1381,7 +1381,7 @@
           "price": -188,
           "book": "Novig",
           "price_str": "-188 Novig",
-          "asof": "Dec 24, 1:52 PM ET",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 51,
@@ -1392,8 +1392,8 @@
           "espnId": "4372414",
           "value": {
             "implied": 0.6528,
-            "devig": 0.6414,
-            "edge": -0.1274,
+            "devig": 0.6422,
+            "edge": -0.1282,
             "ev": -0.2126,
             "vigRemoved": true,
             "value": false,
@@ -1451,8 +1451,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 174,
-          "market_p": 0.6414
+          "oppositePrice": 175,
+          "market_p": 0.6422
         },
         {
           "id": "prop:eli stowers:Receptions:Under:1.5",
@@ -1480,7 +1480,7 @@
           "price": -122,
           "book": "DraftKings",
           "price_str": "-122 DraftKings",
-          "asof": "Dec 24, 1:52 PM ET",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 51,
@@ -1671,10 +1671,10 @@
           "center": 16.1,
           "center_kind": "mean",
           "season": "Under in 3 of 6",
-          "price": -107,
-          "book": "ProphetX",
-          "price_str": "-107 ProphetX \u00b7 nearest line 10.5 (model 16.5, -6)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": -103,
+          "book": "Novig",
+          "price_str": "-103 Novig \u00b7 nearest line 10.5 (model 16.5, -6)",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 40,
@@ -1684,10 +1684,10 @@
           "defense": "HOU",
           "espnId": "4431574",
           "value": {
-            "implied": 0.5169,
-            "devig": 0.5035,
-            "edge": -0.1015,
-            "ev": -0.2223,
+            "implied": 0.5074,
+            "devig": 0.4942,
+            "edge": -0.0922,
+            "ev": -0.2077,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -1745,10 +1745,10 @@
           "boost": 1.0,
           "bookLine": 10.5,
           "lineDiff": -6,
-          "oppositePrice": -104,
+          "oppositePrice": -108,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5035
+          "market_p": 0.4942
         },
         {
           "id": "prop:makai lemon:Rec yds:Over:37.5",
@@ -1857,7 +1857,7 @@
           "line": 43.5,
           "label": "Woody Marks over 43.5 Rush yds",
           "card_label": "Woody Marks \u00b7 over 43.5 rushing yards",
-          "p": 0.545,
+          "p": 0.482,
           "modelP": 0.482,
           "normalP": 0.5,
           "mu": 42.349,
@@ -1865,30 +1865,30 @@
           "sigmaSource": "player",
           "sigmaN": 13,
           "modelLine": 43.5,
-          "pLine": 39.5,
+          "pLine": 43.5,
           "center": 43.5,
           "center_kind": "mean",
           "season": "Over in 6 of 13",
-          "price": -115,
-          "book": "betparx",
-          "price_str": "-115 betparx \u00b7 nearest line 39.5 (model 43.5, -4)",
-          "asof": "Dec 24, 1:52 PM ET",
-          "priced": true,
+          "price": null,
+          "book": null,
+          "price_str": "No price in the snapshot",
+          "asof": null,
+          "priced": false,
           "direction": "over",
-          "rating": 55,
-          "flags": "nearest line, not the model line",
+          "rating": 48,
+          "flags": "getoddy snapshot line is 52.5",
           "confidence": "",
           "model_edge_pct": 0.0,
           "defense": "PHI",
           "espnId": "4429059",
           "value": {
-            "implied": 0.5349,
-            "devig": 0.523,
-            "edge": 0.022,
-            "ev": 0.0189,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": false,
+            "implied": null,
+            "devig": null,
+            "edge": null,
+            "ev": null,
+            "vigRemoved": false,
+            "value": null,
+            "mismatch": null,
             "tag": null,
             "gap": null
           },
@@ -1946,13 +1946,7 @@
               "breakout": 3.0
             }
           },
-          "boost": 1.0,
-          "bookLine": 39.5,
-          "lineDiff": -4,
-          "oppositePrice": 105,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.523
+          "boost": 1.0
         },
         {
           "id": "prop:nico collins:Receptions:Over:5.5",
@@ -1977,10 +1971,10 @@
           "center": 5.7,
           "center_kind": "mean",
           "season": "Over in 5 of 12",
-          "price": 130,
+          "price": 125,
           "book": "theScore Bet",
-          "price_str": "+130 theScore Bet \u00b7 nearest line 4.5 (model 5.5, -1)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price_str": "+125 theScore Bet \u00b7 nearest line 4.5 (model 5.5, -1)",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 66,
@@ -1990,18 +1984,18 @@
           "defense": "PHI",
           "espnId": "4258173",
           "value": {
-            "implied": 0.4348,
-            "devig": 0.4256,
-            "edge": 0.2324,
-            "ev": 0.5134,
+            "implied": 0.4444,
+            "devig": 0.4427,
+            "edge": 0.2153,
+            "ev": 0.4805,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.23239324657052413,
-              "ratio": 1.5460280991735538,
-              "bookProb": 0.4256067534294759,
+              "edge": 0.21528912725499755,
+              "ratio": 1.4862973568281939,
+              "bookProb": 0.4427108727450025,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -2060,10 +2054,10 @@
           "boost": 1.0,
           "bookLine": 4.5,
           "lineDiff": -1,
-          "oppositePrice": -142,
+          "oppositePrice": -127,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4256
+          "market_p": 0.4427
         },
         {
           "id": "prop:tank bigsby:Rush yds:Over:18.5",
@@ -2196,10 +2190,10 @@
           "center": 10.0,
           "center_kind": "mean",
           "season": "Under in 5 of 13",
-          "price": -100,
+          "price": 107,
           "book": "ProphetX",
-          "price_str": "-100 ProphetX \u00b7 nearest line 11.5 (model 10.5, +1)",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price_str": "+107 ProphetX \u00b7 nearest line 11.5 (model 10.5, +1)",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 48,
@@ -2209,10 +2203,10 @@
           "defense": "PHI",
           "espnId": "4429059",
           "value": {
-            "implied": 0.5,
-            "devig": 0.4884,
-            "edge": -0.0064,
-            "ev": -0.036,
+            "implied": 0.4831,
+            "devig": 0.482,
+            "edge": 0.0,
+            "ev": -0.0023,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -2276,10 +2270,10 @@
           "boost": 1.0,
           "bookLine": 11.5,
           "lineDiff": 1,
-          "oppositePrice": -110,
+          "oppositePrice": -108,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4884
+          "market_p": 0.482
         },
         {
           "id": "prop:devonta smith:Rec yds:Over:83.5",
@@ -2400,10 +2394,10 @@
           "center": 3.6,
           "center_kind": "mean",
           "season": "Over in 5 of 14",
-          "price": 139,
-          "book": "ProphetX",
-          "price_str": "+139 ProphetX",
-          "asof": "Dec 24, 1:52 PM ET",
+          "price": 137,
+          "book": "Novig",
+          "price_str": "+137 Novig",
+          "asof": "Dec 24, 4:52 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 44,
@@ -2413,10 +2407,10 @@
           "defense": "PHI",
           "espnId": "4686422",
           "value": {
-            "implied": 0.4184,
-            "devig": 0.4059,
-            "edge": 0.0331,
-            "ev": 0.0492,
+            "implied": 0.4219,
+            "devig": 0.4122,
+            "edge": 0.0268,
+            "ev": 0.0404,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -2474,8 +2468,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -158,
-          "market_p": 0.4059
+          "oppositePrice": -151,
+          "market_p": 0.4122
         },
         {
           "id": "prop:nico collins:Rec yds:Over:77.5",
@@ -2590,19 +2584,19 @@
           "center": 21.0,
           "center_kind": "implied points",
           "season": "5-9",
-          "price": -300,
+          "price": -296,
           "book": "DraftKings",
-          "price_str": "-300 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-296 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 70,
           "flags": "",
           "value": {
-            "implied": 0.75,
-            "devig": 0.7297,
-            "edge": -0.0257,
-            "ev": -0.0613,
+            "implied": 0.7475,
+            "devig": 0.7291,
+            "edge": -0.0251,
+            "ev": -0.0582,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -2613,7 +2607,7 @@
           "boost": 1.0,
           "oppositePrice": 260,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.7297
+          "market_p": 0.7291
         },
         {
           "id": "ml:PHI",
@@ -2630,19 +2624,19 @@
           "center": 14.5,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": 244,
+          "price": 241,
           "book": "DraftKings",
-          "price_str": "+244 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+241 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 30,
           "flags": "",
           "value": {
-            "implied": 0.2907,
-            "devig": 0.2845,
-            "edge": 0.0115,
-            "ev": 0.0182,
+            "implied": 0.2933,
+            "devig": 0.2867,
+            "edge": 0.0093,
+            "ev": 0.0094,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -2651,9 +2645,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": -272,
+          "oppositePrice": -270,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.2845
+          "market_p": 0.2867
         }
       ],
       "safe_overlap_cards": [
@@ -4982,7 +4976,7 @@
       "kickoffUtc": "2026-12-25T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -4992,22 +4986,22 @@
         "marginSource": "board",
         "boardMargin": 3.7,
         "win_prob_model": 0.6152,
-        "awayPoints": 22.5,
-        "homePoints": 26.0,
+        "awayPoints": 22.25,
+        "homePoints": 25.25,
         "note": "Win chance is the board pWin, the same number as the pre-kickoff board, not a sportsbook price."
       },
       "market": {
         "moneyline": {
           "GB": {
-            "price": 145,
+            "price": 142,
             "book": "DraftKings"
           },
           "CHI": {
-            "price": -173,
+            "price": -169,
             "book": "DraftKings"
           }
         },
-        "spread": "GB +3.5 -119 at DraftKings, CHI -3.5 -101 at DraftKings"
+        "spread": "GB +3 -102 at DraftKings, CHI -3 -118 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -8402,22 +8396,22 @@
           "label": "Packers moneyline",
           "card_label": "Packers moneyline",
           "p": 0.3848,
-          "center": 22.5,
+          "center": 22.2,
           "center_kind": "implied points",
           "season": "8-6",
-          "price": 145,
+          "price": 142,
           "book": "DraftKings",
-          "price_str": "+145 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+142 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 38,
           "flags": "",
           "value": {
-            "implied": 0.4082,
-            "devig": 0.3918,
-            "edge": -0.007,
-            "ev": -0.0572,
+            "implied": 0.4132,
+            "devig": 0.3968,
+            "edge": -0.012,
+            "ev": -0.0688,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -8427,8 +8421,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -173,
-          "market_p": 0.3918
+          "oppositePrice": -169,
+          "market_p": 0.3968
         },
         {
           "id": "ml:CHI",
@@ -8442,22 +8436,22 @@
           "label": "Bears moneyline",
           "card_label": "Bears moneyline",
           "p": 0.6152,
-          "center": 26.0,
+          "center": 25.2,
           "center_kind": "implied points",
           "season": "11-3",
-          "price": -173,
+          "price": -169,
           "book": "DraftKings",
-          "price_str": "-173 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-169 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 62,
           "flags": "",
           "value": {
-            "implied": 0.6337,
-            "devig": 0.6082,
-            "edge": 0.007,
-            "ev": -0.0292,
+            "implied": 0.6283,
+            "devig": 0.6032,
+            "edge": 0.012,
+            "ev": -0.0208,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -8467,8 +8461,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 145,
-          "market_p": 0.6082
+          "oppositePrice": 142,
+          "market_p": 0.6032
         }
       ],
       "safe_overlap_cards": [
@@ -12528,7 +12522,7 @@
       "kickoffUtc": "2026-12-25T21:30Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -12545,11 +12539,11 @@
       "market": {
         "moneyline": {
           "BUF": {
-            "price": -179,
+            "price": -180,
             "book": "DraftKings"
           },
           "DEN": {
-            "price": 150,
+            "price": 151,
             "book": "DraftKings"
           }
         },
@@ -16511,19 +16505,19 @@
           "center": 27.8,
           "center_kind": "implied points",
           "season": "12-2",
-          "price": -179,
+          "price": -180,
           "book": "DraftKings",
-          "price_str": "-179 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-180 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 59,
           "flags": "",
           "value": {
-            "implied": 0.6416,
-            "devig": 0.616,
-            "edge": -0.0282,
-            "ev": -0.0838,
+            "implied": 0.6429,
+            "devig": 0.6174,
+            "edge": -0.0296,
+            "ev": -0.0856,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -16533,8 +16527,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 150,
-          "market_p": 0.616
+          "oppositePrice": 151,
+          "market_p": 0.6174
         },
         {
           "id": "ml:DEN",
@@ -16551,19 +16545,19 @@
           "center": 24.8,
           "center_kind": "implied points",
           "season": "11-3",
-          "price": 150,
+          "price": 151,
           "book": "DraftKings",
-          "price_str": "+150 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+151 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 41,
           "flags": "",
           "value": {
-            "implied": 0.4,
-            "devig": 0.384,
-            "edge": 0.0282,
-            "ev": 0.0305,
+            "implied": 0.3984,
+            "devig": 0.3826,
+            "edge": 0.0296,
+            "ev": 0.0346,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -16573,8 +16567,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -179,
-          "market_p": 0.384
+          "oppositePrice": -180,
+          "market_p": 0.3826
         }
       ],
       "safe_overlap_cards": [
@@ -22124,7 +22118,7 @@
       "kickoffUtc": "2026-12-26T01:15Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -22153,7 +22147,7 @@
       },
       "resolved": [],
       "gaps": [
-        "14 legs had no book price"
+        "11 legs had no book price"
       ],
       "dropped": [
         {
@@ -22215,6 +22209,11 @@
           "team": "SEA",
           "reason": "not on the active roster",
           "label": "Jadarian Price"
+        },
+        {
+          "player": "Zach Charbonnet",
+          "team": "SEA",
+          "reason": "Out"
         }
       ],
       "legs": [
@@ -23211,108 +23210,6 @@
           "priceSource": "nearest-line",
           "source": "nearest-line",
           "market_p": 0.5
-        },
-        {
-          "id": "prop:zach charbonnet:Receptions:Over:1.5",
-          "kind": "prop",
-          "player": "Zach Charbonnet",
-          "team": "SEA",
-          "pos": "RB",
-          "market": "Receptions",
-          "side": "Over",
-          "line": 1.5,
-          "label": "Zach Charbonnet over 1.5 Receptions",
-          "card_label": "Zach Charbonnet \u00b7 over 1.5 Receptions",
-          "p": 0.552,
-          "modelP": 0.552,
-          "normalP": 0.558,
-          "mu": 1.6791,
-          "sigma": 1.36,
-          "sigmaSource": "shrunk",
-          "sigmaN": 7,
-          "modelLine": 1.5,
-          "pLine": 1.5,
-          "center": 1.7,
-          "center_kind": "mean",
-          "season": "Over in 4 of 7",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 55,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 13.3,
-          "defense": "LAR",
-          "espnId": "4426385",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.3664043591239952,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.3664043591239952
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.98,
-              "offense": 1.0,
-              "defense": 0.98,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 2.491,
-              "volatility": 6.357,
-              "sharpe": 0.392,
-              "upsideCapture": 0.394,
-              "downsideCapture": -0.33,
-              "beta": 0.413,
-              "skew": 0.898,
-              "tailRate": 0.267,
-              "qbCorrelation": -0.22
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 5,
-              "signals": {
-                "redZoneShare": 0.325,
-                "inside10Share": 0.318,
-                "snapShareRising": true,
-                "opportunitiesRising": true
-              },
-              "flags": [],
-              "negative": {},
-              "opponent": "LAR"
-            },
-            "scores": {
-              "signal": 0.3664043591239952,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.020000000000000018,
-              "stocks": 0.392,
-              "breakout": 5.0
-            }
-          },
-          "boost": 1.0
         },
         {
           "id": "prop:rashid shaheed:Receptions:Over:1.5",
@@ -24724,108 +24621,6 @@
           "market_p": 0.5033
         },
         {
-          "id": "prop:zach charbonnet:Rec yds:Over:11.5",
-          "kind": "prop",
-          "player": "Zach Charbonnet",
-          "team": "SEA",
-          "pos": "RB",
-          "market": "Rec yds",
-          "side": "Over",
-          "line": 11.5,
-          "label": "Zach Charbonnet over 11.5 Rec yds",
-          "card_label": "Zach Charbonnet \u00b7 over 11.5 receiving yards",
-          "p": 0.484,
-          "modelP": 0.484,
-          "normalP": 0.51,
-          "mu": 11.0,
-          "sigma": 12.41,
-          "sigmaSource": "shrunk",
-          "sigmaN": 7,
-          "modelLine": 11.5,
-          "pLine": 11.5,
-          "center": 11.8,
-          "center_kind": "mean",
-          "season": "Over in 3 of 7",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 48,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": 2.6,
-          "defense": "LAR",
-          "espnId": "4426385",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.3664043591239952,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.3664043591239952
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.98,
-              "offense": 1.0,
-              "defense": 0.98,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 2.491,
-              "volatility": 6.357,
-              "sharpe": 0.392,
-              "upsideCapture": 0.394,
-              "downsideCapture": -0.33,
-              "beta": 0.413,
-              "skew": 0.898,
-              "tailRate": 0.267,
-              "qbCorrelation": -0.22
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 5,
-              "signals": {
-                "redZoneShare": 0.325,
-                "inside10Share": 0.318,
-                "snapShareRising": true,
-                "opportunitiesRising": true
-              },
-              "flags": [],
-              "negative": {},
-              "opponent": "LAR"
-            },
-            "scores": {
-              "signal": 0.3664043591239952,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.020000000000000018,
-              "stocks": 0.392,
-              "breakout": 5.0
-            }
-          },
-          "boost": 1.0
-        },
-        {
           "id": "prop:konata mumpfield:Rec yds:Over:27.5",
           "kind": "prop",
           "player": "Konata Mumpfield",
@@ -25399,108 +25194,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:zach charbonnet:Rush yds:Under:57.5",
-          "kind": "prop",
-          "player": "Zach Charbonnet",
-          "team": "SEA",
-          "pos": "RB",
-          "market": "Rush yds",
-          "side": "Under",
-          "line": 57.5,
-          "label": "Zach Charbonnet under 57.5 Rush yds",
-          "card_label": "Zach Charbonnet \u00b7 under 57.5 rushing yards",
-          "p": 0.395,
-          "modelP": 0.395,
-          "normalP": 0.501,
-          "mu": 65.4252,
-          "sigma": 29.66,
-          "sigmaSource": "shrunk",
-          "sigmaN": 7,
-          "modelLine": 57.5,
-          "pLine": 57.5,
-          "center": 57.4,
-          "center_kind": "mean",
-          "season": "Under in 1 of 7",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "under",
-          "rating": 40,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": -0.2,
-          "defense": "LAR",
-          "espnId": "4426385",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.3664043591239952,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.3664043591239952
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.98,
-              "offense": 1.0,
-              "defense": 0.98,
-              "primary": "rushYds"
-            },
-            "stocks": {
-              "meanExcess": 2.491,
-              "volatility": 6.357,
-              "sharpe": 0.392,
-              "upsideCapture": 0.394,
-              "downsideCapture": -0.33,
-              "beta": 0.413,
-              "skew": 0.898,
-              "tailRate": 0.267,
-              "qbCorrelation": -0.22
-            },
-            "breakout": {
-              "ranked": true,
-              "metadataOnly": false,
-              "position": "RB",
-              "score": 5,
-              "signals": {
-                "redZoneShare": 0.325,
-                "inside10Share": 0.318,
-                "snapShareRising": true,
-                "opportunitiesRising": true
-              },
-              "flags": [],
-              "negative": {},
-              "opponent": "LAR"
-            },
-            "scores": {
-              "signal": 0.3664043591239952,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.020000000000000018,
-              "stocks": 0.392,
-              "breakout": 5.0
-            }
-          },
-          "boost": 1.0
-        },
-        {
           "id": "ml:LAR",
           "kind": "ml",
           "player": "Rams moneyline",
@@ -25518,7 +25211,7 @@
           "price": 174,
           "book": "DraftKings",
           "price_str": "+174 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 35,
@@ -25558,7 +25251,7 @@
           "price": -208,
           "book": "DraftKings",
           "price_str": "-208 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 65,
@@ -25584,35 +25277,35 @@
       "safe_overlap_cards": [
         {
           "label": "3-LEG PARLAY 1",
-          "score": 61,
+          "score": 65,
           "legs": [
-            "prop:emanuel wilson:Receptions:Under:1.5",
-            "prop:kyren williams:Receptions:Under:3.5",
-            "prop:tutu atwell:Receptions:Under:1.5"
+            "prop:konata mumpfield:Receptions:Under:2.5",
+            "prop:jaxon smith njigba:Rec yds:Over:104.5",
+            "prop:emanuel wilson:Receptions:Under:1.5"
           ],
-          "combined": 0.0858,
-          "independent": 0.0977,
+          "combined": 0.2935,
+          "independent": 0.3019,
           "all_priced": false,
           "payout": null,
           "implied": null,
           "correlations": [
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Kyren Williams under 3.5 Receptions",
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Emanuel Wilson under 1.5 Receptions",
               "r": -0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
             },
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Tutu Atwell under 1.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Kyren Williams under 3.5 Receptions",
-              "b": "Tutu Atwell under 1.5 Receptions",
+              "a": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "b": "Emanuel Wilson under 1.5 Receptions",
               "r": 0.0,
               "n": "no paired rule",
               "rule": null
@@ -25621,79 +25314,79 @@
         },
         {
           "label": "3-LEG PARLAY 2",
-          "score": 60,
+          "score": 61,
           "legs": [
-            "prop:emanuel wilson:Receptions:Under:1.5",
-            "prop:kyren williams:Receptions:Under:3.5",
+            "prop:konata mumpfield:Receptions:Under:2.5",
+            "prop:jaxon smith njigba:Rec yds:Over:104.5",
             "prop:cooper kupp:Receptions:Under:2.5"
           ],
-          "combined": 0.1594,
-          "independent": 0.176,
+          "combined": 0.2694,
+          "independent": 0.276,
           "all_priced": false,
           "payout": null,
           "implied": null,
           "correlations": [
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Kyren Williams under 3.5 Receptions",
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Cooper Kupp under 2.5 Receptions",
               "r": -0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
             },
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
+              "a": "Jaxon Smith-Njigba over 104.5 Rec yds",
               "b": "Cooper Kupp under 2.5 Receptions",
               "r": 0.0,
               "n": "no paired rule",
               "rule": null
-            },
-            {
-              "a": "Kyren Williams under 3.5 Receptions",
-              "b": "Cooper Kupp under 2.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
             }
           ]
         },
         {
           "label": "2-LEG PARLAY 1",
-          "score": 63,
+          "score": 66,
           "legs": [
-            "prop:emanuel wilson:Receptions:Under:1.5",
-            "prop:kyren williams:Receptions:Under:3.5"
+            "prop:konata mumpfield:Receptions:Under:2.5",
+            "prop:jaxon smith njigba:Rec yds:Over:104.5"
           ],
-          "combined": 0.282,
-          "independent": 0.2998,
+          "combined": 0.4702,
+          "independent": 0.4702,
           "all_priced": false,
           "payout": null,
           "implied": null,
           "correlations": [
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Kyren Williams under 3.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
             }
           ]
         },
         {
           "label": "2-LEG PARLAY 2",
-          "score": 61,
+          "score": 66,
           "legs": [
-            "prop:emanuel wilson:Receptions:Under:1.5",
-            "prop:tutu atwell:Receptions:Under:1.5"
+            "prop:konata mumpfield:Receptions:Under:2.5",
+            "prop:emanuel wilson:Receptions:Under:1.5"
           ],
-          "combined": 0.1933,
-          "independent": 0.2093,
+          "combined": 0.4544,
+          "independent": 0.468,
           "all_priced": false,
           "payout": null,
           "implied": null,
           "correlations": [
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Tutu Atwell under 1.5 Receptions",
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Emanuel Wilson under 1.5 Receptions",
               "r": -0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
@@ -25702,32 +25395,53 @@
         },
         {
           "label": "4-LEG PARLAY",
-          "score": 60,
+          "score": 61,
           "legs": [
+            "prop:konata mumpfield:Receptions:Under:2.5",
+            "prop:jaxon smith njigba:Rec yds:Over:104.5",
             "prop:emanuel wilson:Receptions:Under:1.5",
-            "prop:kyren williams:Receptions:Under:3.5",
-            "prop:tutu atwell:Receptions:Under:1.5",
             "prop:cooper kupp:Receptions:Under:2.5"
           ],
-          "combined": 0.0435,
-          "independent": 0.0574,
+          "combined": 0.1679,
+          "independent": 0.1772,
           "all_priced": false,
           "payout": null,
           "implied": null,
           "correlations": [
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Kyren Williams under 3.5 Receptions",
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Emanuel Wilson under 1.5 Receptions",
               "r": -0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
             },
             {
-              "a": "Emanuel Wilson under 1.5 Receptions",
-              "b": "Tutu Atwell under 1.5 Receptions",
+              "a": "Konata Mumpfield under 2.5 Receptions",
+              "b": "Cooper Kupp under 2.5 Receptions",
               "r": -0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
+            },
+            {
+              "a": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "b": "Emanuel Wilson under 1.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "Jaxon Smith-Njigba over 104.5 Rec yds",
+              "b": "Cooper Kupp under 2.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
             },
             {
               "a": "Emanuel Wilson under 1.5 Receptions",
@@ -25735,27 +25449,6 @@
               "r": 0.0,
               "n": "no paired rule",
               "rule": null
-            },
-            {
-              "a": "Kyren Williams under 3.5 Receptions",
-              "b": "Tutu Atwell under 1.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            },
-            {
-              "a": "Kyren Williams under 3.5 Receptions",
-              "b": "Cooper Kupp under 2.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Tutu Atwell under 1.5 Receptions",
-              "b": "Cooper Kupp under 2.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
             }
           ]
         }
@@ -25773,7 +25466,6 @@
         "prop:cooper kupp:Receptions:Under:2.5|prop:kyren williams:Receptions:Under:3.5": -0.12,
         "prop:kyren williams:Receptions:Under:3.5|prop:tory horton:Receptions:Under:1.5": -0.12,
         "prop:jaxon smith njigba:Receptions:Over:6.5|prop:kyren williams:Receptions:Under:3.5": 0.12,
-        "prop:kyren williams:Receptions:Under:3.5|prop:zach charbonnet:Receptions:Over:1.5": 0.12,
         "prop:kyren williams:Receptions:Under:3.5|prop:rashid shaheed:Receptions:Over:1.5": 0.12,
         "prop:aj barner:Receptions:Under:2.5|prop:kyren williams:Receptions:Under:3.5": -0.12,
         "prop:kyren williams:Rec yds:Under:17.5|prop:kyren williams:Receptions:Under:3.5": 0.7461,
@@ -25782,7 +25474,6 @@
         "prop:cooper kupp:Receptions:Under:2.5|prop:tutu atwell:Receptions:Under:1.5": -0.12,
         "prop:tory horton:Receptions:Under:1.5|prop:tutu atwell:Receptions:Under:1.5": -0.12,
         "prop:jaxon smith njigba:Receptions:Over:6.5|prop:tutu atwell:Receptions:Under:1.5": 0.12,
-        "prop:tutu atwell:Receptions:Under:1.5|prop:zach charbonnet:Receptions:Over:1.5": 0.12,
         "prop:rashid shaheed:Receptions:Over:1.5|prop:tutu atwell:Receptions:Under:1.5": 0.12,
         "prop:aj barner:Receptions:Under:2.5|prop:tutu atwell:Receptions:Under:1.5": -0.12,
         "prop:konata mumpfield:Receptions:Under:2.5|prop:tutu atwell:Receptions:Under:1.5": -0.1608,
@@ -25819,7 +25510,6 @@
         "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:tutu atwell:Rec yds:Under:17.5": 0.18,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:jaxon smith njigba:Rec yds:Over:104.5": 0.0526,
         "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:rashid shaheed:Rec yds:Over:15.5": -0.0458,
-        "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:zach charbonnet:Rec yds:Over:11.5": -0.0145,
         "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:konata mumpfield:Rec yds:Over:27.5": -0.18,
         "prop:cj daniels:Rec yds:Under:11.5|prop:jaxon smith njigba:Rec yds:Over:104.5": 0.18,
         "prop:colby parkinson:Rec yds:Over:19.5|prop:jaxon smith njigba:Rec yds:Over:104.5": -0.18,
@@ -25832,7 +25522,6 @@
         "prop:blake corum:Receptions:Under:1.5|prop:jaxon smith njigba:Receptions:Over:6.5": 0.12,
         "prop:jaxon smith njigba:Receptions:Over:6.5|prop:tyler higbee:Receptions:Over:2.5": -0.12,
         "prop:sam darnold:Pass yds:Over:189.5|prop:sam darnold:Rush yds:Under:14.5": -0.0941,
-        "prop:sam darnold:Pass yds:Over:189.5|prop:zach charbonnet:Receptions:Over:1.5": 0.1,
         "prop:rashid shaheed:Receptions:Over:1.5|prop:sam darnold:Pass yds:Over:189.5": 0.3054,
         "prop:sam darnold:Pass yds:Over:189.5|prop:tory horton:Rec yds:Under:14.5": -0.509,
         "prop:aj barner:Receptions:Under:2.5|prop:sam darnold:Pass yds:Over:189.5": -0.4474,
@@ -25840,10 +25529,8 @@
         "prop:aj barner:Rec yds:Under:19.5|prop:sam darnold:Pass yds:Over:189.5": -0.4739,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:sam darnold:Pass yds:Over:189.5": -0.3417,
         "prop:rashid shaheed:Rec yds:Over:15.5|prop:sam darnold:Pass yds:Over:189.5": 0.3041,
-        "prop:sam darnold:Pass yds:Over:189.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.14,
         "prop:matthew stafford:Pass yds:Under:195.5|prop:sam darnold:Pass yds:Over:189.5": 0.15,
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:sam darnold:Pass yds:Over:189.5": 0.0148,
-        "prop:sam darnold:Pass yds:Over:189.5|prop:zach charbonnet:Rush yds:Under:57.5": 0.12,
         "ml:SEA|prop:sam darnold:Pass yds:Over:189.5": 0.0117,
         "prop:tory horton:Rec yds:Under:14.5|prop:tyler higbee:Rec yds:Under:26.5": -0.18,
         "prop:emanuel wilson:Rec yds:Under:13.5|prop:tyler higbee:Rec yds:Under:26.5": -0.18,
@@ -25852,17 +25539,10 @@
         "prop:tyler higbee:Rec yds:Under:26.5|prop:tyler higbee:Receptions:Over:2.5": -0.693,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:tyler higbee:Rec yds:Under:26.5": -0.18,
         "prop:rashid shaheed:Rec yds:Over:15.5|prop:tyler higbee:Rec yds:Under:26.5": 0.18,
-        "prop:tyler higbee:Rec yds:Under:26.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.18,
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tyler higbee:Rec yds:Under:26.5": -0.0819,
         "prop:matthew stafford:Pass yds:Under:195.5|prop:tyler higbee:Rec yds:Under:26.5": 0.639,
         "prop:cj daniels:Rec yds:Under:11.5|prop:tyler higbee:Rec yds:Under:26.5": -0.1,
         "ml:LAR|prop:tyler higbee:Rec yds:Under:26.5": 0.1541,
-        "prop:konata mumpfield:Receptions:Under:2.5|prop:zach charbonnet:Receptions:Over:1.5": 0.12,
-        "prop:colby parkinson:Receptions:Under:3.5|prop:zach charbonnet:Receptions:Over:1.5": 0.12,
-        "prop:blake corum:Receptions:Under:1.5|prop:zach charbonnet:Receptions:Over:1.5": 0.12,
-        "prop:tyler higbee:Receptions:Over:2.5|prop:zach charbonnet:Receptions:Over:1.5": -0.12,
-        "prop:zach charbonnet:Rec yds:Over:11.5|prop:zach charbonnet:Receptions:Over:1.5": 0.4758,
-        "prop:zach charbonnet:Receptions:Over:1.5|prop:zach charbonnet:Rush yds:Under:57.5": 0.2055,
         "prop:aj barner:Receptions:Under:2.5|prop:rashid shaheed:Receptions:Over:1.5": 0.1136,
         "prop:konata mumpfield:Receptions:Under:2.5|prop:rashid shaheed:Receptions:Over:1.5": 0.12,
         "prop:colby parkinson:Receptions:Under:3.5|prop:rashid shaheed:Receptions:Over:1.5": 0.12,
@@ -25875,7 +25555,6 @@
         "prop:tory horton:Rec yds:Under:14.5|prop:tutu atwell:Rec yds:Under:17.5": -0.18,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:tory horton:Rec yds:Under:14.5": 0.1258,
         "prop:rashid shaheed:Rec yds:Over:15.5|prop:tory horton:Rec yds:Under:14.5": 0.0609,
-        "prop:tory horton:Rec yds:Under:14.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.08,
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tory horton:Rec yds:Under:14.5": 0.18,
         "prop:cj daniels:Rec yds:Under:11.5|prop:tory horton:Rec yds:Under:14.5": -0.18,
         "prop:colby parkinson:Rec yds:Over:19.5|prop:tory horton:Rec yds:Under:14.5": 0.18,
@@ -25903,7 +25582,6 @@
         "prop:kyren williams:Rec yds:Under:17.5|prop:tutu atwell:Rec yds:Under:17.5": -0.3059,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:kyren williams:Rec yds:Under:17.5": -0.18,
         "prop:kyren williams:Rec yds:Under:17.5|prop:rashid shaheed:Rec yds:Over:15.5": 0.18,
-        "prop:kyren williams:Rec yds:Under:17.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.18,
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:kyren williams:Rec yds:Under:17.5": -0.083,
         "prop:kyren williams:Rec yds:Under:17.5|prop:matthew stafford:Pass yds:Under:195.5": 0.4442,
         "prop:cj daniels:Rec yds:Under:11.5|prop:kyren williams:Rec yds:Under:17.5": -0.08,
@@ -25921,7 +25599,6 @@
         "ml:SEA|prop:blake corum:Rush yds:Over:59.5": -0.22,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:tutu atwell:Rec yds:Under:17.5": -0.18,
         "prop:rashid shaheed:Rec yds:Over:15.5|prop:tutu atwell:Rec yds:Under:17.5": 0.18,
-        "prop:tutu atwell:Rec yds:Under:17.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.18,
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tutu atwell:Rec yds:Under:17.5": 0.0703,
         "prop:matthew stafford:Pass yds:Under:195.5|prop:tutu atwell:Rec yds:Under:17.5": 0.0328,
         "prop:cj daniels:Rec yds:Under:11.5|prop:tutu atwell:Rec yds:Under:17.5": -0.16,
@@ -25930,20 +25607,14 @@
         "prop:blake corum:Receptions:Under:1.5|prop:matthew stafford:Pass yds:Under:195.5": 0.2376,
         "prop:matthew stafford:Pass yds:Under:195.5|prop:tyler higbee:Receptions:Over:2.5": -0.6175,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:rashid shaheed:Rec yds:Over:15.5": 0.0299,
-        "prop:cooper kupp:Rec yds:Under:24.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.3045,
         "prop:cooper kupp:Rec yds:Under:24.5|prop:konata mumpfield:Rec yds:Over:27.5": 0.18,
         "prop:cj daniels:Rec yds:Under:11.5|prop:cooper kupp:Rec yds:Under:24.5": -0.18,
         "prop:colby parkinson:Rec yds:Over:19.5|prop:cooper kupp:Rec yds:Under:24.5": 0.18,
         "ml:SEA|prop:cooper kupp:Rec yds:Under:24.5": 0.1662,
-        "prop:rashid shaheed:Rec yds:Over:15.5|prop:zach charbonnet:Rec yds:Over:11.5": -0.08,
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:rashid shaheed:Rec yds:Over:15.5": -0.18,
         "prop:cj daniels:Rec yds:Under:11.5|prop:rashid shaheed:Rec yds:Over:15.5": 0.18,
         "prop:colby parkinson:Rec yds:Over:19.5|prop:rashid shaheed:Rec yds:Over:15.5": -0.18,
         "ml:SEA|prop:rashid shaheed:Rec yds:Over:15.5": 0.0237,
-        "prop:konata mumpfield:Rec yds:Over:27.5|prop:zach charbonnet:Rec yds:Over:11.5": -0.18,
-        "prop:cj daniels:Rec yds:Under:11.5|prop:zach charbonnet:Rec yds:Over:11.5": 0.18,
-        "prop:colby parkinson:Rec yds:Over:19.5|prop:zach charbonnet:Rec yds:Over:11.5": -0.18,
-        "prop:zach charbonnet:Rec yds:Over:11.5|prop:zach charbonnet:Rush yds:Under:57.5": -0.0792,
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:matthew stafford:Pass yds:Under:195.5": -0.3223,
         "prop:cj daniels:Rec yds:Under:11.5|prop:konata mumpfield:Rec yds:Over:27.5": 0.16,
         "prop:colby parkinson:Rec yds:Over:19.5|prop:konata mumpfield:Rec yds:Over:27.5": -0.1899,
@@ -25959,8 +25630,6 @@
         "ml:SEA|prop:kyren williams:Rush yds:Under:41.5": 0.22,
         "ml:LAR|prop:emanuel wilson:Rush yds:Under:50.5": 0.22,
         "ml:SEA|prop:emanuel wilson:Rush yds:Under:50.5": -0.4906,
-        "ml:LAR|prop:zach charbonnet:Rush yds:Under:57.5": 0.22,
-        "ml:SEA|prop:zach charbonnet:Rush yds:Under:57.5": -0.4963,
         "ml:LAR|ml:SEA": 0.0
       },
       "corrDetail": {
@@ -26018,12 +25687,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:emanuel wilson:Receptions:Under:1.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:emanuel wilson:Receptions:Under:1.5|prop:rashid shaheed:Receptions:Over:1.5": {
           "r": 0.0,
@@ -26110,12 +25773,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:emanuel wilson:Receptions:Under:1.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:emanuel wilson:Receptions:Under:1.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.0,
           "rule": null,
@@ -26152,12 +25809,6 @@
           "n": 10,
           "scope": "same-player",
           "empirical": 0.2416
-        },
-        "prop:emanuel wilson:Receptions:Under:1.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "ml:LAR|prop:emanuel wilson:Receptions:Under:1.5": {
           "r": 0.0,
@@ -26218,12 +25869,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:kyren williams:Receptions:Under:3.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
         },
         "prop:kyren williams:Receptions:Under:3.5|prop:rashid shaheed:Receptions:Over:1.5": {
           "r": 0.12,
@@ -26310,12 +25955,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:kyren williams:Receptions:Under:3.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:kyren williams:Receptions:Under:3.5": {
           "r": 0.0,
           "rule": null,
@@ -26349,12 +25988,6 @@
           "empirical": 0.4101
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:kyren williams:Receptions:Under:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:kyren williams:Receptions:Under:3.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -26413,12 +26046,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:tutu atwell:Receptions:Under:1.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
         },
         "prop:rashid shaheed:Receptions:Over:1.5|prop:tutu atwell:Receptions:Under:1.5": {
           "r": 0.12,
@@ -26508,12 +26135,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:tutu atwell:Receptions:Under:1.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tutu atwell:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
@@ -26546,12 +26167,6 @@
           "scope": "same-team"
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:tutu atwell:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:tutu atwell:Receptions:Under:1.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -26607,12 +26222,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:cooper kupp:Receptions:Under:2.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:cooper kupp:Receptions:Under:2.5|prop:rashid shaheed:Receptions:Over:1.5": {
           "r": 0.0546,
@@ -26701,12 +26310,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:cooper kupp:Receptions:Under:2.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cooper kupp:Receptions:Under:2.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.0,
           "rule": null,
@@ -26738,12 +26341,6 @@
           "scope": "opposing"
         },
         "prop:cooper kupp:Receptions:Under:2.5|prop:emanuel wilson:Rush yds:Under:50.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:cooper kupp:Receptions:Under:2.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -26792,12 +26389,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:tory horton:Receptions:Under:1.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:rashid shaheed:Receptions:Over:1.5|prop:tory horton:Receptions:Under:1.5": {
           "r": 0.1029,
@@ -26886,12 +26477,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:tory horton:Receptions:Under:1.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tory horton:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
@@ -26923,12 +26508,6 @@
           "scope": "opposing"
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:tory horton:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:tory horton:Receptions:Under:1.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -26971,12 +26550,6 @@
           "rule": "opposing_pass_catcher_yards",
           "n": "structural",
           "scope": "opposing"
-        },
-        "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:rashid shaheed:Receptions:Over:1.5": {
           "r": 0.0,
@@ -27067,13 +26640,6 @@
           "scope": "same-team",
           "empirical": 0.0304
         },
-        "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": -0.0145,
-          "rule": "rb_wr_rec_yards",
-          "n": 7,
-          "scope": "same-team",
-          "empirical": 0.0603
-        },
         "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -27110,12 +26676,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jaxon smith njigba:Rec yds:Over:104.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:jaxon smith njigba:Rec yds:Over:104.5": {
           "r": 0.0,
           "rule": null,
@@ -27147,12 +26707,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:jaxon smith njigba:Receptions:Over:6.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:jaxon smith njigba:Receptions:Over:6.5|prop:rashid shaheed:Receptions:Over:1.5": {
           "r": 0.2517,
@@ -27240,12 +26794,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jaxon smith njigba:Receptions:Over:6.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:jaxon smith njigba:Receptions:Over:6.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.0,
           "rule": null,
@@ -27282,12 +26830,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jaxon smith njigba:Receptions:Over:6.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:jaxon smith njigba:Receptions:Over:6.5": {
           "r": 0.0,
           "rule": null,
@@ -27312,12 +26854,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:sam darnold:Rush yds:Under:14.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:rashid shaheed:Receptions:Over:1.5|prop:sam darnold:Rush yds:Under:14.5": {
           "r": 0.0,
@@ -27403,12 +26939,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:sam darnold:Rush yds:Under:14.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:sam darnold:Rush yds:Under:14.5": {
           "r": 0.0,
           "rule": null,
@@ -27445,12 +26975,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:sam darnold:Rush yds:Under:14.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:sam darnold:Rush yds:Under:14.5": {
           "r": 0.0,
           "rule": null,
@@ -27468,12 +26992,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:sam darnold:Pass yds:Over:189.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.1,
-          "rule": "qb_pass_rb_receptions",
-          "n": "structural",
-          "scope": "same-team"
         },
         "prop:rashid shaheed:Receptions:Over:1.5|prop:sam darnold:Pass yds:Over:189.5": {
           "r": 0.3054,
@@ -27566,12 +27084,6 @@
           "scope": "same-team",
           "empirical": 0.2274
         },
-        "prop:sam darnold:Pass yds:Over:189.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.14,
-          "rule": "qb_pass_rb_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:sam darnold:Pass yds:Over:189.5": {
           "r": 0.0,
           "rule": null,
@@ -27609,12 +27121,6 @@
           "scope": "same-team",
           "empirical": 0.0787
         },
-        "prop:sam darnold:Pass yds:Over:189.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.12,
-          "rule": "rb_rush_qb_pass",
-          "n": "structural",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:sam darnold:Pass yds:Over:189.5": {
           "r": 0.0,
           "rule": null,
@@ -27627,12 +27133,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": -0.0961
-        },
-        "prop:tyler higbee:Rec yds:Under:26.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:rashid shaheed:Receptions:Over:1.5|prop:tyler higbee:Rec yds:Under:26.5": {
           "r": 0.0,
@@ -27720,12 +27220,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:tyler higbee:Rec yds:Under:26.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tyler higbee:Rec yds:Under:26.5": {
           "r": -0.0819,
           "rule": "te_wr_rec_yards",
@@ -27764,12 +27258,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:tyler higbee:Rec yds:Under:26.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:tyler higbee:Rec yds:Under:26.5": {
           "r": 0.1541,
           "rule": "te_rec_team_margin",
@@ -27782,152 +27270,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:rashid shaheed:Receptions:Over:1.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:tory horton:Rec yds:Under:14.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:aj barner:Receptions:Under:2.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:konata mumpfield:Receptions:Under:2.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:emanuel wilson:Rec yds:Under:13.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:colby parkinson:Receptions:Under:3.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:kyren williams:Rec yds:Under:17.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:aj barner:Rec yds:Under:19.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:blake corum:Rush yds:Over:59.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:tutu atwell:Rec yds:Under:17.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:blake corum:Receptions:Under:1.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:tyler higbee:Receptions:Over:2.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": -0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:cooper kupp:Rec yds:Under:24.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:rashid shaheed:Rec yds:Over:15.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:zach charbonnet:Rec yds:Over:11.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.4758,
-          "rule": "same_player_rec_yards_receptions",
-          "n": 7,
-          "scope": "same-player",
-          "empirical": 0.4482
-        },
-        "prop:konata mumpfield:Rec yds:Over:27.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:matthew stafford:Pass yds:Under:195.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:cj daniels:Rec yds:Under:11.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:colby parkinson:Rec yds:Over:19.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:kyren williams:Rush yds:Under:41.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:emanuel wilson:Rush yds:Under:50.5|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:zach charbonnet:Receptions:Over:1.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.2055,
-          "rule": "same_player_rush_receptions",
-          "n": 7,
-          "scope": "same-player",
-          "empirical": -0.5547
-        },
-        "ml:LAR|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:SEA|prop:zach charbonnet:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:rashid shaheed:Receptions:Over:1.5|prop:tory horton:Rec yds:Under:14.5": {
           "r": 0.0,
@@ -28009,12 +27351,6 @@
           "scope": "same-player",
           "empirical": 0.9038
         },
-        "prop:rashid shaheed:Receptions:Over:1.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:rashid shaheed:Receptions:Over:1.5": {
           "r": 0.0,
           "rule": null,
@@ -28046,12 +27382,6 @@
           "scope": "opposing"
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:rashid shaheed:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:rashid shaheed:Receptions:Over:1.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -28145,12 +27475,6 @@
           "scope": "same-team",
           "empirical": 0.0712
         },
-        "prop:tory horton:Rec yds:Under:14.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.08,
-          "rule": "rb_wr_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:tory horton:Rec yds:Under:14.5": {
           "r": 0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -28182,12 +27506,6 @@
           "scope": "opposing"
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:tory horton:Rec yds:Under:14.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:tory horton:Rec yds:Under:14.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -28273,12 +27591,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:aj barner:Receptions:Under:2.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:aj barner:Receptions:Under:2.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.0,
           "rule": null,
@@ -28310,12 +27622,6 @@
           "scope": "opposing"
         },
         "prop:aj barner:Receptions:Under:2.5|prop:emanuel wilson:Rush yds:Under:50.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:aj barner:Receptions:Under:2.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -28395,12 +27701,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:konata mumpfield:Receptions:Under:2.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:konata mumpfield:Receptions:Under:2.5": {
           "r": -0.647,
           "rule": "same_player_rec_yards_receptions",
@@ -28434,12 +27734,6 @@
           "scope": "same-team"
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:konata mumpfield:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:konata mumpfield:Receptions:Under:2.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -28513,12 +27807,6 @@
           "scope": "same-team",
           "empirical": -0.3686
         },
-        "prop:emanuel wilson:Rec yds:Under:13.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:emanuel wilson:Rec yds:Under:13.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -28555,12 +27843,6 @@
           "n": 10,
           "scope": "same-player",
           "empirical": 0.2918
-        },
-        "prop:emanuel wilson:Rec yds:Under:13.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "ml:LAR|prop:emanuel wilson:Rec yds:Under:13.5": {
           "r": 0.0,
@@ -28622,12 +27904,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:colby parkinson:Receptions:Under:3.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:colby parkinson:Receptions:Under:3.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.0,
           "rule": null,
@@ -28661,12 +27937,6 @@
           "scope": "same-team"
         },
         "prop:colby parkinson:Receptions:Under:3.5|prop:emanuel wilson:Rush yds:Under:50.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:colby parkinson:Receptions:Under:3.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -28727,12 +27997,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:kyren williams:Rec yds:Under:17.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:kyren williams:Rec yds:Under:17.5": {
           "r": -0.083,
           "rule": "rb_wr_rec_yards",
@@ -28767,12 +28031,6 @@
           "empirical": 0.6006
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:kyren williams:Rec yds:Under:17.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:kyren williams:Rec yds:Under:17.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -28828,12 +28086,6 @@
           "scope": "same-team",
           "empirical": -0.3107
         },
-        "prop:aj barner:Rec yds:Under:19.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:aj barner:Rec yds:Under:19.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -28865,12 +28117,6 @@
           "scope": "opposing"
         },
         "prop:aj barner:Rec yds:Under:19.5|prop:emanuel wilson:Rush yds:Under:50.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:aj barner:Rec yds:Under:19.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -28920,12 +28166,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:blake corum:Rush yds:Over:59.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:blake corum:Rush yds:Over:59.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.0,
           "rule": null,
@@ -28963,12 +28203,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:blake corum:Rush yds:Over:59.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:blake corum:Rush yds:Over:59.5": {
           "r": 0.3084,
           "rule": "rb_rush_team_margin",
@@ -29001,12 +28235,6 @@
           "scope": "opposing"
         },
         "prop:rashid shaheed:Rec yds:Over:15.5|prop:tutu atwell:Rec yds:Under:17.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:tutu atwell:Rec yds:Under:17.5|prop:zach charbonnet:Rec yds:Over:11.5": {
           "r": 0.18,
           "rule": "opposing_pass_catcher_yards",
           "n": "structural",
@@ -29051,12 +28279,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:tutu atwell:Rec yds:Under:17.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:tutu atwell:Rec yds:Under:17.5": {
           "r": -0.1033,
           "rule": "wr_rec_team_margin",
@@ -29083,12 +28305,6 @@
           "scope": "opposing"
         },
         "prop:blake corum:Receptions:Under:1.5|prop:rashid shaheed:Rec yds:Over:15.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:blake corum:Receptions:Under:1.5|prop:zach charbonnet:Rec yds:Over:11.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -29131,12 +28347,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:blake corum:Receptions:Under:1.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:blake corum:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
@@ -29156,12 +28366,6 @@
           "scope": "opposing"
         },
         "prop:rashid shaheed:Rec yds:Over:15.5|prop:tyler higbee:Receptions:Over:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:tyler higbee:Receptions:Over:2.5|prop:zach charbonnet:Rec yds:Over:11.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -29204,12 +28408,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:tyler higbee:Receptions:Over:2.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:tyler higbee:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -29228,13 +28426,6 @@
           "n": 12,
           "scope": "same-team",
           "empirical": 0.0569
-        },
-        "prop:cooper kupp:Rec yds:Under:24.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.3045,
-          "rule": "rb_wr_rec_yards",
-          "n": 7,
-          "scope": "same-team",
-          "empirical": -0.561
         },
         "prop:cooper kupp:Rec yds:Under:24.5|prop:konata mumpfield:Rec yds:Over:27.5": {
           "r": 0.18,
@@ -29272,12 +28463,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:cooper kupp:Rec yds:Under:24.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:cooper kupp:Rec yds:Under:24.5": {
           "r": 0.0,
           "rule": null,
@@ -29290,12 +28475,6 @@
           "n": 14,
           "scope": "same-team",
           "empirical": -0.3298
-        },
-        "prop:rashid shaheed:Rec yds:Over:15.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": -0.08,
-          "rule": "rb_wr_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
         },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:rashid shaheed:Rec yds:Over:15.5": {
           "r": -0.18,
@@ -29333,12 +28512,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:rashid shaheed:Rec yds:Over:15.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:rashid shaheed:Rec yds:Over:15.5": {
           "r": 0.0,
           "rule": null,
@@ -29351,61 +28524,6 @@
           "n": 12,
           "scope": "same-team",
           "empirical": -0.0406
-        },
-        "prop:konata mumpfield:Rec yds:Over:27.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:matthew stafford:Pass yds:Under:195.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:cj daniels:Rec yds:Under:11.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:colby parkinson:Rec yds:Over:19.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:kyren williams:Rush yds:Under:41.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:emanuel wilson:Rush yds:Under:50.5|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:zach charbonnet:Rec yds:Over:11.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": -0.0792,
-          "rule": "same_player_rush_rec_yards",
-          "n": 7,
-          "scope": "same-player",
-          "empirical": 0.0325
-        },
-        "ml:LAR|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:SEA|prop:zach charbonnet:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:konata mumpfield:Rec yds:Over:27.5|prop:matthew stafford:Pass yds:Under:195.5": {
           "r": -0.3223,
@@ -29434,12 +28552,6 @@
           "scope": "same-team"
         },
         "prop:emanuel wilson:Rush yds:Under:50.5|prop:konata mumpfield:Rec yds:Over:27.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:konata mumpfield:Rec yds:Over:27.5|prop:zach charbonnet:Rush yds:Under:57.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -29484,12 +28596,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:matthew stafford:Pass yds:Under:195.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:matthew stafford:Pass yds:Under:195.5": {
           "r": -0.0824,
           "rule": "qb_pass_team_margin",
@@ -29521,12 +28627,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:cj daniels:Rec yds:Under:11.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:cj daniels:Rec yds:Under:11.5": {
           "r": -0.12,
           "rule": "wr_rec_team_margin",
@@ -29551,12 +28651,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:colby parkinson:Rec yds:Over:19.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:colby parkinson:Rec yds:Over:19.5": {
           "r": 0.0315,
           "rule": "te_rec_team_margin",
@@ -29576,12 +28670,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:kyren williams:Rush yds:Under:41.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "ml:LAR|prop:kyren williams:Rush yds:Under:41.5": {
           "r": -0.2461,
           "rule": "rb_rush_team_margin",
@@ -29595,12 +28683,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:emanuel wilson:Rush yds:Under:50.5|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "ml:LAR|prop:emanuel wilson:Rush yds:Under:50.5": {
           "r": 0.22,
           "rule": "opposing_rb_rush_margin",
@@ -29613,19 +28695,6 @@
           "n": 10,
           "scope": "same-team",
           "empirical": 0.659
-        },
-        "ml:LAR|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": 0.22,
-          "rule": "opposing_rb_rush_margin",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "ml:SEA|prop:zach charbonnet:Rush yds:Under:57.5": {
-          "r": -0.4963,
-          "rule": "rb_rush_team_margin",
-          "n": 7,
-          "scope": "same-team",
-          "empirical": 0.7434
         },
         "ml:LAR|ml:SEA": {
           "r": 0.0,
@@ -29647,7 +28716,7 @@
       "kickoffUtc": "2026-12-26T21:30Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -29664,15 +28733,15 @@
       "market": {
         "moneyline": {
           "CIN": {
-            "price": -384,
+            "price": -398,
             "book": "DraftKings"
           },
           "IND": {
-            "price": 305,
+            "price": 315,
             "book": "DraftKings"
           }
         },
-        "spread": "CIN -7.5 -111 at DraftKings, IND +7.5 -108 at DraftKings"
+        "spread": "CIN -7.5 -115 at DraftKings, IND +7.5 -104 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -33476,19 +32545,19 @@
           "center": 30.5,
           "center_kind": "implied points",
           "season": "9-5",
-          "price": -384,
+          "price": -398,
           "book": "DraftKings",
-          "price_str": "-384 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-398 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 68,
           "flags": "",
           "value": {
-            "implied": 0.7934,
-            "devig": 0.7627,
-            "edge": -0.0785,
-            "ev": -0.1376,
+            "implied": 0.7992,
+            "devig": 0.7683,
+            "edge": -0.0841,
+            "ev": -0.1439,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -33498,8 +32567,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 305,
-          "market_p": 0.7627
+          "oppositePrice": 315,
+          "market_p": 0.7683
         },
         {
           "id": "ml:IND",
@@ -33516,27 +32585,27 @@
           "center": 23.0,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": 305,
+          "price": 315,
           "book": "DraftKings",
-          "price_str": "+305 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+315 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 32,
           "flags": "",
           "value": {
-            "implied": 0.2469,
-            "devig": 0.2373,
-            "edge": 0.0785,
-            "ev": 0.279,
+            "implied": 0.241,
+            "devig": 0.2317,
+            "edge": 0.0841,
+            "ev": 0.3106,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "mismatch",
             "gap": {
-              "edge": 0.07845202040015697,
-              "ratio": 1.3305358677685952,
-              "bookProb": 0.23734797959984305,
+              "edge": 0.08413976833976838,
+              "ratio": 1.3632033333333335,
+              "bookProb": 0.23166023166023164,
               "vigRemoved": true,
               "likely": false,
               "big": false
@@ -33545,8 +32614,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -384,
-          "market_p": 0.2373
+          "oppositePrice": -398,
+          "market_p": 0.2317
         }
       ],
       "safe_overlap_cards": [
@@ -38510,7 +37579,7 @@
       "kickoffUtc": "2026-12-27T01:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -38527,11 +37596,11 @@
       "market": {
         "moneyline": {
           "WAS": {
-            "price": 268,
+            "price": 266,
             "book": "DraftKings"
           },
           "MIN": {
-            "price": -332,
+            "price": -329,
             "book": "DraftKings"
           }
         },
@@ -41883,19 +40952,19 @@
           "center": 17.8,
           "center_kind": "implied points",
           "season": "6-7",
-          "price": 268,
+          "price": 266,
           "book": "DraftKings",
-          "price_str": "+268 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+266 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
           "flags": "",
           "value": {
-            "implied": 0.2717,
-            "devig": 0.2612,
-            "edge": 0.0334,
-            "ev": 0.0841,
+            "implied": 0.2732,
+            "devig": 0.2627,
+            "edge": 0.0319,
+            "ev": 0.0782,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -41905,8 +40974,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -332,
-          "market_p": 0.2612
+          "oppositePrice": -329,
+          "market_p": 0.2627
         },
         {
           "id": "ml:MIN",
@@ -41923,19 +40992,19 @@
           "center": 24.8,
           "center_kind": "implied points",
           "season": "10-4",
-          "price": -332,
+          "price": -329,
           "book": "DraftKings",
-          "price_str": "-332 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-329 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 71,
           "flags": "",
           "value": {
-            "implied": 0.7685,
-            "devig": 0.7388,
-            "edge": -0.0334,
-            "ev": -0.0821,
+            "implied": 0.7669,
+            "devig": 0.7373,
+            "edge": -0.0319,
+            "ev": -0.0802,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -41945,8 +41014,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 268,
-          "market_p": 0.7388
+          "oppositePrice": 266,
+          "market_p": 0.7373
         }
       ],
       "safe_overlap_cards": [
@@ -46003,7 +45072,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -46020,11 +45089,11 @@
       "market": {
         "moneyline": {
           "ARI": {
-            "price": 227,
+            "price": 237,
             "book": "DraftKings"
           },
           "NO": {
-            "price": -277,
+            "price": -291,
             "book": "DraftKings"
           }
         },
@@ -49355,19 +48424,19 @@
           "center": 19.0,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": 227,
+          "price": 237,
           "book": "DraftKings",
-          "price_str": "+227 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+237 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 30,
           "flags": "",
           "value": {
-            "implied": 0.3058,
-            "devig": 0.2939,
-            "edge": 0.0087,
-            "ev": -0.0105,
+            "implied": 0.2967,
+            "devig": 0.2851,
+            "edge": 0.0175,
+            "ev": 0.0198,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -49377,8 +48446,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -277,
-          "market_p": 0.2939
+          "oppositePrice": -291,
+          "market_p": 0.2851
         },
         {
           "id": "ml:NO",
@@ -49395,19 +48464,19 @@
           "center": 25.5,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": -277,
+          "price": -291,
           "book": "DraftKings",
-          "price_str": "-277 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-291 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 70,
           "flags": "",
           "value": {
-            "implied": 0.7347,
-            "devig": 0.7061,
-            "edge": -0.0087,
-            "ev": -0.0508,
+            "implied": 0.7442,
+            "devig": 0.7149,
+            "edge": -0.0175,
+            "ev": -0.0629,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -49417,8 +48486,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 227,
-          "market_p": 0.7061
+          "oppositePrice": 237,
+          "market_p": 0.7149
         }
       ],
       "safe_overlap_cards": [
@@ -53215,7 +52284,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -53232,11 +52301,11 @@
       "market": {
         "moneyline": {
           "CAR": {
-            "price": -151,
+            "price": -150,
             "book": "DraftKings"
           },
           "PIT": {
-            "price": 128,
+            "price": 127,
             "book": "DraftKings"
           }
         },
@@ -57306,19 +56375,19 @@
           "center": 22.8,
           "center_kind": "implied points",
           "season": "8-6",
-          "price": -151,
+          "price": -150,
           "book": "DraftKings",
-          "price_str": "-151 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-150 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 60,
           "flags": "",
           "value": {
-            "implied": 0.6016,
-            "devig": 0.5783,
-            "edge": 0.0205,
-            "ev": -0.0046,
+            "implied": 0.6,
+            "devig": 0.5766,
+            "edge": 0.0222,
+            "ev": -0.002,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -57328,8 +56397,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 128,
-          "market_p": 0.5783
+          "oppositePrice": 127,
+          "market_p": 0.5766
         },
         {
           "id": "ml:PIT",
@@ -57346,19 +56415,19 @@
           "center": 19.8,
           "center_kind": "implied points",
           "season": "8-5",
-          "price": 128,
+          "price": 127,
           "book": "DraftKings",
-          "price_str": "+128 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+127 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 40,
           "flags": "",
           "value": {
-            "implied": 0.4386,
-            "devig": 0.4217,
-            "edge": -0.0205,
-            "ev": -0.0853,
+            "implied": 0.4405,
+            "devig": 0.4234,
+            "edge": -0.0222,
+            "ev": -0.0893,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -57368,8 +56437,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -151,
-          "market_p": 0.4217
+          "oppositePrice": -150,
+          "market_p": 0.4234
         }
       ],
       "safe_overlap_cards": [
@@ -63166,7 +62235,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -63183,15 +62252,15 @@
       "market": {
         "moneyline": {
           "CLE": {
-            "price": 126,
+            "price": 135,
             "book": "DraftKings"
           },
           "BAL": {
-            "price": -149,
+            "price": -160,
             "book": "DraftKings"
           }
         },
-        "spread": "CLE +3 -113 at DraftKings, BAL -3 -106 at DraftKings"
+        "spread": "CLE +3 -104 at DraftKings, BAL -3 -115 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -66788,19 +65857,19 @@
           "center": 19.2,
           "center_kind": "implied points",
           "season": "8-6",
-          "price": 126,
+          "price": 135,
           "book": "DraftKings",
-          "price_str": "+126 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+135 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 46,
           "flags": "",
           "value": {
-            "implied": 0.4425,
-            "devig": 0.4251,
-            "edge": 0.031,
-            "ev": 0.0308,
+            "implied": 0.4255,
+            "devig": 0.4088,
+            "edge": 0.0473,
+            "ev": 0.0718,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -66810,8 +65879,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -149,
-          "market_p": 0.4251
+          "oppositePrice": -160,
+          "market_p": 0.4088
         },
         {
           "id": "ml:BAL",
@@ -66828,19 +65897,19 @@
           "center": 22.2,
           "center_kind": "implied points",
           "season": "4-9",
-          "price": -149,
+          "price": -160,
           "book": "DraftKings",
-          "price_str": "-149 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-160 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 54,
           "flags": "",
           "value": {
-            "implied": 0.5984,
-            "devig": 0.5749,
-            "edge": -0.031,
-            "ev": -0.0911,
+            "implied": 0.6154,
+            "devig": 0.5912,
+            "edge": -0.0473,
+            "ev": -0.1162,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -66850,8 +65919,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 126,
-          "market_p": 0.5749
+          "oppositePrice": 135,
+          "market_p": 0.5912
         }
       ],
       "safe_overlap_cards": [
@@ -71338,7 +70407,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -71355,11 +70424,11 @@
       "market": {
         "moneyline": {
           "LAC": {
-            "price": -210,
+            "price": -209,
             "book": "DraftKings"
           },
           "MIA": {
-            "price": 176,
+            "price": 175,
             "book": "DraftKings"
           }
         },
@@ -74841,19 +73910,19 @@
           "center": 23.5,
           "center_kind": "implied points",
           "season": "2-12",
-          "price": -210,
+          "price": -209,
           "book": "DraftKings",
-          "price_str": "-210 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-209 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 65,
           "flags": "",
           "value": {
-            "implied": 0.6774,
-            "devig": 0.6515,
-            "edge": -0.0014,
-            "ev": -0.0403,
+            "implied": 0.6764,
+            "devig": 0.6504,
+            "edge": -0.0003,
+            "ev": -0.0388,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -74863,8 +73932,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 176,
-          "market_p": 0.6515
+          "oppositePrice": 175,
+          "market_p": 0.6504
         },
         {
           "id": "ml:MIA",
@@ -74881,19 +73950,19 @@
           "center": 19.0,
           "center_kind": "implied points",
           "season": "1-13",
-          "price": 176,
+          "price": 175,
           "book": "DraftKings",
-          "price_str": "+176 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+175 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 35,
           "flags": "",
           "value": {
-            "implied": 0.3623,
-            "devig": 0.3485,
-            "edge": 0.0014,
-            "ev": -0.0343,
+            "implied": 0.3636,
+            "devig": 0.3496,
+            "edge": 0.0003,
+            "ev": -0.0378,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -74903,8 +73972,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -210,
-          "market_p": 0.3485
+          "oppositePrice": -209,
+          "market_p": 0.3496
         }
       ],
       "safe_overlap_cards": [
@@ -79429,7 +78498,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:32 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 8:32 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -79446,15 +78515,15 @@
       "market": {
         "moneyline": {
           "NE": {
-            "price": 124,
+            "price": 127,
             "book": "DraftKings"
           },
           "NYJ": {
-            "price": -147,
+            "price": -150,
             "book": "DraftKings"
           }
         },
-        "spread": "NE +3 -116 at DraftKings, NYJ -3 -104 at DraftKings"
+        "spread": "NE +3 -114 at DraftKings, NYJ -3 -106 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -83338,19 +82407,19 @@
           "center": 19.2,
           "center_kind": "implied points",
           "season": "8-6",
-          "price": 124,
+          "price": 127,
           "book": "DraftKings",
-          "price_str": "+124 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+127 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 46,
           "flags": "",
           "value": {
-            "implied": 0.4464,
-            "devig": 0.4286,
-            "edge": 0.0363,
-            "ev": 0.0414,
+            "implied": 0.4405,
+            "devig": 0.4234,
+            "edge": 0.0415,
+            "ev": 0.0553,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -83360,8 +82429,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -147,
-          "market_p": 0.4286
+          "oppositePrice": -150,
+          "market_p": 0.4234
         },
         {
           "id": "ml:NYJ",
@@ -83378,19 +82447,19 @@
           "center": 22.2,
           "center_kind": "implied points",
           "season": "5-9",
-          "price": -147,
+          "price": -150,
           "book": "DraftKings",
-          "price_str": "-147 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-150 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 54,
           "flags": "",
           "value": {
-            "implied": 0.5951,
-            "devig": 0.5714,
-            "edge": -0.0363,
-            "ev": -0.1009,
+            "implied": 0.6,
+            "devig": 0.5766,
+            "edge": -0.0415,
+            "ev": -0.1082,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -83400,8 +82469,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 124,
-          "market_p": 0.5714
+          "oppositePrice": 127,
+          "market_p": 0.5766
         }
       ],
       "safe_overlap_cards": [
@@ -88972,7 +88041,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -88989,11 +88058,11 @@
       "market": {
         "moneyline": {
           "TB": {
-            "price": -153,
+            "price": -152,
             "book": "DraftKings"
           },
           "ATL": {
-            "price": 129,
+            "price": 128,
             "book": "DraftKings"
           }
         },
@@ -92137,19 +91206,19 @@
           "center": 22.8,
           "center_kind": "implied points",
           "season": "5-9",
-          "price": -153,
+          "price": -152,
           "book": "DraftKings",
-          "price_str": "-153 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-152 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 60,
           "flags": "",
           "value": {
-            "implied": 0.6047,
-            "devig": 0.5807,
-            "edge": 0.0222,
-            "ev": -0.003,
+            "implied": 0.6032,
+            "devig": 0.579,
+            "edge": 0.0239,
+            "ev": -0.0005,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -92159,8 +91228,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 129,
-          "market_p": 0.5807
+          "oppositePrice": 128,
+          "market_p": 0.579
         },
         {
           "id": "ml:ATL",
@@ -92177,19 +91246,19 @@
           "center": 19.8,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": 129,
+          "price": 128,
           "book": "DraftKings",
-          "price_str": "+129 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+128 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 40,
           "flags": "",
           "value": {
-            "implied": 0.4367,
-            "devig": 0.4193,
-            "edge": -0.0222,
-            "ev": -0.0906,
+            "implied": 0.4386,
+            "devig": 0.421,
+            "edge": -0.0239,
+            "ev": -0.0946,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -92199,8 +91268,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -153,
-          "market_p": 0.4193
+          "oppositePrice": -152,
+          "market_p": 0.421
         }
       ],
       "safe_overlap_cards": [
@@ -95827,7 +94896,7 @@
       "kickoffUtc": "2026-12-27T21:05Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -95848,7 +94917,7 @@
             "book": "DraftKings"
           },
           "LV": {
-            "price": -154,
+            "price": -153,
             "book": "DraftKings"
           }
         },
@@ -99313,15 +98382,15 @@
           "price": 130,
           "book": "DraftKings",
           "price_str": "+130 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 44,
           "flags": "",
           "value": {
             "implied": 0.4348,
-            "devig": 0.4176,
-            "edge": 0.0233,
+            "devig": 0.4183,
+            "edge": 0.0226,
             "ev": 0.0141,
             "vigRemoved": true,
             "value": true,
@@ -99332,8 +98401,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -154,
-          "market_p": 0.4176
+          "oppositePrice": -153,
+          "market_p": 0.4183
         },
         {
           "id": "ml:LV",
@@ -99350,19 +98419,19 @@
           "center": 27.2,
           "center_kind": "implied points",
           "season": "5-9",
-          "price": -154,
+          "price": -153,
           "book": "DraftKings",
-          "price_str": "-154 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-153 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 56,
           "flags": "",
           "value": {
-            "implied": 0.6063,
-            "devig": 0.5824,
-            "edge": -0.0233,
-            "ev": -0.0778,
+            "implied": 0.6047,
+            "devig": 0.5817,
+            "edge": -0.0226,
+            "ev": -0.0755,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -99373,7 +98442,7 @@
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
           "oppositePrice": 130,
-          "market_p": 0.5824
+          "market_p": 0.5817
         }
       ],
       "safe_overlap_cards": [
@@ -103670,7 +102739,7 @@
       "kickoffUtc": "2026-12-27T21:25Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:42 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 8:42 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -103687,15 +102756,15 @@
       "market": {
         "moneyline": {
           "SF": {
-            "price": -182,
+            "price": -177,
             "book": "DraftKings"
           },
           "KC": {
-            "price": 152,
+            "price": 148,
             "book": "DraftKings"
           }
         },
-        "spread": "SF -3 -117 at DraftKings, KC +3 -102 at DraftKings"
+        "spread": "SF -3 -114 at DraftKings, KC +3 -105 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -107698,21 +106767,21 @@
           "center": 25.2,
           "center_kind": "implied points",
           "season": "13-1",
-          "price": -182,
+          "price": -177,
           "book": "DraftKings",
-          "price_str": "-182 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-177 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 62,
           "flags": "",
           "value": {
-            "implied": 0.6454,
-            "devig": 0.6192,
-            "edge": -0.0028,
-            "ev": -0.0449,
+            "implied": 0.639,
+            "devig": 0.6131,
+            "edge": 0.0033,
+            "ev": -0.0354,
             "vigRemoved": true,
-            "value": false,
+            "value": true,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -107720,8 +106789,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 152,
-          "market_p": 0.6192
+          "oppositePrice": 148,
+          "market_p": 0.6131
         },
         {
           "id": "ml:KC",
@@ -107738,21 +106807,21 @@
           "center": 22.2,
           "center_kind": "implied points",
           "season": "9-5",
-          "price": 152,
+          "price": 148,
           "book": "DraftKings",
-          "price_str": "+152 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+148 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 38,
           "flags": "",
           "value": {
-            "implied": 0.3968,
-            "devig": 0.3808,
-            "edge": 0.0028,
-            "ev": -0.0333,
+            "implied": 0.4032,
+            "devig": 0.3869,
+            "edge": -0.0033,
+            "ev": -0.0487,
             "vigRemoved": true,
-            "value": true,
+            "value": false,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -107760,8 +106829,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -182,
-          "market_p": 0.3808
+          "oppositePrice": -177,
+          "market_p": 0.3869
         }
       ],
       "safe_overlap_cards": [
@@ -113540,7 +112609,7 @@
       "kickoffUtc": "2026-12-28T01:20Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:52 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 8:52 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -116972,7 +116041,7 @@
           "price": -204,
           "book": "DraftKings",
           "price_str": "-204 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 65,
@@ -117012,7 +116081,7 @@
           "price": 171,
           "book": "DraftKings",
           "price_str": "+171 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 35,
@@ -121105,7 +120174,7 @@
       "kickoffUtc": "2026-12-29T01:15Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:32 AM ET",
-        "game_asof": "Dec 24, 2:14 PM ET",
+        "game_asof": "Dec 24, 5:03 PM ET",
         "fetched_at": "Dec 24, 8:32 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -121122,11 +120191,11 @@
       "market": {
         "moneyline": {
           "NYG": {
-            "price": 227,
+            "price": 224,
             "book": "DraftKings"
           },
           "DET": {
-            "price": -277,
+            "price": -273,
             "book": "DraftKings"
           }
         },
@@ -124283,19 +123352,19 @@
           "center": 22.2,
           "center_kind": "implied points",
           "season": "8-5",
-          "price": 227,
+          "price": 224,
           "book": "DraftKings",
-          "price_str": "+227 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "+224 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
           "flags": "",
           "value": {
-            "implied": 0.3058,
-            "devig": 0.2939,
-            "edge": -0.0001,
-            "ev": -0.0393,
+            "implied": 0.3086,
+            "devig": 0.2966,
+            "edge": -0.0028,
+            "ev": -0.0481,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -124305,8 +123374,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -277,
-          "market_p": 0.2939
+          "oppositePrice": -273,
+          "market_p": 0.2966
         },
         {
           "id": "ml:DET",
@@ -124323,21 +123392,21 @@
           "center": 28.2,
           "center_kind": "implied points",
           "season": "11-3",
-          "price": -277,
+          "price": -273,
           "book": "DraftKings",
-          "price_str": "-277 DraftKings",
-          "asof": "Dec 24, 2:14 PM ET",
+          "price_str": "-273 DraftKings",
+          "asof": "Dec 24, 5:03 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 71,
           "flags": "",
           "value": {
-            "implied": 0.7347,
-            "devig": 0.7061,
-            "edge": 0.0001,
-            "ev": -0.0389,
+            "implied": 0.7319,
+            "devig": 0.7034,
+            "edge": 0.0028,
+            "ev": -0.0351,
             "vigRemoved": true,
-            "value": false,
+            "value": true,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -124345,8 +123414,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 227,
-          "market_p": 0.7061
+          "oppositePrice": 224,
+          "market_p": 0.7034
         }
       ],
       "safe_overlap_cards": [
