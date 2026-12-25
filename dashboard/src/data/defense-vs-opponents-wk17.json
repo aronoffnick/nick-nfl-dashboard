@@ -1,0 +1,1605 @@
+{
+  "source": "nflverse player stats and schedule, 2026 regular season, weeks before 17. Projection = current-team per-game average \u00d7 shrunk defense factor (k=4, capped 0.75\u20131.35). Touchdowns are rushing plus receiving, not passing. No sportsbook prices. Learning scales from the prior week are applied within \u00b110%.",
+  "defenses": {
+    "ARI": {
+      "QB": {
+        "pprAllowedPerGame": 11.96,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.991,
+        "rushYdsFactor": 0.874,
+        "rushYdsAllowedPerGame": 13.43,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.0,
+        "passYdsAllowedPerGame": 233.36,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 23.59,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.043,
+        "rushYdsFactor": 1.133,
+        "rushYdsAllowedPerGame": 109.64,
+        "recYdsFactor": 0.958,
+        "recYdsAllowedPerGame": 30.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.082
+      },
+      "WR": {
+        "pprAllowedPerGame": 31.69,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.994,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.993,
+        "recYdsAllowedPerGame": 146.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.181
+      },
+      "TE": {
+        "pprAllowedPerGame": 17.15,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.234,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.044,
+        "recYdsAllowedPerGame": 56.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      }
+    },
+    "ATL": {
+      "QB": {
+        "pprAllowedPerGame": 11.47,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.959,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 8.57,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.035,
+        "passYdsAllowedPerGame": 243.79,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 27.31,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.172,
+        "rushYdsFactor": 1.101,
+        "rushYdsAllowedPerGame": 105.86,
+        "recYdsFactor": 1.188,
+        "recYdsAllowedPerGame": 40.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.328
+      },
+      "WR": {
+        "pprAllowedPerGame": 33.56,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.04,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.029,
+        "recYdsAllowedPerGame": 153.43,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.002
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.81,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.978,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.956,
+        "recYdsAllowedPerGame": 50.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.976
+      }
+    },
+    "BAL": {
+      "QB": {
+        "pprAllowedPerGame": 13.23,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.072,
+        "rushYdsFactor": 1.068,
+        "rushYdsAllowedPerGame": 17.43,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.037,
+        "passYdsAllowedPerGame": 244.36,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 19.86,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.913,
+        "rushYdsFactor": 0.916,
+        "rushYdsAllowedPerGame": 83.5,
+        "recYdsFactor": 0.758,
+        "recYdsAllowedPerGame": 22.29,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.959
+      },
+      "WR": {
+        "pprAllowedPerGame": 34.06,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.052,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.088,
+        "recYdsAllowedPerGame": 164.5,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.942
+      },
+      "TE": {
+        "pprAllowedPerGame": 15.06,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.111,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.065,
+        "recYdsAllowedPerGame": 57.64,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      }
+    },
+    "BUF": {
+      "QB": {
+        "pprAllowedPerGame": 12.58,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.031,
+        "rushYdsFactor": 0.957,
+        "rushYdsAllowedPerGame": 15.14,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.061,
+        "passYdsAllowedPerGame": 251.5,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 22.98,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.022,
+        "rushYdsFactor": 0.884,
+        "rushYdsAllowedPerGame": 79.64,
+        "recYdsFactor": 1.137,
+        "recYdsAllowedPerGame": 38.0,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.082
+      },
+      "WR": {
+        "pprAllowedPerGame": 33.44,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.037,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.023,
+        "recYdsAllowedPerGame": 152.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.122
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.62,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.967,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.107,
+        "recYdsAllowedPerGame": 60.5,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "CAR": {
+      "QB": {
+        "pprAllowedPerGame": 13.39,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.082,
+        "rushYdsFactor": 0.982,
+        "rushYdsAllowedPerGame": 15.64,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.065,
+        "passYdsAllowedPerGame": 252.71,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 27.59,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.182,
+        "rushYdsFactor": 1.084,
+        "rushYdsAllowedPerGame": 103.71,
+        "recYdsFactor": 0.997,
+        "recYdsAllowedPerGame": 32.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      },
+      "WR": {
+        "pprAllowedPerGame": 36.88,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.121,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.123,
+        "recYdsAllowedPerGame": 171.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.002
+      },
+      "TE": {
+        "pprAllowedPerGame": 11.94,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.927,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.944,
+        "recYdsAllowedPerGame": 49.36,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.85
+      }
+    },
+    "CHI": {
+      "QB": {
+        "pprAllowedPerGame": 13.41,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.084,
+        "rushYdsFactor": 1.152,
+        "rushYdsAllowedPerGame": 19.14,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.036,
+        "passYdsAllowedPerGame": 243.93,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 21.97,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.987,
+        "rushYdsFactor": 0.964,
+        "rushYdsAllowedPerGame": 89.36,
+        "recYdsFactor": 1.09,
+        "recYdsAllowedPerGame": 36.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.959
+      },
+      "WR": {
+        "pprAllowedPerGame": 33.11,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.029,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.087,
+        "recYdsAllowedPerGame": 164.36,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.002
+      },
+      "TE": {
+        "pprAllowedPerGame": 10.27,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.828,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.855,
+        "recYdsAllowedPerGame": 43.29,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "CIN": {
+      "QB": {
+        "pprAllowedPerGame": 13.84,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.112,
+        "rushYdsFactor": 1.35,
+        "rushYdsAllowedPerGame": 30.71,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.049,
+        "passYdsAllowedPerGame": 247.86,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 20.66,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.941,
+        "rushYdsFactor": 0.969,
+        "rushYdsAllowedPerGame": 89.86,
+        "recYdsFactor": 0.934,
+        "recYdsAllowedPerGame": 29.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.836
+      },
+      "WR": {
+        "pprAllowedPerGame": 32.16,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.006,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.986,
+        "recYdsAllowedPerGame": 145.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.181
+      },
+      "TE": {
+        "pprAllowedPerGame": 15.04,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.109,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.292,
+        "recYdsAllowedPerGame": 73.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "CLE": {
+      "QB": {
+        "pprAllowedPerGame": 9.83,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.853,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 10.29,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.956,
+        "passYdsAllowedPerGame": 219.93,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 21.17,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.959,
+        "rushYdsFactor": 1.069,
+        "rushYdsAllowedPerGame": 102.0,
+        "recYdsFactor": 0.851,
+        "recYdsAllowedPerGame": 26.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.898
+      },
+      "WR": {
+        "pprAllowedPerGame": 29.89,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.951,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.974,
+        "recYdsAllowedPerGame": 142.86,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.882
+      },
+      "TE": {
+        "pprAllowedPerGame": 13.04,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.992,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.959,
+        "recYdsAllowedPerGame": 50.36,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.227
+      }
+    },
+    "DAL": {
+      "QB": {
+        "pprAllowedPerGame": 13.1,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.064,
+        "rushYdsFactor": 1.218,
+        "rushYdsAllowedPerGame": 20.5,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.036,
+        "passYdsAllowedPerGame": 244.14,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 28.02,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.197,
+        "rushYdsFactor": 1.221,
+        "rushYdsAllowedPerGame": 120.21,
+        "recYdsFactor": 1.047,
+        "recYdsAllowedPerGame": 34.29,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      },
+      "WR": {
+        "pprAllowedPerGame": 37.15,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.127,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.068,
+        "recYdsAllowedPerGame": 160.71,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.57,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.964,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.941,
+        "recYdsAllowedPerGame": 49.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.976
+      }
+    },
+    "DEN": {
+      "QB": {
+        "pprAllowedPerGame": 12.19,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.005,
+        "rushYdsFactor": 1.263,
+        "rushYdsAllowedPerGame": 21.43,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.988,
+        "passYdsAllowedPerGame": 229.64,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 22.84,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.017,
+        "rushYdsFactor": 1.041,
+        "rushYdsAllowedPerGame": 98.64,
+        "recYdsFactor": 1.283,
+        "recYdsAllowedPerGame": 44.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.775
+      },
+      "WR": {
+        "pprAllowedPerGame": 26.04,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.857,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.849,
+        "recYdsAllowedPerGame": 119.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.822
+      },
+      "TE": {
+        "pprAllowedPerGame": 16.36,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.187,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.194,
+        "recYdsAllowedPerGame": 66.43,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.227
+      }
+    },
+    "DET": {
+      "QB": {
+        "pprAllowedPerGame": 13.34,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.079,
+        "rushYdsFactor": 1.169,
+        "rushYdsAllowedPerGame": 19.5,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.09,
+        "passYdsAllowedPerGame": 260.29,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 21.17,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.959,
+        "rushYdsFactor": 0.792,
+        "rushYdsAllowedPerGame": 68.64,
+        "recYdsFactor": 1.224,
+        "recYdsAllowedPerGame": 41.64,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.959
+      },
+      "WR": {
+        "pprAllowedPerGame": 35.02,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.076,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.024,
+        "recYdsAllowedPerGame": 152.36,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.062
+      },
+      "TE": {
+        "pprAllowedPerGame": 18.96,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.341,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.239,
+        "recYdsAllowedPerGame": 69.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      }
+    },
+    "GB": {
+      "QB": {
+        "pprAllowedPerGame": 10.4,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.891,
+        "rushYdsFactor": 1.023,
+        "rushYdsAllowedPerGame": 16.5,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.916,
+        "passYdsAllowedPerGame": 208.14,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 25.43,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.107,
+        "rushYdsFactor": 1.137,
+        "rushYdsAllowedPerGame": 110.14,
+        "recYdsFactor": 0.906,
+        "recYdsAllowedPerGame": 28.43,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.328
+      },
+      "WR": {
+        "pprAllowedPerGame": 33.44,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.037,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.969,
+        "recYdsAllowedPerGame": 142.0,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.122
+      },
+      "TE": {
+        "pprAllowedPerGame": 9.77,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.799,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.774,
+        "recYdsAllowedPerGame": 37.71,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "HOU": {
+      "QB": {
+        "pprAllowedPerGame": 11.85,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.983,
+        "rushYdsFactor": 0.887,
+        "rushYdsAllowedPerGame": 13.73,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.961,
+        "passYdsAllowedPerGame": 221.8,
+        "tdFactor": 1.299
+      },
+      "RB": {
+        "pprAllowedPerGame": 21.46,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.968,
+        "rushYdsFactor": 1.027,
+        "rushYdsAllowedPerGame": 96.87,
+        "recYdsFactor": 0.75,
+        "recYdsAllowedPerGame": 21.73,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.967
+      },
+      "WR": {
+        "pprAllowedPerGame": 29.01,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.928,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.008,
+        "recYdsAllowedPerGame": 149.27,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.778
+      },
+      "TE": {
+        "pprAllowedPerGame": 10.19,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.821,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.906,
+        "recYdsAllowedPerGame": 46.87,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "IND": {
+      "QB": {
+        "pprAllowedPerGame": 12.02,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.995,
+        "rushYdsFactor": 1.023,
+        "rushYdsAllowedPerGame": 16.5,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.98,
+        "passYdsAllowedPerGame": 227.21,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 21.86,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.983,
+        "rushYdsFactor": 1.107,
+        "rushYdsAllowedPerGame": 106.57,
+        "recYdsFactor": 1.045,
+        "recYdsAllowedPerGame": 34.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.836
+      },
+      "WR": {
+        "pprAllowedPerGame": 31.4,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.987,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.001,
+        "recYdsAllowedPerGame": 148.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.002
+      },
+      "TE": {
+        "pprAllowedPerGame": 13.08,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.994,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.901,
+        "recYdsAllowedPerGame": 46.43,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      }
+    },
+    "JAX": {
+      "QB": {
+        "pprAllowedPerGame": 12.29,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.012,
+        "rushYdsFactor": 1.055,
+        "rushYdsAllowedPerGame": 17.14,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.997,
+        "passYdsAllowedPerGame": 232.21,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 16.31,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.79,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 62.71,
+        "recYdsFactor": 0.939,
+        "recYdsAllowedPerGame": 29.79,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "WR": {
+        "pprAllowedPerGame": 34.75,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.069,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.115,
+        "recYdsAllowedPerGame": 169.71,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.822
+      },
+      "TE": {
+        "pprAllowedPerGame": 9.66,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.792,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.75,
+        "recYdsAllowedPerGame": 33.64,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.85
+      }
+    },
+    "KC": {
+      "QB": {
+        "pprAllowedPerGame": 10.34,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.887,
+        "rushYdsFactor": 1.034,
+        "rushYdsAllowedPerGame": 16.71,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.909,
+        "passYdsAllowedPerGame": 206.0,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 19.32,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.894,
+        "rushYdsFactor": 0.909,
+        "rushYdsAllowedPerGame": 82.71,
+        "recYdsFactor": 1.025,
+        "recYdsAllowedPerGame": 33.36,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "WR": {
+        "pprAllowedPerGame": 21.95,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.757,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.79,
+        "recYdsAllowedPerGame": 108.0,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "TE": {
+        "pprAllowedPerGame": 16.4,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.19,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.167,
+        "recYdsAllowedPerGame": 64.64,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.227
+      }
+    },
+    "LAC": {
+      "QB": {
+        "pprAllowedPerGame": 12.22,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.007,
+        "rushYdsFactor": 0.756,
+        "rushYdsAllowedPerGame": 11.0,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.035,
+        "passYdsAllowedPerGame": 243.79,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 26.75,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.153,
+        "rushYdsFactor": 1.082,
+        "rushYdsAllowedPerGame": 103.5,
+        "recYdsFactor": 1.02,
+        "recYdsAllowedPerGame": 33.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      },
+      "WR": {
+        "pprAllowedPerGame": 32.59,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.016,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.995,
+        "recYdsAllowedPerGame": 146.93,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.181
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.54,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.962,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.158,
+        "recYdsAllowedPerGame": 64.0,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "LAR": {
+      "QB": {
+        "pprAllowedPerGame": 12.72,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.039,
+        "rushYdsFactor": 1.349,
+        "rushYdsAllowedPerGame": 23.21,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.91,
+        "passYdsAllowedPerGame": 206.29,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 18.79,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.876,
+        "rushYdsFactor": 0.815,
+        "rushYdsAllowedPerGame": 71.36,
+        "recYdsFactor": 1.238,
+        "recYdsAllowedPerGame": 42.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "WR": {
+        "pprAllowedPerGame": 26.68,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.872,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.874,
+        "recYdsAllowedPerGame": 123.86,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.822
+      },
+      "TE": {
+        "pprAllowedPerGame": 9.61,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.789,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.823,
+        "recYdsAllowedPerGame": 41.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "LV": {
+      "QB": {
+        "pprAllowedPerGame": 13.7,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.102,
+        "rushYdsFactor": 1.086,
+        "rushYdsAllowedPerGame": 17.79,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.073,
+        "passYdsAllowedPerGame": 255.07,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 25.29,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.102,
+        "rushYdsFactor": 1.179,
+        "rushYdsAllowedPerGame": 115.21,
+        "recYdsFactor": 0.973,
+        "recYdsAllowedPerGame": 31.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.205
+      },
+      "WR": {
+        "pprAllowedPerGame": 35.74,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.093,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.103,
+        "recYdsAllowedPerGame": 167.36,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      },
+      "TE": {
+        "pprAllowedPerGame": 16.06,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.17,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.048,
+        "recYdsAllowedPerGame": 56.5,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      }
+    },
+    "MIA": {
+      "QB": {
+        "pprAllowedPerGame": 11.25,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.945,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 9.36,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.975,
+        "passYdsAllowedPerGame": 225.79,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 26.27,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.136,
+        "rushYdsFactor": 1.114,
+        "rushYdsAllowedPerGame": 107.43,
+        "recYdsFactor": 1.106,
+        "recYdsAllowedPerGame": 36.71,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.266
+      },
+      "WR": {
+        "pprAllowedPerGame": 30.57,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.967,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.974,
+        "recYdsAllowedPerGame": 142.86,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.002
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.73,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.973,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.941,
+        "recYdsAllowedPerGame": 49.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.102
+      }
+    },
+    "MIN": {
+      "QB": {
+        "pprAllowedPerGame": 9.05,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.804,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 8.0,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.874,
+        "passYdsAllowedPerGame": 195.57,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 19.32,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.894,
+        "rushYdsFactor": 1.03,
+        "rushYdsAllowedPerGame": 97.29,
+        "recYdsFactor": 0.777,
+        "recYdsAllowedPerGame": 23.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.775
+      },
+      "WR": {
+        "pprAllowedPerGame": 26.01,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.856,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.891,
+        "recYdsAllowedPerGame": 127.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "TE": {
+        "pprAllowedPerGame": 10.62,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.849,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.884,
+        "recYdsAllowedPerGame": 45.29,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "NE": {
+      "QB": {
+        "pprAllowedPerGame": 11.83,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.982,
+        "rushYdsFactor": 0.919,
+        "rushYdsAllowedPerGame": 14.36,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.017,
+        "passYdsAllowedPerGame": 238.43,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 22.44,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.003,
+        "rushYdsFactor": 1.008,
+        "rushYdsAllowedPerGame": 94.64,
+        "recYdsFactor": 1.059,
+        "recYdsAllowedPerGame": 34.79,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.021
+      },
+      "WR": {
+        "pprAllowedPerGame": 34.35,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.059,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.047,
+        "recYdsAllowedPerGame": 156.79,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.181
+      },
+      "TE": {
+        "pprAllowedPerGame": 10.83,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.861,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.907,
+        "recYdsAllowedPerGame": 46.86,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "NO": {
+      "QB": {
+        "pprAllowedPerGame": 11.74,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.977,
+        "rushYdsFactor": 1.013,
+        "rushYdsAllowedPerGame": 16.29,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.03,
+        "passYdsAllowedPerGame": 242.14,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 28.29,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.206,
+        "rushYdsFactor": 1.165,
+        "rushYdsAllowedPerGame": 113.57,
+        "recYdsFactor": 1.116,
+        "recYdsAllowedPerGame": 37.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      },
+      "WR": {
+        "pprAllowedPerGame": 29.96,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.952,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.98,
+        "recYdsAllowedPerGame": 144.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.942
+      },
+      "TE": {
+        "pprAllowedPerGame": 14.81,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.096,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.113,
+        "recYdsAllowedPerGame": 60.93,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.227
+      }
+    },
+    "NYG": {
+      "QB": {
+        "pprAllowedPerGame": 12.88,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.05,
+        "rushYdsFactor": 1.35,
+        "rushYdsAllowedPerGame": 25.43,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.94,
+        "passYdsAllowedPerGame": 215.14,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 21.11,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.957,
+        "rushYdsFactor": 1.02,
+        "rushYdsAllowedPerGame": 96.0,
+        "recYdsFactor": 0.877,
+        "recYdsAllowedPerGame": 27.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.959
+      },
+      "WR": {
+        "pprAllowedPerGame": 31.29,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.985,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.943,
+        "recYdsAllowedPerGame": 137.0,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.241
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.77,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.976,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.972,
+        "recYdsAllowedPerGame": 51.29,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.85
+      }
+    },
+    "NYJ": {
+      "QB": {
+        "pprAllowedPerGame": 12.22,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.007,
+        "rushYdsFactor": 0.902,
+        "rushYdsAllowedPerGame": 14.0,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.945,
+        "passYdsAllowedPerGame": 216.86,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 23.18,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.029,
+        "rushYdsFactor": 1.095,
+        "rushYdsAllowedPerGame": 105.14,
+        "recYdsFactor": 0.966,
+        "recYdsAllowedPerGame": 30.93,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.021
+      },
+      "WR": {
+        "pprAllowedPerGame": 29.21,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.934,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.878,
+        "recYdsAllowedPerGame": 124.71,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.122
+      },
+      "TE": {
+        "pprAllowedPerGame": 13.94,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.045,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.141,
+        "recYdsAllowedPerGame": 62.86,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.85
+      }
+    },
+    "PHI": {
+      "QB": {
+        "pprAllowedPerGame": 12.89,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.051,
+        "rushYdsFactor": 1.137,
+        "rushYdsAllowedPerGame": 18.8,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.007,
+        "passYdsAllowedPerGame": 235.2,
+        "tdFactor": 1.299
+      },
+      "RB": {
+        "pprAllowedPerGame": 20.83,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.946,
+        "rushYdsFactor": 1.138,
+        "rushYdsAllowedPerGame": 110.0,
+        "recYdsFactor": 0.75,
+        "recYdsAllowedPerGame": 20.33,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.851
+      },
+      "WR": {
+        "pprAllowedPerGame": 38.25,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.157,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.126,
+        "recYdsAllowedPerGame": 171.4,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.346
+      },
+      "TE": {
+        "pprAllowedPerGame": 10.31,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.828,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.847,
+        "recYdsAllowedPerGame": 42.87,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.806
+      }
+    },
+    "PIT": {
+      "QB": {
+        "pprAllowedPerGame": 10.28,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.882,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 9.43,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.996,
+        "passYdsAllowedPerGame": 232.07,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 22.11,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.992,
+        "rushYdsFactor": 0.836,
+        "rushYdsAllowedPerGame": 73.86,
+        "recYdsFactor": 1.222,
+        "recYdsAllowedPerGame": 41.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.898
+      },
+      "WR": {
+        "pprAllowedPerGame": 29.89,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.95,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.996,
+        "recYdsAllowedPerGame": 147.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "TE": {
+        "pprAllowedPerGame": 10.58,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.846,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.859,
+        "recYdsAllowedPerGame": 43.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.85
+      }
+    },
+    "SEA": {
+      "QB": {
+        "pprAllowedPerGame": 10.08,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.87,
+        "rushYdsFactor": 1.204,
+        "rushYdsAllowedPerGame": 20.21,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 0.823,
+        "passYdsAllowedPerGame": 180.0,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 17.91,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.845,
+        "rushYdsFactor": 0.765,
+        "rushYdsAllowedPerGame": 65.36,
+        "recYdsFactor": 0.863,
+        "recYdsAllowedPerGame": 26.64,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.836
+      },
+      "WR": {
+        "pprAllowedPerGame": 23.53,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.796,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.786,
+        "recYdsAllowedPerGame": 107.21,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "TE": {
+        "pprAllowedPerGame": 11.65,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.91,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.897,
+        "recYdsAllowedPerGame": 46.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      }
+    },
+    "SF": {
+      "QB": {
+        "pprAllowedPerGame": 11.52,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.963,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 6.21,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.024,
+        "passYdsAllowedPerGame": 240.43,
+        "tdFactor": 1.084
+      },
+      "RB": {
+        "pprAllowedPerGame": 18.52,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.867,
+        "rushYdsFactor": 0.833,
+        "rushYdsAllowedPerGame": 73.5,
+        "recYdsFactor": 1.02,
+        "recYdsAllowedPerGame": 33.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.75
+      },
+      "WR": {
+        "pprAllowedPerGame": 33.36,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.035,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.006,
+        "recYdsAllowedPerGame": 148.93,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.062
+      },
+      "TE": {
+        "pprAllowedPerGame": 14.48,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.077,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.081,
+        "recYdsAllowedPerGame": 58.71,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.85
+      }
+    },
+    "TB": {
+      "QB": {
+        "pprAllowedPerGame": 10.61,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 0.904,
+        "rushYdsFactor": 0.75,
+        "rushYdsAllowedPerGame": 9.64,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.022,
+        "passYdsAllowedPerGame": 239.71,
+        "tdFactor": 0.75
+      },
+      "RB": {
+        "pprAllowedPerGame": 20.14,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.923,
+        "rushYdsFactor": 0.911,
+        "rushYdsAllowedPerGame": 82.93,
+        "recYdsFactor": 0.837,
+        "recYdsAllowedPerGame": 25.57,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.959
+      },
+      "WR": {
+        "pprAllowedPerGame": 31.01,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 0.978,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.014,
+        "recYdsAllowedPerGame": 150.5,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.942
+      },
+      "TE": {
+        "pprAllowedPerGame": 15.76,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.152,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.155,
+        "recYdsAllowedPerGame": 63.79,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.227
+      }
+    },
+    "TEN": {
+      "QB": {
+        "pprAllowedPerGame": 16.3,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.27,
+        "rushYdsFactor": 1.218,
+        "rushYdsAllowedPerGame": 20.5,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.125,
+        "passYdsAllowedPerGame": 270.57,
+        "tdFactor": 1.35
+      },
+      "RB": {
+        "pprAllowedPerGame": 22.48,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 1.004,
+        "rushYdsFactor": 0.986,
+        "rushYdsAllowedPerGame": 92.0,
+        "recYdsFactor": 1.011,
+        "recYdsAllowedPerGame": 32.79,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.082
+      },
+      "WR": {
+        "pprAllowedPerGame": 40.6,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.211,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.228,
+        "recYdsAllowedPerGame": 191.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.122
+      },
+      "TE": {
+        "pprAllowedPerGame": 12.29,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 0.948,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 0.868,
+        "recYdsAllowedPerGame": 44.14,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.102
+      }
+    },
+    "WAS": {
+      "QB": {
+        "pprAllowedPerGame": 12.85,
+        "leaguePprPerGame": 12.11,
+        "pprFactor": 1.048,
+        "rushYdsFactor": 0.999,
+        "rushYdsAllowedPerGame": 16.0,
+        "recYdsFactor": null,
+        "recYdsAllowedPerGame": null,
+        "passYdsFactor": 1.089,
+        "passYdsAllowedPerGame": 259.93,
+        "tdFactor": 0.797
+      },
+      "RB": {
+        "pprAllowedPerGame": 20.62,
+        "leaguePprPerGame": 22.36,
+        "pprFactor": 0.94,
+        "rushYdsFactor": 0.915,
+        "rushYdsAllowedPerGame": 83.43,
+        "recYdsFactor": 1.114,
+        "recYdsAllowedPerGame": 37.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 0.775
+      },
+      "WR": {
+        "pprAllowedPerGame": 34.61,
+        "leaguePprPerGame": 31.92,
+        "pprFactor": 1.066,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.026,
+        "recYdsAllowedPerGame": 152.79,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.122
+      },
+      "TE": {
+        "pprAllowedPerGame": 18.34,
+        "leaguePprPerGame": 13.18,
+        "pprFactor": 1.304,
+        "rushYdsFactor": null,
+        "rushYdsAllowedPerGame": null,
+        "recYdsFactor": 1.261,
+        "recYdsAllowedPerGame": 71.07,
+        "passYdsFactor": null,
+        "passYdsAllowedPerGame": null,
+        "tdFactor": 1.35
+      }
+    }
+  }
+}

@@ -1,0 +1,2963 @@
+{
+  "season": 2026,
+  "week": 16,
+  "partial": true,
+  "gamesScored": 1,
+  "gamesOnSlate": 16,
+  "matchedPlayers": 14,
+  "byStat": {
+    "QB:passYds": {
+      "n": 2,
+      "mae": 89.65,
+      "bias": -89.65,
+      "meanPred": 206.15,
+      "meanActual": 116.5,
+      "clearedProjection": 0.0
+    },
+    "QB:rushYds": {
+      "n": 2,
+      "mae": 3.8,
+      "bias": -3.8,
+      "meanPred": 13.8,
+      "meanActual": 10.0,
+      "clearedProjection": 0.0
+    },
+    "RB:rec": {
+      "n": 2,
+      "mae": 0.9,
+      "bias": 0.9,
+      "meanPred": 1.1,
+      "meanActual": 2.0,
+      "clearedProjection": 1.0
+    },
+    "RB:recYds": {
+      "n": 2,
+      "mae": 6.9,
+      "bias": -6.2,
+      "meanPred": 5.7,
+      "meanActual": -0.5,
+      "clearedProjection": 0.5
+    },
+    "RB:rushYds": {
+      "n": 2,
+      "mae": 37.35,
+      "bias": 37.35,
+      "meanPred": 31.15,
+      "meanActual": 68.5,
+      "clearedProjection": 1.0
+    },
+    "TE:rec": {
+      "n": 3,
+      "mae": 1.57,
+      "bias": -1.57,
+      "meanPred": 1.57,
+      "meanActual": 0.0,
+      "clearedProjection": 0.0
+    },
+    "TE:recYds": {
+      "n": 3,
+      "mae": 16.47,
+      "bias": -16.47,
+      "meanPred": 16.47,
+      "meanActual": 0.0,
+      "clearedProjection": 0.0
+    },
+    "TE:rushYds": {
+      "n": 3,
+      "mae": 0.0,
+      "bias": 0.0,
+      "meanPred": 0.0,
+      "meanActual": 0.0,
+      "clearedProjection": 1.0
+    },
+    "WR:rec": {
+      "n": 7,
+      "mae": 1.4,
+      "bias": -0.63,
+      "meanPred": 3.34,
+      "meanActual": 2.71,
+      "clearedProjection": 0.286
+    },
+    "WR:recYds": {
+      "n": 7,
+      "mae": 26.59,
+      "bias": -20.53,
+      "meanPred": 42.96,
+      "meanActual": 22.43,
+      "clearedProjection": 0.143
+    },
+    "WR:rushYds": {
+      "n": 7,
+      "mae": 1.59,
+      "bias": -0.33,
+      "meanPred": 0.76,
+      "meanActual": 0.43,
+      "clearedProjection": 0.571
+    }
+  },
+  "touchdowns": {
+    "anytime": {
+      "n": 14,
+      "predictedRate": 0.182,
+      "actualRate": 0.143,
+      "brier": 0.1189,
+      "bins": [
+        {
+          "lo": 0,
+          "hi": 0.2,
+          "n": 10,
+          "hits": 1,
+          "sumPred": 0.8053537002772697,
+          "predicted": 0.081,
+          "actual": 0.1
+        },
+        {
+          "lo": 0.2,
+          "hi": 0.4,
+          "n": 1,
+          "hits": 0,
+          "sumPred": 0.3363497498636806,
+          "predicted": 0.336,
+          "actual": 0.0
+        },
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "n": 3,
+          "hits": 1,
+          "sumPred": 1.4043714362659914,
+          "predicted": 0.468,
+          "actual": 0.333
+        }
+      ]
+    },
+    "byTier": {
+      "confident": {
+        "n": 7,
+        "hits": 1,
+        "predicted": 0.241
+      },
+      "relativelySafe": {
+        "n": 1,
+        "hits": 1,
+        "predicted": 0.491
+      },
+      "upside": {
+        "n": 5,
+        "hits": 0,
+        "predicted": 0.156
+      }
+    },
+    "bySlot": {
+      "slot": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "boundary": {
+        "n": 0,
+        "hits": 0,
+        "predicted": null
+      },
+      "unknown": {
+        "n": 7,
+        "hits": 1,
+        "predicted": 0.276
+      }
+    }
+  },
+  "coverage": {
+    "compared": 9,
+    "brierBase": 0.1814,
+    "brierAdjusted": 0.1796,
+    "helped": null,
+    "damp": 1
+  },
+  "adjustments": {
+    "projection": {
+      "QB": {
+        "passYds": 0.992,
+        "rushYds": 1.1
+      },
+      "RB": {
+        "rushYds": 1.018,
+        "recYds": 0.962,
+        "rec": 0.961
+      },
+      "WR": {
+        "rushYds": 1.037,
+        "recYds": 1.006,
+        "rec": 1.003
+      },
+      "TE": {
+        "rushYds": 0.9,
+        "recYds": 1.009,
+        "rec": 0.987
+      }
+    },
+    "tdLambda": {
+      "QB": 1.1,
+      "RB": 0.991,
+      "WR": 1.045,
+      "TE": 0.912
+    },
+    "tiers": {
+      "confident": 0.944,
+      "upside": 0.991,
+      "relativelySafe": 0.957
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "scale": 1.1
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "scale": 0.915
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "scale": 0.9
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "scale": 0.967
+      }
+    ],
+    "coverageDamp": 1
+  },
+  "rollup": {
+    "weeks": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "byStat": {
+      "QB:passYds": {
+        "n": 118,
+        "sumPred": 27096.100000000002,
+        "sumActual": 26802.0,
+        "sumAbs": 7289.499999999999
+      },
+      "QB:rushYds": {
+        "n": 118,
+        "sumPred": 1628.6999999999998,
+        "sumActual": 1899.0,
+        "sumAbs": 1473.6999999999998
+      },
+      "QB:td": {
+        "n": 118,
+        "sumPred": 20.86,
+        "sumActual": 24.0,
+        "sumAbs": 36.199999999999996
+      },
+      "RB:rushYds": {
+        "n": 295,
+        "sumPred": 11005.599999999999,
+        "sumActual": 11225.0,
+        "sumAbs": 6103.200000000001
+      },
+      "RB:recYds": {
+        "n": 295,
+        "sumPred": 3684.600000000001,
+        "sumActual": 3524.0,
+        "sumAbs": 2689.600000000001
+      },
+      "RB:rec": {
+        "n": 295,
+        "sumPred": 486.4,
+        "sumActual": 465.0,
+        "sumAbs": 293.4
+      },
+      "RB:td": {
+        "n": 295,
+        "sumPred": 110.14999999999999,
+        "sumActual": 109.0,
+        "sumAbs": 123.62999999999998
+      },
+      "WR:rushYds": {
+        "n": 442,
+        "sumPred": 334.40000000000003,
+        "sumActual": 348.0,
+        "sumAbs": 709.8000000000001
+      },
+      "WR:recYds": {
+        "n": 442,
+        "sumPred": 17203.500000000004,
+        "sumActual": 17321.0,
+        "sumAbs": 10777.899999999998
+      },
+      "WR:rec": {
+        "n": 442,
+        "sumPred": 1269.8000000000002,
+        "sumActual": 1274.0,
+        "sumAbs": 676.1999999999998
+      },
+      "WR:td": {
+        "n": 442,
+        "sumPred": 105.81000000000002,
+        "sumActual": 111.0,
+        "sumAbs": 155.84999999999997
+      },
+      "TE:rushYds": {
+        "n": 236,
+        "sumPred": 17.8,
+        "sumActual": 5.0,
+        "sumAbs": 26.2
+      },
+      "TE:recYds": {
+        "n": 236,
+        "sumPred": 5770.799999999999,
+        "sumActual": 5831.0,
+        "sumAbs": 3634.9999999999995
+      },
+      "TE:rec": {
+        "n": 236,
+        "sumPred": 559.3,
+        "sumActual": 551.0,
+        "sumAbs": 306.5
+      },
+      "TE:td": {
+        "n": 236,
+        "sumPred": 46.84,
+        "sumActual": 42.0,
+        "sumAbs": 67.02
+      }
+    },
+    "tiers": {
+      "confident": {
+        "n": 457,
+        "hits": 138,
+        "sumPred": 146.976
+      },
+      "upside": {
+        "n": 386,
+        "hits": 54,
+        "sumPred": 54.53099999999999
+      },
+      "relativelySafe": {
+        "n": 131,
+        "hits": 38,
+        "sumPred": 40.257000000000005
+      }
+    },
+    "bands": [
+      {
+        "lo": 0,
+        "hi": 0.2,
+        "n": 635,
+        "hits": 95,
+        "sumPred": 60.44395708152498
+      },
+      {
+        "lo": 0.2,
+        "hi": 0.4,
+        "n": 314,
+        "hits": 81,
+        "sumPred": 89.57399967562158
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.6,
+        "n": 109,
+        "hits": 44,
+        "sumPred": 52.739905072267454
+      },
+      {
+        "lo": 0.6,
+        "hi": 1,
+        "n": 33,
+        "hits": 21,
+        "sumPred": 22.67450529788389
+      }
+    ]
+  },
+  "picks": {
+    "n": 0,
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "hitRate": null,
+    "byKey": {},
+    "tiers": {},
+    "bands": [],
+    "winners": {
+      "n": 1,
+      "wins": 1,
+      "losses": 0,
+      "pushes": 0,
+      "hitRate": 1.0
+    },
+    "line": "Saved winners went 1\u20130. Winner picks are recorded and do not move projection scales."
+  },
+  "pickRollup": {
+    "weeks": [
+      16
+    ],
+    "byStat": {},
+    "tiers": {},
+    "bands": []
+  },
+  "lines": [
+    "Week 16 check (1 of 16 games final).",
+    "Anytime chance from expected touchdowns: predicted 18% versus actual 14% on 14 players (Brier 0.1189).",
+    "Touchdown-board tiers that scored: confident 1/7, relatively safe 1/1, upside 0/5.",
+    "Receiver touchdowns by listed slot: slot unknown 1/7.",
+    "Poisson bins: 0\u201320% predicted 8% actual 10% (n=10); 20\u201340% predicted 34% actual 0% (n=1); 40\u201360% predicted 47% actual 33% (n=3).",
+    "Coverage multiplier Brier 0.1796 versus 0.1814 without it on 9 players.",
+    "Next week uses bounded scales: QB passYds \u00d70.99, QB rushYds \u00d71.10, RB rushYds \u00d71.02, RB recYds \u00d70.96, RB rec \u00d70.96, WR rushYds \u00d71.04, WR recYds \u00d71.01, TE rushYds \u00d70.90, TE recYds \u00d71.01, TE rec \u00d70.99, QB TDs \u00d71.10, RB TDs \u00d70.99, WR TDs \u00d71.04, TE TDs \u00d70.91."
+  ],
+  "_feature_block": {
+    "version": 1,
+    "present": true,
+    "season": 2026,
+    "week": 16,
+    "rows": 54,
+    "attached": 54,
+    "missing": 0,
+    "skipped": 0,
+    "caps": {
+      "perFeature": 0.05,
+      "feature": [
+        0.95,
+        1.05
+      ],
+      "combined": [
+        0.9,
+        1.1
+      ],
+      "momentumNet": 0.08,
+      "momentumMultiple": [
+        0.92,
+        1.08
+      ]
+    },
+    "signals": {
+      "signal_score": {
+        "n": 54,
+        "missing": 0,
+        "mean": 2.494706,
+        "hitRate": 0.314815,
+        "baselineHitRate": 0.314815,
+        "lift": 0.189474,
+        "residualLift": 1.981684,
+        "brier": 0.209097,
+        "logLoss": 0.607155,
+        "baselineBrier": 0.215706,
+        "baselineLogLoss": 0.622899,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 19,
+            "hits": 4,
+            "hitRate": 0.210526,
+            "meanValue": 0.162783,
+            "meanResidual": -3.703684
+          },
+          {
+            "label": "mid",
+            "n": 15,
+            "hits": 5,
+            "hitRate": 0.333333,
+            "meanValue": 2.085231,
+            "meanResidual": -14.91
+          },
+          {
+            "label": "high",
+            "n": 20,
+            "hits": 8,
+            "hitRate": 0.4,
+            "meanValue": 5.017139,
+            "meanResidual": -1.722
+          }
+        ],
+        "touchdown": {
+          "n": 14,
+          "hits": 2,
+          "hitRate": 0.142857,
+          "baselineHitRate": 0.142857,
+          "lift": 0.4,
+          "brier": 0.085714,
+          "logLoss": 0.240362,
+          "baselineBrier": 0.122449,
+          "baselineLogLoss": 0.410116,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 5,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 0.154644,
+              "meanResidual": -0.154
+            },
+            {
+              "label": "mid",
+              "n": 4,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 2.081582,
+              "meanResidual": -0.2625
+            },
+            {
+              "label": "high",
+              "n": 5,
+              "hits": 2,
+              "hitRate": 0.4,
+              "meanValue": 5.017139,
+              "meanResidual": 0.132
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendUsage": {
+        "n": 54,
+        "missing": 0,
+        "mean": 0.148148,
+        "hitRate": 0.314815,
+        "baselineHitRate": 0.314815,
+        "lift": -0.057504,
+        "residualLift": -2.285694,
+        "brier": 0.214898,
+        "logLoss": 0.621032,
+        "baselineBrier": 0.215706,
+        "baselineLogLoss": 0.622899,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 23,
+            "hits": 8,
+            "hitRate": 0.347826,
+            "meanValue": -1.0,
+            "meanResidual": -4.770435
+          },
+          {
+            "label": "up",
+            "n": 31,
+            "hits": 9,
+            "hitRate": 0.290323,
+            "meanValue": 1.0,
+            "meanResidual": -7.056129
+          }
+        ],
+        "touchdown": {
+          "n": 14,
+          "hits": 2,
+          "hitRate": 0.142857,
+          "baselineHitRate": 0.142857,
+          "lift": 0.25,
+          "brier": 0.107143,
+          "logLoss": 0.321335,
+          "baselineBrier": 0.122449,
+          "baselineLogLoss": 0.410116,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 6,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -1.0,
+              "meanResidual": -0.27
+            },
+            {
+              "label": "up",
+              "n": 8,
+              "hits": 2,
+              "hitRate": 0.25,
+              "meanValue": 1.0,
+              "meanResidual": 0.0575
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "trendOutput": {
+        "n": 54,
+        "missing": 0,
+        "mean": 0.185185,
+        "hitRate": 0.314815,
+        "baselineHitRate": 0.314815,
+        "lift": 0.071023,
+        "residualLift": 10.530994,
+        "brier": 0.214489,
+        "logLoss": 0.62005,
+        "baselineBrier": 0.215706,
+        "baselineLogLoss": 0.622899,
+        "buckets": [
+          {
+            "label": "down",
+            "n": 22,
+            "hits": 6,
+            "hitRate": 0.272727,
+            "meanValue": -1.0,
+            "meanResidual": -12.323182
+          },
+          {
+            "label": "up",
+            "n": 32,
+            "hits": 11,
+            "hitRate": 0.34375,
+            "meanValue": 1.0,
+            "meanResidual": -1.792188
+          }
+        ],
+        "touchdown": {
+          "n": 14,
+          "hits": 2,
+          "hitRate": 0.142857,
+          "baselineHitRate": 0.142857,
+          "lift": 0.25,
+          "brier": 0.107143,
+          "logLoss": 0.321335,
+          "baselineBrier": 0.122449,
+          "baselineLogLoss": 0.410116,
+          "buckets": [
+            {
+              "label": "down",
+              "n": 6,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -1.0,
+              "meanResidual": -0.268333
+            },
+            {
+              "label": "up",
+              "n": 8,
+              "hits": 2,
+              "hitRate": 0.25,
+              "meanValue": 1.0,
+              "meanResidual": 0.05625
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "momentum": {
+        "n": 54,
+        "missing": 0,
+        "mean": 0.003148,
+        "hitRate": 0.314815,
+        "baselineHitRate": 0.314815,
+        "lift": 0.25,
+        "residualLift": 0.845,
+        "brier": 0.201211,
+        "logLoss": 0.590439,
+        "baselineBrier": 0.215706,
+        "baselineLogLoss": 0.622899,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 12,
+            "hits": 3,
+            "hitRate": 0.25,
+            "meanValue": -0.02,
+            "meanResidual": -4.525
+          },
+          {
+            "label": "mid",
+            "n": 26,
+            "hits": 6,
+            "hitRate": 0.230769,
+            "meanValue": 0.001923,
+            "meanResidual": -8.28
+          },
+          {
+            "label": "high",
+            "n": 16,
+            "hits": 8,
+            "hitRate": 0.5,
+            "meanValue": 0.0225,
+            "meanResidual": -3.68
+          }
+        ],
+        "touchdown": {
+          "n": 14,
+          "hits": 2,
+          "hitRate": 0.142857,
+          "baselineHitRate": 0.142857,
+          "lift": 0.25,
+          "brier": 0.114796,
+          "logLoss": 0.365726,
+          "baselineBrier": 0.122449,
+          "baselineLogLoss": 0.410116,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 3,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.02,
+              "meanResidual": -0.066667
+            },
+            {
+              "label": "mid",
+              "n": 7,
+              "hits": 1,
+              "hitRate": 0.142857,
+              "meanValue": 0.001429,
+              "meanResidual": -0.011429
+            },
+            {
+              "label": "high",
+              "n": 4,
+              "hits": 1,
+              "hitRate": 0.25,
+              "meanValue": 0.0225,
+              "meanResidual": -0.22
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "stocks": {
+        "n": 54,
+        "missing": 0,
+        "mean": 0.06887,
+        "hitRate": 0.314815,
+        "baselineHitRate": 0.314815,
+        "lift": 0.607143,
+        "residualLift": 15.633036,
+        "brier": 0.181353,
+        "logLoss": 0.547611,
+        "baselineBrier": 0.215706,
+        "baselineLogLoss": 0.622899,
+        "buckets": [
+          {
+            "label": "low",
+            "n": 7,
+            "hits": 1,
+            "hitRate": 0.142857,
+            "meanValue": -0.319857,
+            "meanResidual": -12.924286
+          },
+          {
+            "label": "mid",
+            "n": 39,
+            "hits": 10,
+            "hitRate": 0.25641,
+            "meanValue": 0.075436,
+            "meanResidual": -6.657949
+          },
+          {
+            "label": "high",
+            "n": 8,
+            "hits": 6,
+            "hitRate": 0.75,
+            "meanValue": 0.377,
+            "meanResidual": 2.70875
+          }
+        ],
+        "touchdown": {
+          "n": 14,
+          "hits": 2,
+          "hitRate": 0.142857,
+          "baselineHitRate": 0.142857,
+          "lift": 0.5,
+          "brier": 0.1,
+          "logLoss": 0.331223,
+          "baselineBrier": 0.122449,
+          "baselineLogLoss": 0.410116,
+          "buckets": [
+            {
+              "label": "low",
+              "n": 2,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": -0.3175,
+              "meanResidual": -0.385
+            },
+            {
+              "label": "mid",
+              "n": 10,
+              "hits": 1,
+              "hitRate": 0.1,
+              "meanValue": 0.0743,
+              "meanResidual": -0.066
+            },
+            {
+              "label": "high",
+              "n": 2,
+              "hits": 1,
+              "hitRate": 0.5,
+              "meanValue": 0.377,
+              "meanResidual": 0.135
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "breakout": {
+        "n": 8,
+        "missing": 46,
+        "mean": 2.5,
+        "hitRate": 0.75,
+        "baselineHitRate": 0.75,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "mid",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 2.0,
+            "meanResidual": 9.8875
+          },
+          {
+            "label": "high",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 3.0,
+            "meanResidual": 6.315
+          }
+        ],
+        "touchdown": {
+          "n": 2,
+          "hits": 1,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": null,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "mid",
+              "n": 1,
+              "hits": 1,
+              "hitRate": 1.0,
+              "meanValue": 2.0,
+              "meanResidual": 0.85
+            },
+            {
+              "label": "high",
+              "n": 1,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 3.0,
+              "meanResidual": -0.14
+            }
+          ],
+          "missing": 12
+        }
+      },
+      "boost": {
+        "n": 54,
+        "missing": 0,
+        "mean": 1.0,
+        "hitRate": 0.314815,
+        "baselineHitRate": 0.314815,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.215706,
+        "logLoss": 0.622899,
+        "baselineBrier": 0.215706,
+        "baselineLogLoss": 0.622899,
+        "buckets": [
+          {
+            "label": "mid",
+            "n": 54,
+            "hits": 17,
+            "hitRate": 0.314815,
+            "meanValue": 1.0,
+            "meanResidual": -6.082593
+          }
+        ],
+        "touchdown": {
+          "n": 14,
+          "hits": 2,
+          "hitRate": 0.142857,
+          "baselineHitRate": 0.142857,
+          "lift": null,
+          "brier": 0.122449,
+          "logLoss": 0.410116,
+          "baselineBrier": 0.122449,
+          "baselineLogLoss": 0.410116,
+          "buckets": [
+            {
+              "label": "mid",
+              "n": 14,
+              "hits": 2,
+              "hitRate": 0.142857,
+              "meanValue": 1.0,
+              "meanResidual": -0.082857
+            }
+          ],
+          "missing": 0
+        }
+      },
+      "rbNegative.underdogBy3": {
+        "n": 8,
+        "missing": 46,
+        "mean": 0.88,
+        "hitRate": 0.75,
+        "baselineHitRate": 0.75,
+        "lift": 0.0,
+        "residualLift": 3.5725,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 1.0,
+            "meanResidual": 6.315
+          },
+          {
+            "label": "on",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 0.76,
+            "meanResidual": 9.8875
+          }
+        ],
+        "touchdown": {
+          "n": 2,
+          "hits": 1,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": 1.0,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 1,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.0,
+              "meanResidual": -0.14
+            },
+            {
+              "label": "on",
+              "n": 1,
+              "hits": 1,
+              "hitRate": 1.0,
+              "meanValue": 0.76,
+              "meanResidual": 0.85
+            }
+          ],
+          "missing": 12
+        }
+      },
+      "rbNegative.priorSpike": {
+        "n": 8,
+        "missing": 46,
+        "mean": 1.0,
+        "hitRate": 0.75,
+        "baselineHitRate": 0.75,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 8,
+            "hits": 6,
+            "hitRate": 0.75,
+            "meanValue": 1.0,
+            "meanResidual": 8.10125
+          }
+        ],
+        "touchdown": {
+          "n": 2,
+          "hits": 1,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": null,
+          "brier": 0.25,
+          "logLoss": 0.693147,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 2,
+              "hits": 1,
+              "hitRate": 0.5,
+              "meanValue": 1.0,
+              "meanResidual": 0.355
+            }
+          ],
+          "missing": 12
+        }
+      },
+      "rbNegative.qbChange": {
+        "n": 8,
+        "missing": 46,
+        "mean": 0.91,
+        "hitRate": 0.75,
+        "baselineHitRate": 0.75,
+        "lift": 0.0,
+        "residualLift": 3.5725,
+        "brier": 0.1875,
+        "logLoss": 0.562335,
+        "baselineBrier": 0.1875,
+        "baselineLogLoss": 0.562335,
+        "buckets": [
+          {
+            "label": "off",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 1.0,
+            "meanResidual": 6.315
+          },
+          {
+            "label": "on",
+            "n": 4,
+            "hits": 3,
+            "hitRate": 0.75,
+            "meanValue": 0.82,
+            "meanResidual": 9.8875
+          }
+        ],
+        "touchdown": {
+          "n": 2,
+          "hits": 1,
+          "hitRate": 0.5,
+          "baselineHitRate": 0.5,
+          "lift": 1.0,
+          "brier": 0.0,
+          "logLoss": 1e-06,
+          "baselineBrier": 0.25,
+          "baselineLogLoss": 0.693147,
+          "buckets": [
+            {
+              "label": "off",
+              "n": 1,
+              "hits": 0,
+              "hitRate": 0.0,
+              "meanValue": 1.0,
+              "meanResidual": -0.14
+            },
+            {
+              "label": "on",
+              "n": 1,
+              "hits": 1,
+              "hitRate": 1.0,
+              "meanValue": 0.82,
+              "meanResidual": 0.85
+            }
+          ],
+          "missing": 12
+        }
+      },
+      "receiverFlags": {
+        "n": 36,
+        "missing": 18,
+        "mean": 1.888889,
+        "hitRate": 0.277778,
+        "baselineHitRate": 0.277778,
+        "lift": null,
+        "residualLift": null,
+        "brier": 0.200617,
+        "logLoss": 0.590842,
+        "baselineBrier": 0.200617,
+        "baselineLogLoss": 0.590842,
+        "buckets": [
+          {
+            "label": "on",
+            "n": 36,
+            "hits": 10,
+            "hitRate": 0.277778,
+            "meanValue": 1.888889,
+            "meanResidual": -4.786389
+          }
+        ],
+        "touchdown": {
+          "n": 9,
+          "hits": 1,
+          "hitRate": 0.111111,
+          "baselineHitRate": 0.111111,
+          "lift": null,
+          "brier": 0.098765,
+          "logLoss": 0.348832,
+          "baselineBrier": 0.098765,
+          "baselineLogLoss": 0.348832,
+          "buckets": [
+            {
+              "label": "on",
+              "n": 9,
+              "hits": 1,
+              "hitRate": 0.111111,
+              "meanValue": 1.888889,
+              "meanResidual": -0.178889
+            }
+          ],
+          "missing": 5
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Dalton Schultz",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 4.175021020347607,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.164,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.175021020347607,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.164,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Dalton Schultz",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 3.0,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -3.0,
+        "attached": true,
+        "signal_score": 4.175021020347607,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.164,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.175021020347607,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.164,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Dalton Schultz",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 30.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -30.8,
+        "attached": true,
+        "signal_score": 4.175021020347607,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.164,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.175021020347607,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.164,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Dalton Schultz",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.1,
+        "attached": true,
+        "signal_score": 4.175021020347607,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": -0.164,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.175021020347607,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.164,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Nico Collins",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 1.0,
+        "actual": 5.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 4.0,
+        "attached": true,
+        "signal_score": 2.250813543726973,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.334,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 2.250813543726973,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.334,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Nico Collins",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 5.7,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.7,
+        "attached": true,
+        "signal_score": 2.250813543726973,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.334,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 2.250813543726973,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.334,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Nico Collins",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 75.6,
+        "actual": 8.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -67.6,
+        "attached": true,
+        "signal_score": 2.250813543726973,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.334,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 2.250813543726973,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.334,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Nico Collins",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.72,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.72,
+        "attached": true,
+        "signal_score": 2.250813543726973,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": -0.334,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 2.250813543726973,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": -0.334,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "DeVonta Smith",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.623228569947624,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.155,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.623228569947624,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.155,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "DeVonta Smith",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 5.2,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.2,
+        "attached": true,
+        "signal_score": 0.623228569947624,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.155,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.623228569947624,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.155,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "DeVonta Smith",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 81.4,
+        "actual": 44.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -37.400000000000006,
+        "attached": true,
+        "signal_score": 0.623228569947624,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.155,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.623228569947624,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.155,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "DeVonta Smith",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.57,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.57,
+        "attached": true,
+        "signal_score": 0.623228569947624,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.155,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.623228569947624,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.155,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Britain Covey",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.9,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.9,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.18,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.18,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Britain Covey",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 0.2,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.2,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.18,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.18,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Britain Covey",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 1.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.3,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.18,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.18,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Britain Covey",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.01,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.01,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.18,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.18,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tank Bigsby",
+        "team": "PHI",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 18.7,
+        "actual": 69.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 50.3,
+        "attached": true,
+        "signal_score": 4.109160000691109,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.043,
+        "breakout": 2.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76,
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.109160000691109,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.043,
+          "breakout": 2.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tank Bigsby",
+        "team": "PHI",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 0.5,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 1.5,
+        "attached": true,
+        "signal_score": 4.109160000691109,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.043,
+        "breakout": 2.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76,
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.109160000691109,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.043,
+          "breakout": 2.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tank Bigsby",
+        "team": "PHI",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 1.1,
+        "actual": -12.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -13.1,
+        "attached": true,
+        "signal_score": 4.109160000691109,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.043,
+        "breakout": 2.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76,
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.109160000691109,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.043,
+          "breakout": 2.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tank Bigsby",
+        "team": "PHI",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.15,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.85,
+        "attached": true,
+        "signal_score": 4.109160000691109,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.01,
+        "stocks": 0.043,
+        "breakout": 2.0,
+        "boost": 1.0,
+        "rbNegative": {
+          "underdogBy3": 0.76,
+          "qbChange": 0.82
+        },
+        "receiverFlags": null,
+        "scores": {
+          "signal": 4.109160000691109,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.010000000000000009,
+          "stocks": 0.043,
+          "breakout": 2.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Xavier Hutchinson",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 1.1,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.1,
+        "attached": true,
+        "signal_score": 6.334396155892682,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.187,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.334396155892682,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.187,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Xavier Hutchinson",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.6,
+        "actual": 3.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.6000000000000001,
+        "attached": true,
+        "signal_score": 6.334396155892682,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.187,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.334396155892682,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.187,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Xavier Hutchinson",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 43.9,
+        "actual": 5.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -38.9,
+        "attached": true,
+        "signal_score": 6.334396155892682,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.187,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.334396155892682,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.187,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Xavier Hutchinson",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.41,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.41,
+        "attached": true,
+        "signal_score": 6.334396155892682,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.02,
+        "stocks": 0.187,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.334396155892682,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.187,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "C.J. Stroud",
+        "team": "HOU",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 274.2,
+        "actual": 114.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -160.2,
+        "attached": true,
+        "signal_score": 2.0268443648893353,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.03,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0268443648893353,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.03,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "C.J. Stroud",
+        "team": "HOU",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 18.3,
+        "actual": 15.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -3.3000000000000007,
+        "attached": true,
+        "signal_score": 2.0268443648893353,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.03,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0268443648893353,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.03,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "C.J. Stroud",
+        "team": "HOU",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.11,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.11,
+        "attached": true,
+        "signal_score": 2.0268443648893353,
+        "trendUsage": "up",
+        "trendOutput": "down",
+        "momentum": 1.0,
+        "stocks": 0.03,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.0268443648893353,
+          "trendUsage": 1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.0,
+          "stocks": 0.03,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Marvin Harrison Jr.",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 6.467117281504082,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": 0.335,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.467117281504082,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.335,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Marvin Harrison Jr.",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.7,
+        "actual": 6.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 2.3,
+        "attached": true,
+        "signal_score": 6.467117281504082,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": 0.335,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.467117281504082,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.335,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Marvin Harrison Jr.",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 44.8,
+        "actual": 66.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 21.200000000000003,
+        "attached": true,
+        "signal_score": 6.467117281504082,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": 0.335,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.467117281504082,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.335,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Marvin Harrison Jr.",
+        "team": "HOU",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.61,
+        "actual": 1.0,
+        "hit": 1,
+        "tdHit": 1,
+        "residual": 0.39,
+        "attached": true,
+        "signal_score": 6.467117281504082,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.03,
+        "stocks": 0.335,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "implied total",
+          "favorite",
+          "soft defense"
+        ],
+        "scores": {
+          "signal": 6.467117281504082,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.030000000000000027,
+          "stocks": 0.335,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Woody Marks",
+        "team": "HOU",
+        "pos": "RB",
+        "stat": "rushYds",
+        "pred": 43.6,
+        "actual": 68.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 24.4,
+        "attached": true,
+        "signal_score": 2.048669234179542,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.148,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.048669234179542,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.148,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Woody Marks",
+        "team": "HOU",
+        "pos": "RB",
+        "stat": "rec",
+        "pred": 1.7,
+        "actual": 2.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.30000000000000004,
+        "attached": true,
+        "signal_score": 2.048669234179542,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.148,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.048669234179542,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.148,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Woody Marks",
+        "team": "HOU",
+        "pos": "RB",
+        "stat": "recYds",
+        "pred": 10.3,
+        "actual": 11.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.6999999999999993,
+        "attached": true,
+        "signal_score": 2.048669234179542,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.148,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.048669234179542,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.148,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Woody Marks",
+        "team": "HOU",
+        "pos": "RB",
+        "stat": "td",
+        "pred": 0.14,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.14,
+        "attached": true,
+        "signal_score": 2.048669234179542,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 1.02,
+        "stocks": 0.148,
+        "breakout": 3.0,
+        "boost": 1.0,
+        "rbNegative": {},
+        "receiverFlags": null,
+        "scores": {
+          "signal": 2.048669234179542,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": 0.020000000000000018,
+          "stocks": 0.148,
+          "breakout": 3.0
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Makai Lemon",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": -0.4,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.4,
+        "attached": true,
+        "signal_score": 0.14999023262209094,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.419,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.14999023262209094,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.419,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Makai Lemon",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 3.6,
+        "actual": 4.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.3999999999999999,
+        "attached": true,
+        "signal_score": 0.14999023262209094,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.419,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.14999023262209094,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.419,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Makai Lemon",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 36.9,
+        "actual": 34.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -2.8999999999999986,
+        "attached": true,
+        "signal_score": 0.14999023262209094,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.419,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.14999023262209094,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.419,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Makai Lemon",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.12,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.12,
+        "attached": true,
+        "signal_score": 0.14999023262209094,
+        "trendUsage": "down",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.419,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home"
+        ],
+        "scores": {
+          "signal": 0.14999023262209094,
+          "trendUsage": -1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.419,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Brevin Jordan",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.212,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.212,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Brevin Jordan",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 0.3,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -0.3,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.212,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.212,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Brevin Jordan",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 1.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.8,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.212,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.212,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Brevin Jordan",
+        "team": "HOU",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.02,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.02,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.98,
+        "stocks": -0.212,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": -0.212,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Elijah Moore",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rushYds",
+        "pred": 2.7,
+        "actual": -2.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -4.7,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.211,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.211,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Elijah Moore",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "rec",
+        "pred": 1.4,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.4,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.211,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.211,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Elijah Moore",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "recYds",
+        "pred": 16.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -16.8,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.211,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.211,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Elijah Moore",
+        "team": "PHI",
+        "pos": "WR",
+        "stat": "td",
+        "pred": 0.07,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.07,
+        "attached": true,
+        "signal_score": 4.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 1.0,
+        "stocks": 0.211,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "home",
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 4.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": 0.0,
+          "stocks": 0.211,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tanner McKee",
+        "team": "PHI",
+        "pos": "QB",
+        "stat": "passYds",
+        "pred": 138.1,
+        "actual": 119.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -19.099999999999994,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.301,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.301,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tanner McKee",
+        "team": "PHI",
+        "pos": "QB",
+        "stat": "rushYds",
+        "pred": 9.3,
+        "actual": 5.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -4.300000000000001,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.301,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.301,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Tanner McKee",
+        "team": "PHI",
+        "pos": "QB",
+        "stat": "td",
+        "pred": 0.05,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.05,
+        "attached": true,
+        "signal_score": 0.0,
+        "trendUsage": "down",
+        "trendOutput": "down",
+        "momentum": 0.99,
+        "stocks": -0.301,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": null,
+        "scores": {
+          "signal": 0.0,
+          "trendUsage": -1.0,
+          "trendOutput": -1.0,
+          "momentum": -0.010000000000000009,
+          "stocks": -0.301,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Eli Stowers",
+        "team": "PHI",
+        "pos": "TE",
+        "stat": "rushYds",
+        "pred": 0.0,
+        "actual": 0.0,
+        "hit": 1,
+        "tdHit": null,
+        "residual": 0.0,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.165,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.165,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Eli Stowers",
+        "team": "PHI",
+        "pos": "TE",
+        "stat": "rec",
+        "pred": 1.4,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -1.4,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.165,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.165,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Eli Stowers",
+        "team": "PHI",
+        "pos": "TE",
+        "stat": "recYds",
+        "pred": 16.8,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": null,
+        "residual": -16.8,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.165,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.165,
+          "breakout": null
+        }
+      },
+      {
+        "season": 2026,
+        "week": 16,
+        "game": "HOU-PHI",
+        "name": "Eli Stowers",
+        "team": "PHI",
+        "pos": "TE",
+        "stat": "td",
+        "pred": 0.08,
+        "actual": 0.0,
+        "hit": 0,
+        "tdHit": 0,
+        "residual": -0.08,
+        "attached": true,
+        "signal_score": 2.0,
+        "trendUsage": "up",
+        "trendOutput": "up",
+        "momentum": 0.98,
+        "stocks": 0.165,
+        "breakout": null,
+        "boost": 1.0,
+        "rbNegative": null,
+        "receiverFlags": [
+          "low baseline"
+        ],
+        "scores": {
+          "signal": 2.0,
+          "trendUsage": 1.0,
+          "trendOutput": 1.0,
+          "momentum": -0.020000000000000018,
+          "stocks": 0.165,
+          "breakout": null
+        }
+      }
+    ],
+    "note": "Diagnostic only. Scales, lines, leg ids, and hit probabilities ignore this block. A player with no feature row is counted in missing and left out of every signal."
+  },
+  "note": "Scored only where a final score and a player stat row both exist. The rollup adds this week to every earlier calibration. Scales shrink toward 1 and are clipped to 0.90\u20131.10. They feed the next week, not this one."
+}
