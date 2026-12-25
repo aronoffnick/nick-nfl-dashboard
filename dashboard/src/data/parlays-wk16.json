@@ -21,9 +21,9 @@
       "kickoff": "Thu Dec 24, 8:15 PM ET",
       "kickoffUtc": "2026-12-25T01:15Z",
       "snapshot": {
-        "props_asof": "Dec 24, 6:08 PM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
-        "fetched_at": "Dec 24, 6:08 PM ET",
+        "props_asof": "Dec 24, 7:18 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
+        "fetched_at": "Dec 24, 7:18 PM ET",
         "note": "Refreshed from a static getoddy snapshot. Not a live price."
       },
       "dashboard": {
@@ -39,27 +39,21 @@
       "market": {
         "moneyline": {
           "HOU": {
-            "price": -296,
+            "price": -285,
             "book": "DraftKings"
           },
           "PHI": {
-            "price": 242,
+            "price": 233,
             "book": "DraftKings"
           }
         },
-        "spread": "HOU -6.5 -108 at DraftKings, PHI +6.5 -111 at DraftKings"
+        "spread": "HOU -6.5 -107 at DraftKings, PHI +6.5 -112 at DraftKings"
       },
       "resolved": [],
       "gaps": [
         "11 legs had no book price"
       ],
       "dropped": [
-        {
-          "player": "Tank Dell",
-          "team": "HOU",
-          "reason": "Questionable",
-          "label": "Tank Dell"
-        },
         {
           "player": "Dallas Goedert",
           "team": "PHI",
@@ -175,10 +169,22 @@
           "label": "Elijah Mitchell"
         },
         {
+          "player": "Tank Dell",
+          "team": "HOU",
+          "reason": "not on the active roster",
+          "label": "Tank Dell"
+        },
+        {
           "player": "Jaydon Blue",
           "team": "PHI",
           "reason": "not on the active roster",
           "label": "Jaydon Blue"
+        },
+        {
+          "player": "Grant Calcaterra",
+          "team": "PHI",
+          "reason": "not on the active roster",
+          "label": "Grant Calcaterra"
         },
         {
           "player": "Joe Milton III",
@@ -211,10 +217,10 @@
           "center": 2.8,
           "center_kind": "mean",
           "season": "Over in 9 of 14",
-          "price": -116,
-          "book": "Kalshi",
-          "price_str": "-116 Kalshi",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price": -121,
+          "book": "Novig",
+          "price_str": "-121 Novig",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 59,
@@ -224,10 +230,10 @@
           "defense": "PHI",
           "espnId": "3117256",
           "value": {
-            "implied": 0.537,
-            "devig": 0.5252,
-            "edge": 0.0628,
-            "ev": 0.0949,
+            "implied": 0.5475,
+            "devig": 0.543,
+            "edge": 0.045,
+            "ev": 0.074,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -274,8 +280,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 106,
-          "market_p": 0.5252
+          "oppositePrice": 117,
+          "market_p": 0.543
         },
         {
           "id": "prop:cj stroud:Rush yds:Under:18.5",
@@ -300,10 +306,10 @@
           "center": 18.3,
           "center_kind": "mean",
           "season": "Under in 9 of 14",
-          "price": 102,
+          "price": 103,
           "book": "ProphetX",
-          "price_str": "+102 ProphetX \u00b7 nearest line 12.5 (model 18.5, -6)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price_str": "+103 ProphetX \u00b7 nearest line 12.5 (model 18.5, -6)",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 37,
@@ -313,10 +319,10 @@
           "defense": "PHI",
           "espnId": "4432577",
           "value": {
-            "implied": 0.495,
-            "devig": 0.487,
-            "edge": -0.117,
-            "ev": -0.2526,
+            "implied": 0.4926,
+            "devig": 0.4836,
+            "edge": -0.1136,
+            "ev": -0.2489,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -365,10 +371,10 @@
           "boost": 1.0,
           "bookLine": 12.5,
           "lineDiff": -6,
-          "oppositePrice": -109,
+          "oppositePrice": -111,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.487
+          "market_p": 0.4836
         },
         {
           "id": "prop:cj stroud:Pass yds:Under:277.5",
@@ -400,7 +406,7 @@
           "priced": false,
           "direction": "under",
           "rating": 57,
-          "flags": "getoddy snapshot line is 216.5",
+          "flags": "getoddy snapshot line is 214.5",
           "confidence": "",
           "model_edge_pct": -0.1,
           "defense": "PHI",
@@ -483,11 +489,11 @@
           "price": 174,
           "book": "FanDuel",
           "price_str": "+174 FanDuel",
-          "asof": "Dec 24, 6:08 PM ET",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 57,
-          "flags": "getoddy snapshot line is 21.5",
+          "flags": "getoddy snapshot line is 23.5",
           "confidence": "",
           "model_edge_pct": 0.0,
           "defense": "PHI",
@@ -579,10 +585,10 @@
           "center": 3.7,
           "center_kind": "mean",
           "season": "Over in 4 of 7",
-          "price": -111,
-          "book": "BetMGM",
-          "price_str": "-111 BetMGM \u00b7 nearest line 2.5 (model 3.5, -1)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price": -158,
+          "book": "FanDuel",
+          "price_str": "-158 FanDuel \u00b7 nearest line 2.5 (model 3.5, -1)",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 76,
@@ -592,18 +598,18 @@
           "defense": "PHI",
           "espnId": "4432708",
           "value": {
-            "implied": 0.5261,
-            "devig": 0.5164,
-            "edge": 0.2406,
-            "ev": 0.439,
+            "implied": 0.6124,
+            "devig": 0.601,
+            "edge": 0.156,
+            "ev": 0.2361,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.24057894254348777,
-              "ratio": 1.465858119202947,
-              "bookProb": 0.5164210574565122,
+              "edge": 0.15596084616812023,
+              "ratio": 1.259485334979932,
+              "bookProb": 0.6010391538318798,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -662,10 +668,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": -1,
-          "oppositePrice": 103,
+          "oppositePrice": 146,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5164
+          "market_p": 0.601
         },
         {
           "id": "prop:elijah moore:Rec yds:Under:17.5",
@@ -787,10 +793,10 @@
           "center": 1.7,
           "center_kind": "mean",
           "season": "Over in 7 of 13",
-          "price": 126,
-          "book": "Novig",
-          "price_str": "+126 Novig \u00b7 nearest line 2.5 (model 1.5, +1)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price": 122,
+          "book": "ProphetX",
+          "price_str": "+122 ProphetX \u00b7 nearest line 2.5 (model 1.5, +1)",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
@@ -800,10 +806,10 @@
           "defense": "PHI",
           "espnId": "4429059",
           "value": {
-            "implied": 0.4425,
-            "devig": 0.4336,
-            "edge": -0.1416,
-            "ev": -0.3401,
+            "implied": 0.4505,
+            "devig": 0.4403,
+            "edge": -0.1483,
+            "ev": -0.3518,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -867,10 +873,10 @@
           "boost": 1.0,
           "bookLine": 2.5,
           "lineDiff": 1,
-          "oppositePrice": -137,
+          "oppositePrice": -134,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4336
+          "market_p": 0.4403
         },
         {
           "id": "prop:xavier hutchinson:Rec yds:Under:45.5",
@@ -902,7 +908,7 @@
           "priced": false,
           "direction": "under",
           "rating": 54,
-          "flags": "getoddy snapshot line is 29.5",
+          "flags": "getoddy snapshot line is 35.5",
           "confidence": "",
           "model_edge_pct": -0.9,
           "defense": "PHI",
@@ -994,9 +1000,9 @@
           "center_kind": "mean",
           "season": "Under in 5 of 9",
           "price": 123,
-          "book": "betparx",
-          "price_str": "+123 betparx \u00b7 nearest line 4.5 (model 5.5, -1)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "book": "Novig",
+          "price_str": "+123 Novig \u00b7 nearest line 4.5 (model 5.5, -1)",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 40,
@@ -1007,8 +1013,8 @@
           "espnId": "4241478",
           "value": {
             "implied": 0.4484,
-            "devig": 0.4432,
-            "edge": -0.0382,
+            "devig": 0.4376,
+            "edge": -0.0326,
             "ev": -0.0968,
             "vigRemoved": true,
             "value": false,
@@ -1067,10 +1073,10 @@
           "boost": 1.0,
           "bookLine": 4.5,
           "lineDiff": -1,
-          "oppositePrice": -129,
+          "oppositePrice": -136,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4432
+          "market_p": 0.4376
         },
         {
           "id": "prop:marvin harrison:Rec yds:Under:46.5",
@@ -1102,7 +1108,7 @@
           "priced": false,
           "direction": "under",
           "rating": 52,
-          "flags": "getoddy snapshot line is 27.5",
+          "flags": "getoddy snapshot line is 34.5",
           "confidence": "",
           "model_edge_pct": -0.9,
           "defense": "PHI",
@@ -1280,10 +1286,10 @@
           "center": 3.7,
           "center_kind": "mean",
           "season": "Over in 7 of 14",
-          "price": 126,
-          "book": "Novig",
-          "price_str": "+126 Novig",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price": 124,
+          "book": "ProphetX",
+          "price_str": "+124 ProphetX",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 52,
@@ -1293,10 +1299,10 @@
           "defense": "HOU",
           "espnId": "4870795",
           "value": {
-            "implied": 0.4425,
-            "devig": 0.4336,
-            "edge": 0.0814,
-            "ev": 0.1639,
+            "implied": 0.4464,
+            "devig": 0.4389,
+            "edge": 0.0761,
+            "ev": 0.1536,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -1352,8 +1358,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -137,
-          "market_p": 0.4336
+          "oppositePrice": -133,
+          "market_p": 0.4389
         },
         {
           "id": "prop:elijah moore:Receptions:Under:1.5",
@@ -1378,10 +1384,10 @@
           "center": 1.4,
           "center_kind": "mean",
           "season": "Under in 3 of 6",
-          "price": -192,
+          "price": -205,
           "book": "Novig",
-          "price_str": "-192 Novig",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price_str": "-205 Novig",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 51,
@@ -1391,10 +1397,10 @@
           "defense": "HOU",
           "espnId": "4372414",
           "value": {
-            "implied": 0.6575,
-            "devig": 0.648,
-            "edge": -0.134,
-            "ev": -0.2183,
+            "implied": 0.6721,
+            "devig": 0.6538,
+            "edge": -0.1398,
+            "ev": -0.2353,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -1451,8 +1457,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 180,
-          "market_p": 0.648
+          "oppositePrice": 181,
+          "market_p": 0.6538
         },
         {
           "id": "prop:eli stowers:Receptions:Under:1.5",
@@ -1477,10 +1483,10 @@
           "center": 1.4,
           "center_kind": "mean",
           "season": "Under in 3 of 6",
-          "price": -129,
-          "book": "Novig",
-          "price_str": "-129 Novig",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price": -130,
+          "book": "theScore Bet",
+          "price_str": "-130 theScore Bet",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 51,
@@ -1490,10 +1496,10 @@
           "defense": "HOU",
           "espnId": "4431574",
           "value": {
-            "implied": 0.5633,
-            "devig": 0.5489,
-            "edge": -0.0359,
-            "ev": -0.0893,
+            "implied": 0.5652,
+            "devig": 0.5509,
+            "edge": -0.0379,
+            "ev": -0.0924,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -1549,8 +1555,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": 116,
-          "market_p": 0.5489
+          "oppositePrice": 117,
+          "market_p": 0.5509
         },
         {
           "id": "prop:zach ertz:Receptions:Under:1.5",
@@ -1674,7 +1680,7 @@
           "price": -108,
           "book": "ProphetX",
           "price_str": "-108 ProphetX \u00b7 nearest line 10.5 (model 16.5, -6)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "under",
           "rating": 40,
@@ -1685,8 +1691,8 @@
           "espnId": "4431574",
           "value": {
             "implied": 0.5192,
-            "devig": 0.5034,
-            "edge": -0.1014,
+            "devig": 0.5011,
+            "edge": -0.0991,
             "ev": -0.2258,
             "vigRemoved": true,
             "value": false,
@@ -1745,10 +1751,10 @@
           "boost": 1.0,
           "bookLine": 10.5,
           "lineDiff": -6,
-          "oppositePrice": -105,
+          "oppositePrice": -107,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.5034
+          "market_p": 0.5011
         },
         {
           "id": "prop:makai lemon:Rec yds:Over:37.5",
@@ -1974,7 +1980,7 @@
           "price": 125,
           "book": "theScore Bet",
           "price_str": "+125 theScore Bet \u00b7 nearest line 4.5 (model 5.5, -1)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 66,
@@ -1985,17 +1991,17 @@
           "espnId": "4258173",
           "value": {
             "implied": 0.4444,
-            "devig": 0.4427,
-            "edge": 0.2153,
+            "devig": 0.4436,
+            "edge": 0.2144,
             "ev": 0.4805,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "big",
             "gap": {
-              "edge": 0.21528912725499755,
-              "ratio": 1.4862973568281939,
-              "bookProb": 0.4427108727450025,
+              "edge": 0.2144278704612365,
+              "ratio": 1.4834115044247786,
+              "bookProb": 0.4435721295387635,
               "vigRemoved": true,
               "likely": true,
               "big": true
@@ -2054,10 +2060,10 @@
           "boost": 1.0,
           "bookLine": 4.5,
           "lineDiff": -1,
-          "oppositePrice": -127,
+          "oppositePrice": -126,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4427
+          "market_p": 0.4436
         },
         {
           "id": "prop:tank bigsby:Rush yds:Over:18.5",
@@ -2178,7 +2184,7 @@
           "line": 10.5,
           "label": "Woody Marks under 10.5 Rec yds",
           "card_label": "Woody Marks \u00b7 under 10.5 receiving yards",
-          "p": 0.482,
+          "p": 0.512,
           "modelP": 0.451,
           "normalP": 0.515,
           "mu": 12.0935,
@@ -2186,29 +2192,29 @@
           "sigmaSource": "player",
           "sigmaN": 13,
           "modelLine": 10.5,
-          "pLine": 11.5,
+          "pLine": 12.5,
           "center": 10.0,
           "center_kind": "mean",
           "season": "Under in 5 of 13",
-          "price": 103,
-          "book": "Novig",
-          "price_str": "+103 Novig \u00b7 nearest line 11.5 (model 10.5, +1)",
-          "asof": "Dec 24, 6:08 PM ET",
+          "price": -110,
+          "book": "DraftKings",
+          "price_str": "-110 DraftKings \u00b7 nearest line 12.5 (model 10.5, +2)",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "under",
-          "rating": 48,
+          "rating": 51,
           "flags": "nearest line, not the model line",
           "confidence": "",
           "model_edge_pct": -4.8,
           "defense": "PHI",
           "espnId": "4429059",
           "value": {
-            "implied": 0.4926,
-            "devig": 0.4836,
-            "edge": -0.0016,
-            "ev": -0.0215,
+            "implied": 0.5238,
+            "devig": 0.5011,
+            "edge": 0.0109,
+            "ev": -0.0225,
             "vigRemoved": true,
-            "value": false,
+            "value": true,
             "mismatch": false,
             "tag": null,
             "gap": null
@@ -2268,12 +2274,12 @@
             }
           },
           "boost": 1.0,
-          "bookLine": 11.5,
-          "lineDiff": 1,
-          "oppositePrice": -111,
+          "bookLine": 12.5,
+          "lineDiff": 2,
+          "oppositePrice": -109,
           "priceSource": "nearest-line",
           "source": "nearest-line",
-          "market_p": 0.4836
+          "market_p": 0.5011
         },
         {
           "id": "prop:devonta smith:Rec yds:Over:83.5",
@@ -2397,7 +2403,7 @@
           "price": 134,
           "book": "Kalshi",
           "price_str": "+134 Kalshi",
-          "asof": "Dec 24, 6:08 PM ET",
+          "asof": "Dec 24, 7:18 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 44,
@@ -2408,8 +2414,8 @@
           "espnId": "4686422",
           "value": {
             "implied": 0.4274,
-            "devig": 0.4153,
-            "edge": 0.0237,
+            "devig": 0.4274,
+            "edge": 0.0116,
             "ev": 0.0273,
             "vigRemoved": true,
             "value": true,
@@ -2468,8 +2474,8 @@
             }
           },
           "boost": 1.0,
-          "oppositePrice": -151,
-          "market_p": 0.4153
+          "oppositePrice": -134,
+          "market_p": 0.4274
         },
         {
           "id": "prop:nico collins:Rec yds:Over:77.5",
@@ -2501,7 +2507,7 @@
           "priced": false,
           "direction": "over",
           "rating": 43,
-          "flags": "getoddy snapshot line is 48.5",
+          "flags": "getoddy snapshot line is 49.5",
           "confidence": "",
           "model_edge_pct": 0.4,
           "defense": "PHI",
@@ -2584,19 +2590,19 @@
           "center": 21.0,
           "center_kind": "implied points",
           "season": "5-9",
-          "price": -296,
+          "price": -285,
           "book": "DraftKings",
-          "price_str": "-296 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-285 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 70,
           "flags": "",
           "value": {
-            "implied": 0.7475,
-            "devig": 0.7291,
-            "edge": -0.0251,
-            "ev": -0.0582,
+            "implied": 0.7403,
+            "devig": 0.7244,
+            "edge": -0.0204,
+            "ev": -0.049,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -2605,9 +2611,9 @@
           },
           "features": null,
           "boost": 1.0,
-          "oppositePrice": 260,
+          "oppositePrice": 255,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.7291
+          "market_p": 0.7244
         },
         {
           "id": "ml:PHI",
@@ -2624,19 +2630,19 @@
           "center": 14.5,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": 242,
+          "price": 233,
           "book": "DraftKings",
-          "price_str": "+242 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "+233 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 30,
           "flags": "",
           "value": {
-            "implied": 0.2924,
-            "devig": 0.2861,
-            "edge": 0.0099,
-            "ev": 0.0123,
+            "implied": 0.3003,
+            "devig": 0.2915,
+            "edge": 0.0045,
+            "ev": -0.0143,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -2647,7 +2653,7 @@
           "boost": 1.0,
           "oppositePrice": -270,
           "source": "ESPN scoreboard odds",
-          "market_p": 0.2861
+          "market_p": 0.2915
         }
       ],
       "safe_overlap_cards": [
@@ -4976,7 +4982,7 @@
       "kickoffUtc": "2026-12-25T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -8402,7 +8408,7 @@
           "price": 146,
           "book": "DraftKings",
           "price_str": "+146 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 38,
@@ -8442,7 +8448,7 @@
           "price": -173,
           "book": "DraftKings",
           "price_str": "-173 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 62,
@@ -12522,7 +12528,7 @@
       "kickoffUtc": "2026-12-25T21:30Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -12539,15 +12545,15 @@
       "market": {
         "moneyline": {
           "BUF": {
-            "price": -176,
+            "price": -177,
             "book": "DraftKings"
           },
           "DEN": {
-            "price": 148,
+            "price": 149,
             "book": "DraftKings"
           }
         },
-        "spread": "BUF -3 -115 at DraftKings, DEN +3 -105 at DraftKings"
+        "spread": "BUF -3 -115 at DraftKings, DEN +3 -104 at DraftKings"
       },
       "resolved": [],
       "gaps": [
@@ -16505,19 +16511,19 @@
           "center": 27.8,
           "center_kind": "implied points",
           "season": "12-2",
-          "price": -176,
+          "price": -177,
           "book": "DraftKings",
-          "price_str": "-176 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-177 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 59,
           "flags": "",
           "value": {
-            "implied": 0.6377,
-            "devig": 0.6126,
-            "edge": -0.0248,
-            "ev": -0.0782,
+            "implied": 0.639,
+            "devig": 0.6141,
+            "edge": -0.0263,
+            "ev": -0.0801,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -16527,8 +16533,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 148,
-          "market_p": 0.6126
+          "oppositePrice": 149,
+          "market_p": 0.6141
         },
         {
           "id": "ml:DEN",
@@ -16545,19 +16551,19 @@
           "center": 24.8,
           "center_kind": "implied points",
           "season": "11-3",
-          "price": 148,
+          "price": 149,
           "book": "DraftKings",
-          "price_str": "+148 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "+149 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 41,
           "flags": "",
           "value": {
-            "implied": 0.4032,
-            "devig": 0.3874,
-            "edge": 0.0248,
-            "ev": 0.0223,
+            "implied": 0.4016,
+            "devig": 0.3859,
+            "edge": 0.0263,
+            "ev": 0.0264,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -16567,8 +16573,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -176,
-          "market_p": 0.3874
+          "oppositePrice": -177,
+          "market_p": 0.3859
         }
       ],
       "safe_overlap_cards": [
@@ -22118,7 +22124,7 @@
       "kickoffUtc": "2026-12-26T01:15Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -22135,7 +22141,7 @@
       "market": {
         "moneyline": {
           "LAR": {
-            "price": 175,
+            "price": 174,
             "book": "DraftKings"
           },
           "SEA": {
@@ -25208,19 +25214,19 @@
           "center": 17.5,
           "center_kind": "implied points",
           "season": "8-6",
-          "price": 175,
+          "price": 174,
           "book": "DraftKings",
-          "price_str": "+175 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "+174 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 35,
           "flags": "",
           "value": {
-            "implied": 0.3636,
-            "devig": 0.3496,
-            "edge": -0.0025,
-            "ev": -0.0455,
+            "implied": 0.365,
+            "devig": 0.3505,
+            "edge": -0.0034,
+            "ev": -0.0489,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -25231,7 +25237,7 @@
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
           "oppositePrice": -209,
-          "market_p": 0.3496
+          "market_p": 0.3505
         },
         {
           "id": "ml:SEA",
@@ -25251,15 +25257,15 @@
           "price": -209,
           "book": "DraftKings",
           "price_str": "-209 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 65,
           "flags": "",
           "value": {
             "implied": 0.6764,
-            "devig": 0.6504,
-            "edge": 0.0025,
+            "devig": 0.6495,
+            "edge": 0.0034,
             "ev": -0.0347,
             "vigRemoved": true,
             "value": true,
@@ -25270,8 +25276,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 175,
-          "market_p": 0.6504
+          "oppositePrice": 174,
+          "market_p": 0.6495
         }
       ],
       "safe_overlap_cards": [
@@ -28716,7 +28722,7 @@
       "kickoffUtc": "2026-12-26T21:30Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -28733,11 +28739,11 @@
       "market": {
         "moneyline": {
           "CIN": {
-            "price": -398,
+            "price": -397,
             "book": "DraftKings"
           },
           "IND": {
-            "price": 315,
+            "price": 314,
             "book": "DraftKings"
           }
         },
@@ -32545,19 +32551,19 @@
           "center": 30.5,
           "center_kind": "implied points",
           "season": "9-5",
-          "price": -398,
+          "price": -397,
           "book": "DraftKings",
-          "price_str": "-398 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-397 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 68,
           "flags": "",
           "value": {
-            "implied": 0.7992,
-            "devig": 0.7683,
-            "edge": -0.0841,
-            "ev": -0.1439,
+            "implied": 0.7988,
+            "devig": 0.7678,
+            "edge": -0.0836,
+            "ev": -0.1435,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -32567,8 +32573,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": 315,
-          "market_p": 0.7683
+          "oppositePrice": 314,
+          "market_p": 0.7678
         },
         {
           "id": "ml:IND",
@@ -32585,27 +32591,27 @@
           "center": 23.0,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": 315,
+          "price": 314,
           "book": "DraftKings",
-          "price_str": "+315 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "+314 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 32,
           "flags": "",
           "value": {
-            "implied": 0.241,
-            "devig": 0.2317,
-            "edge": 0.0841,
-            "ev": 0.3106,
+            "implied": 0.2415,
+            "devig": 0.2322,
+            "edge": 0.0836,
+            "ev": 0.3074,
             "vigRemoved": true,
             "value": true,
             "mismatch": true,
             "tag": "mismatch",
             "gap": {
-              "edge": 0.08413976833976838,
-              "ratio": 1.3632033333333335,
-              "bookProb": 0.23166023166023164,
+              "edge": 0.08361993665268294,
+              "ratio": 1.360151235412475,
+              "bookProb": 0.23218006334731708,
               "vigRemoved": true,
               "likely": false,
               "big": false
@@ -32614,8 +32620,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -398,
-          "market_p": 0.2317
+          "oppositePrice": -397,
+          "market_p": 0.2322
         }
       ],
       "safe_overlap_cards": [
@@ -37579,7 +37585,7 @@
       "kickoffUtc": "2026-12-27T01:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -37600,7 +37606,7 @@
             "book": "DraftKings"
           },
           "MIN": {
-            "price": -329,
+            "price": -328,
             "book": "DraftKings"
           }
         },
@@ -40955,15 +40961,15 @@
           "price": 265,
           "book": "DraftKings",
           "price_str": "+265 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
           "flags": "",
           "value": {
             "implied": 0.274,
-            "devig": 0.2632,
-            "edge": 0.0314,
+            "devig": 0.2634,
+            "edge": 0.0312,
             "ev": 0.0753,
             "vigRemoved": true,
             "value": true,
@@ -40974,8 +40980,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -329,
-          "market_p": 0.2632
+          "oppositePrice": -328,
+          "market_p": 0.2634
         },
         {
           "id": "ml:MIN",
@@ -40992,19 +40998,19 @@
           "center": 24.8,
           "center_kind": "implied points",
           "season": "10-4",
-          "price": -329,
+          "price": -328,
           "book": "DraftKings",
-          "price_str": "-329 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-328 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 71,
           "flags": "",
           "value": {
-            "implied": 0.7669,
-            "devig": 0.7368,
-            "edge": -0.0314,
-            "ev": -0.0802,
+            "implied": 0.7664,
+            "devig": 0.7366,
+            "edge": -0.0312,
+            "ev": -0.0795,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -41015,7 +41021,7 @@
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
           "oppositePrice": 265,
-          "market_p": 0.7368
+          "market_p": 0.7366
         }
       ],
       "safe_overlap_cards": [
@@ -45072,7 +45078,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -45093,7 +45099,7 @@
             "book": "DraftKings"
           },
           "NO": {
-            "price": -286,
+            "price": -285,
             "book": "DraftKings"
           }
         },
@@ -48427,15 +48433,15 @@
           "price": 233,
           "book": "DraftKings",
           "price_str": "+233 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 30,
           "flags": "",
           "value": {
             "implied": 0.3003,
-            "devig": 0.2884,
-            "edge": 0.0142,
+            "devig": 0.2886,
+            "edge": 0.014,
             "ev": 0.0077,
             "vigRemoved": true,
             "value": true,
@@ -48446,8 +48452,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -286,
-          "market_p": 0.2884
+          "oppositePrice": -285,
+          "market_p": 0.2886
         },
         {
           "id": "ml:NO",
@@ -48464,19 +48470,19 @@
           "center": 25.5,
           "center_kind": "implied points",
           "season": "4-10",
-          "price": -286,
+          "price": -285,
           "book": "DraftKings",
-          "price_str": "-286 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-285 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 70,
           "flags": "",
           "value": {
-            "implied": 0.7409,
-            "devig": 0.7116,
-            "edge": -0.0142,
-            "ev": -0.0588,
+            "implied": 0.7403,
+            "devig": 0.7114,
+            "edge": -0.014,
+            "ev": -0.0579,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -48487,7 +48493,7 @@
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
           "oppositePrice": 233,
-          "market_p": 0.7116
+          "market_p": 0.7114
         }
       ],
       "safe_overlap_cards": [
@@ -52284,7 +52290,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -52301,7 +52307,7 @@
       "market": {
         "moneyline": {
           "CAR": {
-            "price": -150,
+            "price": -149,
             "book": "DraftKings"
           },
           "PIT": {
@@ -56375,19 +56381,19 @@
           "center": 22.8,
           "center_kind": "implied points",
           "season": "8-6",
-          "price": -150,
+          "price": -149,
           "book": "DraftKings",
-          "price_str": "-150 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-149 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 60,
           "flags": "",
           "value": {
-            "implied": 0.6,
-            "devig": 0.5756,
-            "edge": 0.0232,
-            "ev": -0.002,
+            "implied": 0.5984,
+            "devig": 0.5749,
+            "edge": 0.0239,
+            "ev": 0.0007,
             "vigRemoved": true,
             "value": true,
             "mismatch": false,
@@ -56398,7 +56404,7 @@
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
           "oppositePrice": 126,
-          "market_p": 0.5756
+          "market_p": 0.5749
         },
         {
           "id": "ml:PIT",
@@ -56418,15 +56424,15 @@
           "price": 126,
           "book": "DraftKings",
           "price_str": "+126 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 40,
           "flags": "",
           "value": {
             "implied": 0.4425,
-            "devig": 0.4244,
-            "edge": -0.0232,
+            "devig": 0.4251,
+            "edge": -0.0239,
             "ev": -0.0933,
             "vigRemoved": true,
             "value": false,
@@ -56437,8 +56443,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -150,
-          "market_p": 0.4244
+          "oppositePrice": -149,
+          "market_p": 0.4251
         }
       ],
       "safe_overlap_cards": [
@@ -62235,7 +62241,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -62256,7 +62262,7 @@
             "book": "DraftKings"
           },
           "BAL": {
-            "price": -161,
+            "price": -160,
             "book": "DraftKings"
           }
         },
@@ -65860,15 +65866,15 @@
           "price": 135,
           "book": "DraftKings",
           "price_str": "+135 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 46,
           "flags": "",
           "value": {
             "implied": 0.4255,
-            "devig": 0.4082,
-            "edge": 0.0479,
+            "devig": 0.4088,
+            "edge": 0.0473,
             "ev": 0.0718,
             "vigRemoved": true,
             "value": true,
@@ -65879,8 +65885,8 @@
           "features": null,
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
-          "oppositePrice": -161,
-          "market_p": 0.4082
+          "oppositePrice": -160,
+          "market_p": 0.4088
         },
         {
           "id": "ml:BAL",
@@ -65897,19 +65903,19 @@
           "center": 22.2,
           "center_kind": "implied points",
           "season": "4-9",
-          "price": -161,
+          "price": -160,
           "book": "DraftKings",
-          "price_str": "-161 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "price_str": "-160 DraftKings",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 54,
           "flags": "",
           "value": {
-            "implied": 0.6169,
-            "devig": 0.5918,
-            "edge": -0.0479,
-            "ev": -0.1183,
+            "implied": 0.6154,
+            "devig": 0.5912,
+            "edge": -0.0473,
+            "ev": -0.1162,
             "vigRemoved": true,
             "value": false,
             "mismatch": false,
@@ -65920,7 +65926,7 @@
           "boost": 1.0,
           "source": "ESPN scoreboard odds",
           "oppositePrice": 135,
-          "market_p": 0.5918
+          "market_p": 0.5912
         }
       ],
       "safe_overlap_cards": [
@@ -70407,7 +70413,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -73913,7 +73919,7 @@
           "price": -209,
           "book": "DraftKings",
           "price_str": "-209 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 65,
@@ -73953,7 +73959,7 @@
           "price": 175,
           "book": "DraftKings",
           "price_str": "+175 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 35,
@@ -78498,7 +78504,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:32 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 8:32 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -82410,7 +82416,7 @@
           "price": 126,
           "book": "DraftKings",
           "price_str": "+126 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 46,
@@ -82450,7 +82456,7 @@
           "price": -149,
           "book": "DraftKings",
           "price_str": "-149 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 54,
@@ -88041,7 +88047,7 @@
       "kickoffUtc": "2026-12-27T18:00Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -91209,7 +91215,7 @@
           "price": -152,
           "book": "DraftKings",
           "price_str": "-152 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 60,
@@ -91249,7 +91255,7 @@
           "price": 129,
           "book": "DraftKings",
           "price_str": "+129 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 40,
@@ -94896,7 +94902,7 @@
       "kickoffUtc": "2026-12-27T21:05Z",
       "snapshot": {
         "props_asof": "Dec 24, 9:47 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 9:47 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -98382,7 +98388,7 @@
           "price": 130,
           "book": "DraftKings",
           "price_str": "+130 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 44,
@@ -98422,7 +98428,7 @@
           "price": -154,
           "book": "DraftKings",
           "price_str": "-154 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 56,
@@ -102739,7 +102745,7 @@
       "kickoffUtc": "2026-12-27T21:25Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:42 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 8:42 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -106770,7 +106776,7 @@
           "price": -178,
           "book": "DraftKings",
           "price_str": "-178 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 62,
@@ -106810,7 +106816,7 @@
           "price": 149,
           "book": "DraftKings",
           "price_str": "+149 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 38,
@@ -112609,7 +112615,7 @@
       "kickoffUtc": "2026-12-28T01:20Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:52 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 8:52 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -116041,7 +116047,7 @@
           "price": -204,
           "book": "DraftKings",
           "price_str": "-204 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 65,
@@ -116081,7 +116087,7 @@
           "price": 171,
           "book": "DraftKings",
           "price_str": "+171 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 35,
@@ -120174,7 +120180,7 @@
       "kickoffUtc": "2026-12-29T01:15Z",
       "snapshot": {
         "props_asof": "Dec 24, 8:32 AM ET",
-        "game_asof": "Dec 24, 6:13 PM ET",
+        "game_asof": "Dec 24, 7:20 PM ET",
         "fetched_at": "Dec 24, 8:32 AM ET",
         "note": "Moneyline and spread refreshed from the saved ESPN scoreboard snapshot. Not a live price."
       },
@@ -123355,7 +123361,7 @@
           "price": 224,
           "book": "DraftKings",
           "price_str": "+224 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 29,
@@ -123395,7 +123401,7 @@
           "price": -273,
           "book": "DraftKings",
           "price_str": "-273 DraftKings",
-          "asof": "Dec 24, 6:13 PM ET",
+          "asof": "Dec 24, 7:20 PM ET",
           "priced": true,
           "direction": "over",
           "rating": 71,
