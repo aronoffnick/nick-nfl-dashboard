@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from nflboard.fetch import cache_dir, download  # noqa: E402
 from nflboard.logic import name_key  # noqa: E402
 from nflboard.store import data_dir, write_json  # noqa: E402
+from prop_zones_v2 import attach_v2, ensure_v2_files  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
@@ -245,6 +246,31 @@ def player_is_out(index: dict, team: str, name: str, espn_id: str) -> bool:
     key = name_key(name)
     canon = canon_team(team)
     return bool(canon and key and (canon, key) in index["outNames"])
+
+
+ACTIVE_ROSTER_STATUSES = {"ACT", "ACTIVE"}
+
+
+def confirmed_qb_starters(starters: dict, status: dict, week: int) -> dict[str, str]:
+    """Week 16 confirmed QB names from qb-starters.json, then live ESPN starter/expected."""
+    chosen = {}
+    for team in NFL_TEAMS:
+        override = qb_override(starters, week, team)
+        name = override.get("qb") if override else None
+        live = ((status or {}).get("teams") or {}).get(team) or ((status or {}).get("teams") or {}).get({"WSH": "WAS", "LAR": "LA"}.get(team, team))
+        if not name and live:
+            name = ((live.get("starter") or {}).get("name")) or ((live.get("expected") or {}).get("name"))
+        if name:
+            chosen[team] = name
+    return chosen
+
+
+def roster_status_allows(status, team: str, name: str, confirmed_qbs: dict[str, str] | None = None) -> bool:
+    text = str(status or "").strip().upper()
+    if not text or text in ACTIVE_ROSTER_STATUSES:
+        return True
+    confirmed = (confirmed_qbs or {}).get(canon_team(team) or "")
+    return bool(text == "DEV" and confirmed and name_key(name) == name_key(confirmed))
 
 
 def qb_override(starters: dict, week: int, team: str) -> dict | None:
@@ -579,10 +605,20 @@ def player_metric_value(row, metric: str) -> float:
     return finite(getattr(row, metric, 0.0))
 
 
-def healthy_skill_players(stats: pd.DataFrame, roster: pd.DataFrame, lookup: dict, index: dict, slate_teams: set[str]) -> list[dict]:
+def healthy_skill_players(
+    stats: pd.DataFrame,
+    roster: pd.DataFrame,
+    lookup: dict,
+    index: dict,
+    slate_teams: set[str],
+    confirmed_qbs: dict[str, str] | None = None,
+) -> list[dict]:
     latest_roster = {}
     if roster is not None and not roster.empty:
-        for rec in roster.itertuples(index=False):
+        latest = roster
+        if "week" in roster.columns:
+            latest = roster[roster["week"] == roster["week"].max()]
+        for rec in latest.itertuples(index=False):
             team = canon_team(rec.team)
             name = getattr(rec, "full_name", "")
             latest_roster[(team, name_key(name))] = rec
@@ -607,13 +643,19 @@ def healthy_skill_players(stats: pd.DataFrame, roster: pd.DataFrame, lookup: dic
         roster_row = latest_roster.get(gsis)
         if roster_row is None:
             roster_row = latest_roster.get((team, name_key(name)))
-        if roster_row is not None:
-            roster_status = str(getattr(roster_row, "status", "") or "").upper()
-            if roster_status and roster_status not in {"ACT", "ACTIVE"}:
-                continue
-            espn = espn_id_text(getattr(roster_row, "espn_id", None)) or espn
-            team = canon_team(getattr(roster_row, "team", None)) or team
-            name = getattr(roster_row, "full_name", None) or name
+        # Cut/released players drop off the latest roster week entirely.
+        if roster_row is None:
+            continue
+        roster_status = str(getattr(roster_row, "status", "") or "").upper()
+        roster_team = canon_team(getattr(roster_row, "team", None)) or team
+        roster_name = getattr(roster_row, "full_name", None) or name
+        if not roster_status_allows(roster_status, roster_team, roster_name, confirmed_qbs):
+            continue
+        espn = espn_id_text(getattr(roster_row, "espn_id", None)) or espn
+        team = roster_team
+        name = roster_name
+        if team not in slate_teams:
+            continue
         if not espn:
             continue
         if player_is_out(index, team, name, espn):
@@ -634,7 +676,14 @@ def healthy_skill_players(stats: pd.DataFrame, roster: pd.DataFrame, lookup: dic
     return players
 
 
-def build_player_matchups(stats: pd.DataFrame, roster: pd.DataFrame, lookup: dict, index: dict, slate: list[dict]) -> dict:
+def build_player_matchups(
+    stats: pd.DataFrame,
+    roster: pd.DataFrame,
+    lookup: dict,
+    index: dict,
+    slate: list[dict],
+    confirmed_qbs: dict[str, str] | None = None,
+) -> dict:
     opponents = team_opponents(slate)
     slate_teams = set(opponents)
     allowed = pos_group_game_allowed(stats)
@@ -643,7 +692,7 @@ def build_player_matchups(stats: pd.DataFrame, roster: pd.DataFrame, lookup: dic
         team: sorted({int(week) for week in stats.loc[stats["opponent_team"] == team, "week"].unique()})
         for team in NFL_TEAMS
     }
-    pool = healthy_skill_players(stats, roster, lookup, index, slate_teams)
+    pool = healthy_skill_players(stats, roster, lookup, index, slate_teams, confirmed_qbs)
     by_player = {row["gsis"]: stats[stats["player_id"] == row["gsis"]].sort_values("week") for row in pool}
     metrics = {}
     for key, meta in PLAYER_METRICS.items():
@@ -977,7 +1026,7 @@ def build_field_zones(pbp: pd.DataFrame, stats: pd.DataFrame, snaps: pd.DataFram
         ranks[zone] = {}
         for metric in ("yards", "receptions", "tds"):
             ranks[zone][metric] = rank_bijection({team: rates[team][zone][metric] for team in NFL_TEAMS})
-    pool = healthy_skill_players(stats, roster, lookup, index, set(NFL_TEAMS))
+    pool = healthy_skill_players(stats, roster, lookup, index, set(NFL_TEAMS), confirmed_qb_starters(starters, status, week))
     qb_by_team = {
         team: resolve_qb(team, pool, stats, starters, status, week, index, lookup, roster)
         for team in NFL_TEAMS
@@ -1276,7 +1325,7 @@ def build_matchup_lab(
     for band in ("air_deep", "air_mid", "air_short"):
         zone_ranks[band] = rank_high_best({team: zone_rates[team][band]["recYdsAllowedG"] for team in NFL_TEAMS})
     zone_ranks["runDefense"] = rank_high_best({team: zone_rates[team]["runDefense"]["rushYdsAllowedG"] for team in NFL_TEAMS})
-    pool = healthy_skill_players(stats, roster, lookup, index, set(NFL_TEAMS))
+    pool = healthy_skill_players(stats, roster, lookup, index, set(NFL_TEAMS), confirmed_qb_starters(starters, status, week))
     allowed = pos_group_game_allowed(stats)
     season_avg = pos_group_season_avg(stats)
     defense_weeks = {
@@ -1392,6 +1441,12 @@ def build_payload(
     starters: dict,
     status: dict,
     generated_at: datetime | None = None,
+    depth: pd.DataFrame | None = None,
+    ftn: pd.DataFrame | None = None,
+    pfr: pd.DataFrame | None = None,
+    ngs_receiving: pd.DataFrame | None = None,
+    ngs_rushing: pd.DataFrame | None = None,
+    ngs_passing: pd.DataFrame | None = None,
 ) -> dict:
     stats_f = prepare_stats(stats, season)
     pbp_f = prepare_pbp(pbp, season)
@@ -1401,6 +1456,7 @@ def build_payload(
     pbp_f = attach_positions(pbp_f, lookup)
     index = availability_index(status, roster)
     slate = week16_slate(board, games, season, week)
+    confirmed_qbs = confirmed_qb_starters(starters, status, week)
     team_games = team_game_table(stats_f, pbp_f)
     now = generated_at or datetime.now(tz=UTC)
     if now.tzinfo is None:
@@ -1437,7 +1493,7 @@ def build_payload(
             ),
         },
         "teamEruption": build_team_eruption(team_games, slate),
-        "playerMatchups": build_player_matchups(stats_f, roster_f, lookup, index, slate),
+        "playerMatchups": build_player_matchups(stats_f, roster_f, lookup, index, slate, confirmed_qbs),
         "fieldZoneHeatMaps": build_field_zones(
             pbp_f, stats_f, snaps_f, roster_f, lookup, index, slate, starters, status, week
         ),
@@ -1445,6 +1501,39 @@ def build_payload(
             pbp_f, stats_f, roster_f, lookup, index, slate, starters, status, week, team_games
         ),
     }
+    if all(frame is not None for frame in (depth, ftn, pfr, ngs_receiving, ngs_rushing, ngs_passing)):
+        pool = healthy_skill_players(stats_f, roster_f, lookup, index, set(NFL_TEAMS), confirmed_qbs)
+        lab, v2_meta = attach_v2(
+            payload["matchupLab"],
+            pbp=pbp_f,
+            stats=stats_f,
+            snaps=snaps_f,
+            roster=roster,
+            lookup=lookup,
+            index=index,
+            pool=pool,
+            depth=depth,
+            ftn=ftn,
+            pfr=pfr,
+            ngs_receiving=ngs_receiving,
+            ngs_rushing=ngs_rushing,
+            ngs_passing=ngs_passing,
+            nfl_teams=NFL_TEAMS,
+            player_is_out=player_is_out,
+            season=season,
+            confirmed_qbs=confirmed_qbs,
+        )
+        payload["matchupLab"] = lab
+        payload["meta"]["schemaVersion"] = 2
+        payload["meta"]["ftnJoinRate"] = v2_meta["ftnJoinRate"]
+        payload["meta"]["sources"].update(v2_meta["sources"])
+        payload["meta"]["methodology"] = (
+            payload["meta"]["methodology"]
+            + " Matchup Lab v2 adds depth-chart role badges, FTN blitz/heavy-box rates, PFR pressure rates, "
+            "red-zone / inside-10 / inside-5 opportunity, Next Gen Stats when a player meets the NGS minimum, "
+            "and healthy backup flyers. Coverage shells and alignment stay held for v3 because "
+            "pbp_participation_2026 is unavailable."
+        )
     assert_no_bad_numbers(payload)
     return payload
 
@@ -1464,12 +1553,20 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     files = ensure_files(args.season, root, args.cache)
+    cache = args.cache or cache_dir(root)
+    v2_files = ensure_v2_files(args.season, cache)
     stats = pd.read_csv(files["stats"])
     pbp = pd.read_parquet(files["pbp"])
     snaps = pd.read_csv(files["snaps"])
     roster = pd.read_csv(files["roster"])
     players = pd.read_csv(files["players"])
     games = pd.read_csv(files["games"])
+    depth = pd.read_parquet(v2_files["depth"])
+    ftn = pd.read_parquet(v2_files["ftn"])
+    pfr = pd.read_parquet(v2_files["pfr_def"])
+    ngs_receiving = pd.read_parquet(v2_files["ngs_receiving"])
+    ngs_rushing = pd.read_parquet(v2_files["ngs_rushing"])
+    ngs_passing = pd.read_parquet(v2_files["ngs_passing"])
     board = load_json(data_dir(root) / f"board-wk{args.week}.json")
     starters = load_json(data_dir(root) / "qb-starters.json")
     status = load_status(args.status_file)
@@ -1485,6 +1582,12 @@ def main():
         board=board,
         starters=starters,
         status=status,
+        depth=depth,
+        ftn=ftn,
+        pfr=pfr,
+        ngs_receiving=ngs_receiving,
+        ngs_rushing=ngs_rushing,
+        ngs_passing=ngs_passing,
     )
     out = args.out or (data_dir(root) / f"prop-zones-wk{args.week}.json")
     write_json(out, payload)
