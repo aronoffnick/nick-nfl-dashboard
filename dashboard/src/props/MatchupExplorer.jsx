@@ -14,6 +14,9 @@ import ScatterTab from './ScatterTab.js'
 import CoverageTab from './CoverageTab.jsx'
 import Touchdowns from './Touchdowns.jsx'
 import Stocks from './Stocks.jsx'
+import FieldZoneHeatMap from './FieldZoneHeatMap.jsx'
+import TeamEruptionScatter from './TeamEruptionScatter.jsx'
+import PlayerMatchupScatter from './PlayerMatchupScatter.jsx'
 import { injuryFeedLabel } from './statusFeed.js'
 import { useStatus } from './statusContext.js'
 import { isWeeklyRankingHash } from './flyersWeekly.js'
@@ -166,12 +169,15 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
     {matchup.qbOverride && <p className="prop-help">{matchup.qbOverride.note}</p>}
     <nav className="prop-tabs" aria-label="Matchup analytics">{[['bets','Bets'],['stats','Stats']].map(([id,name])=><button key={id} aria-pressed={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{name}</button>)}</nav>
     {tab==='bets'&&<nav className="prop-tabs prop-subtabs" aria-label="Bets views">{[['parlays','Parlays'],['projections','Player Projections'],['touchdowns','Touchdowns'],['flyers','Flyers']].map(([id,name])=><button key={id} aria-pressed={betsView===id} className={betsView===id?'active':''} onClick={()=>setBetsView(id)}>{name}</button>)}</nav>}
-    {tab==='stats'&&<nav className="prop-tabs prop-subtabs" aria-label="Stats views">{[['scatter','Scatter Plot'],['coverage','Coverage Breakdown'],['stocks','Stat Metrics'],['history','Opponents']].map(([id,name])=><button key={id} aria-pressed={statsView===id} className={statsView===id?'active':''} onClick={()=>setStatsView(id)}>{name}</button>)}</nav>}
+    {tab==='stats'&&<nav className="prop-tabs prop-subtabs" aria-label="Stats views">{[['scatter','Scatter Plot'],['eruption','Team Eruption Scatter'],['players','Player Matchup Scatter'],['zones','Matchup Lab'],['coverage','Coverage Breakdown'],['stocks','Stat Metrics'],['history','Opponents']].map(([id,name])=><button key={id} aria-pressed={statsView===id} className={statsView===id?'active':''} onClick={()=>setStatsView(id)}>{name}</button>)}</nav>}
     {((tab==='bets'&&betsView!=='touchdowns')||(tab==='stats'&&statsView==='scatter'))&&<label className="include-backups"><input type="checkbox" checked={includeBackups} onChange={event=>setIncludeBackups(event.target.checked)}/> Include backups <small>Off keeps starters, plus a backup whose usage overlaps a listed starter. Out, Doubtful, unavailable, and stale players stay hidden.</small></label>}
       {tab==='stats'&&statsView==='scatter'&&<ScatterTab away={matchup.away} home={matchup.home} week={data.week} includeBackups={includeBackups}/>}
       {tab==='stats'&&statsView==='coverage'&&<CoverageTab away={matchup.away} home={matchup.home} week={data.week}/>}
       {tab==='bets'&&betsView==='touchdowns'&&<Touchdowns away={matchup.away} home={matchup.home} week={data.week} roster={rosters?.roster} data={data} halfLife={halfLife} window={recentGames} matchup={matchup}/>}
       {tab==='stats'&&statsView==='stocks'&&<Stocks week={data.week} away={matchup.away.abbr} home={matchup.home.abbr}/>}
+      {tab==='stats'&&statsView==='eruption'&&<TeamEruptionScatter week={data.week}/>}
+      {tab==='stats'&&statsView==='players'&&<PlayerMatchupScatter week={data.week}/>}
+      {tab==='stats'&&statsView==='zones'&&<FieldZoneHeatMap week={data.week} away={matchup.away} home={matchup.home}/>}
     {tab==='bets'&&betsView==='projections'&&<div className="projection-filters" aria-label="Player projection filters">
       <ProjectionFilters title="Teams" items={[[matchup.away.id,matchup.away.name],[matchup.home.id,matchup.home.name]]} selected={projectionTeams} onToggle={key=>toggle(setProjectionTeams,projectionTeams,key)}/>
       <ProjectionFilters title="Positions" items={positions.map(value=>[value,value])} selected={projectionPositions} onToggle={key=>toggle(setProjectionPositions,projectionPositions,key)}/>
