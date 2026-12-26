@@ -149,19 +149,25 @@ def role_badge_for(position: str, rank) -> str | None:
     return None
 
 
-def depth_role_index(depth: pd.DataFrame, roster: pd.DataFrame, player_is_out, index: dict) -> dict:
+def depth_role_index(depth: pd.DataFrame, roster: pd.DataFrame, player_is_out, index: dict, confirmed_qbs: dict | None = None) -> dict:
     """(team, espn_id) and (team, name_key) → role badge from the latest chart."""
     chart = latest_depth_chart(depth)
     active = set()
+    confirmed_qbs = confirmed_qbs or {}
     if roster is not None and not roster.empty:
         latest = roster
         if "week" in roster.columns:
             latest = roster[roster["week"] == roster["week"].max()]
         for rec in latest.itertuples(index=False):
             status = str(getattr(rec, "status", "") or "").upper()
-            if status and status not in {"ACT", "ACTIVE"}:
-                continue
             team = canon_team(getattr(rec, "team", None))
+            name = str(getattr(rec, "full_name", "") or "")
+            confirmed = confirmed_qbs.get(team or "")
+            allowed = (not status) or status in {"ACT", "ACTIVE"} or (
+                status == "DEV" and confirmed and name_key(name) == name_key(confirmed)
+            )
+            if not allowed:
+                continue
             espn = espn_id_text(getattr(rec, "espn_id", None))
             if team and espn:
                 active.add((team, espn))
@@ -611,11 +617,14 @@ def build_backups(
     return out
 
 
-def enrich_card(card: dict, player: dict | None, *, team: str, roles: dict, ngs: dict, pbp: pd.DataFrame, joined: pd.DataFrame) -> dict:
+def enrich_card(card: dict, player: dict | None, *, team: str, roles: dict, ngs: dict, pbp: pd.DataFrame, joined: pd.DataFrame, confirmed_qbs: dict | None = None) -> dict:
     out = dict(card)
     gsis = (player or {}).get("gsis") or ""
     position = out.get("position") or (player or {}).get("position") or ""
     out["roleBadge"] = lookup_role(roles, team, out.get("name") or "", out.get("espnId") or "", position)
+    confirmed = (confirmed_qbs or {}).get(canon_team(team) or "")
+    if confirmed and name_key(out.get("name")) == name_key(confirmed) and str(position or "").upper() == "QB":
+        out["roleBadge"] = "QB1"
     out["rzSplits"] = player_rz_splits(pbp, gsis)
     out["ngs"] = ngs_for_player(ngs, gsis, position)
     out["tacticalContext"] = player_tactical_context(joined, gsis)
@@ -641,6 +650,7 @@ def attach_v2(
     nfl_teams: tuple[str, ...],
     player_is_out,
     season: int,
+    confirmed_qbs: dict | None = None,
 ) -> tuple[dict, dict]:
     ftn_f = prepare_ftn(ftn, season)
     joined, join_rate = join_pbp_ftn(pbp, ftn_f)
@@ -648,7 +658,7 @@ def attach_v2(
     tactical = tactical_by_defense(joined, pfr_f, nfl_teams)
     rz_def = rz_defense_splits(joined, nfl_teams)
     ngs = ngs_index(ngs_receiving, ngs_rushing, ngs_passing, season)
-    roles = depth_role_index(depth, roster, player_is_out, index)
+    roles = depth_role_index(depth, roster, player_is_out, index, confirmed_qbs)
     gsis_by_espn = {}
     for gsis, info in lookup.items():
         espn = espn_id_text(info.get("espnId"))
@@ -674,7 +684,9 @@ def attach_v2(
                     player = {"gsis": gsis, "name": card.get("name"), "position": card.get("position"), "espnId": espn, "team": offense, "headshotUrl": card.get("headshotUrl")}
                 if player and player.get("gsis"):
                     starter_ids.add(player["gsis"])
-                players[slot] = enrich_card(card, player, team=offense, roles=roles, ngs=ngs, pbp=pbp, joined=joined)
+                players[slot] = enrich_card(
+                    card, player, team=offense, roles=roles, ngs=ngs, pbp=pbp, joined=joined, confirmed_qbs=confirmed_qbs
+                )
             side["players"] = players
             side["backups"] = build_backups(
                 team=offense,

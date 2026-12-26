@@ -101,6 +101,31 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(high["WSH"], 1)
         self.assertEqual(low["ARI"], 1)
 
+    def test_missing_latest_roster_players_are_excluded_from_pool(self):
+        stats = pd.DataFrame([
+            {"player_id": "cut-1", "player_display_name": "Cut Guy", "team": "MIN", "position": "WR", "week": 15},
+            {"player_id": "act-1", "player_display_name": "Active Guy", "team": "MIN", "position": "WR", "week": 15},
+            {"player_id": "dev-1", "player_display_name": "Daniel Jones", "team": "ATL", "position": "QB", "week": 15},
+        ])
+        roster = pd.DataFrame([
+            {"week": 15, "team": "MIN", "full_name": "Cut Guy", "espn_id": 11, "gsis_id": "cut-1", "status": "CUT", "position": "WR"},
+            {"week": 16, "team": "MIN", "full_name": "Active Guy", "espn_id": 12, "gsis_id": "act-1", "status": "ACT", "position": "WR"},
+            {"week": 16, "team": "ATL", "full_name": "Daniel Jones", "espn_id": 13, "gsis_id": "dev-1", "status": "DEV", "position": "QB"},
+        ])
+        lookup = {
+            "cut-1": {"name": "Cut Guy", "position": "WR", "espnId": "11", "team": "MIN"},
+            "act-1": {"name": "Active Guy", "position": "WR", "espnId": "12", "team": "MIN"},
+            "dev-1": {"name": "Daniel Jones", "position": "QB", "espnId": "13", "team": "ATL"},
+        }
+        index = {"outIds": set(), "outNames": set(), "activeIds": set()}
+        pool = pz.healthy_skill_players(stats, roster, lookup, index, {"MIN", "ATL"}, {"ATL": "Daniel Jones"})
+        names = {row["name"] for row in pool}
+        self.assertNotIn("Cut Guy", names)
+        self.assertIn("Active Guy", names)
+        self.assertIn("Daniel Jones", names)
+        without_override = pz.healthy_skill_players(stats, roster, lookup, index, {"MIN", "ATL"})
+        self.assertNotIn("Daniel Jones", {row["name"] for row in without_override})
+
     def test_week_16_and_2025_rows_are_dropped(self):
         stats = pd.DataFrame([
             {"season": 2026, "week": 15, "season_type": "REG", "team": "LA", "opponent_team": "WAS",
@@ -418,6 +443,49 @@ class PayloadTests(unittest.TestCase):
 
         walk(self.payload)
         self.assertEqual(empty, [])
+
+    def test_free_agents_missing_from_latest_roster_are_absent(self):
+        banned = {
+            ("MIN", "Jauan Jennings"),
+            ("ATL", "Beaux Collins"),
+            ("PIT", "Aaron Rodgers"),
+            ("NYG", "Najee Harris"),
+            ("HOU", "Dare Ogunbowale"),
+            ("PHI", "Marquise Brown"),
+            ("PHI", "Elijah Mitchell"),
+            ("ATL", "Tua Tagovailoa"),
+        }
+        found = []
+        for metric in self.payload["playerMatchups"]["metrics"].values():
+            for player in metric["players"]:
+                if (player["team"], player["name"]) in banned:
+                    found.append(("playerMatchups", player["team"], player["name"]))
+        for game in self.payload["fieldZoneHeatMaps"]["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                team = game[side_name]["offense"]
+                for zone in game[side_name]["zones"].values():
+                    starter = zone["projectedStarter"]
+                    if (team, starter["name"]) in banned:
+                        found.append(("fieldStarter", team, starter["name"]))
+        for game in self.payload["matchupLab"]["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                team = game[side_name]["offense"]
+                for card in game[side_name]["players"].values():
+                    if (team, card["name"]) in banned:
+                        found.append(("labStarter", team, card["name"]))
+                for rows in game[side_name]["backups"].values():
+                    for row in rows:
+                        if (team, row["name"]) in banned:
+                            found.append(("backup", team, row["name"]))
+        self.assertEqual(found, [])
+        atl = None
+        for game in self.payload["matchupLab"]["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                if game[side_name]["offense"] == "ATL":
+                    atl = game[side_name]["players"]["qb"]
+        self.assertIsNotNone(atl)
+        self.assertEqual(atl["name"], "Daniel Jones")
+        self.assertEqual(atl["roleBadge"], "QB1")
 
 
 if __name__ == "__main__":
