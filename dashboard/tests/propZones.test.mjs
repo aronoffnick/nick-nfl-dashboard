@@ -82,6 +82,18 @@ test('matchup lab v2 keeps badges, tactical ranks, ngs nullability, and backups'
     assert.deepEqual([...byDefense.values()].sort((a, b) => a - b), Array.from({ length: 32 }, (_, i) => i + 1))
   }
   assert.equal(lab.games['CIN-IND'].awayOffense.players.wrDeep.roleBadge, 'WR1')
+  const banned = new Set(['Jauan Jennings', 'Beaux Collins', 'Aaron Rodgers', 'Najee Harris', 'Dare Ogunbowale', 'Marquise Brown', 'Elijah Mitchell', 'Tua Tagovailoa'])
+  for (const metric of Object.values(payload.playerMatchups.metrics)) {
+    for (const player of metric.players) assert.equal(banned.has(player.name), false, player.name)
+  }
+  for (const game of Object.values(lab.games)) {
+    for (const side of [game.awayOffense, game.homeOffense]) {
+      for (const card of Object.values(side.players)) assert.equal(banned.has(card.name), false, card.name)
+      for (const rows of Object.values(side.backups)) {
+        for (const row of rows) assert.equal(banned.has(row.name), false, row.name)
+      }
+    }
+  }
 })
 
 test('rank legend and headshot fallback helpers stay compact', () => {
@@ -89,6 +101,17 @@ test('rank legend and headshot fallback helpers stay compact', () => {
   assert.equal(playerInitials("Ja'Marr Chase"), 'JC')
   assert.equal(playerInitials('Jack Strand'), 'JS')
   assert.equal(teamColor('CIN'), '#FB4F14')
+})
+
+test('matchup lab uses frosted pastel zone colors instead of traffic-light fills', () => {
+  const css = readFileSync(new URL('../src/props/propZones.css', import.meta.url), 'utf8')
+  assert.match(css, /\.lab-fav\{[^}]*rgba\(155,\s*200,\s*172/)
+  assert.match(css, /\.lab-neu\{[^}]*rgba\(243,\s*220,\s*155/)
+  assert.match(css, /\.lab-diff\{[^}]*rgba\(242,\s*159,\s*151/)
+  assert.match(css, /backdrop-filter:blur\(8px\)/)
+  assert.equal(css.includes('#145c3a'), false)
+  assert.equal(css.includes('#6d2b32'), false)
+  assert.equal(css.includes('#6a5420'), false)
 })
 
 test('week 16 prop-zone file covers 32 teams, 16 games, and 24 rank bijections', () => {
