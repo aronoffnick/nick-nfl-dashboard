@@ -15,8 +15,10 @@ import PositionRankings from './PositionRankings.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
 import WeeklyFlyers from './props/WeeklyFlyers.jsx'
 import WeeklyTouchdowns from './props/WeeklyTouchdowns.jsx'
+import PropZonesBoard from './props/PropZonesBoard.jsx'
 import { isWeeklyRankingHash } from './props/flyersWeekly.js'
 import { isWeekTouchdownsHash } from './props/weekTouchdowns.js'
+import { isWeekStatsHash, weekStatsView } from './props/propZones.js'
 import { findMatchup, formatMatchupHash, gameSlug, isSharedMatchupHash, matchupViewLabel, parseMatchupHash, sundayMatchups } from './props/matchupTabs.js'
 import AccuracyCalibration from './props/AccuracyCalibration.jsx'
 import { parsePlayers } from './props/model.js'
@@ -338,6 +340,7 @@ export default function App() {
     if (typeof window === 'undefined') return 'matchups'
     if (isWeeklyRankingHash(window.location.hash)) return 'flyers'
     if (isWeekTouchdownsHash(window.location.hash)) return 'touchdowns'
+    if (isWeekStatsHash(window.location.hash)) return 'stats'
     return 'matchups'
   })
   const [hash, setHash] = useState(() => (typeof window === 'undefined' ? '' : window.location.hash))
@@ -369,6 +372,11 @@ export default function App() {
         setSelected(null)
         return
       }
+      if (isWeekStatsHash(next)) {
+        setView('stats')
+        setSelected(null)
+        return
+      }
       const path = next.replace(/^#/, '').split('?')[0].toLowerCase()
       if ((path.startsWith('bets/') || path.startsWith('stats/') || path.startsWith('matchup/')) && gamePlace.current.id) {
         setView(gamePlace.current.view || 'matchups')
@@ -389,7 +397,8 @@ export default function App() {
     const hash = window.location.hash
     const flyers = isWeeklyRankingHash(hash)
     const touchdowns = isWeekTouchdownsHash(hash)
-    if ((view === 'flyers' && flyers) || (view === 'touchdowns' && touchdowns) || (!flyers && !touchdowns)) return
+    const stats = isWeekStatsHash(hash)
+    if ((view === 'flyers' && flyers) || (view === 'touchdowns' && touchdowns) || (view === 'stats' && stats) || (!flyers && !touchdowns && !stats)) return
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
   }, [view])
   function openGame(id, spec) {
@@ -656,18 +665,21 @@ export default function App() {
         <button className={view === 'positions' ? 'active' : ''} onClick={() => setView('positions')}>Position Rankings</button>
         <button className={view === 'flyers' ? 'active' : ''} onClick={() => { setView('flyers'); if (!isWeeklyRankingHash(window.location.hash)) window.location.hash = '#flyers'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }}>Flyers</button>
         <button className={view === 'touchdowns' ? 'active' : ''} onClick={() => { setView('touchdowns'); if (!isWeekTouchdownsHash(window.location.hash)) window.location.hash = '#week-touchdowns'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }}>Touchdowns</button>
+        <button className={view === 'stats' ? 'active' : ''} onClick={() => { setView('stats'); if (!isWeekStatsHash(window.location.hash)) window.location.hash = '#week-stats'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }}>Stats</button>
       </div>
-      {view !== 'flyers' && view !== 'touchdowns' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
+      {view !== 'flyers' && view !== 'touchdowns' && view !== 'stats' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
       {view === 'matchups' && data && <label>Week<select value={data.week} onChange={e => changeWeek(Number(e.target.value))}>{Array.from({ length: Math.max(0, (liveWeek || data.week) - 1) }, (_, i) => i + 2).map(week => <option key={week} value={week}>Week {week}{week === (liveWeek || data.week) ? ' · current' : ''}</option>)}</select></label>}
       {view === 'matchups' && <label>Game day<select value={day} onChange={e => setDay(e.target.value)}><option value="all">All days</option>{days.map(d => <option key={d} value={d}>{new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}</option>)}</select></label>}
       {view === 'matchups' && <label>Order<select value={sort.key === 'value' ? 'value' : 'kickoff'} onChange={e => setSort(e.target.value === 'value' ? { key: 'value', ascending: false } : { key: 'date', ascending: true })}><option value="kickoff">Kickoff</option><option value="value">Best value first</option></select></label>}
-      {view !== 'positions' && view !== 'flyers' && view !== 'touchdowns' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
+      {view !== 'positions' && view !== 'flyers' && view !== 'touchdowns' && view !== 'stats' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
       <button disabled={busy} onClick={refresh}>{busy ? 'Loading…' : 'Refresh data'}</button>
     </section>
     {view === 'flyers'
       ? <WeeklyFlyers data={data} matchups={result?.matchups || []} halfLife={halfLife} roster={rosterPack?.roster} onOpenGame={id => openGame(id, { tab: 'bets', view: 'flyers' })} />
       : view === 'touchdowns'
       ? <WeeklyTouchdowns data={data} matchups={result?.matchups || []} roster={rosterPack?.roster} onOpenGame={id => openGame(id, { tab: 'bets', view: 'touchdowns' })} />
+      : view === 'stats'
+      ? <PropZonesBoard week={data?.week} initialView={weekStatsView(hash)} />
       : view === 'positions'
       ? <PositionRankings week={data?.week} query={query} />
       : <>

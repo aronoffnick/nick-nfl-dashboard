@@ -1,5 +1,5 @@
 export const BET_VIEWS = ['parlays', 'projections', 'touchdowns', 'flyers']
-export const STAT_VIEWS = ['scatter', 'coverage', 'stocks', 'history']
+export const STAT_VIEWS = ['scatter', 'coverage', 'stocks', 'history', 'zones', 'eruption', 'players']
 
 const ALIAS = {
   scatter: ['stats', 'scatter'],
@@ -12,6 +12,11 @@ const ALIAS = {
   stocks: ['stats', 'stocks'],
   'stat-metrics': ['stats', 'stocks'],
   'stat metrics': ['stats', 'stocks'],
+  zones: ['stats', 'zones'],
+  'field-zones': ['stats', 'zones'],
+  'field zones': ['stats', 'zones'],
+  eruption: ['stats', 'eruption'],
+  players: ['stats', 'players'],
   bets: ['bets', 'parlays'],
   generator: ['bets', 'parlays'],
   'bets/generator': ['bets', 'parlays'],
@@ -36,6 +41,9 @@ const VIEW_LABEL = {
   coverage: 'Coverage',
   stocks: 'Stat Metrics',
   history: 'Opponents',
+  zones: 'Field Zones',
+  eruption: 'Team Eruption Scatter',
+  players: 'Player Matchup Scatter',
 }
 
 export function canonTeam(abbr) {
