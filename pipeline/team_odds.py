@@ -22,6 +22,7 @@ from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 from nflboard.value import annotate_value  # noqa: E402
 
 API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
+SUMMARY_API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event_id}"
 ET = ZoneInfo("America/New_York")
 # ESPN now sends "Draft Kings"; the saved files and the dashboard use one spelling.
 PROVIDER_NAMES = {"draft kings": "DraftKings", "draftkings": "DraftKings"}
@@ -37,7 +38,10 @@ def american(text):
     try:
         return int(str(text).replace("+", ""))
     except ValueError:
-        return None
+        try:
+            return int(float(text))
+        except (TypeError, ValueError):
+            return None
 
 
 def close_odds(block, side):
@@ -82,28 +86,223 @@ def started_keys(board: dict) -> set[str]:
     return keys
 
 
+def event_states(board: dict) -> dict[str, str]:
+    states = {}
+    for event in (board or {}).get("events") or []:
+        comp = _competition(event)
+        key = _event_key(comp)
+        if key:
+            states[key] = _event_state(comp) or "pre"
+    return states
+
+
+def event_ids(board: dict) -> dict[str, str]:
+    ids = {}
+    for event in (board or {}).get("events") or []:
+        comp = _competition(event)
+        key = _event_key(comp)
+        event_id = event.get("id")
+        if key and event_id:
+            ids[key] = str(event_id)
+    return ids
+
+
+def _home_line(row: dict | None):
+    if not isinstance(row, dict):
+        return None
+    for field in ("closingSpread", "spread"):
+        block = row.get(field)
+        if isinstance(block, dict) and block.get("homeLine") is not None:
+            try:
+                return float(block["homeLine"])
+            except (TypeError, ValueError):
+                continue
+        if field == "spread" and block is not None and not isinstance(block, dict):
+            try:
+                return float(block)
+            except (TypeError, ValueError):
+                continue
+    return None
+
+
+def lock_closing_spread(row: dict, status: str | None = None) -> dict:
+    """Copy the last pre-kickoff spread onto closingSpread and freeze the game."""
+    locked = dict(row)
+    home_line = _home_line(locked)
+    if home_line is not None:
+        spread = locked.get("spread") if isinstance(locked.get("spread"), dict) else None
+        if not isinstance(spread, dict) or spread.get("homeLine") is None:
+            locked["spread"] = {
+                "homeLine": home_line,
+                "awayLine": -home_line,
+            }
+        locked["closingSpread"] = {
+            "homeLine": home_line,
+            "awayLine": -home_line,
+            "locked": True,
+        }
+    if status and status not in {"", "pre"}:
+        locked["status"] = status
+    return locked
+
+
+def preserve_saved_spread(fresh: dict, prior: dict | None) -> dict:
+    """A blank live pull must not erase a spread already saved for this game."""
+    if not isinstance(fresh, dict):
+        return fresh
+    if _home_line(fresh) is not None or not isinstance(prior, dict):
+        return fresh
+    if _home_line(prior) is None:
+        return fresh
+    kept = dict(fresh)
+    if isinstance(prior.get("spread"), dict):
+        kept["spread"] = prior["spread"]
+    if isinstance(prior.get("closingSpread"), dict):
+        kept["closingSpread"] = prior["closingSpread"]
+    return kept
+
+
 def keep_started_odds(snapshot: dict, existing: dict | None, board: dict) -> dict:
     """Keep the last pre-kickoff odds for a game that has started or finished.
 
     A game-day pull only has games that have not kicked off. A started game is
-    copied from the file already on disk, including its original asOf. A game
-    still in the new pull takes the new line. Anything else is left out.
+    copied from the file already on disk, including its original asOf, and the
+    spread is locked as closingSpread. A game still in the new pull takes the
+    new line unless that pull dropped the spread. Live in-game lines never
+    replace a recorded pre-game spread.
     """
     prior = (existing or {}).get("games") if isinstance(existing, dict) else None
-    if not isinstance(prior, dict) or not prior:
-        return snapshot
     fresh = snapshot.get("games") if isinstance(snapshot.get("games"), dict) else {}
     started = started_keys(board)
+    states = event_states(board)
     merged = {}
-    for key, row in prior.items():
-        if key in fresh:
-            merged[key] = fresh[key]
-        elif key in started and isinstance(row, dict):
-            merged[key] = row
+    if isinstance(prior, dict):
+        for key, row in prior.items():
+            if not isinstance(row, dict):
+                continue
+            if key in started:
+                merged[key] = lock_closing_spread(row, states.get(key))
+            elif key in fresh:
+                merged[key] = preserve_saved_spread(fresh[key], row)
     for key, row in fresh.items():
         if key not in merged:
             merged[key] = row
     return {**snapshot, "games": merged}
+
+
+def fetch_summary(event_id: str) -> dict:
+    url = SUMMARY_API.format(event_id=event_id)
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def _provider_name(odds: dict) -> str:
+    provider_row = odds.get("provider") or {}
+    provider = provider_row.get("displayName") or provider_row.get("name") or "ESPN"
+    return PROVIDER_NAMES.get(str(provider).strip().lower(), provider)
+
+
+def game_from_pickcenter(away: str, home: str, odds: dict, fetched: str, status: str) -> dict | None:
+    """Build a team-odds row from ESPN summary pickcenter (closing DraftKings line)."""
+    if not isinstance(odds, dict):
+        return None
+    home_line = odds.get("spread")
+    try:
+        home_line = float(home_line)
+    except (TypeError, ValueError):
+        home_line = None
+    provider = _provider_name(odds)
+    ml_away = close_odds(odds.get("moneyline"), "away")
+    ml_home = close_odds(odds.get("moneyline"), "home")
+    if ml_away is None:
+        try:
+            ml_away = american((odds.get("awayTeamOdds") or {}).get("moneyLine"))
+        except (TypeError, ValueError):
+            ml_away = None
+    if ml_home is None:
+        try:
+            ml_home = american((odds.get("homeTeamOdds") or {}).get("moneyLine"))
+        except (TypeError, ValueError):
+            ml_home = None
+    sp_away = close_odds(odds.get("pointSpread"), "away")
+    sp_home = close_odds(odds.get("pointSpread"), "home")
+    if sp_away is None:
+        sp_away = american((odds.get("awayTeamOdds") or {}).get("spreadOdds"))
+    if sp_home is None:
+        sp_home = american((odds.get("homeTeamOdds") or {}).get("spreadOdds"))
+    if ml_away is None and ml_home is None and home_line is None:
+        return None
+    total = odds.get("overUnder")
+    try:
+        total = float(total) if total is not None and total != "" else None
+    except (TypeError, ValueError):
+        total = None
+    game = {
+        "away": away,
+        "home": home,
+        "status": status if status not in {"", None} else "pre",
+        "source": "ESPN summary pickcenter",
+        "book": provider,
+        "asOf": fetched,
+        "moneyline": {
+            away: None if ml_away is None else {"price": ml_away, "book": provider},
+            home: None if ml_home is None else {"price": ml_home, "book": provider},
+        },
+        "spread": None if home_line is None else {
+            "homeLine": home_line,
+            "awayLine": -home_line,
+            away: None if sp_away is None else {"line": -home_line, "price": sp_away, "book": provider},
+            home: None if sp_home is None else {"line": home_line, "price": sp_home, "book": provider},
+        },
+    }
+    if total is not None:
+        game["total"] = {"line": total, "book": provider, "asOf": fetched}
+    if status not in {"", "pre", None} and home_line is not None:
+        game = lock_closing_spread(game, status)
+    return game
+
+
+def fill_missing_started_spreads(snapshot: dict, board: dict, fetched: str, get_summary=None) -> dict:
+    """Fill a started game that has no saved spread from ESPN summary pickcenter.
+
+    The scoreboard drops odds after kickoff. The summary pickcenter still has
+    the closing DraftKings line. An already-recorded pre-game spread is left
+    alone, even if pickcenter later shows a different number.
+    """
+    fetch = get_summary or fetch_summary
+    games = dict(snapshot.get("games") or {})
+    ids = event_ids(board)
+    states = event_states(board)
+    for event in (board or {}).get("events") or []:
+        comp = _competition(event)
+        key = _event_key(comp)
+        if not key or key not in started_keys(board):
+            continue
+        current = games.get(key)
+        if _home_line(current) is not None:
+            games[key] = lock_closing_spread(current, states.get(key))
+            continue
+        event_id = ids.get(key)
+        if not event_id:
+            continue
+        try:
+            summary = fetch(event_id)
+        except Exception:
+            continue
+        pickcenter = (summary.get("pickcenter") or [None])[0]
+        away, home = key.split("-", 1)
+        filled = game_from_pickcenter(away, home, pickcenter or {}, fetched, states.get(key) or "post")
+        if not filled:
+            continue
+        if isinstance(current, dict):
+            merged = {**current, **{k: v for k, v in filled.items() if v is not None}}
+            if current.get("moneyline") and not filled.get("moneyline"):
+                merged["moneyline"] = current["moneyline"]
+            games[key] = lock_closing_spread(merged, states.get(key))
+        else:
+            games[key] = filled
+    return {**snapshot, "games": games}
 
 
 def parse_board(board: dict, season: int, week: int, fetched: str) -> dict:
@@ -544,6 +743,7 @@ def save_week(root: Path, season: int, week: int, fetched: str, board: dict | No
     existing = read_json(path)
     fresh = set((snapshot.get("games") or {}))
     snapshot = keep_started_odds(snapshot, existing, payload)
+    snapshot = fill_missing_started_spreads(snapshot, payload, fetched)
     if not snapshot.get("games"):
         print(f"week {week} has no odds to save. Not writing {path.name}.")
         return snapshot

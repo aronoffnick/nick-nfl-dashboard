@@ -8,6 +8,8 @@ import { frozenPick, gradeOfficialPick, officialPickText } from './boardFile.js'
 import { compute, gradePick, nextSavedSnapshot, preKickoffPick, usableSnapshot } from './boardModel.js'
 import { lockedWeekRows } from './data/lockedWeek.js'
 import { compareValue, mergeOdds, resultClass, scoreMatchups } from './matchupValue.js'
+import { spreadText, closingHomeLine } from './spreadDisplay.js'
+import { highestValue, highestValueClass } from './highestValue.js'
 import { ValueHelp } from './MatchupValue.jsx'
 import PositionRankings from './PositionRankings.jsx'
 import MatchupExplorer from './props/MatchupExplorer.jsx'
@@ -245,6 +247,46 @@ async function loadData(progress) {
   return data
 }
 
+async function loadHistoricalSlate(live, week, progress) {
+  progress(`Loading ${live.year} Week ${week}…`)
+  const schedule = await get(`scoreboard?dates=${live.year}&seasontype=2&week=${week}&limit=100`)
+  if (Number(schedule.season?.year) !== live.year || Number(schedule.week?.number) !== week) {
+    throw new Error(`Historical schedule validation failed for week ${week}.`)
+  }
+  const history = await loadBundledHistory(live.year)
+  const games = (history?.games || []).filter(game => Number(game.week) < week)
+  if (!games.length) throw new Error(`Week ${week} has no prior games in this season.`)
+  const teams = {}
+  for (const game of games) {
+    for (const side of [game.away, game.home]) teams[side.id] = side
+  }
+  if (Object.keys(teams).length !== 32) throw new Error('Validation failed: historical data must include all 32 NFL teams.')
+  const matchups = (schedule.events || []).map(event => {
+    const { c, away, home } = competition(event)
+    if (!teams[String(away.team.id)] || !teams[String(home.team.id)]) throw new Error('A matchup team is missing historical data.')
+    return {
+      id: event.id, date: event.date, away: String(away.team.id), home: String(home.team.id),
+      started: c.status?.type?.state !== 'pre',
+      final: c.status?.type?.name === 'STATUS_FINAL' && away.score != null && home.score != null ? {
+        away: { id: String(away.team.id), points: num(away.score) },
+        home: { id: String(home.team.id), points: num(home.score) },
+      } : null,
+      neutral: Boolean(c.neutralSite), status: c.status?.type?.description || 'Scheduled',
+      source: event.links?.find(link => link.href)?.href || 'https://www.espn.com/nfl/scoreboard',
+    }
+  })
+  await preloadWeek(week)
+  return {
+    ...live,
+    week,
+    games,
+    teams,
+    matchups,
+    cutoff: new Date(Math.min(...matchups.map(game => +new Date(game.date)))).toISOString(),
+    liveWeek: live.week,
+  }
+}
+
 function backtest(data) {
   if (!data) return []
   const finals = new Map(data.games.map(game => [game.id, game]))
@@ -309,6 +351,9 @@ export default function App() {
   const [feed, setFeed] = useState(null)
   const [rosterPack, setRosterPack] = useState(null)
   const [weekFilesTick, setWeekFilesTick] = useState(0)
+  const [liveWeek, setLiveWeek] = useState(null)
+  const liveData = useRef(null)
+  const viewWeekRef = useRef(null)
   useEffect(() => subscribeWeekFiles(() => setWeekFilesTick(tick => tick + 1)), [])
   useEffect(() => {
     function onHash() {
@@ -383,8 +428,24 @@ export default function App() {
 
   async function refresh() {
     setBusy(true); setError('')
-    try { setData(await loadData(setMessage)) }
+    try {
+      const live = await loadData(setMessage)
+      liveData.current = live
+      setLiveWeek(live.week)
+      const week = viewWeekRef.current && viewWeekRef.current !== live.week ? viewWeekRef.current : live.week
+      setData(week === live.week ? live : await loadHistoricalSlate(live, week, setMessage))
+    }
     catch (e) { setError(e.message) }
+    finally { setBusy(false) }
+  }
+  async function changeWeek(week) {
+    const live = liveData.current
+    if (!live) return
+    viewWeekRef.current = week === live.week ? null : week
+    setBusy(true); setError('')
+    try {
+      setData(week === live.week ? live : await loadHistoricalSlate(live, week, setMessage))
+    } catch (e) { setError(e.message) }
     finally { setBusy(false) }
   }
   useEffect(() => {
@@ -597,6 +658,7 @@ export default function App() {
         <button className={view === 'touchdowns' ? 'active' : ''} onClick={() => { setView('touchdowns'); if (!isWeekTouchdownsHash(window.location.hash)) window.location.hash = '#week-touchdowns'; window.dispatchEvent(new window.HashChangeEvent('hashchange')) }}>Touchdowns</button>
       </div>
       {view !== 'flyers' && view !== 'touchdowns' && <label>{view === 'positions' ? 'Find a player' : 'Find a team'}<input placeholder={view === 'positions' ? 'Name or team…' : 'Giants, Jets, Chiefs…'} value={query} onChange={e => setQuery(e.target.value)} /></label>}
+      {view === 'matchups' && data && <label>Week<select value={data.week} onChange={e => changeWeek(Number(e.target.value))}>{Array.from({ length: Math.max(0, (liveWeek || data.week) - 1) }, (_, i) => i + 2).map(week => <option key={week} value={week}>Week {week}{week === (liveWeek || data.week) ? ' · current' : ''}</option>)}</select></label>}
       {view === 'matchups' && <label>Game day<select value={day} onChange={e => setDay(e.target.value)}><option value="all">All days</option>{days.map(d => <option key={d} value={d}>{new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' })}</option>)}</select></label>}
       {view === 'matchups' && <label>Order<select value={sort.key === 'value' ? 'value' : 'kickoff'} onChange={e => setSort(e.target.value === 'value' ? { key: 'value', ascending: false } : { key: 'date', ascending: true })}><option value="kickoff">Kickoff</option><option value="value">Best value first</option></select></label>}
       {view !== 'positions' && view !== 'flyers' && view !== 'touchdowns' && <label>Statistics<select value={mode} onChange={e => setMode(e.target.value)}><option value="season">Season averages</option><option value="recent">Recent weighted averages</option></select></label>}
@@ -612,6 +674,7 @@ export default function App() {
     <MatchupPicker hash={hash} matchups={result?.matchups || []} selected={selected} viewName={view} onOpen={openGame} />
     <div className="table-note">Yards per game · #1 = most yards on offense / fewest allowed on defense · click column headings to sort{result ? ` · This week’s pre-kickoff card ${card.wins}–${card.losses}. That running score is not a calibration sample.` : ''}
       {view === 'matchups' && result && <ValueHelp meta={values.meta} matchups={result.matchups} byId={values.byId} />}
+      {view === 'matchups' && result && <p className="spread-legend">Spread is the pre-game closing line. Winner / Margin stays unshaded before kickoff and uses the usual win/loss colors after the game. Highest Value shows the single best angle — spread, moneyline, or total — with soft green for a moderate edge, medium green for a solid edge, and deeper green for the strongest edge. A dash means no angle clears 1.5 pts.</p>}
     </div>
     {result && <div className="table-wrap"><table className={view === 'matchups' ? 'matchups-table' : undefined}>
       <thead>{view === 'matchups' ? <tr>
@@ -620,13 +683,18 @@ export default function App() {
         <th>{header('Away team', 'name')}</th><th>{header('Kickoff ET', 'date')}</th><th>Home team</th>
         <th>{header('Home pass D', 'home.passD')}</th><th>{header('Home rush D', 'home.rushD')}</th>
         <th>{header('Home pass O', 'home.passO')}</th><th>{header('Home rush O', 'home.rushO')}</th>
-        <th className="margin-cell">{header('Winner margin', 'margin')}</th>
-        <th>Explore</th>
+        <th className="spread-cell">Spread</th>
+        <th className="margin-cell">{header('Winner / Margin', 'margin')}</th>
+        <th className="value-angle-cell">Highest Value</th>
+        <th className="explore-cell">Explore</th>
       </tr> : <tr><th>{header('Team', 'name')}</th>{metrics.map(([k, name]) => <th key={k}>{header(name, k)}</th>)}<th>Points / game</th><th>Allowed / game</th></tr>}</thead>
       <tbody>{rows.map(row => {
         if (view !== 'matchups') return <tr key={row.id}><td><Team team={row} /></td>{metrics.map(([k]) => <td key={k}><Rank value={row.ranks[k]} /><small>{fmt(row.display[k])} yd</small></td>)}<td>{fmt(row.ppg)}</td><td>{fmt(row.papg)}</td></tr>
         const frozen = frozenPick(boardFile, row)
         const pickClass = resultClass(gradeOfficialPick(row, frozen))
+        const homeLine = closingHomeLine(row, oddsFile.data, boardFile.data)
+        const best = highestValue(row, frozen, homeLine, oddsFile.data, boardFile.data)
+        const valueClass = highestValueClass(best.edge)
         return <tr key={row.id} data-game-id={row.id} data-kickoff={row.date} data-pregame={row.started || row.final ? 'false' : 'true'} data-away={row.away.name} data-home={row.home.name} data-away-abbr={row.away.abbr} data-home-abbr={row.home.abbr}>
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.away.ranks[k]} /><small>{fmt(row.away.display[k])} yd</small></td>)}
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.away.ranks[k]} /><small>{fmt(row.away.display[k])} yd</small></td>)}
@@ -635,7 +703,9 @@ export default function App() {
         <td><Team team={row.home} /></td>
         {['passD', 'rushD'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
+        <td className="spread-cell"><span className="spread-readout" title="Pre-game closing spread">{spreadText(row, oddsFile.data, boardFile.data)}</span></td>
         <td className={`margin-cell ${pickClass}`}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}</span></td>
+        <td className={`value-angle-cell ${valueClass}`}><span className={`value-angle ${best.kind ? 'has-angle' : ''} ${valueClass}`} title={best.title}>{best.label}</span></td>
         <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => openGame(row.id)}>Explore</button></td>
       </tr>})}</tbody>
     </table>{!rows.length && <p className="notice">No teams or games match these filters.</p>}</div>}
