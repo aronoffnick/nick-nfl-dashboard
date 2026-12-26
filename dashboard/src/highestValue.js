@@ -2,7 +2,7 @@
 // Spread and total edges are points. Moneyline edge is win-prob minus implied,
 // scaled onto the same 12.5-point winner-margin curve so the three can be ranked.
 import { americanImplied } from './matchupValue.js'
-import { moneylineLean, moneylinePrice } from './mlLean.js'
+import { moneylineEv, moneylinePrice } from './mlLean.js'
 import { scatterGameKey } from './props/scatterCheck.js'
 import { displayedPickSide, pickedTeamSpread, spreadEdge } from './spreadValue.js'
 
@@ -13,7 +13,7 @@ const MARGIN_SCALE = 12.5
 
 export function highestValueTier(edge) {
   const value = finite(edge)
-  if (value == null || !(value > VALUE_THRESHOLD)) return 'neutral'
+  if (value == null || value < VALUE_THRESHOLD) return 'neutral'
   if (value >= VALUE_STRONG) return 'strong'
   if (value >= VALUE_SOLID) return 'solid'
   return 'moderate'
@@ -101,30 +101,35 @@ export function highestValue(game, frozen, homeLine, oddsFile, boardFile) {
   if (pick && homeLine != null) {
     const edge = spreadEdge(game, frozen, homeLine)
     const side = pickedTeamSpread(game, homeLine, pick.abbr)
-    if (edge != null && edge > VALUE_THRESHOLD && side != null) {
-      const proj = -pick.margin
+    if (edge != null && Math.abs(edge) >= VALUE_THRESHOLD && side != null) {
+      const home = String(game.home?.abbr || '')
+      const away = String(game.away?.abbr || '')
+      const valueSide = edge >= VALUE_THRESHOLD ? pick.abbr : (String(pick.abbr).toUpperCase() === home.toUpperCase() ? away : home)
+      const valueLine = edge >= VALUE_THRESHOLD ? side : -side
+      const rankEdge = Math.abs(edge)
       candidates.push({
         kind: 'spread',
-        edge,
-        label: spreadLabel(pick.abbr, side),
-        title: `Spread edge ${edge > 0 ? '+' : ''}${edge.toFixed(1)} pts (proj ${pick.abbr} ${signed(proj)} vs ${signed(side)})`,
+        edge: rankEdge,
+        label: spreadLabel(valueSide, valueLine),
+        title: `Spread edge ${edge > 0 ? '+' : ''}${edge.toFixed(1)} pts (proj ${pick.abbr} ${signed(-pick.margin)} vs ${signed(side)})`,
       })
     }
   }
 
-  const lean = moneylineLean(game, frozen, homeLine, oddsFile, boardFile)
-  if (pick && lean.show) {
+  if (pick) {
     const price = moneylinePrice(game, pick.abbr, oddsFile, boardFile)
     const implied = americanImplied(price)
     const prob = winProb(game, frozen)
+    const ev = moneylineEv(prob, price)
     const scored = mlScore(prob, implied)
-    const edge = scored != null && scored > 0 ? scored : Math.abs(spreadEdge(game, frozen, homeLine) || VALUE_THRESHOLD + 0.1)
-    candidates.push({
-      kind: 'ml',
-      edge,
-      label: `${pick.abbr} ML`,
-      title: `ML lean: ${lean.reason}`,
-    })
+    if (ev != null && ev > 0 && scored != null && scored >= VALUE_THRESHOLD) {
+      candidates.push({
+        kind: 'ml',
+        edge: scored,
+        label: `${pick.abbr} ML`,
+        title: `ML lean: EV ${(ev * 100).toFixed(1)}% vs implied odds`,
+      })
+    }
   }
 
   const marketTotal = closingTotal(game, oddsFile, boardFile)

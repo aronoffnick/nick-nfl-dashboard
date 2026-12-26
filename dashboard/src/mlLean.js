@@ -57,6 +57,15 @@ function signedSpread(line) {
   return `${value > 0 ? '+' : ''}${Number.isInteger(value) ? value : value}`
 }
 
+/** Moneyline expected value: model win probability times decimal odds, minus 1. */
+export function moneylineEv(prob, price) {
+  const probability = finite(prob)
+  const american = finite(price)
+  if (probability == null || american == null || american === 0) return null
+  const decimal = american < 0 ? 1 + 100 / Math.abs(american) : 1 + american / 100
+  return probability * decimal - 1
+}
+
 /**
  * Deterministic ML lean.
  * Favorite: pick wins straight up, but spread edge < -1.5 so laying points is the weaker play.
@@ -73,19 +82,20 @@ export function moneylineLean(game, frozen, homeLine, oddsFile, boardFile) {
   const implied = americanImplied(price)
   const prob = winProb(game, frozen)
 
+  const ev = moneylineEv(prob, price)
   if (spread < 0 && edge != null && edge < -1.5 && pick.margin >= 0.5) {
-    return {
-      show: true,
-      reason: `projects win by ${pick.margin.toFixed(1)} vs ${signedSpread(spread)} spread`,
+    if (ev != null && ev > 0) {
+      return {
+        show: true,
+        reason: `projects win by ${pick.margin.toFixed(1)} vs ${signedSpread(spread)} spread`,
+      }
     }
+    return { show: false, reason: '' }
   }
 
   if (spread > 0) {
-    if (implied != null && prob != null && prob >= implied + ML_EDGE) {
+    if (ev != null && ev > 0 && implied != null && prob != null && prob >= implied + ML_EDGE) {
       return { show: true, reason: 'ML edge vs implied odds' }
-    }
-    if (implied == null && spread <= SLIGHT_DOG && pick.margin >= 0.5) {
-      return { show: true, reason: 'slight underdog straight up' }
     }
   }
 

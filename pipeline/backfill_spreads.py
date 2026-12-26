@@ -174,6 +174,23 @@ def backfill_week(root: Path, season: int, week: int, get_board=None, get_summar
                         merged_spread["homeLine"] = kept_line
                         merged_spread["awayLine"] = -kept_line
                     row = {**row, "spread": merged_spread}
+        if state == "post":
+            try:
+                pickcenter = (summary(str(event.get("id"))).get("pickcenter") or [None])[0]
+            except Exception:
+                pickcenter = None
+            filled = game_from_pickcenter(away, home, pickcenter or {}, stamp, state)
+            close_line = _home_line(filled)
+            if close_line is not None:
+                kept = dict(row or filled)
+                spread = dict((filled or {}).get("spread") or {})
+                if not spread:
+                    spread = {"homeLine": close_line, "awayLine": -close_line}
+                kept["spread"] = spread
+                kept.pop("closingSpread", None)
+                if filled.get("moneyline") and not has_moneyline(kept):
+                    kept["moneyline"] = filled["moneyline"]
+                row = kept
         if _home_line(row) is None:
             missing.append(key)
             if row:

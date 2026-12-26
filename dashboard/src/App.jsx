@@ -705,7 +705,7 @@ export default function App() {
         {['passO', 'rushO'].map(k => <td key={k}><Rank value={row.home.ranks[k]} /><small>{fmt(row.home.display[k])} yd</small></td>)}
         <td className="spread-cell"><span className="spread-readout" title="Pre-game closing spread">{spreadText(row, oddsFile.data, boardFile.data)}</span></td>
         <td className={`margin-cell ${pickClass}`}><span className={`pick-readout ${pickClass}`} title={frozen ? 'Pre-kickoff board pick' : undefined}>{officialPickText(row, frozen, fmt)}</span></td>
-        <td className={`value-angle-cell ${valueClass}`}><span className={`value-angle ${best.kind ? 'has-angle' : ''} ${valueClass}`} title={best.title}>{best.label}</span></td>
+        <td className={`value-angle-cell ${valueClass}`}><span className={`value-angle ${valueClass}`} title={best.title}>{best.label}</span></td>
         <td className="explore-cell"><button type="button" className="explore-btn" onClick={() => openGame(row.id)}>Explore</button></td>
       </tr>})}</tbody>
     </table>{!rows.length && <p className="notice">No teams or games match these filters.</p>}</div>}

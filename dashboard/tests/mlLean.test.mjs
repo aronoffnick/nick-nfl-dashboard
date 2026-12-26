@@ -21,16 +21,20 @@ const dog = {
   pickType: 'pick',
 }
 
-test('favorite ML lean when the pick wins but the spread is steep', () => {
+test('favorite ML lean stays off when the moneyline EV is negative', () => {
   const lean = moneylineLean(favorite, null, -6.5, {
+    games: { 'LAR-SEA': { moneyline: { SEA: { price: -280 } } } },
+  }, null)
+  assert.equal(lean.show, false)
+})
+
+test('favorite ML lean shows only with positive moneyline EV', () => {
+  const game = { ...favorite, pWin: 0.78 }
+  const lean = moneylineLean(game, null, -6.5, {
     games: { 'LAR-SEA': { moneyline: { SEA: { price: -280 } } } },
   }, null)
   assert.equal(lean.show, true)
   assert.match(lean.reason, /projects win by 3.1 vs -6.5 spread/)
-  assert.equal(
-    marginTooltip(spreadEdgeTitle(-3.4), lean),
-    'Proj vs Spread: -3.4 pts · ML lean: projects win by 3.1 vs -6.5 spread',
-  )
 })
 
 test('underdog ML lean when model win prob beats implied odds', () => {
@@ -41,10 +45,9 @@ test('underdog ML lean when model win prob beats implied odds', () => {
   assert.equal(lean.reason, 'ML edge vs implied odds')
 })
 
-test('slight underdog without a moneyline still flags ML', () => {
+test('slight underdog without a moneyline does not flag ML', () => {
   const lean = moneylineLean(dog, null, -3.5, { games: {} }, null)
-  assert.equal(lean.show, true)
-  assert.equal(lean.reason, 'slight underdog straight up')
+  assert.equal(lean.show, false)
 })
 
 test('ML badge stays off when the favorite covers the spread', () => {
