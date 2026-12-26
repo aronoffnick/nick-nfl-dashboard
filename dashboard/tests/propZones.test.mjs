@@ -109,6 +109,7 @@ test('matchup lab uses frosted pastel zone colors instead of traffic-light fills
   assert.match(css, /\.lab-neu\{[^}]*rgba\(243,\s*220,\s*155/)
   assert.match(css, /\.lab-diff\{[^}]*rgba\(242,\s*159,\s*151/)
   assert.match(css, /backdrop-filter:blur\(8px\)/)
+  assert.match(css, /\.lab-band:before\{[^}]*backdrop-filter:blur\(8px\)/)
   assert.equal(css.includes('#145c3a'), false)
   assert.equal(css.includes('#6d2b32'), false)
   assert.equal(css.includes('#6a5420'), false)

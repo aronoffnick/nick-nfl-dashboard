@@ -44,6 +44,39 @@ function ngsText(value, digits = 2) {
   return Number.isFinite(n) ? n.toFixed(digits) : '—'
 }
 
+function pctWhole(rate) {
+  const n = Number(rate)
+  return Number.isFinite(n) ? `${Math.round(n * 100)}%` : '—'
+}
+
+function frostFill(tier, alpha = 0.10) {
+  if (tier === 'FAVORABLE') return `rgba(155,200,172,${alpha})`
+  if (tier === 'DIFFICULT') return `rgba(242,159,151,${alpha})`
+  if (tier === 'NEUTRAL') return `rgba(243,220,155,${alpha})`
+  return `rgba(232,238,243,${alpha})`
+}
+
+function frostStroke(tier, alpha = 0.48) {
+  if (tier === 'FAVORABLE') return `rgba(187,224,200,${alpha})`
+  if (tier === 'DIFFICULT') return `rgba(247,193,188,${alpha})`
+  if (tier === 'NEUTRAL') return `rgba(246,229,181,${alpha})`
+  return `rgba(214,226,234,${alpha})`
+}
+
+function blitzEmphasis(pct) {
+  const n = Number(pct)
+  const t = Number.isFinite(n) ? Math.min(1, Math.max(0, n / 70)) : 0.28
+  return {
+    t,
+    fill: 0.07 + t * 0.16,
+    stroke: 0.28 + t * 0.42,
+    ovalRx: 44 + t * 18,
+    ovalRy: 17 + t * 9,
+    arrowOpacity: 0.28 + t * 0.52,
+    arrowWidth: 1.25 + t * 1.7,
+  }
+}
+
 function ZoneCard({ zone }) {
   if (!zone) return null
   const run = zone.id === 'runDefense'
@@ -81,8 +114,8 @@ function ExpandedCard({ card, overlay, defenseRz }) {
       {ngs.avgTimeToThrow != null ? ` · TTT ${ngsText(ngs.avgTimeToThrow)}s` : ''}
     </p>
     <p><b>Blitz / Box</b> {n0(tac.blitzTargets)} blitz tgt · {n0(tac.blitzCarries)} blitz car · {n0(tac.heavyBoxCarries)} heavy-box car
-      {overlay ? ` · DEF blitz ${n1(overlay.blitzRatePct)}% (#${overlay.blitzRateRank}) · box ${n1(overlay.heavyBoxRatePct)}% (#${overlay.heavyBoxRateRank})` : ''}
-      {defenseRz ? ` · RZ TD allowed ${n2(defenseRz.rzTdRateAllowed)}` : ''}
+      {overlay ? ` · DEF Blitz Rate ${n1(overlay.blitzRatePct)}% (#${overlay.blitzRateRank}) · Heavy Box ${n1(overlay.heavyBoxRatePct)}% (#${overlay.heavyBoxRateRank})` : ''}
+      {defenseRz ? ` · RZ TD Allowed ${pctWhole(defenseRz.rzTdRateAllowed)}` : ''}
     </p>
   </div>
 }
@@ -108,24 +141,95 @@ function PropCard({ card, team, color, book, slot, expanded, onToggle, overlay, 
   </article>
 }
 
-function TacticalBackdrop({ overlay, rz }) {
+function ZoneOval({ className, cx, cy, rx, ry, tier, fillAlpha = 0.18 }) {
+  return <ellipse
+    className={className}
+    cx={cx}
+    cy={cy}
+    rx={rx}
+    ry={ry}
+    fill={frostFill(tier, fillAlpha)}
+    stroke={frostStroke(tier)}
+    strokeWidth="1"
+  />
+}
+
+function TacticalBackdrop({ overlay, zones }) {
   if (!overlay) return null
-  return <>
-    <svg className="lab-tactical" viewBox="0 0 640 520" aria-hidden="true">
-      <ellipse cx="320" cy="392" rx="210" ry="46" fill="rgba(94,234,212,0.08)" />
-      <path d="M210 430 L250 392" />
-      <path d="M270 438 L300 392" />
-      <path d="M370 438 L340 392" />
-      <path d="M430 430 L390 392" />
-      <path d="M320 448 L320 392" />
-    </svg>
-    <div className="lab-tactical-pills" aria-label="Defense tactical overlay">
-      <span>Blitz {n1(overlay.blitzRatePct)}% (#{overlay.blitzRateRank})</span>
-      <span>Heavy Box {n1(overlay.heavyBoxRatePct)}% (#{overlay.heavyBoxRateRank})</span>
-      <span>Pressure {n1(overlay.pressureRatePct)}% (#{overlay.pressureRateRank})</span>
-      <span>RZ / I10 / I5 TD Allowed {n2(rz?.rzTdRateAllowed)} / {n2(rz?.i10TdRateAllowed)} / {n2(rz?.i5TdRateAllowed)}</span>
+  const blitz = blitzEmphasis(overlay.blitzRatePct)
+  const deep = zones?.air_deep?.tier
+  const mid = zones?.air_mid?.tier
+  const short = zones?.air_short?.tier
+  const run = zones?.runDefense?.tier
+  return <svg
+    className="lab-tactical"
+    viewBox="0 0 1040 680"
+    aria-hidden="true"
+    data-blitz-rate={overlay.blitzRatePct}
+    data-blitz-emphasis={blitz.t.toFixed(3)}
+  >
+    <ZoneOval className="lab-oval lab-oval-deep" cx="240" cy="92" rx="150" ry="38" tier={deep} />
+    <ZoneOval className="lab-oval lab-oval-deep" cx="680" cy="92" rx="143" ry="38" tier={deep} />
+    <ZoneOval className="lab-oval lab-oval-mid" cx="214" cy="248" rx="136" ry="34" tier={mid} />
+    <ZoneOval className="lab-oval lab-oval-mid lab-oval-seam" cx="488" cy="252" rx="120" ry="32" tier={mid} fillAlpha={0.16} />
+    <ZoneOval className="lab-oval lab-oval-mid" cx="700" cy="248" rx="130" ry="34" tier={mid} />
+    <ZoneOval className="lab-oval lab-oval-short" cx="237" cy="404" rx="143" ry="32" tier={short} />
+    <ZoneOval className="lab-oval lab-oval-short" cx="803" cy="404" rx="143" ry="32" tier={short} />
+    <ellipse
+      className="lab-oval lab-oval-box"
+      cx="520"
+      cy="512"
+      rx="322"
+      ry="42"
+      fill={frostFill(run, 0.18)}
+      stroke={frostStroke(run, 0.46)}
+      strokeWidth="1"
+    />
+    <ellipse
+      className="lab-oval lab-oval-edge"
+      cx="84"
+      cy="508"
+      rx={blitz.ovalRx * 1.625}
+      ry={blitz.ovalRy}
+      fill={`rgba(155,200,172,${blitz.fill.toFixed(3)})`}
+      stroke={`rgba(187,224,200,${blitz.stroke.toFixed(3)})`}
+      strokeWidth={1 + blitz.t * 0.55}
+    />
+    <ellipse
+      className="lab-oval lab-oval-edge"
+      cx="956"
+      cy="508"
+      rx={blitz.ovalRx * 1.625}
+      ry={blitz.ovalRy}
+      fill={`rgba(155,200,172,${blitz.fill.toFixed(3)})`}
+      stroke={`rgba(187,224,200,${blitz.stroke.toFixed(3)})`}
+      strokeWidth={1 + blitz.t * 0.55}
+    />
+    <g className="lab-rush-arrows">
+      <path d="M348 548 L410 516" />
+      <path d="M442 556 L491 516" />
+      <path d="M598 556 L549 516" />
+      <path d="M692 548 L630 516" />
+      <path d="M520 564 L520 516" />
+    </g>
+    <g className="lab-blitz-arrows" opacity={blitz.arrowOpacity}>
+      <path d="M75 492 C 13 528, 29 586, 150 592 C 224 596, 273 562, 302 538" strokeWidth={blitz.arrowWidth} />
+      <path d="M965 492 C 1027 528, 1011 586, 890 592 C 816 596, 767 562, 738 538" strokeWidth={blitz.arrowWidth} />
+    </g>
+  </svg>
+}
+
+function TacticalFooter({ overlay, rz }) {
+  if (!overlay) return null
+  return <div className="lab-tactical-footer" aria-label="Defense tactical overlay">
+    <p className="lab-tactical-caption">DEFENSE TACTICAL RATES</p>
+    <div className="lab-tactical-pills">
+      <span>Blitz Rate: {n1(overlay.blitzRatePct)}% (#{overlay.blitzRateRank})</span>
+      <span>Heavy Box: {n1(overlay.heavyBoxRatePct)}% (#{overlay.heavyBoxRateRank})</span>
+      <span>Pressure Rate: {n1(overlay.pressureRatePct)}% (#{overlay.pressureRateRank})</span>
+      <span>RZ / I10 / I5 TD Allowed: {pctWhole(rz?.rzTdRateAllowed)} / {pctWhole(rz?.i10TdRateAllowed)} / {pctWhole(rz?.i5TdRateAllowed)}</span>
     </div>
-  </>
+  </div>
 }
 
 function BackupDrawer({ backups, team, color, book }) {
@@ -220,15 +324,15 @@ export default function FieldZoneHeatMap({ week, away, home }) {
       </aside>
       <div className="lab-field" role="img" aria-label={`${view.offenseName} route concepts versus ${view.defenseName} zones`}>
         <p className="lab-field-title">{view.offense} PLAYER PROJECTIONS / ROUTE CONCEPTS</p>
-        <div className={`lab-band ${tierClass(zones.air_deep?.tier)}`}>
+        <div className={`lab-band lab-band-deep ${tierClass(zones.air_deep?.tier)}`}>
           <span>20+</span>
           <PropCard card={view.players.wrDeep} team={view.offense} color={color} book={book} slot="deep" expanded={expanded === 'wrDeep'} onToggle={() => toggleCard('wrDeep')} overlay={view.tacticalOverlay} defenseRz={view.rzSplits} />
         </div>
-        <div className={`lab-band ${tierClass(zones.air_mid?.tier)}`}>
+        <div className={`lab-band lab-band-mid ${tierClass(zones.air_mid?.tier)}`}>
           <span>10–19</span>
           <PropCard card={view.players.wrMid} team={view.offense} color={color} book={book} slot="mid" expanded={expanded === 'wrMid'} onToggle={() => toggleCard('wrMid')} overlay={view.tacticalOverlay} defenseRz={view.rzSplits} />
         </div>
-        <div className={`lab-band ${tierClass(zones.air_short?.tier)}`}>
+        <div className={`lab-band lab-band-short ${tierClass(zones.air_short?.tier)}`}>
           <span>0–9</span>
           <PropCard card={view.players.teShort} team={view.offense} color={color} book={book} slot="short" expanded={expanded === 'teShort'} onToggle={() => toggleCard('teShort')} overlay={view.tacticalOverlay} defenseRz={view.rzSplits} />
         </div>
@@ -238,21 +342,23 @@ export default function FieldZoneHeatMap({ week, away, home }) {
           <i className="lab-split" /><i />
           <em>LINE OF SCRIMMAGE</em>
         </div>
-        {tacticalOn ? <TacticalBackdrop overlay={view.tacticalOverlay} rz={view.rzSplits} /> : null}
+        {tacticalOn ? <TacticalBackdrop overlay={view.tacticalOverlay} zones={zones} /> : null}
         <div className={`lab-band lab-backfield ${tierClass(zones.runDefense?.tier)}`}>
           <span>RUN</span>
           <PropCard card={view.players.qb} team={view.offense} color={color} book={book} slot="qb" expanded={expanded === 'qb'} onToggle={() => toggleCard('qb')} overlay={view.tacticalOverlay} defenseRz={view.rzSplits} />
           <PropCard card={view.players.rb} team={view.offense} color={color} book={book} slot="rb" expanded={expanded === 'rb'} onToggle={() => toggleCard('rb')} overlay={view.tacticalOverlay} defenseRz={view.rzSplits} />
         </div>
-        <svg className="lab-arrows" viewBox="0 0 640 520" aria-hidden="true">
-          <path d="M150 430 C 150 300, 180 180, 210 70" />
-          <path d="M500 430 C 520 300, 500 190, 470 120" />
-          <path d="M320 430 C 320 340, 330 280, 340 230" />
-          <path d="M250 470 C 270 450, 300 440, 330 432" />
-          <path d="M400 470 C 430 450, 460 440, 490 432" />
+        <svg className="lab-arrows" viewBox="0 0 1040 680" aria-hidden="true">
+          <path d="M244 508 C 244 340, 289 190, 348 78" />
+          <path d="M812 508 C 852 350, 826 210, 760 128" />
+          <path d="M520 508 C 520 400, 540 330, 556 268" />
+          <path d="M403 612 C 442 586, 494 568, 543 548" />
+          <path d="M653 612 C 702 586, 751 568, 800 548" />
         </svg>
       </div>
     </div>
+
+    {tacticalOn ? <TacticalFooter overlay={view.tacticalOverlay} rz={view.rzSplits} /> : null}
 
     {backupsOn ? <BackupDrawer backups={view.backups} team={view.offense} color={color} book={book} /> : null}
 

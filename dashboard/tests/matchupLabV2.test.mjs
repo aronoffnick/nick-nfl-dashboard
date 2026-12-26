@@ -7,6 +7,7 @@ import { AvailabilityContext } from '../src/props/statusContext.js'
 import { RANK_LEGEND } from '../src/props/propZones.js'
 
 const payload = JSON.parse(readFileSync(new URL('../src/data/prop-zones-wk16.json', import.meta.url)))
+const css = readFileSync(new URL('../src/props/propZones.css', import.meta.url), 'utf8')
 
 function waitFor(read, timeout = 20000) {
   const start = Date.now()
@@ -44,7 +45,7 @@ async function withDom(run) {
   }
   const server = await createServer({
     root: new URL('..', import.meta.url).pathname,
-    server: { middlewareMode: true, hmr: false, ws: false },
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
     appType: 'custom',
     logLevel: 'error',
   })
@@ -64,6 +65,11 @@ async function withDom(run) {
 }
 
 test('Matchup Lab v2 legend, toggles, expansion, and headshot fallback', async () => {
+  assert.match(css, /\.lab-band-deep\{[^}]*min-height:146px/)
+  assert.match(css, /\.lab-backfield\{[^}]*min-height:108px/)
+  assert.match(css, /\.lab-tactical-footer\{/)
+  assert.equal(css.includes('.lab-tactical-pills{position:relative'), false)
+
   await withDom(async ({ server, setRoot }) => {
     const [{ createElement, act }, { createRoot }, lab, avatar, weekFiles] = await Promise.all([
       import('react'),
@@ -76,36 +82,65 @@ test('Matchup Lab v2 legend, toggles, expansion, and headshot fallback', async (
     const mount = document.createElement('div')
     document.body.appendChild(mount)
     const tree = createElement(AvailabilityContext.Provider, { value: { teams: {} } },
-      createElement(lab.default, { week: 16, away: { abbr: 'CIN' }, home: { abbr: 'IND' } }),
+      createElement(lab.default, { key: 'CIN-IND', week: 16, away: { abbr: 'CIN' }, home: { abbr: 'IND' } }),
       createElement(avatar.default, {
         name: 'Jack Strand',
         url: 'https://a.espncdn.com/i/headshots/nfl/players/full/5344782.png',
         team: 'NYJ',
       }),
     )
-    await act(async () => { const root = createRoot(mount); setRoot(root); root.render(tree) })
+    let root
+    await act(async () => { root = createRoot(mount); setRoot(root); root.render(tree) })
     await act(async () => { await waitFor(() => document.querySelector('.matchup-lab')) })
 
     assert.equal(document.querySelector('.lab-rank-legend')?.textContent, RANK_LEGEND)
     assert.ok([...document.querySelectorAll('.lab-role')].some(node => node.textContent === 'WR1'))
+    assert.ok(document.querySelector('.lab-band-deep'))
 
     const tactical = [...document.querySelectorAll('button')].find(button => button.textContent === 'Tactical Overlay: Blitz & Box')
     const backups = [...document.querySelectorAll('button')].find(button => button.textContent === 'Show Backups')
     assert.equal(tactical.getAttribute('aria-pressed'), 'false')
     assert.equal(backups.getAttribute('aria-pressed'), 'false')
     assert.equal(document.querySelector('.lab-tactical'), null)
+    assert.equal(document.querySelector('.lab-tactical-footer'), null)
     assert.equal(document.querySelector('.lab-backups'), null)
     assert.equal(document.querySelector('.lab-expand'), null)
 
     await act(async () => { tactical.click() })
     assert.equal(tactical.getAttribute('aria-pressed'), 'true')
-    assert.ok(document.querySelector('.lab-tactical'))
-    assert.ok(document.querySelector('.lab-tactical-pills')?.textContent.includes('Blitz'))
+    const field = document.querySelector('.lab-field')
+    const board = document.querySelector('.lab-board')
+    const footer = document.querySelector('.lab-tactical-footer')
+    const los = document.querySelector('.lab-los')
+    const svg = document.querySelector('.lab-tactical')
+    assert.ok(svg)
+    assert.ok(footer)
+    assert.equal(field.querySelector('.lab-tactical-pills'), null)
+    assert.equal(field.querySelector('.lab-tactical-footer'), null)
+    assert.equal(los.nextElementSibling?.classList.contains('lab-tactical-pills'), false)
+    assert.ok(board.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING)
+    assert.equal(document.querySelectorAll('.lab-oval-deep').length, 2)
+    assert.equal(document.querySelectorAll('.lab-oval-mid').length, 3)
+    assert.equal(document.querySelectorAll('.lab-oval-short').length, 2)
+    assert.equal(document.querySelectorAll('.lab-oval-box').length, 1)
+    assert.equal(document.querySelectorAll('.lab-oval-edge').length, 2)
+    assert.equal(document.querySelectorAll('.lab-blitz-arrows path').length, 2)
+    assert.equal(svg.querySelector('text'), null)
+    assert.equal(svg.textContent.trim(), '')
+    assert.match(footer.textContent, /Blitz Rate: 21\.1% \(#31\)/)
+    assert.match(footer.textContent, /Heavy Box: 8\.6% \(#11\)/)
+    assert.match(footer.textContent, /Pressure Rate: 23\.2% \(#20\)/)
+    assert.match(footer.textContent, /RZ \/ I10 \/ I5 TD Allowed: 69% \/ 61% \/ 75%/)
+    assert.equal(svg.getAttribute('data-blitz-rate'), '21.11')
+    assert.ok(Number(svg.getAttribute('data-blitz-emphasis')) < 0.35)
+    assert.ok(Number(document.querySelector('.lab-oval-edge').getAttribute('rx')) < 82)
+    assert.ok(Number(document.querySelector('.lab-blitz-arrows path').getAttribute('stroke-width')) < 1.8)
 
     await act(async () => { backups.click() })
     assert.equal(backups.getAttribute('aria-pressed'), 'true')
     assert.ok(document.querySelector('.lab-backups'))
     assert.ok(document.querySelectorAll('.lab-backup-zone li').length >= 3)
+    assert.ok(footer.compareDocumentPosition(document.querySelector('.lab-backups')) & Node.DOCUMENT_POSITION_FOLLOWING)
 
     const chase = [...document.querySelectorAll('.lab-prop-toggle')].find(button => button.textContent.includes("Ja'Marr Chase"))
     await act(async () => { chase.click() })
@@ -118,5 +153,26 @@ test('Matchup Lab v2 legend, toggles, expansion, and headshot fallback', async (
     const fallback = [...document.querySelectorAll('.lab-avatar-fallback')].find(node => node.textContent === 'JS')
     assert.ok(fallback)
     assert.equal(payload.matchupLab.games['CIN-IND'].awayOffense.players.wrDeep.name, "Ja'Marr Chase")
+    assert.equal(payload.matchupLab.games['CIN-IND'].awayOffense.tacticalOverlay.blitzRatePct, 21.11)
+
+    const minTree = createElement(AvailabilityContext.Provider, { value: { teams: {} } },
+      createElement(lab.default, { key: 'WSH-MIN', week: 16, away: { abbr: 'WSH' }, home: { abbr: 'MIN' } }),
+    )
+    await act(async () => { root.render(minTree) })
+    await act(async () => { await waitFor(() => document.querySelector('.matchup-lab')?.textContent.includes('WSH')) })
+    const minTactical = [...document.querySelectorAll('button')].find(button => button.textContent === 'Tactical Overlay: Blitz & Box')
+    assert.equal(minTactical.getAttribute('aria-pressed'), 'false')
+    await act(async () => { minTactical.click() })
+    const minSvg = document.querySelector('.lab-tactical')
+    const minPills = document.querySelector('.lab-tactical-footer')?.textContent || ''
+    assert.match(minPills, /Blitz Rate: 67\.0% \(#1\)/)
+    assert.match(minPills, /Heavy Box: 11\.7% \(#6\)/)
+    assert.match(minPills, /Pressure Rate: 35\.3% \(#1\)/)
+    assert.match(minPills, /RZ \/ I10 \/ I5 TD Allowed: 53% \/ 57% \/ 75%/)
+    assert.equal(minSvg.getAttribute('data-blitz-rate'), '67.02')
+    assert.ok(Number(minSvg.getAttribute('data-blitz-emphasis')) > 0.9)
+    assert.ok(Number(document.querySelector('.lab-oval-edge').getAttribute('rx')) > 88)
+    assert.ok(Number(document.querySelector('.lab-blitz-arrows path').getAttribute('stroke-width')) > 2.3)
+    assert.equal(payload.matchupLab.games['WSH-MIN'].awayOffense.tacticalOverlay.blitzRatePct, 67.02)
   })
 })
