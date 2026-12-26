@@ -24,29 +24,82 @@ function formatCatch(rate) {
   return Number.isFinite(n) ? `${(n * 100).toFixed(1)}%` : '—'
 }
 
-function n0(value) {
+function finiteNumber(value) {
+  if (value == null || value === '') return null
   const n = Number(value)
-  return Number.isFinite(n) ? String(Math.round(n)) : '—'
+  return Number.isFinite(n) ? n : null
+}
+
+function n0(value) {
+  const n = finiteNumber(value)
+  return n == null ? '—' : String(Math.round(n))
 }
 
 function n1(value) {
-  const n = Number(value)
-  return Number.isFinite(n) ? n.toFixed(1) : '—'
+  const n = finiteNumber(value)
+  return n == null ? '—' : n.toFixed(1)
 }
 
 function n2(value) {
-  const n = Number(value)
-  return Number.isFinite(n) ? n.toFixed(2) : '—'
+  const n = finiteNumber(value)
+  return n == null ? '—' : n.toFixed(2)
 }
 
 function ngsText(value, digits = 2) {
-  const n = Number(value)
-  return Number.isFinite(n) ? n.toFixed(digits) : '—'
+  const n = finiteNumber(value)
+  return n == null ? '—' : n.toFixed(digits)
 }
 
 function pctWhole(rate) {
-  const n = Number(rate)
-  return Number.isFinite(n) ? `${Math.round(n * 100)}%` : '—'
+  const n = finiteNumber(rate)
+  return n == null ? '—' : `${Math.round(n * 100)}%`
+}
+
+function pct1(value) {
+  const n = finiteNumber(value)
+  return n == null ? '—' : `${n.toFixed(1)}%`
+}
+
+function rankText(rank) {
+  const n = finiteNumber(rank)
+  return n == null ? '—' : `#${n}`
+}
+
+function yptTier(rank) {
+  const n = finiteNumber(rank)
+  if (n == null) return ''
+  if (n <= 10) return 'lab-fav'
+  if (n >= 23) return 'lab-diff'
+  return 'lab-neu'
+}
+
+function isRoutePlayer(card) {
+  const pos = String(card?.position || '').toUpperCase()
+  return pos === 'WR' || pos === 'TE'
+}
+
+function provenanceText(sources) {
+  const sharp = sources?.sharpCoverageSchemes?.updatedLabel || sources?.sharpPositionalYpt?.updatedLabel
+  const sumer = sources?.sumerSports?.updatedLabel
+  const sharpBit = sharp ? `Sharp Football (Updated ${sharp})` : 'Sharp Football'
+  const sumerBit = sumer ? `SumerSports (${String(sumer).replace(' Season', '')})` : 'SumerSports'
+  return `Coverage & Positional YPT: ${sharpBit} · WR/TE Route Efficiency: ${sumerBit}`
+}
+
+function shellCue(scheme) {
+  const one = finiteNumber(scheme?.singleHighRatePct)
+  const two = finiteNumber(scheme?.twoHighRatePct)
+  if (one == null && two == null) return { mode: 'split', label: null }
+  if (two != null && (one == null || two - one >= 3)) {
+    return { mode: 'split', label: `2-HIGH ${two.toFixed(1)}%` }
+  }
+  if (one != null && (two == null || one - two >= 3)) {
+    return { mode: 'single', label: `1-HIGH ${one.toFixed(1)}%` }
+  }
+  const bits = []
+  if (one != null) bits.push(`1-HIGH ${one.toFixed(1)}%`)
+  if (two != null) bits.push(`2-HIGH ${two.toFixed(1)}%`)
+  return { mode: 'split', label: bits.join(' · ') || null }
 }
 
 function frostFill(tier, alpha = 0.10) {
@@ -99,6 +152,19 @@ function ZoneCard({ zone }) {
   </article>
 }
 
+function RouteEfficiency({ card }) {
+  if (!isRoutePlayer(card)) return null
+  const route = card?.routeEfficiency || {}
+  return <p className="lab-route">
+    <b>Route Efficiency (SumerSports)</b>
+    {' '}YPRR {n2(route.yprr)} · TPRR {n2(route.tprr)} · Routes {n0(route.routesRun)}
+    {' · '}Tgt Share {pct1(route.targetSharePct)}
+    {' · '}ADoT {n1(route.adot)} · YAC {n0(route.yac)}
+    {' · '}Catch % {pct1(route.catchPct)}
+    {' · '}EPA {n1(route.totalEpa)}
+  </p>
+}
+
 function ExpandedCard({ card, overlay, defenseRz }) {
   const rz = card?.rzSplits || {}
   const ngs = card?.ngs || {}
@@ -117,6 +183,7 @@ function ExpandedCard({ card, overlay, defenseRz }) {
       {overlay ? ` · DEF Blitz Rate ${n1(overlay.blitzRatePct)}% (#${overlay.blitzRateRank}) · Heavy Box ${n1(overlay.heavyBoxRatePct)}% (#${overlay.heavyBoxRateRank})` : ''}
       {defenseRz ? ` · RZ TD Allowed ${pctWhole(defenseRz.rzTdRateAllowed)}` : ''}
     </p>
+    <RouteEfficiency card={card} />
   </div>
 }
 
@@ -135,6 +202,10 @@ function PropCard({ card, team, color, book, slot, expanded, onToggle, overlay, 
           <strong>{stat.value}</strong>
           <small>{stat.label}</small>
         </div>)}
+        {isRoutePlayer(card) && finiteNumber(card?.routeEfficiency?.yprr) != null ? <div className="lab-yprr-pill">
+          <strong>{n2(card.routeEfficiency.yprr)}</strong>
+          <small>YPRR</small>
+        </div> : null}
       </div>
     </button>
     {expanded ? <ExpandedCard card={card} overlay={overlay} defenseRz={defenseRz} /> : null}
@@ -161,15 +232,22 @@ function TacticalBackdrop({ overlay, zones }) {
   const mid = zones?.air_mid?.tier
   const short = zones?.air_short?.tier
   const run = zones?.runDefense?.tier
+  const shell = shellCue(overlay.coverageScheme)
   return <svg
     className="lab-tactical"
     viewBox="0 0 1040 680"
     aria-hidden="true"
     data-blitz-rate={overlay.blitzRatePct}
     data-blitz-emphasis={blitz.t.toFixed(3)}
+    data-shell={shell.mode}
   >
-    <ZoneOval className="lab-oval lab-oval-deep" cx="240" cy="92" rx="150" ry="38" tier={deep} />
-    <ZoneOval className="lab-oval lab-oval-deep" cx="680" cy="92" rx="143" ry="38" tier={deep} />
+    {shell.mode === 'single'
+      ? <ZoneOval className="lab-oval lab-oval-deep" cx="460" cy="92" rx="168" ry="36" tier={deep} />
+      : <>
+        <ZoneOval className="lab-oval lab-oval-deep" cx="240" cy="92" rx="150" ry="38" tier={deep} />
+        <ZoneOval className="lab-oval lab-oval-deep" cx="680" cy="92" rx="143" ry="38" tier={deep} />
+      </>}
+    {shell.label ? <text className="lab-shell-label" x="520" y="58" textAnchor="middle">{shell.label}</text> : null}
     <ZoneOval className="lab-oval lab-oval-mid" cx="214" cy="248" rx="136" ry="34" tier={mid} />
     <ZoneOval className="lab-oval lab-oval-mid lab-oval-seam" cx="488" cy="252" rx="120" ry="32" tier={mid} fillAlpha={0.16} />
     <ZoneOval className="lab-oval lab-oval-mid" cx="700" cy="248" rx="130" ry="34" tier={mid} />
@@ -221,6 +299,15 @@ function TacticalBackdrop({ overlay, zones }) {
 
 function TacticalFooter({ overlay, rz }) {
   if (!overlay) return null
+  const scheme = overlay.coverageScheme || {}
+  const ypt = overlay.positionalYpt || {}
+  const yptItems = [
+    ['WR', ypt.wr],
+    ['TE', ypt.te],
+    ['RB', ypt.rb],
+    ['Outside', ypt.outside],
+    ['Slot', ypt.slot],
+  ]
   return <div className="lab-tactical-footer" aria-label="Defense tactical overlay">
     <p className="lab-tactical-caption">DEFENSE TACTICAL RATES</p>
     <div className="lab-tactical-pills">
@@ -228,6 +315,19 @@ function TacticalFooter({ overlay, rz }) {
       <span>Heavy Box: {n1(overlay.heavyBoxRatePct)}% (#{overlay.heavyBoxRateRank})</span>
       <span>Pressure Rate: {n1(overlay.pressureRatePct)}% (#{overlay.pressureRateRank})</span>
       <span>RZ / I10 / I5 TD Allowed: {pctWhole(rz?.rzTdRateAllowed)} / {pctWhole(rz?.i10TdRateAllowed)} / {pctWhole(rz?.i5TdRateAllowed)}</span>
+    </div>
+    <p className="lab-strip-caption">COVERAGE SCHEME</p>
+    <div className="lab-coverage-strip" aria-label="Coverage scheme rates">
+      <span>Man {pct1(scheme.manRatePct)} ({rankText(scheme.manRank)})</span>
+      <span>Zone {pct1(scheme.zoneRatePct)} ({rankText(scheme.zoneRank)})</span>
+      <span>1-High {pct1(scheme.singleHighRatePct)} ({rankText(scheme.singleHighRank)})</span>
+      <span>2-High {pct1(scheme.twoHighRatePct)} ({rankText(scheme.twoHighRank)})</span>
+    </div>
+    <p className="lab-strip-caption">POSITIONAL YPT ALLOWED</p>
+    <div className="lab-ypt-strip" aria-label="Positional yards per target allowed">
+      {yptItems.map(([label, cell]) => <span key={label} className={yptTier(cell?.rank)}>
+        {label} {n1(cell?.yptAllowed)} YPT ({rankText(cell?.rank)})
+      </span>)}
     </div>
   </div>
 }
@@ -249,6 +349,7 @@ function BackupDrawer({ backups, team, color, book }) {
             <span>{n1(row.snapPctL4)}% L4 snaps</span>
             <span>{n0(row.rzTouches)} RZ touches</span>
             <span>{n1(row.ydsPerGame)} yd/gm</span>
+            {isRoutePlayer(row) ? <span>YPRR {n2(row.routeEfficiency?.yprr)}</span> : null}
           </li>
         })}
       </ul>
@@ -268,6 +369,7 @@ export default function FieldZoneHeatMap({ week, away, home }) {
   const key = gameKeyOf(away?.abbr || away, home?.abbr || home)
   const game = file.data?.matchupLab?.games?.[key]
   const view = side === 'away' ? game?.awayOffense : game?.homeOffense
+  const sources = file.data?.externalSources
 
   if (!file.matched && file.loading) return <p className="prop-zones-empty">Loading Week {week} matchup lab…</p>
   if (!game || !view) return <p className="prop-zones-empty">No Week {week} matchup lab for {key}.</p>
@@ -371,6 +473,7 @@ export default function FieldZoneHeatMap({ week, away, home }) {
       </div>
       <p>TDs | Team scoring opportunities × player scoring share. Passing TDs are distinct from individual rushing/receiving TDs.</p>
       <p>Real 2026 Week {week} rates use regular-season weeks 1–15. Zone colors follow the opponent’s allowed rank. Model estimates for research and entertainment, not betting advice.</p>
+      <p className="lab-provenance">{provenanceText(sources)}</p>
     </footer>
   </section>
 }

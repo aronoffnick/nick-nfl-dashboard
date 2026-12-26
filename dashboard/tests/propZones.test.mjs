@@ -53,7 +53,7 @@ test('matchup lab covers 16 games with non-overlapping zones and five starter ca
 
 test('matchup lab v2 keeps badges, tactical ranks, ngs nullability, and backups', () => {
   const lab = payload.matchupLab
-  assert.equal(lab.schemaVersion, 2)
+  assert.equal(lab.schemaVersion, 3)
   assert.equal(payload.meta.ftnJoinRate >= 0.95, true)
   const ranks = { blitz: new Map(), box: new Map(), pressure: new Map(), rz: new Map() }
   for (const game of Object.values(lab.games)) {
