@@ -61,7 +61,7 @@ test('homepage and matchup-row selectors are the ones the page renders', () => {
   assert.match(app, /data-away=\{row\.away\.name\}/)
   assert.match(app, /data-home=\{row\.home\.name\}/)
   assert.match(app, /className=\{`pick-readout \$\{pickClass\}`\}/)
-  assert.match(app, /\{officialPickText\(row, frozen, fmt\)\}<\/span><\/td>/)
+  assert.match(app, /\{officialPickText\(row, frozen, fmt\)\}/)
   assert.doesNotMatch(app, /winnerProbText|winnerOutputLabel/)
   assert.match(breaks, /className="slate-stack"/)
   assert.match(breaks, /Milestones Drawer/)

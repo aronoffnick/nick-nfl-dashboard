@@ -7,7 +7,8 @@ from datetime import datetime, timezone
 
 from team_odds import (
     LIVE_URL, PRICED_PARLAY_DISCLAIMER, apply_saved_team_odds, close_odds, current_and_next,
-    fill_parlay_moneylines, parse_board, same_odds, save_week, sync_market_implied_points,
+    fill_missing_started_spreads, fill_parlay_moneylines, parse_board, same_odds, save_week,
+    sync_market_implied_points,
 )
 
 
@@ -376,6 +377,8 @@ class TeamOddsTest(unittest.TestCase):
             self.assertEqual(bengals["spread"]["homeLine"], 7.0)
             self.assertEqual(bengals["spread"]["awayLine"], -7.0)
             self.assertEqual(bengals["spread"]["CIN"]["line"], -7.0)
+            self.assertEqual(bengals["closingSpread"]["homeLine"], 7.0)
+            self.assertTrue(bengals["closingSpread"]["locked"])
             washington = saved["games"]["WAS-TEN"]
             self.assertEqual(washington["asOf"], prior)
             self.assertEqual(washington["spread"]["homeLine"], 3.5)
@@ -400,6 +403,39 @@ class TeamOddsTest(unittest.TestCase):
             ]})
             self.assertEqual(snapshot["games"], {})
             self.assertFalse(path.exists())
+
+    def test_started_game_keeps_closing_spread_when_refresh_is_blank(self):
+        prior = {
+            "away": "SEA", "home": "BUF", "status": "pre", "spread": {"homeLine": -3.5, "awayLine": 3.5},
+        }
+        snapshot = {"games": {}}
+        board = {"events": [{"id": "1", "competitions": [{
+            "status": {"type": {"state": "in"}},
+            "competitors": [
+                {"homeAway": "away", "team": {"abbreviation": "SEA"}},
+                {"homeAway": "home", "team": {"abbreviation": "BUF"}},
+            ],
+        }]}]}
+        kept = fill_missing_started_spreads(
+            {"games": {"SEA-BUF": prior}},
+            board,
+            "Dec 25, 1:00 PM ET",
+            get_summary=lambda event_id: {"pickcenter": [{"spread": -10.5, "details": "BUF -10.5"}]},
+        )
+        self.assertEqual(kept["games"]["SEA-BUF"]["spread"]["homeLine"], -3.5)
+        self.assertEqual(kept["games"]["SEA-BUF"]["closingSpread"]["homeLine"], -3.5)
+
+        filled = fill_missing_started_spreads(
+            snapshot,
+            board,
+            "Dec 25, 1:00 PM ET",
+            get_summary=lambda event_id: {"pickcenter": [{
+                "spread": -3.5,
+                "provider": {"name": "DraftKings"},
+                "pointSpread": {"away": {"close": {"odds": "-110"}}, "home": {"close": {"odds": "-110"}}},
+            }]},
+        )
+        self.assertEqual(filled["games"]["SEA-BUF"]["closingSpread"]["homeLine"], -3.5)
 
 
 if __name__ == "__main__":
