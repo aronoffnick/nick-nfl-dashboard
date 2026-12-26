@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from nflboard.fetch import cache_dir, download  # noqa: E402
 from nflboard.logic import name_key  # noqa: E402
 from nflboard.store import data_dir, write_json  # noqa: E402
+from prop_zones_v2 import attach_v2, ensure_v2_files  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
@@ -1392,6 +1393,12 @@ def build_payload(
     starters: dict,
     status: dict,
     generated_at: datetime | None = None,
+    depth: pd.DataFrame | None = None,
+    ftn: pd.DataFrame | None = None,
+    pfr: pd.DataFrame | None = None,
+    ngs_receiving: pd.DataFrame | None = None,
+    ngs_rushing: pd.DataFrame | None = None,
+    ngs_passing: pd.DataFrame | None = None,
 ) -> dict:
     stats_f = prepare_stats(stats, season)
     pbp_f = prepare_pbp(pbp, season)
@@ -1445,6 +1452,38 @@ def build_payload(
             pbp_f, stats_f, roster_f, lookup, index, slate, starters, status, week, team_games
         ),
     }
+    if all(frame is not None for frame in (depth, ftn, pfr, ngs_receiving, ngs_rushing, ngs_passing)):
+        pool = healthy_skill_players(stats_f, roster_f, lookup, index, set(NFL_TEAMS))
+        lab, v2_meta = attach_v2(
+            payload["matchupLab"],
+            pbp=pbp_f,
+            stats=stats_f,
+            snaps=snaps_f,
+            roster=roster,
+            lookup=lookup,
+            index=index,
+            pool=pool,
+            depth=depth,
+            ftn=ftn,
+            pfr=pfr,
+            ngs_receiving=ngs_receiving,
+            ngs_rushing=ngs_rushing,
+            ngs_passing=ngs_passing,
+            nfl_teams=NFL_TEAMS,
+            player_is_out=player_is_out,
+            season=season,
+        )
+        payload["matchupLab"] = lab
+        payload["meta"]["schemaVersion"] = 2
+        payload["meta"]["ftnJoinRate"] = v2_meta["ftnJoinRate"]
+        payload["meta"]["sources"].update(v2_meta["sources"])
+        payload["meta"]["methodology"] = (
+            payload["meta"]["methodology"]
+            + " Matchup Lab v2 adds depth-chart role badges, FTN blitz/heavy-box rates, PFR pressure rates, "
+            "red-zone / inside-10 / inside-5 opportunity, Next Gen Stats when a player meets the NGS minimum, "
+            "and healthy backup flyers. Coverage shells and alignment stay held for v3 because "
+            "pbp_participation_2026 is unavailable."
+        )
     assert_no_bad_numbers(payload)
     return payload
 
@@ -1464,12 +1503,20 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     files = ensure_files(args.season, root, args.cache)
+    cache = args.cache or cache_dir(root)
+    v2_files = ensure_v2_files(args.season, cache)
     stats = pd.read_csv(files["stats"])
     pbp = pd.read_parquet(files["pbp"])
     snaps = pd.read_csv(files["snaps"])
     roster = pd.read_csv(files["roster"])
     players = pd.read_csv(files["players"])
     games = pd.read_csv(files["games"])
+    depth = pd.read_parquet(v2_files["depth"])
+    ftn = pd.read_parquet(v2_files["ftn"])
+    pfr = pd.read_parquet(v2_files["pfr_def"])
+    ngs_receiving = pd.read_parquet(v2_files["ngs_receiving"])
+    ngs_rushing = pd.read_parquet(v2_files["ngs_rushing"])
+    ngs_passing = pd.read_parquet(v2_files["ngs_passing"])
     board = load_json(data_dir(root) / f"board-wk{args.week}.json")
     starters = load_json(data_dir(root) / "qb-starters.json")
     status = load_status(args.status_file)
@@ -1485,6 +1532,12 @@ def main():
         board=board,
         starters=starters,
         status=status,
+        depth=depth,
+        ftn=ftn,
+        pfr=pfr,
+        ngs_receiving=ngs_receiving,
+        ngs_rushing=ngs_rushing,
+        ngs_passing=ngs_passing,
     )
     out = args.out or (data_dir(root) / f"prop-zones-wk{args.week}.json")
     write_json(out, payload)

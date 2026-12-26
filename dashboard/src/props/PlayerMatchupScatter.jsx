@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react'
-import { fileForWeek } from '../data/weekFiles.js'
+import { useEffect, useMemo, useState } from 'react'
+import { fileForWeek, subscribeWeekFiles } from '../data/weekFiles.js'
 import { dropOutPlayers, removedLabel } from './availability.js'
 import { useAvailability } from './statusContext.js'
+import { ScatterHeadshot } from './HeadshotAvatar.jsx'
 import { PLAYER_METRIC_PILLS, formatStat, placeLabels } from './propZones.js'
 import './propZones.css'
 
 export default function PlayerMatchupScatter({ week }) {
+  const [, setTick] = useState(0)
+  useEffect(() => subscribeWeekFiles(() => setTick(value => value + 1)), [])
   const file = fileForWeek('propZones', week)
   const book = useAvailability()
   const data = file.data
@@ -82,7 +85,7 @@ export default function PlayerMatchupScatter({ week }) {
             onMouseEnter={() => setHover(player)}
             onMouseLeave={() => setHover(null)}>
             <circle cx={X(player.x)} cy={Y(player.y)} r="11" fill="#1a1528" stroke={player.isSaturdayGame ? '#c4b5fd' : '#4b6272'} />
-            <image href={player.headshotUrl} x={X(player.x) - 9} y={Y(player.y) - 9} width="18" height="18" clipPath="circle(9px at 9px 9px)" />
+            <ScatterHeadshot name={player.name} url={player.headshotUrl} team={player.team} x={X(player.x)} y={Y(player.y)} />
           </g>)}
           {labels.map(player => <text key={`n-${player.espnId}-${player.name}`} x={player.lx} y={player.ly} fill="#d5e1ea" fontSize="10">{player.label}</text>)}
         </svg>

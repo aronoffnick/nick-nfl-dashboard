@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 import prop_zones as pz
+import prop_zones_v2 as v2
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk16.json"
@@ -78,6 +79,27 @@ class HelperTests(unittest.TestCase):
         self.assertTrue(pz.player_is_out(index, "CIN", "Ja'Marr Chase", "1"))
         self.assertTrue(pz.player_is_out(index, "CIN", "Injured Guy", "3"))
         self.assertFalse(pz.player_is_out(index, "CIN", "Tee Higgins", "2"))
+
+    def test_v2_role_badges_and_ngs_nulls(self):
+        self.assertEqual(v2.role_badge_for("WR", 1), "WR1")
+        self.assertEqual(v2.role_badge_for("WR", 2), "WR2")
+        self.assertEqual(v2.role_badge_for("WR", 3), "WR3")
+        self.assertEqual(v2.role_badge_for("TE", 1), "TE1")
+        self.assertEqual(v2.role_badge_for("RB", 1), "RB1")
+        self.assertEqual(v2.role_badge_for("QB", 1), "QB1")
+        missing = v2.ngs_for_player({}, "00-0000000", "WR")
+        self.assertIsNone(missing["avgSeparation"])
+        self.assertIsNone(missing["avgCushion"])
+        self.assertIsNone(missing["source"])
+
+    def test_v2_rank_helpers_are_bijections(self):
+        values = {team: float(index) for index, team in enumerate(pz.NFL_TEAMS)}
+        high = v2.rank_high_best(values)
+        low = v2.rank_low_best(values)
+        self.assertEqual(sorted(high.values()), list(range(1, 33)))
+        self.assertEqual(sorted(low.values()), list(range(1, 33)))
+        self.assertEqual(high["WSH"], 1)
+        self.assertEqual(low["ARI"], 1)
 
     def test_week_16_and_2025_rows_are_dropped(self):
         stats = pd.DataFrame([
@@ -300,6 +322,102 @@ class PayloadTests(unittest.TestCase):
         self.assertEqual(found["ATL"], "Daniel Jones")
         self.assertNotEqual(found["PIT"], "Aaron Rodgers")
         self.assertNotEqual(found["ATL"], "Andy Dalton")
+
+    def test_v2_matchup_lab_fields_ranks_and_backups(self):
+        lab = self.payload["matchupLab"]
+        self.assertEqual(lab.get("schemaVersion"), 2)
+        self.assertGreaterEqual(self.payload["meta"].get("ftnJoinRate", 0), 0.95)
+        blitz, box, pressure, rz = {}, {}, {}, {}
+        slots = ("wrDeep", "wrMid", "teShort", "qb", "rb")
+        for game in lab["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                side = game[side_name]
+                overlay = side["tacticalOverlay"]
+                for field in ("blitzRatePct", "blitzRateRank", "heavyBoxRatePct", "heavyBoxRateRank",
+                              "pressureRatePct", "pressureRateRank", "blitzYpaAllowed", "heavyBoxYpcAllowed"):
+                    self.assertIn(field, overlay)
+                    self.assertTrue(math.isfinite(overlay[field]))
+                blitz[side["defense"]] = overlay["blitzRateRank"]
+                box[side["defense"]] = overlay["heavyBoxRateRank"]
+                pressure[side["defense"]] = overlay["pressureRateRank"]
+                rz[side["defense"]] = side["rzSplits"]["rzTdRateRank"]
+                for field in ("rzTdRateAllowed", "i10TdRateAllowed", "i5TdRateAllowed",
+                              "blitzRzTdRateAllowed", "heavyBoxRzTdRateAllowed"):
+                    self.assertIn(field, side["rzSplits"])
+                self.assertEqual(set(side["backups"]), {"deep", "intermediate", "short", "run"})
+                starter_ids = {side["players"][slot]["espnId"] for slot in slots}
+                for zone, rows in side["backups"].items():
+                    self.assertGreaterEqual(len(rows), 3, (game["gameKey"], side["offense"], zone))
+                    self.assertLessEqual(len(rows), 4, (game["gameKey"], side["offense"], zone))
+                    for row in rows:
+                        self.assertTrue(row["espnId"])
+                        self.assertTrue(row["headshotUrl"].startswith("https://a.espncdn.com/i/headshots/nfl/players/full/"))
+                        self.assertTrue(row["roleBadge"])
+                        self.assertNotIn(row["espnId"], starter_ids)
+                        for field in ("snapPctL4", "targetsOrCarries", "rzTouches", "ydsPerGame"):
+                            self.assertTrue(math.isfinite(row[field]))
+                for slot in slots:
+                    card = side["players"][slot]
+                    self.assertTrue(card.get("roleBadge"), (card["name"], slot))
+                    self.assertIn("rzSplits", card)
+                    self.assertIn("ngs", card)
+                    ngs = card["ngs"]
+                    for field in ("avgSeparation", "avgCushion", "avgIntendedAirYards", "ryoe", "avgTimeToThrow"):
+                        self.assertIn(field, ngs)
+                        if ngs[field] is not None:
+                            self.assertTrue(math.isfinite(ngs[field]))
+        for ranks in (blitz, box, pressure, rz):
+            self.assertEqual(sorted(ranks.values()), list(range(1, 33)))
+        chase = lab["games"]["CIN-IND"]["awayOffense"]["players"]["wrDeep"]
+        self.assertEqual(chase["name"], "Ja'Marr Chase")
+        self.assertEqual(chase["roleBadge"], "WR1")
+        self.assertIsNotNone(chase["ngs"]["avgSeparation"])
+        self.assertGreater(chase["rzSplits"]["rzTargets"], 0)
+
+    def test_v2_zero_out_ir_doubtful_bleed_includes_backups(self):
+        status = None
+        if STATUS.exists():
+            status = json.loads(STATUS.read_text())
+        else:
+            try:
+                status = pz.load_status()
+            except Exception as exc:  # noqa: BLE001
+                self.skipTest(f"status feed unavailable: {exc}")
+        roster = pd.DataFrame()
+        roster_path = ROOT / "pipeline" / ".cache" / "roster_2026.csv"
+        if roster_path.exists():
+            roster = pd.read_csv(roster_path)
+        index = pz.availability_index(status, roster)
+        bleed = []
+        for game in self.payload["matchupLab"]["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                team = game[side_name]["offense"]
+                for card in game[side_name]["players"].values():
+                    if pz.player_is_out(index, team, card["name"], card["espnId"]):
+                        bleed.append(("starter", card["name"], team))
+                for rows in game[side_name]["backups"].values():
+                    for row in rows:
+                        if pz.player_is_out(index, team, row["name"], row["espnId"]):
+                            bleed.append(("backup", row["name"], team))
+        self.assertEqual(bleed, [])
+
+    def test_payload_has_zero_empty_strings(self):
+        empty = []
+
+        def walk(payload, path="$"):
+            if isinstance(payload, dict):
+                for key, value in payload.items():
+                    walk(value, f"{path}.{key}")
+                return
+            if isinstance(payload, list):
+                for index, value in enumerate(payload):
+                    walk(value, f"{path}[{index}]")
+                return
+            if payload == "":
+                empty.append(path)
+
+        walk(self.payload)
+        self.assertEqual(empty, [])
 
 
 if __name__ == "__main__":

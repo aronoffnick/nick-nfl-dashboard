@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
 import { STAT_VIEWS, parseMatchupHash } from '../src/props/matchupTabs.js'
-import { gameKeyOf, heatColor, heatInk, isWeekStatsHash, weekStatsView } from '../src/props/propZones.js'
+import { RANK_LEGEND, gameKeyOf, heatColor, heatInk, isWeekStatsHash, playerInitials, teamColor, weekStatsView } from '../src/props/propZones.js'
 
 const payload = JSON.parse(readFileSync(new URL('../src/data/prop-zones-wk16.json', import.meta.url)))
 
@@ -49,6 +49,46 @@ test('matchup lab covers 16 games with non-overlapping zones and five starter ca
   assert.equal(cin.offenseSeason.passYdsG, 276.1)
   assert.equal(cin.defenseSeason.passYdsAllowedG, 212.6)
   assert.equal(lab.games['WSH-MIN'].isSaturdayGame, true)
+})
+
+test('matchup lab v2 keeps badges, tactical ranks, ngs nullability, and backups', () => {
+  const lab = payload.matchupLab
+  assert.equal(lab.schemaVersion, 2)
+  assert.equal(payload.meta.ftnJoinRate >= 0.95, true)
+  const ranks = { blitz: new Map(), box: new Map(), pressure: new Map(), rz: new Map() }
+  for (const game of Object.values(lab.games)) {
+    for (const side of [game.awayOffense, game.homeOffense]) {
+      ranks.blitz.set(side.defense, side.tacticalOverlay.blitzRateRank)
+      ranks.box.set(side.defense, side.tacticalOverlay.heavyBoxRateRank)
+      ranks.pressure.set(side.defense, side.tacticalOverlay.pressureRateRank)
+      ranks.rz.set(side.defense, side.rzSplits.rzTdRateRank)
+      assert.deepEqual(Object.keys(side.backups).sort(), ['deep', 'intermediate', 'run', 'short'])
+      for (const rows of Object.values(side.backups)) {
+        assert.equal(rows.length >= 3 && rows.length <= 4, true)
+        for (const row of rows) {
+          assert.ok(row.roleBadge)
+          assert.ok(row.headshotUrl)
+          assert.equal(Number.isFinite(row.snapPctL4), true)
+        }
+      }
+      for (const card of Object.values(side.players)) {
+        assert.ok(card.roleBadge)
+        assert.ok(card.rzSplits)
+        assert.equal(card.ngs.avgSeparation == null || Number.isFinite(card.ngs.avgSeparation), true)
+      }
+    }
+  }
+  for (const byDefense of Object.values(ranks)) {
+    assert.deepEqual([...byDefense.values()].sort((a, b) => a - b), Array.from({ length: 32 }, (_, i) => i + 1))
+  }
+  assert.equal(lab.games['CIN-IND'].awayOffense.players.wrDeep.roleBadge, 'WR1')
+})
+
+test('rank legend and headshot fallback helpers stay compact', () => {
+  assert.equal(RANK_LEGEND, 'Capsules: #1 = best unit (fewest allowed on defense) · Zones: #1 = softest / most allowed')
+  assert.equal(playerInitials("Ja'Marr Chase"), 'JC')
+  assert.equal(playerInitials('Jack Strand'), 'JS')
+  assert.equal(teamColor('CIN'), '#FB4F14')
 })
 
 test('week 16 prop-zone file covers 32 teams, 16 games, and 24 rank bijections', () => {
