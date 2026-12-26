@@ -81,9 +81,24 @@ function isRoutePlayer(card) {
 function provenanceText(sources) {
   const sharp = sources?.sharpCoverageSchemes?.updatedLabel || sources?.sharpPositionalYpt?.updatedLabel
   const sumer = sources?.sumerSports?.updatedLabel
+  const edge = sources?.edgehalla?.updatedLabel
   const sharpBit = sharp ? `Sharp Football (Updated ${sharp})` : 'Sharp Football'
   const sumerBit = sumer ? `SumerSports (${String(sumer).replace(' Season', '')})` : 'SumerSports'
-  return `Coverage & Positional YPT: ${sharpBit} · WR/TE Route Efficiency: ${sumerBit}`
+  const edgeBit = edge ? `Edgehalla (${edge})` : 'Edgehalla'
+  return `Coverage & Positional YPT: ${sharpBit} · WR/TE Route Efficiency: ${sumerBit} · Likely WR/CB: ${edgeBit}`
+}
+
+function matchupTierClass(tier) {
+  if (tier === 'Favorable') return 'lab-fav'
+  if (tier === 'Tough') return 'lab-diff'
+  return 'lab-neu'
+}
+
+function fallbackYpt(card, overlay) {
+  const alignment = String(card?.primaryCorner?.alignment || '')
+  const ypt = overlay?.positionalYpt || {}
+  if (alignment === 'Slot') return { label: 'Slot', cell: ypt.slot }
+  return { label: 'Outside', cell: ypt.outside }
 }
 
 function shellCue(scheme) {
@@ -165,6 +180,48 @@ function RouteEfficiency({ card }) {
   </p>
 }
 
+function LikelyPrimaryCb({ card, overlay }) {
+  if (String(card?.position || '').toUpperCase() !== 'WR') return null
+  const corner = card?.primaryCorner
+  const shadow = card?.shadowRiskProxy ? card : (overlay?.shadowRiskProxy && (card?.roleBadge === 'WR1' || ['Left outside', 'Right outside', 'Outside'].includes(corner?.alignment)) ? overlay : null)
+  if (!corner) {
+    const fallback = fallbackYpt(card, overlay)
+    return <div className="lab-cb">
+      <p>
+        <b>Likely Primary CB (Edgehalla)</b>
+        {' '}Team Outside/Slot YPT fallback
+        {' · '}{fallback.label} {n1(fallback.cell?.yptAllowed)} YPT
+        {fallback.cell?.rank != null ? ` (${rankText(fallback.cell.rank)})` : ''}
+      </p>
+      {shadow ? <p className="lab-shadow">
+        <span className="lab-shadow-badge">Likely Shadow Risk (Proxy)</span>
+        {' '}{shadow.shadowRiskReason} · Man % + elite CB proxy — not per-play shadow charting
+      </p> : null}
+    </div>
+  }
+  return <div className="lab-cb">
+    <p>
+      <b>Likely Primary CB (Edgehalla)</b>
+      {' '}{corner.alignment || 'Alignment n/a'}
+      {corner.alignmentBasis ? ` (${corner.alignmentBasis})` : ''}
+      {' → '}<b>Likely CB: {corner.name}</b>
+      {corner.spot ? ` (${corner.spot}` : ' ('}
+      {corner.rank != null ? `${corner.spot ? ', ' : ''}#${corner.rank}/${corner.rankTotal || 176}` : ''}
+      {')'}
+      {' · '}{n1(corner.yptAllowed)} YPT
+      {' · '}{n1(corner.passerRatingAllowed)} rtg
+      {' · '}{n0(corner.targets)} tgt
+      {' · '}{n1(corner.cmpPct)}% cmp
+      {' · '}{n0(corner.tdAllowed)} TD / {n0(corner.intCount)} INT
+      {corner.matchupTier ? <> {' '}<span className={`lab-cb-tier ${matchupTierClass(corner.matchupTier)}`}>{corner.matchupTier}</span></> : null}
+    </p>
+    {shadow ? <p className="lab-shadow">
+      <span className="lab-shadow-badge">Likely Shadow Risk (Proxy)</span>
+      {' '}{shadow.shadowRiskReason} · Man % + elite CB proxy — not per-play shadow charting
+    </p> : null}
+  </div>
+}
+
 function ExpandedCard({ card, overlay, defenseRz }) {
   const rz = card?.rzSplits || {}
   const ngs = card?.ngs || {}
@@ -184,6 +241,7 @@ function ExpandedCard({ card, overlay, defenseRz }) {
       {defenseRz ? ` · RZ TD Allowed ${pctWhole(defenseRz.rzTdRateAllowed)}` : ''}
     </p>
     <RouteEfficiency card={card} />
+    <LikelyPrimaryCb card={card} overlay={overlay} />
   </div>
 }
 
@@ -350,6 +408,7 @@ function BackupDrawer({ backups, team, color, book }) {
             <span>{n0(row.rzTouches)} RZ touches</span>
             <span>{n1(row.ydsPerGame)} yd/gm</span>
             {isRoutePlayer(row) ? <span>YPRR {n2(row.routeEfficiency?.yprr)}</span> : null}
+            {row.position === 'WR' && row.primaryCorner?.name ? <span>vs {row.primaryCorner.name} · {n1(row.primaryCorner.yptAllowed)} YPT</span> : null}
           </li>
         })}
       </ul>

@@ -489,11 +489,13 @@ class PayloadTests(unittest.TestCase):
 
     def test_v3_external_sources_and_coverage_coverage(self):
         sources = self.payload.get("externalSources") or {}
-        for key in ("sharpCoverageSchemes", "sharpPositionalYpt", "sumerSports"):
+        for key in ("sharpCoverageSchemes", "sharpPositionalYpt", "sumerSports", "edgehalla"):
             self.assertIn(key, sources)
             self.assertTrue(sources[key]["url"])
             self.assertTrue(sources[key]["fetchedAt"])
             self.assertTrue(sources[key]["updatedLabel"])
+        self.assertEqual(sources["edgehalla"]["matchupRows"], 161)
+        self.assertEqual(sources["edgehalla"]["cornerbackRows"], 176)
         self.assertEqual(sources["sharpCoverageSchemes"]["teamCount"], 32)
         self.assertEqual(sources["sharpPositionalYpt"]["teamCount"], 32)
         lab = self.payload["matchupLab"]
@@ -536,6 +538,60 @@ class PayloadTests(unittest.TestCase):
         self.assertEqual(chase["routesRun"], 503)
         diggs = lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrMid"]["routeEfficiency"]
         self.assertEqual(diggs["yprr"], 1.79)
+
+    def test_v31_edgehalla_covers_all_16_games_and_32_teams(self):
+        lab = self.payload["matchupLab"]
+        self.assertEqual(len(lab["games"]), 16)
+        teams = set()
+        matched = unmatched = 0
+        shadow = set()
+        for game in lab["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                side = game[side_name]
+                teams.add(side["offense"])
+                teams.add(side["defense"])
+                overlay = side["tacticalOverlay"]
+                self.assertIn("shadowRiskProxy", overlay)
+                self.assertTrue(overlay.get("isProxy"))
+                if overlay.get("shadowRiskProxy"):
+                    shadow.add(side["defense"])
+                    self.assertTrue(overlay.get("shadowRiskReason"))
+                    self.assertTrue(overlay.get("isProxy"))
+                cards = list(side["players"].values()) + [row for rows in side["backups"].values() for row in rows]
+                for card in cards:
+                    if card.get("position") != "WR":
+                        continue
+                    self.assertIn("primaryCorner", card)
+                    corner = card["primaryCorner"]
+                    if corner is None:
+                        unmatched += 1
+                        continue
+                    matched += 1
+                    self.assertTrue(corner["name"])
+                    for field in ("yptAllowed", "passerRatingAllowed", "cmpPct", "adotAllowed"):
+                        value = corner[field]
+                        if value is not None:
+                            self.assertTrue(math.isfinite(value))
+        self.assertEqual(teams, NFL_TEAMS)
+        self.assertGreaterEqual(matched, 200)
+        chase = lab["games"]["CIN-IND"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]
+        self.assertEqual(chase["name"], "Charvarius Ward")
+        self.assertEqual(chase["yptAllowed"], 7.3)
+        self.assertEqual(chase["passerRatingAllowed"], 79.7)
+        self.assertEqual(chase["rank"], 12)
+        higgins = lab["games"]["CIN-IND"]["awayOffense"]["players"]["wrMid"]["primaryCorner"]
+        self.assertEqual(higgins["name"], "Cam Taylor-Britt")
+        treadwell = lab["games"]["CIN-IND"]["homeOffense"]["players"]["wrMid"]["primaryCorner"]
+        self.assertEqual(treadwell["name"], "DJ Turner II")
+        diggs = lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrMid"]["primaryCorner"]
+        self.assertEqual(diggs["name"], "Byron Murphy Jr.")
+        self.assertEqual(diggs["yptAllowed"], 6.4)
+        self.assertEqual(diggs["rank"], 107)
+        self.assertEqual(lab["games"]["WSH-MIN"]["homeOffense"]["players"]["wrDeep"]["primaryCorner"]["name"], "Trey Amos")
+        self.assertEqual(lab["games"]["WSH-MIN"]["homeOffense"]["players"]["wrMid"]["primaryCorner"]["name"], "Amik Robertson")
+        self.assertEqual(lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]["name"], "James Pierre")
+        self.assertIn("IND", shadow)
+        self.assertNotIn("MIN", shadow)
 
 
 if __name__ == "__main__":

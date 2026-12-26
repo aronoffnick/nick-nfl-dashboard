@@ -27,6 +27,7 @@ from nflboard.logic import name_key  # noqa: E402
 from nflboard.store import data_dir, write_json  # noqa: E402
 from prop_zones_v2 import attach_v2, ensure_v2_files  # noqa: E402
 from prop_zones_v3 import attach_v3, load_v3_sources  # noqa: E402
+from prop_zones_v31 import attach_v31, load_v31_sources  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
@@ -1537,6 +1538,7 @@ def build_payload(
             "pbp_participation_2026 is unavailable."
         )
     payload = attach_v3(payload, v3_sources if v3_sources is not None else load_v3_sources())
+    payload = attach_v31(payload, load_v31_sources())
     assert_no_bad_numbers(payload)
     return payload
 
