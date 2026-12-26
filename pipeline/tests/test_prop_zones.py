@@ -350,7 +350,7 @@ class PayloadTests(unittest.TestCase):
 
     def test_v2_matchup_lab_fields_ranks_and_backups(self):
         lab = self.payload["matchupLab"]
-        self.assertEqual(lab.get("schemaVersion"), 2)
+        self.assertEqual(lab.get("schemaVersion"), 3)
         self.assertGreaterEqual(self.payload["meta"].get("ftnJoinRate", 0), 0.95)
         blitz, box, pressure, rz = {}, {}, {}, {}
         slots = ("wrDeep", "wrMid", "teShort", "qb", "rb")
@@ -486,6 +486,56 @@ class PayloadTests(unittest.TestCase):
         self.assertIsNotNone(atl)
         self.assertEqual(atl["name"], "Daniel Jones")
         self.assertEqual(atl["roleBadge"], "QB1")
+
+    def test_v3_external_sources_and_coverage_coverage(self):
+        sources = self.payload.get("externalSources") or {}
+        for key in ("sharpCoverageSchemes", "sharpPositionalYpt", "sumerSports"):
+            self.assertIn(key, sources)
+            self.assertTrue(sources[key]["url"])
+            self.assertTrue(sources[key]["fetchedAt"])
+            self.assertTrue(sources[key]["updatedLabel"])
+        self.assertEqual(sources["sharpCoverageSchemes"]["teamCount"], 32)
+        self.assertEqual(sources["sharpPositionalYpt"]["teamCount"], 32)
+        lab = self.payload["matchupLab"]
+        self.assertEqual(lab.get("schemaVersion"), 3)
+        schemes, ypt = {}, {}
+        for game in lab["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                side = game[side_name]
+                overlay = side["tacticalOverlay"]
+                scheme = overlay["coverageScheme"]
+                positional = overlay["positionalYpt"]
+                for field in ("manRatePct", "zoneRatePct", "singleHighRatePct", "twoHighRatePct",
+                              "manRank", "zoneRank", "singleHighRank", "twoHighRank"):
+                    self.assertIsNotNone(scheme[field], (side["defense"], field))
+                schemes[side["defense"]] = scheme
+                ypt[side["defense"]] = positional
+                for slot in ("wr", "te", "rb", "outside", "slot"):
+                    self.assertIsNotNone(positional[slot]["yptAllowed"], (side["defense"], slot))
+                    self.assertIsNotNone(positional[slot]["rank"], (side["defense"], slot))
+                for card in list(side["players"].values()) + [row for rows in side["backups"].values() for row in rows]:
+                    if card.get("position") in {"WR", "TE"}:
+                        self.assertIn("routeEfficiency", card)
+                        for field in ("routesRun", "yprr", "tprr", "targetSharePct", "adot", "yac", "catchPct", "totalEpa"):
+                            self.assertIn(field, card["routeEfficiency"])
+                            value = card["routeEfficiency"][field]
+                            if value is not None:
+                                self.assertTrue(math.isfinite(value))
+        self.assertEqual(len(schemes), 32)
+        self.assertEqual(len(ypt), 32)
+        self.assertEqual(sorted(row["manRank"] for row in schemes.values()), list(range(1, 33)))
+        self.assertEqual(sorted(row["wr"]["rank"] for row in ypt.values()), list(range(1, 33)))
+        indy = lab["games"]["CIN-IND"]["awayOffense"]["tacticalOverlay"]
+        self.assertEqual(indy["coverageScheme"]["manRatePct"], 22.7)
+        self.assertEqual(indy["coverageScheme"]["zoneRatePct"], 70.3)
+        minnesota = lab["games"]["WSH-MIN"]["awayOffense"]["tacticalOverlay"]
+        self.assertEqual(minnesota["coverageScheme"]["zoneRatePct"], 84.6)
+        self.assertEqual(minnesota["coverageScheme"]["twoHighRatePct"], 63.6)
+        chase = lab["games"]["CIN-IND"]["awayOffense"]["players"]["wrDeep"]["routeEfficiency"]
+        self.assertEqual(chase["yprr"], 2.58)
+        self.assertEqual(chase["routesRun"], 503)
+        diggs = lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrMid"]["routeEfficiency"]
+        self.assertEqual(diggs["yprr"], 1.79)
 
 
 if __name__ == "__main__":
