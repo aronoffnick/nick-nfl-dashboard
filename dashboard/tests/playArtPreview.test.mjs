@@ -10,6 +10,7 @@ import {
   findSide,
   illustratedRoutes,
   mostCommonCoverage,
+  openingCoverage,
   playerStatRows,
   relevantZones,
 } from '../src/props/playArtPreview.js'
@@ -80,7 +81,13 @@ test('preview data covers every Week 16 game and does not invent Colts coverage 
   assert.equal(cin.coverageMix, null)
   assert.equal(cin.coverageMixNote, 'unavailable')
   assert.equal(coverage.games['CIN-IND'].offenses.CIN.mix, null)
-  assert.equal(defaultCoverageKey(cin), null)
+  assert.equal(mostCommonCoverage(cin.coverageMix), null)
+  assert.equal(cin.manRatePct, 22.7)
+  assert.equal(cin.zoneRatePct, 70.3)
+  assert.equal(cin.singleHighRatePct, 47.8)
+  assert.equal(cin.twoHighRatePct, 46.7)
+  assert.deepEqual(openingCoverage(cin), { key: 'COVER_3', illustrative: true })
+  assert.equal(defaultCoverageKey(cin), 'COVER_3')
   assert.equal(cin.blitzRatePct, 21.11)
   const chase = cin.players.find(player => player.name === "Ja'Marr Chase")
   const brown = cin.players.find(player => player.role === 'RB')
@@ -107,7 +114,9 @@ test('selected player stats and zones stay scoped to that player', () => {
   assert.ok(chaseZones.some(zone => zone.id === 'deep-left'))
   assert.equal(chaseZones.some(zone => zone.id === 'deep-right'), false)
   assert.ok(brownZones.some(zone => zone.id === 'flat-left' || zone.id === 'middle'))
-  assert.ok(illustratedRoutes(brown, 'midfield').some(route => route.id === 'swing-left'))
+  assert.ok(illustratedRoutes(brown, 'midfield').some(route => route.id === 'inside'))
+  assert.ok(illustratedRoutes(brown, 'red_zone').some(route => route.id === 'bounce-left'))
+  assert.equal(illustratedRoutes(brown, 'red_zone').some(route => route.id === 'swing-left'), false)
   assert.ok(illustratedRoutes(chase, 'red_zone').length >= 2)
 })
 
@@ -130,9 +139,11 @@ test('play-art preview interactions: field position, players, coverage, blitz, g
 
     assert.match(document.querySelector('.pap-top')?.textContent || '', /Bengals offense/)
     assert.match(document.querySelector('.pap-top')?.textContent || '', /Colts defense/)
-    assert.match(document.body.textContent, /Illustrated routes/)
-    assert.match(document.body.textContent, /coverage mix is unavailable/)
+    assert.match(document.body.textContent, /Routes are illustrations/)
+    assert.match(document.body.textContent, /Illustrative Cover 3 shell/)
     assert.equal(document.querySelector('.pap-unavailable')?.textContent.includes('unavailable'), true)
+    assert.ok(document.querySelectorAll('.pap-zone').length >= 1)
+    assert.ok(document.querySelectorAll('.pap-arrow').length >= 2)
 
     const redZone = [...document.querySelectorAll('button')].find(button => button.textContent === 'Red zone')
     await act(async () => { redZone.click() })
@@ -150,7 +161,8 @@ test('play-art preview interactions: field position, players, coverage, blitz, g
     await act(async () => { brown.click() })
     assert.match(document.querySelector('.pap-player-card')?.textContent || '', /Chase Brown/)
     assert.equal(document.querySelector('.pap-stats')?.textContent.includes('Carries'), true)
-    assert.ok(document.querySelectorAll('.pap-route').length >= 2)
+    assert.ok(document.querySelectorAll('.pap-run').length >= 2)
+    assert.ok(document.querySelectorAll('.pap-arrow').length >= 2)
 
     const coverageSelect = [...document.querySelectorAll('select')].find(select => [...select.options].some(option => option.textContent === 'Cover 2'))
     await act(async () => {

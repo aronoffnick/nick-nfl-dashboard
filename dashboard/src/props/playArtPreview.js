@@ -57,8 +57,26 @@ export function findSide(game, offense) {
   return (game?.sides || []).find(side => side.offense === offense) || game?.sides?.[0] || null
 }
 
+export function illustrativeCoverageKey(side) {
+  const man = Number(side?.manRatePct)
+  const zone = Number(side?.zoneRatePct)
+  const single = Number(side?.singleHighRatePct)
+  const two = Number(side?.twoHighRatePct)
+  const manHeavy = Number.isFinite(man) && Number.isFinite(zone) && man > zone
+  const twoHigh = Number.isFinite(single) && Number.isFinite(two) && two > single
+  if (manHeavy) return twoHigh ? '2_MAN' : 'COVER_1'
+  if (twoHigh) return 'COVER_2'
+  return 'COVER_3'
+}
+
+export function openingCoverage(side) {
+  const measured = mostCommonCoverage(side?.coverageMix)
+  if (measured) return { key: measured, illustrative: false }
+  return { key: illustrativeCoverageKey(side), illustrative: true }
+}
+
 export function defaultCoverageKey(side) {
-  return mostCommonCoverage(side?.coverageMix)
+  return openingCoverage(side).key
 }
 
 export function playerById(side, playerId) {
@@ -125,8 +143,8 @@ const ZONE_LIBRARY = {
     { id: 'hook-left', label: 'HOOK', x: 32, y: 48, rx: 14, ry: 10, roles: ['X', 'TE'] },
     { id: 'hook-mid', label: 'MIDDLE', x: 50, y: 50, rx: 13, ry: 9, roles: ['SL', 'TE', 'RB'] },
     { id: 'hook-right', label: 'HOOK', x: 68, y: 48, rx: 14, ry: 10, roles: ['Z', 'SL'] },
-    { id: 'flat-left', label: 'FLAT', x: 16, y: 62, rx: 12, ry: 8, roles: ['X', 'RB', 'TE'] },
-    { id: 'flat-right', label: 'FLAT', x: 84, y: 62, rx: 12, ry: 8, roles: ['Z', 'RB'] },
+    { id: 'flat-left', label: 'FLAT', x: 20, y: 46, rx: 11, ry: 7, roles: ['X', 'RB', 'TE'] },
+    { id: 'flat-right', label: 'FLAT', x: 80, y: 46, rx: 11, ry: 7, roles: ['Z', 'RB'] },
   ],
   '2_MAN': [
     { id: 'deep-left', label: 'DEEP HALF', x: 30, y: 22, rx: 22, ry: 12, roles: ['X', 'TE', 'SL'] },
@@ -140,18 +158,18 @@ const ZONE_LIBRARY = {
     { id: 'hook-left', label: 'HOOK', x: 32, y: 46, rx: 14, ry: 10, roles: ['X', 'TE'] },
     { id: 'middle', label: 'MIDDLE', x: 50, y: 48, rx: 13, ry: 9, roles: ['SL', 'TE', 'RB', 'QB'] },
     { id: 'hook-right', label: 'HOOK', x: 68, y: 46, rx: 14, ry: 10, roles: ['Z', 'SL'] },
-    { id: 'flat-left', label: 'FLAT', x: 15, y: 62, rx: 12, ry: 8, roles: ['X', 'TE', 'RB'] },
-    { id: 'flat-right', label: 'FLAT', x: 85, y: 62, rx: 12, ry: 8, roles: ['Z', 'RB'] },
+    { id: 'flat-left', label: 'FLAT', x: 20, y: 46, rx: 11, ry: 7, roles: ['X', 'TE', 'RB'] },
+    { id: 'flat-right', label: 'FLAT', x: 80, y: 46, rx: 11, ry: 7, roles: ['Z', 'RB'] },
   ],
   COVER_3: [
     { id: 'deep-left', label: 'DEEP THIRD', x: 22, y: 20, rx: 18, ry: 12, roles: ['X', 'TE'] },
     { id: 'deep-mid', label: 'DEEP MIDDLE', x: 50, y: 18, rx: 18, ry: 12, roles: ['SL', 'TE', 'Z', 'X'] },
     { id: 'deep-right', label: 'DEEP THIRD', x: 78, y: 20, rx: 18, ry: 12, roles: ['Z', 'SL'] },
-    { id: 'curl-left', label: 'CURL', x: 28, y: 48, rx: 14, ry: 9, roles: ['X', 'TE'] },
-    { id: 'hook', label: 'HOOK', x: 50, y: 50, rx: 13, ry: 9, roles: ['SL', 'RB', 'QB'] },
-    { id: 'curl-right', label: 'CURL', x: 72, y: 48, rx: 14, ry: 9, roles: ['Z', 'SL'] },
-    { id: 'flat-left', label: 'FLAT', x: 15, y: 62, rx: 12, ry: 8, roles: ['X', 'RB', 'TE'] },
-    { id: 'flat-right', label: 'FLAT', x: 85, y: 62, rx: 12, ry: 8, roles: ['Z', 'RB'] },
+    { id: 'curl-left', label: 'CURL', x: 34, y: 38, rx: 12, ry: 8, roles: ['X', 'TE'] },
+    { id: 'hook', label: 'HOOK', x: 50, y: 40, rx: 12, ry: 8, roles: ['SL', 'RB', 'QB'] },
+    { id: 'curl-right', label: 'CURL', x: 66, y: 38, rx: 12, ry: 8, roles: ['Z', 'SL'] },
+    { id: 'flat-left', label: 'FLAT', x: 14, y: 50, rx: 10, ry: 6, roles: ['X', 'RB', 'TE'] },
+    { id: 'flat-right', label: 'FLAT', x: 86, y: 50, rx: 10, ry: 6, roles: ['Z', 'RB'] },
   ],
   COVER_4: [
     { id: 'q-left', label: 'QUARTER', x: 18, y: 22, rx: 14, ry: 11, roles: ['X'] },
@@ -166,7 +184,7 @@ const ZONE_LIBRARY = {
     { id: 'q-mid', label: 'QUARTER', x: 46, y: 20, rx: 15, ry: 11, roles: ['SL', 'TE', 'X'] },
     { id: 'half-right', label: 'DEEP HALF', x: 74, y: 20, rx: 20, ry: 12, roles: ['Z', 'SL'] },
     { id: 'under-left', label: 'UNDER', x: 30, y: 52, rx: 15, ry: 9, roles: ['X', 'TE', 'RB'] },
-    { id: 'flat-right', label: 'FLAT', x: 84, y: 60, rx: 12, ry: 8, roles: ['Z', 'RB'] },
+    { id: 'flat-right', label: 'FLAT', x: 80, y: 46, rx: 11, ry: 7, roles: ['Z', 'RB'] },
   ],
 }
 
@@ -197,51 +215,73 @@ export function playerAnchor(player, viewport) {
   return map[player?.role] || { x: 50, y: los }
 }
 
+function routeFromPoints(id, label, points, kind = 'route') {
+  const d = points.map((point, index) => `${index ? 'L' : 'M'} ${point[0]} ${point[1]}`).join(' ')
+  const end = points[points.length - 1]
+  const prev = points[points.length - 2] || points[0]
+  return { id, label, d, end, prev, kind }
+}
+
+export function arrowHead(prev, end, size = 2.1) {
+  const dx = end[0] - prev[0]
+  const dy = end[1] - prev[1]
+  const length = Math.hypot(dx, dy) || 1
+  const ux = dx / length
+  const uy = dy / length
+  const px = -uy
+  const py = ux
+  const left = [end[0] - ux * size + px * size * 0.55, end[1] - uy * size + py * size * 0.55]
+  const right = [end[0] - ux * size - px * size * 0.55, end[1] - uy * size - py * size * 0.55]
+  return `${end[0]},${end[1]} ${left[0]},${left[1]} ${right[0]},${right[1]}`
+}
+
 export function illustratedRoutes(player, viewport) {
   if (!player) return []
   const origin = playerAnchor(player, viewport)
-  const deep = viewport === 'red_zone' ? 18 : 12
-  const mid = viewport === 'red_zone' ? 34 : 30
-  const short = viewport === 'red_zone' ? 48 : 44
+  const start = [origin.x, origin.y - 3.2]
+  const deep = viewport === 'red_zone' ? 20 : 14
+  const mid = viewport === 'red_zone' ? 36 : 32
+  const los = viewport === 'red_zone' ? 64 : 58
   const role = player.role
   if (role === 'X') {
     return [
-      { id: 'go', label: 'Go', d: `M ${origin.x} ${origin.y} L ${origin.x} ${deep}` },
-      { id: 'slant', label: 'Slant', d: `M ${origin.x} ${origin.y} L ${origin.x + 16} ${mid}` },
-      { id: 'out', label: 'Out', d: `M ${origin.x} ${origin.y} L ${origin.x} ${short} L ${Math.max(4, origin.x - 6)} ${short}` },
+      routeFromPoints('go', 'Go', [start, [origin.x - 1, deep]]),
+      routeFromPoints('slant', 'Slant', [start, [origin.x + 3, los - 10], [origin.x + 11, mid]]),
+      routeFromPoints('out', 'Out', [start, [origin.x - 1, los - 12], [Math.max(5, origin.x - 8), los - 12]]),
     ]
   }
   if (role === 'Z') {
     return [
-      { id: 'go', label: 'Go', d: `M ${origin.x} ${origin.y} L ${origin.x} ${deep}` },
-      { id: 'dig', label: 'Dig', d: `M ${origin.x} ${origin.y} L ${origin.x} ${mid} L ${origin.x - 18} ${mid}` },
-      { id: 'comeback', label: 'Comeback', d: `M ${origin.x} ${origin.y} L ${origin.x} ${short} L ${origin.x + 5} ${short + 6}` },
+      routeFromPoints('go', 'Go', [start, [origin.x + 1, deep]]),
+      routeFromPoints('dig', 'Dig', [start, [origin.x, mid], [origin.x - 12, mid]]),
+      routeFromPoints('comeback', 'Comeback', [start, [origin.x, los - 12], [origin.x + 4, los - 7]]),
     ]
   }
   if (role === 'SL') {
     return [
-      { id: 'seam', label: 'Seam', d: `M ${origin.x} ${origin.y} L ${origin.x - 4} ${deep + 4}` },
-      { id: 'option', label: 'Option', d: `M ${origin.x} ${origin.y} L ${origin.x} ${mid} L ${origin.x + 10} ${mid - 4}` },
-      { id: 'sit', label: 'Sit', d: `M ${origin.x} ${origin.y} L ${origin.x - 8} ${short}` },
+      routeFromPoints('seam', 'Seam', [start, [origin.x - 2, deep + 2]]),
+      routeFromPoints('option', 'Option', [start, [origin.x + 1, mid], [origin.x + 8, mid - 3]]),
+      routeFromPoints('sit', 'Sit', [start, [origin.x - 6, los - 8]]),
     ]
   }
   if (role === 'TE') {
     return [
-      { id: 'seam', label: 'Seam', d: `M ${origin.x} ${origin.y} L ${origin.x + 6} ${deep + 8}` },
-      { id: 'out', label: 'Out', d: `M ${origin.x} ${origin.y} L ${origin.x} ${short} L ${origin.x - 12} ${short}` },
-      { id: 'flat', label: 'Flat', d: `M ${origin.x} ${origin.y} L ${origin.x - 10} ${origin.y - 4}` },
+      routeFromPoints('seam', 'Seam', [start, [origin.x + 3, deep + 6]]),
+      routeFromPoints('out', 'Out', [start, [origin.x - 1, los - 10], [origin.x - 9, los - 10]]),
+      routeFromPoints('flat', 'Flat', [start, [origin.x - 8, los - 2]]),
     ]
   }
   if (role === 'RB') {
+    const back = [origin.x, origin.y - 2]
     return [
-      { id: 'inside', label: 'Inside', d: `M ${origin.x} ${origin.y} L ${origin.x} ${short}` },
-      { id: 'swing-left', label: 'Swing L', d: `M ${origin.x} ${origin.y} C ${origin.x - 18} ${origin.y - 2}, ${origin.x - 28} ${short + 6}, ${origin.x - 32} ${short}` },
-      { id: 'swing-right', label: 'Swing R', d: `M ${origin.x} ${origin.y} C ${origin.x + 18} ${origin.y - 2}, ${origin.x + 28} ${short + 6}, ${origin.x + 32} ${short}` },
+      routeFromPoints('inside', 'Inside zone', [back, [54, los + 12], [50, los - 2]], 'run'),
+      routeFromPoints('bounce-left', 'Bounce left', [back, [50, los + 12], [34, los + 10], [24, los + 4], [23, los - 3]], 'run'),
+      routeFromPoints('bounce-right', 'Bounce right', [back, [62, los + 12], [74, los + 8], [76, los + 2], [75, los - 3]], 'run'),
     ]
   }
   return [
-    { id: 'keep', label: 'Keep', d: `M ${origin.x} ${origin.y} L ${origin.x + 10} ${origin.y - 8}` },
-    { id: 'scramble', label: 'Scramble', d: `M ${origin.x} ${origin.y} L ${origin.x - 12} ${short + 4}` },
+    routeFromPoints('keep', 'Keep', [[origin.x, origin.y - 2], [origin.x + 8, origin.y - 8]]),
+    routeFromPoints('scramble', 'Scramble', [[origin.x, origin.y - 2], [origin.x - 10, los - 2]]),
   ]
 }
 

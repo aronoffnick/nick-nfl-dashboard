@@ -5,6 +5,7 @@ import {
   DEFAULT_GAME_KEY,
   DEFAULT_OFFENSE,
   PREVIEW_WEEK,
+  arrowHead,
   coverageLabel,
   coverageRows,
   defaultCoverageKey,
@@ -12,6 +13,7 @@ import {
   findSide,
   formatPctPoints,
   illustratedRoutes,
+  openingCoverage,
   playerAnchor,
   playerById,
   playerStatRows,
@@ -53,10 +55,12 @@ export default function PlayArtPreview({ week }) {
   }
 
   const mixRows = coverageRows(side?.coverageMix, payload?.coverages)
+  const opening = openingCoverage(side)
   const zones = coverageKey ? relevantZones(coverageKey, player, viewport) : []
   const routes = illustratedRoutes(player, viewport)
   const stats = playerStatRows(player, viewport)
   const mixUnavailable = !side?.coverageMix
+  const showingIllustration = mixUnavailable && coverageKey === opening.key
 
   if (!payload) {
     return <section className="play-art-preview" aria-label="Play-art preview">
@@ -101,7 +105,7 @@ export default function PlayArtPreview({ week }) {
           <span className="pap-vs"> vs </span>
           <span>{side.defenseName} defense</span>
         </h3>
-        <p className="pap-help">Preview only. Existing Matchup Lab stays on the other toggle. Drawn routes are illustrations; free data does not track exact routes. The game selector can open any Week 16 matchup without changing the card behind this dialog.</p>
+        <p className="pap-help">Routes are illustrations.</p>
       </div>
       <span className="pap-badge">PREVIEW · NOT LIVE DATA CHANGE</span>
     </header>
@@ -139,19 +143,13 @@ export default function PlayArtPreview({ week }) {
         <select
           value={coverageKey || ''}
           onChange={event => setCoverageKey(event.target.value || null)}
-          aria-describedby="pap-coverage-note"
         >
-          {mixUnavailable ? <option value="">Most common coverage unavailable</option> : null}
           {payload.coverages.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
         </select>
       </label>
       <button type="button" className="pap-blitz" aria-pressed={blitzOn} onClick={() => setBlitzOn(value => !value)}>Blitz</button>
     </div>
-    <p id="pap-coverage-note" className="pap-note">
-      {mixUnavailable
-        ? `${side.defenseName} coverage mix is unavailable in the Week 16 coverage file. Pick a shell to illustrate zones; rates stay blank.`
-        : `${side.defenseName} opens on its most common carried-forward mix${side.coverageStaleFrom ? ` (${side.coverageStaleFrom}, labeled stale)` : ''}.`}
-    </p>
+    {showingIllustration ? <p className="pap-note">Illustrative {coverageLabel(payload.coverages, coverageKey)} shell. Coverage mix unavailable.</p> : null}
 
       <div className="pap-board">
       <div className="pap-field-wrap">
@@ -177,10 +175,13 @@ export default function PlayArtPreview({ week }) {
             <text className="pap-zone-label" x={zone.x} y={zone.y + 1} textAnchor="middle">{zone.label}</text>
           </g>)}
           {blitzOn ? <>
-            <ellipse className="pap-blitz-oval" cx="8" cy={losY + 4} rx="7" ry="9" />
-            <ellipse className="pap-blitz-oval" cx="92" cy={losY + 4} rx="7" ry="9" />
+            <ellipse className="pap-blitz-oval" cx="3.6" cy={Math.min(94, losY + 24)} rx="2.8" ry="4.4" />
+            <ellipse className="pap-blitz-oval" cx="96.4" cy={Math.min(94, losY + 24)} rx="2.8" ry="4.4" />
           </> : null}
-          {routes.map(route => <path key={route.id} className="pap-route" d={route.d} />)}
+          {routes.map(route => <g key={route.id}>
+            <path className={route.kind === 'run' ? 'pap-run' : 'pap-route'} d={route.d} />
+            <polygon className="pap-arrow" points={arrowHead(route.prev, route.end)} />
+          </g>)}
         </svg>
         {side.players.map(item => {
           const anchor = playerAnchor(item, viewport)
@@ -201,7 +202,7 @@ export default function PlayArtPreview({ week }) {
           </button>
         })}
       </div>
-        <p className="pap-route-caption">Illustrated routes for {player.name} · {coverageKey ? coverageLabel(payload.coverages, coverageKey) : 'coverage shell not selected'}</p>
+        <p className="pap-route-caption">{player.name} · {coverageKey ? coverageLabel(payload.coverages, coverageKey) : 'No coverage selected'}{showingIllustration ? ' · illustration' : ''}</p>
       </div>
 
       <aside className="pap-side">
@@ -221,13 +222,11 @@ export default function PlayArtPreview({ week }) {
           rows={mixRows}
           unavailableNote={`${side.defense} coverage frequencies unavailable.`}
         />
-        {side.coverageMixNote === 'stale' ? <p className="pap-note">{payload.meta.coverageStaleNote}</p> : null}
         <dl className="pap-stats">
           <div><dt>Blitz rate</dt><dd>{formatPctPoints(side.blitzRatePct)}{side.blitzRateRank != null ? ` · #${side.blitzRateRank}` : ''}</dd></div>
           <div><dt>Man rate</dt><dd>{formatPctPoints(side.manRatePct)}</dd></div>
           <div><dt>Zone rate</dt><dd>{formatPctPoints(side.zoneRatePct)}</dd></div>
         </dl>
-        <p className="pap-note">Season-to-date nflverse splits through Week 16. Midfield is own 30 to opponent 20. Red zone is opponent 20 into the end zone. Missing values stay Unavailable.</p>
       </aside>
     </div>
   </section>

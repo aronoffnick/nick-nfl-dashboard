@@ -164,6 +164,8 @@ def offense_side(view: dict, team: str, players: list[dict], by_espn: dict[str, 
         "blitzRateRank": overlay.get("blitzRateRank"),
         "manRatePct": scheme.get("manRatePct"),
         "zoneRatePct": scheme.get("zoneRatePct"),
+        "singleHighRatePct": scheme.get("singleHighRatePct"),
+        "twoHighRatePct": scheme.get("twoHighRatePct"),
         "manRank": scheme.get("manRank"),
         "zoneRank": scheme.get("zoneRank"),
     }
