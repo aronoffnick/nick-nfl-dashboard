@@ -374,9 +374,56 @@ def is_man_heavy(scheme: dict | None) -> bool:
     return (rate is not None and rate >= SHADOW_MAN_RATE) or (rank is not None and rank <= SHADOW_MAN_RANK)
 
 
-def elite_outside_cb(team: str, corners: list[dict], ranks: dict) -> dict | None:
+def cb_unavailable(availability: dict | None, team: str | None, name: str | None) -> bool:
+    """True when the CB is Out / IR / Doubtful / Inactive on the live injury map."""
+    if not availability or not team or not name:
+        return False
+    canon = canon_team(team)
+    if not canon:
+        return False
+    out_names = availability.get("outNames") or set()
+    for key in _cb_keys(name):
+        if (canon, key) in out_names:
+            return True
+        # availability_index stores name_key(); _cb_keys already includes that form.
+        if (canon, name_key(name)) in out_names:
+            return True
+    return False
+
+
+def available_matchup(matchup: dict | None, defense: str | None, availability: dict | None) -> dict | None:
+    """Keep the first listed Edgehalla CB who is not Out/IR/Doubtful. Else None."""
+    if not matchup:
+        return None
+    corners = list(matchup.get("likelyCorners") or [])
+    if not corners and matchup.get("likelyCornerName"):
+        corners = [{
+            "name": matchup.get("likelyCornerName"),
+            "spot": matchup.get("likelyCornerSpot"),
+            "targets": matchup.get("cornerTargets"),
+            "rating": matchup.get("cornerRating"),
+            "rank": matchup.get("cornerRank"),
+            "rankTotal": matchup.get("cornerTotal"),
+        }]
+    for corner in corners:
+        if cb_unavailable(availability, defense, corner.get("name")):
+            continue
+        chosen = dict(matchup)
+        chosen["likelyCornerName"] = corner.get("name")
+        chosen["likelyCornerSpot"] = corner.get("spot")
+        chosen["cornerTargets"] = corner.get("targets")
+        chosen["cornerRating"] = corner.get("rating")
+        chosen["cornerRank"] = corner.get("rank")
+        chosen["cornerTotal"] = corner.get("rankTotal")
+        return chosen
+    return None
+
+
+def elite_outside_cb(team: str, corners: list[dict], ranks: dict, availability: dict | None = None) -> dict | None:
     elite = []
     for row in corners:
+        if cb_unavailable(availability, team, row.get("name")):
+            continue
         quality = _corner_quality(ranks, team, row.get("name") or "")
         if is_elite_outside_cb(row, quality.get("rank")):
             elite.append((quality.get("rank") if quality.get("rank") is not None else 999, row.get("yptAllowed") or 99, row, quality))
@@ -497,12 +544,15 @@ def load_v31_sources(fetcher=fetch_html, now: datetime | None = None) -> dict:
     }
 
 
-def _attach_wr(card: dict, offense: str, defense: str, match_index: dict, cb_index: dict, shadow: dict | None) -> dict:
+def _attach_wr(card: dict, offense: str, defense: str, match_index: dict, cb_index: dict, shadow: dict | None, availability: dict | None = None) -> dict:
     out = dict(card)
     if str(out.get("position") or "").upper() != "WR":
         return out
-    matchup = lookup_matchup(match_index, offense, out.get("name") or "")
+    matchup = available_matchup(lookup_matchup(match_index, offense, out.get("name") or ""), defense, availability)
     corner = lookup_corner(cb_index, defense, (matchup or {}).get("likelyCornerName"))
+    if corner and cb_unavailable(availability, defense, corner.get("name")):
+        matchup = None
+        corner = None
     out["primaryCorner"] = build_primary_corner(matchup, corner)
     apply_shadow = bool(shadow and shadow.get("shadowRiskProxy"))
     alignment = (out["primaryCorner"] or {}).get("alignment") or ""
@@ -519,7 +569,7 @@ def _attach_wr(card: dict, offense: str, defense: str, match_index: dict, cb_ind
     return out
 
 
-def attach_v31(payload: dict, sources: dict | None = None) -> dict:
+def attach_v31(payload: dict, sources: dict | None = None, availability: dict | None = None) -> dict:
     loaded = sources or load_v31_sources()
     match_rows = (loaded.get("matchups") or {}).get("rows") or []
     corner_rows = (loaded.get("corners") or {}).get("rows") or []
@@ -535,7 +585,7 @@ def attach_v31(payload: dict, sources: dict | None = None) -> dict:
             defense = canon_team(side.get("defense"))
             overlay = dict(side.get("tacticalOverlay") or {})
             scheme = overlay.get("coverageScheme") or {}
-            elite = elite_outside_cb(defense, cb_index["byTeam"].get(defense, []), ranks) if defense else None
+            elite = elite_outside_cb(defense, cb_index["byTeam"].get(defense, []), ranks, availability) if defense else None
             flagged = bool(defense and is_man_heavy(scheme) and elite)
             overlay["shadowRiskProxy"] = flagged
             overlay["shadowRiskReason"] = shadow_reason(scheme, elite) if flagged else None
@@ -553,12 +603,12 @@ def attach_v31(payload: dict, sources: dict | None = None) -> dict:
             offense = side.get("offense")
             shadow = overlay if flagged else None
             side["players"] = {
-                slot: _attach_wr(card, offense, defense, match_index, cb_index, shadow)
+                slot: _attach_wr(card, offense, defense, match_index, cb_index, shadow, availability)
                 for slot, card in (side.get("players") or {}).items()
             }
             backups = {}
             for zone, rows in (side.get("backups") or {}).items():
-                backups[zone] = [_attach_wr(row, offense, defense, match_index, cb_index, shadow) for row in rows]
+                backups[zone] = [_attach_wr(row, offense, defense, match_index, cb_index, shadow, availability) for row in rows]
             side["backups"] = backups
             packed[side_name] = side
         games[key] = packed
@@ -577,7 +627,8 @@ def attach_v31(payload: dict, sources: dict | None = None) -> dict:
         methodology += (
             " Matchup Lab v3.1 adds Edgehalla likely WR/CB matchups and individual CB coverage stats. "
             "Unmatched receivers store primaryCorner null and fall back to Sharp Football Outside/Slot YPT Allowed. "
-            "Likely Shadow Risk is a man-rate plus elite outside CB proxy, not per-play shadow charting."
+            "Likely Shadow Risk is a man-rate plus elite outside CB proxy, not per-play shadow charting. "
+            "Out, IR, Doubtful, and Inactive CBs are dropped from primaryCorner and from the shadow proxy."
         )
     meta["methodology"] = methodology.strip()
     out["meta"] = meta

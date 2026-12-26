@@ -1,8 +1,16 @@
+import json
+import math
 import unittest
 from pathlib import Path
 
+import pandas as pd
+
+import prop_zones as pz
 import prop_zones_v31 as v31
 
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk16.json"
+STATUS = ROOT / "pipeline" / ".cache" / "status-wk16.json"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 MATCHUPS = (FIXTURES / "edgehalla-wr-cb-matchups.html").read_text()
 CORNERS = (FIXTURES / "edgehalla-cornerbacks.html").read_text()
@@ -216,6 +224,121 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(minnesota["shadowRiskProxy"])
         self.assertIsNone(minnesota["shadowRiskReason"])
         self.assertEqual(out["externalSources"]["edgehalla"]["updatedLabel"], "Week 16 2026")
+
+    def test_out_cb_falls_back_to_next_listed_or_null(self):
+        loaded = _sources()
+        availability = {
+            "outIds": set(),
+            "outNames": {("IND", "justin walley"), ("SF", "deommodore lenoir")},
+            "activeIds": set(),
+        }
+        payload = {
+            "meta": {"methodology": "base", "sources": {}},
+            "externalSources": {},
+            "matchupLab": {
+                "games": {
+                    "CIN-IND": {
+                        "awayOffense": {
+                            "offense": "CIN",
+                            "defense": "IND",
+                            "tacticalOverlay": {"coverageScheme": {"manRatePct": 22.7, "manRank": 10}},
+                            "players": {"wrDeep": {"name": "Ja'Marr Chase", "position": "WR", "roleBadge": "WR1"}},
+                            "backups": {"short": [{"name": "Andrei Iosivas", "position": "WR"}]},
+                        },
+                        "homeOffense": {
+                            "offense": "IND",
+                            "defense": "CIN",
+                            "tacticalOverlay": {"coverageScheme": {"manRatePct": 29.4, "manRank": 2}},
+                            "players": {},
+                            "backups": {"deep": []},
+                        },
+                    },
+                    "SF-KC": {
+                        "awayOffense": {
+                            "offense": "SF",
+                            "defense": "KC",
+                            "tacticalOverlay": {"coverageScheme": {"manRatePct": 18.3, "manRank": 16}},
+                            "players": {},
+                            "backups": {"deep": []},
+                        },
+                        "homeOffense": {
+                            "offense": "KC",
+                            "defense": "SF",
+                            "tacticalOverlay": {"coverageScheme": {"manRatePct": 12.0, "manRank": 28}},
+                            "players": {"wrMid": {"name": "Josh Downs", "position": "WR", "roleBadge": "WR3"}},
+                            "backups": {"deep": []},
+                        },
+                    },
+                    "KC-SF-DUAL": {
+                        "awayOffense": {
+                            "offense": "KC",
+                            "defense": "SF",
+                            "tacticalOverlay": {"coverageScheme": {"manRatePct": 12.0, "manRank": 28}},
+                            "players": {"wrDeep": {"name": "Tyquan Thornton", "position": "WR", "roleBadge": "WR4"}},
+                            "backups": {"deep": []},
+                        },
+                        "homeOffense": {
+                            "offense": "SF",
+                            "defense": "KC",
+                            "tacticalOverlay": {},
+                            "players": {},
+                            "backups": {"deep": []},
+                        },
+                    },
+                }
+            },
+        }
+        out = v31.attach_v31(payload, loaded, availability=availability)
+        iosivas = out["matchupLab"]["games"]["CIN-IND"]["awayOffense"]["backups"]["short"][0]
+        self.assertIsNone(iosivas["primaryCorner"])
+        chase = out["matchupLab"]["games"]["CIN-IND"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]
+        self.assertEqual(chase["name"], "Charvarius Ward")
+        downs = out["matchupLab"]["games"]["SF-KC"]["homeOffense"]["players"]["wrMid"]
+        self.assertIsNone(downs["primaryCorner"])
+        thornton = out["matchupLab"]["games"]["KC-SF-DUAL"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]
+        self.assertEqual(thornton["name"], "Renardo Green")
+        # Lenoir is the second listed SF corner on Thornton's Outside proxy row.
+        self.assertNotEqual(thornton["name"], "Deommodore Lenoir")
+
+    def test_payload_has_zero_out_ir_doubtful_primary_corners(self):
+        if not DATA.exists():
+            self.skipTest("prop-zones-wk16.json has not been generated")
+        payload = json.loads(DATA.read_text())
+        status = None
+        if STATUS.exists():
+            status = json.loads(STATUS.read_text())
+        else:
+            try:
+                status = pz.load_status()
+            except Exception as exc:  # noqa: BLE001
+                self.skipTest(f"status feed unavailable: {exc}")
+        roster = pd.DataFrame()
+        roster_path = ROOT / "pipeline" / ".cache" / "roster_2026.csv"
+        if roster_path.exists():
+            roster = pd.read_csv(roster_path)
+        index = pz.availability_index(status, roster)
+        bleed = []
+        shadow_bleed = []
+        for game in payload["matchupLab"]["games"].values():
+            for side_name in ("awayOffense", "homeOffense"):
+                side = game[side_name]
+                defense = side["defense"]
+                overlay = side.get("tacticalOverlay") or {}
+                shadow_cb = (overlay.get("shadowCorner") or {}).get("name")
+                if shadow_cb and pz.player_is_out(index, defense, shadow_cb, ""):
+                    shadow_bleed.append((defense, shadow_cb))
+                cards = list(side["players"].values()) + [row for rows in side["backups"].values() for row in rows]
+                for card in cards:
+                    corner = card.get("primaryCorner") or {}
+                    name = corner.get("name")
+                    if name and pz.player_is_out(index, defense, name, ""):
+                        bleed.append((card.get("name"), defense, name))
+                    for field in ("yptAllowed", "passerRatingAllowed"):
+                        value = corner.get(field)
+                        if value is not None:
+                            self.assertTrue(math.isfinite(value))
+        self.assertEqual(bleed, [])
+        self.assertEqual(shadow_bleed, [])
 
 
 if __name__ == "__main__":

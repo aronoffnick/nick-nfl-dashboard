@@ -1450,6 +1450,7 @@ def build_payload(
     ngs_rushing: pd.DataFrame | None = None,
     ngs_passing: pd.DataFrame | None = None,
     v3_sources: dict | None = None,
+    v31_sources: dict | None = None,
 ) -> dict:
     stats_f = prepare_stats(stats, season)
     pbp_f = prepare_pbp(pbp, season)
@@ -1538,7 +1539,11 @@ def build_payload(
             "pbp_participation_2026 is unavailable."
         )
     payload = attach_v3(payload, v3_sources if v3_sources is not None else load_v3_sources())
-    payload = attach_v31(payload, load_v31_sources())
+    payload = attach_v31(
+        payload,
+        v31_sources if v31_sources is not None else load_v31_sources(),
+        availability=availability_index(status, roster),
+    )
     assert_no_bad_numbers(payload)
     return payload
 

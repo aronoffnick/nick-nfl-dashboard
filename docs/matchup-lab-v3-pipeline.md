@@ -96,19 +96,24 @@ when exactly one CB on that team shares the last name.
 3. For each Matchup Lab WR starter and backup, look up the Edgehalla
    matchup by offense team + receiver name.
 4. Join `likelyCornerName` + opponent defense onto the CB table.
-5. Write `primaryCorner` with matchup identity/rank plus CB-table stats
+5. Drop any CB the live `/api/status` injury map lists as Out, IR,
+   Doubtful, or Inactive — the same map used to filter offensive players.
+6. If the first listed CB is unavailable, use the next listed active CB
+   for that alignment when Edgehalla provides one. Otherwise store
+   `primaryCorner: null`.
+7. Write `primaryCorner` with matchup identity/rank plus CB-table stats
    (`cmpPct`, `yptAllowed`, `passerRatingAllowed`, `adotAllowed`,
    `tdAllowed`, `intCount`, `targets`).
 
-If a WR has no Edgehalla row, `primaryCorner` is `null`. The UI then shows
-the defense's Sharp Football Outside or Slot YPT Allowed
-(`Team Outside/Slot YPT fallback`). No blank card and no fabricated CB
-line.
+If a WR has no Edgehalla row, or every listed CB is unavailable,
+`primaryCorner` is `null`. The UI then shows the defense's Sharp Football
+Outside or Slot YPT Allowed (`Team Outside/Slot YPT fallback`). No blank
+card and no fabricated CB line.
 
 When a matchup cell lists two outside corners (`Outside (target-area
-proxy)`), the first listed corner is stored as the likely primary CB. Both
-parsed corners remain available to the quality-rank map used by the shadow
-proxy.
+proxy)`), the first **available** listed corner is stored as the likely
+primary CB. Both parsed corners remain available to the quality-rank map
+used by the shadow proxy, after the same injury filter.
 
 ## Likely Shadow Risk (Proxy)
 
@@ -122,7 +127,8 @@ A defense is flagged when **both** are true:
 1. Sharp Football man-heavy scheme: `manRatePct >= 28.0` **or**
    `manRank <= 10` (rank 1 = highest man rate).
 2. Edgehalla has an active elite **outside** CB on that defense
-   (`Left corner` or `Right corner`):
+   (`Left corner` or `Right corner`) who is not Out / IR / Doubtful /
+   Inactive on the live injury map:
    - quality rank `<= 25` of 176, **or**
    - `yptAllowed <= 6.8` **and** `passerRatingAllowed <= 82.0` **and**
      `targets >= 30`.

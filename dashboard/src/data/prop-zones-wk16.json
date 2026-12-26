@@ -16,8 +16,8 @@
       "MIN",
       "WSH"
     ],
-    "generatedAtUtc": "2026-12-26T07:58:26Z",
-    "generatedAtEt": "2026-12-26 02:58 AM ET",
+    "generatedAtUtc": "2026-12-26T17:27:20Z",
+    "generatedAtEt": "2026-12-26 12:27 PM ET",
     "sources": {
       "pbp": "nflverse play_by_play_2026.parquet REG weeks 1-15",
       "stats": "nflverse stats_player_week_2026.csv REG weeks 1-15",
@@ -38,7 +38,7 @@
       "sumerSports": "https://sumersports.com/players/wide-receiver/ and https://sumersports.com/players/tight-end/",
       "edgehalla": "https://www.edgehalla.com/nfl/cornerbacks/matchups and https://www.edgehalla.com/nfl/cornerbacks"
     },
-    "methodology": "Team eruption uses each offense's last 8 games versus the Week 16 opponent defense's last 8 games allowed. Player matchups plot a player's last 6 games against the opponent defense's weeks 10-15 allowed residual versus each facing offense's 2026 weeks 1-15 season average (positive = softer matchup). Field-zone rates are 2026 weeks 1-15 per-game allowed, ranked 1 = most allowed. Matchup Lab air-yard bands are non-overlapping: 20+, 10-19, and 0-9 including behind the line. Player cards are last-6 averages times a weeks 10-15 SOS multiplier. Out, IR, Doubtful, and Inactive players are removed from /api/status and roster_2026.csv. QB starters honor qb-starters.json. No 2025 rows and no Week 16 stats enter the rates. Matchup Lab v2 adds depth-chart role badges, FTN blitz/heavy-box rates, PFR pressure rates, red-zone / inside-10 / inside-5 opportunity, Next Gen Stats when a player meets the NGS minimum, and healthy backup flyers. Matchup Lab v3 adds Sharp Football man/zone and 1-high/2-high coverage rates, Sharp Football positional yards per target allowed, and SumerSports WR/TE route efficiency. Coverage-scheme ranks use 1 = highest rate. Positional YPT ranks use 1 = highest YPT allowed. Unmatched players stay null. Cover 1/2/3/4 play calls are never inferred. Matchup Lab v3.1 adds Edgehalla likely WR/CB matchups and individual CB coverage stats. Unmatched receivers store primaryCorner null and fall back to Sharp Football Outside/Slot YPT Allowed. Likely Shadow Risk is a man-rate plus elite outside CB proxy, not per-play shadow charting.",
+    "methodology": "Team eruption uses each offense's last 8 games versus the Week 16 opponent defense's last 8 games allowed. Player matchups plot a player's last 6 games against the opponent defense's weeks 10-15 allowed residual versus each facing offense's 2026 weeks 1-15 season average (positive = softer matchup). Field-zone rates are 2026 weeks 1-15 per-game allowed, ranked 1 = most allowed. Matchup Lab air-yard bands are non-overlapping: 20+, 10-19, and 0-9 including behind the line. Player cards are last-6 averages times a weeks 10-15 SOS multiplier. Out, IR, Doubtful, and Inactive players are removed from /api/status and roster_2026.csv. QB starters honor qb-starters.json. No 2025 rows and no Week 16 stats enter the rates. Matchup Lab v2 adds depth-chart role badges, FTN blitz/heavy-box rates, PFR pressure rates, red-zone / inside-10 / inside-5 opportunity, Next Gen Stats when a player meets the NGS minimum, and healthy backup flyers. Matchup Lab v3 adds Sharp Football man/zone and 1-high/2-high coverage rates, Sharp Football positional yards per target allowed, and SumerSports WR/TE route efficiency. Coverage-scheme ranks use 1 = highest rate. Positional YPT ranks use 1 = highest YPT allowed. Unmatched players stay null. Cover 1/2/3/4 play calls are never inferred. Matchup Lab v3.1 adds Edgehalla likely WR/CB matchups and individual CB coverage stats. Unmatched receivers store primaryCorner null and fall back to Sharp Football Outside/Slot YPT Allowed. Likely Shadow Risk is a man-rate plus elite outside CB proxy, not per-play shadow charting. Out, IR, Doubtful, and Inactive CBs are dropped from primaryCorner and from the shadow proxy.",
     "schemaVersion": 3,
     "ftnJoinRate": 0.9708
   },
@@ -2193,10 +2193,10 @@
         "label": "Receiving Yards",
         "unit": "yd/G",
         "xMid": 16.0,
-        "yMid": 1.29,
-        "xMean": 22.635,
-        "yMean": 0.724,
-        "count": 342,
+        "yMid": 1.271,
+        "xMean": 22.605,
+        "yMean": 0.719,
+        "count": 341,
         "saturdayCount": 45,
         "players": [
           {
@@ -4374,22 +4374,6 @@
             "sosAdjOppAllowed": 4.157,
             "x": 24.333,
             "y": 4.157
-          },
-          {
-            "name": "Pat Freiermuth",
-            "lastName": "Freiermuth",
-            "team": "PIT",
-            "opp": "CAR",
-            "gameKey": "CAR-PIT",
-            "isSaturdayGame": false,
-            "position": "TE",
-            "espnId": "4361411",
-            "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4361411.png",
-            "gamesL6": 6,
-            "avgL6": 32.833,
-            "sosAdjOppAllowed": 2.429,
-            "x": 32.833,
-            "y": 2.429
           },
           {
             "name": "Ja'Marr Chase",
@@ -7678,9 +7662,9 @@
         "unit": "rec/G",
         "xMid": 1.5,
         "yMid": -0.229,
-        "xMean": 1.971,
-        "yMean": -0.131,
-        "count": 342,
+        "xMean": 1.967,
+        "yMean": -0.13,
+        "count": 341,
         "saturdayCount": 45,
         "players": [
           {
@@ -9858,22 +9842,6 @@
             "sosAdjOppAllowed": 0.714,
             "x": 3.333,
             "y": 0.714
-          },
-          {
-            "name": "Pat Freiermuth",
-            "lastName": "Freiermuth",
-            "team": "PIT",
-            "opp": "CAR",
-            "gameKey": "CAR-PIT",
-            "isSaturdayGame": false,
-            "position": "TE",
-            "espnId": "4361411",
-            "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4361411.png",
-            "gamesL6": 6,
-            "avgL6": 3.5,
-            "sosAdjOppAllowed": -0.464,
-            "x": 3.5,
-            "y": -0.464
           },
           {
             "name": "Ja'Marr Chase",
@@ -16595,8 +16563,8 @@
         "xMid": 0.167,
         "yMid": 0.043,
         "xMean": 0.339,
-        "yMean": 0.022,
-        "count": 411,
+        "yMean": 0.024,
+        "count": 410,
         "saturdayCount": 57,
         "players": [
           {
@@ -19494,22 +19462,6 @@
             "sosAdjOppAllowed": -0.314,
             "x": 0.833,
             "y": -0.314
-          },
-          {
-            "name": "Pat Freiermuth",
-            "lastName": "Freiermuth",
-            "team": "PIT",
-            "opp": "CAR",
-            "gameKey": "CAR-PIT",
-            "isSaturdayGame": false,
-            "position": "TE",
-            "espnId": "4361411",
-            "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4361411.png",
-            "gamesL6": 6,
-            "avgL6": 0.333,
-            "sosAdjOppAllowed": -0.452,
-            "x": 0.333,
-            "y": -0.452
           },
           {
             "name": "Ja'Marr Chase",
@@ -26255,11 +26207,11 @@
                 }
               },
               "projectedStarter": {
-                "name": "Pat Freiermuth",
+                "name": "Darnell Washington",
                 "position": "TE",
-                "espnId": "4361411",
-                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4361411.png",
-                "usageNote": "L6 4.0 tgt/G \u00b7 3.5 rec/G \u00b7 68% snaps"
+                "espnId": "4430802",
+                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png",
+                "usageNote": "L6 2.8 tgt/G \u00b7 1.7 rec/G \u00b7 61% snaps"
               }
             },
             "qb_rush": {
@@ -30704,24 +30656,7 @@
                 "totalEpa": 42.51,
                 "source": "SumerSports 2026"
               },
-              "primaryCorner": {
-                "name": "Jonathan Jones",
-                "spot": "Left corner",
-                "alignment": "Right outside",
-                "alignmentBasis": "depth chart",
-                "matchupTier": "Tough",
-                "targets": 21,
-                "cmpPct": 52.0,
-                "yptAllowed": 4.9,
-                "passerRatingAllowed": 97.9,
-                "adotAllowed": 12.0,
-                "tdAllowed": 2,
-                "intCount": 0,
-                "rank": 49,
-                "rankTotal": 176,
-                "oppPtsPerTgt": 1.59,
-                "source": "Edgehalla"
-              },
+              "primaryCorner": null,
               "shadowRiskProxy": false,
               "shadowRiskReason": null,
               "isProxy": null
@@ -32939,14 +32874,14 @@
                 "note": "Opponent looks from 2026 FTN charting joined to weeks 1-15 PBP"
               },
               "routeEfficiency": {
-                "routesRun": 476,
-                "yprr": 2.62,
+                "routesRun": 477,
+                "yprr": 2.61,
                 "tprr": 0.25,
                 "targetSharePct": 23.17,
                 "adot": 14.24,
                 "yac": 282.0,
                 "catchPct": 63.33,
-                "totalEpa": 106.98,
+                "totalEpa": 108.98,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -33040,7 +32975,7 @@
                 "adot": 13.9,
                 "yac": 385.0,
                 "catchPct": 58.33,
-                "totalEpa": 102.42,
+                "totalEpa": 102.73,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -33127,14 +33062,14 @@
                 "note": "Opponent looks from 2026 FTN charting joined to weeks 1-15 PBP"
               },
               "routeEfficiency": {
-                "routesRun": 166,
-                "yprr": 0.86,
+                "routesRun": 167,
+                "yprr": 0.85,
                 "tprr": 0.1,
                 "targetSharePct": 3.55,
                 "adot": 6.35,
                 "yac": 73.0,
                 "catchPct": 76.47,
-                "totalEpa": 9.34,
+                "totalEpa": 8.97,
                 "source": "SumerSports 2026"
               }
             },
@@ -33392,27 +33327,10 @@
                   "adot": 9.13,
                   "yac": 147.0,
                   "catchPct": 76.32,
-                  "totalEpa": 35.02,
+                  "totalEpa": 36.8,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Kyler Gordon",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 16,
-                  "cmpPct": 56.0,
-                  "yptAllowed": 8.8,
-                  "passerRatingAllowed": 85.4,
-                  "adotAllowed": 12.1,
-                  "tdAllowed": 0,
-                  "intCount": 0,
-                  "rank": 76,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.66,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -33601,27 +33519,10 @@
                   "adot": 9.13,
                   "yac": 147.0,
                   "catchPct": 76.32,
-                  "totalEpa": 35.02,
+                  "totalEpa": 36.8,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Kyler Gordon",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 16,
-                  "cmpPct": 56.0,
-                  "yptAllowed": 8.8,
-                  "passerRatingAllowed": 85.4,
-                  "adotAllowed": 12.1,
-                  "tdAllowed": 0,
-                  "intCount": 0,
-                  "rank": 76,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.66,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -33772,27 +33673,10 @@
                   "adot": 5.0,
                   "yac": 50.0,
                   "catchPct": 56.25,
-                  "totalEpa": 4.4,
+                  "totalEpa": 5.02,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Kyler Gordon",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 16,
-                  "cmpPct": 56.0,
-                  "yptAllowed": 8.8,
-                  "passerRatingAllowed": 85.4,
-                  "adotAllowed": 12.1,
-                  "tdAllowed": 0,
-                  "intCount": 0,
-                  "rank": 76,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.66,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -33881,27 +33765,10 @@
                   "adot": 9.13,
                   "yac": 147.0,
                   "catchPct": 76.32,
-                  "totalEpa": 35.02,
+                  "totalEpa": 36.8,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Kyler Gordon",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 16,
-                  "cmpPct": 56.0,
-                  "yptAllowed": 8.8,
-                  "passerRatingAllowed": 85.4,
-                  "adotAllowed": 12.1,
-                  "tdAllowed": 0,
-                  "intCount": 0,
-                  "rank": 76,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.66,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -33938,27 +33805,10 @@
                   "adot": 5.0,
                   "yac": 50.0,
                   "catchPct": 56.25,
-                  "totalEpa": 4.4,
+                  "totalEpa": 5.02,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Kyler Gordon",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 16,
-                  "cmpPct": 56.0,
-                  "yptAllowed": 8.8,
-                  "passerRatingAllowed": 85.4,
-                  "adotAllowed": 12.1,
-                  "tdAllowed": 0,
-                  "intCount": 0,
-                  "rank": 76,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.66,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -34169,34 +34019,17 @@
                 "note": "Opponent looks from 2026 FTN charting joined to weeks 1-15 PBP"
               },
               "routeEfficiency": {
-                "routesRun": 514,
-                "yprr": 1.89,
+                "routesRun": 515,
+                "yprr": 1.88,
                 "tprr": 0.17,
                 "targetSharePct": 18.36,
                 "adot": 15.69,
                 "yac": 181.0,
                 "catchPct": 68.24,
-                "totalEpa": 93.96,
+                "totalEpa": 94.01,
                 "source": "SumerSports 2026"
               },
-              "primaryCorner": {
-                "name": "Brandon Cisse",
-                "spot": "Right corner",
-                "alignment": "Left outside",
-                "alignmentBasis": "depth chart",
-                "matchupTier": "Tough",
-                "targets": 47,
-                "cmpPct": 55.0,
-                "yptAllowed": 8.0,
-                "passerRatingAllowed": 93.8,
-                "adotAllowed": 10.9,
-                "tdAllowed": 3,
-                "intCount": 1,
-                "rank": 48,
-                "rankTotal": 176,
-                "oppPtsPerTgt": 1.58,
-                "source": "Edgehalla"
-              },
+              "primaryCorner": null,
               "shadowRiskProxy": false,
               "shadowRiskReason": null,
               "isProxy": null
@@ -34263,14 +34096,14 @@
                 "note": "Opponent looks from 2026 FTN charting joined to weeks 1-15 PBP"
               },
               "routeEfficiency": {
-                "routesRun": 368,
-                "yprr": 1.2,
+                "routesRun": 369,
+                "yprr": 1.19,
                 "tprr": 0.19,
                 "targetSharePct": 15.12,
                 "adot": 7.96,
                 "yac": 188.0,
                 "catchPct": 67.14,
-                "totalEpa": 25.42,
+                "totalEpa": 25.37,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -34364,7 +34197,7 @@
                 "adot": 5.82,
                 "yac": 104.0,
                 "catchPct": 77.27,
-                "totalEpa": 11.54,
+                "totalEpa": 11.6,
                 "source": "SumerSports 2026"
               }
             },
@@ -34671,7 +34504,7 @@
                   "adot": 7.06,
                   "yac": 532.0,
                   "catchPct": 71.43,
-                  "totalEpa": 52.61,
+                  "totalEpa": 52.54,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -34728,7 +34561,7 @@
                   "adot": 23.0,
                   "yac": 0.0,
                   "catchPct": 60.0,
-                  "totalEpa": 5.3,
+                  "totalEpa": 5.23,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": null,
@@ -34768,7 +34601,7 @@
                   "adot": 6.59,
                   "yac": 215.0,
                   "catchPct": 66.67,
-                  "totalEpa": 22.7,
+                  "totalEpa": 22.59,
                   "source": "SumerSports 2026"
                 }
               }
@@ -34806,7 +34639,7 @@
                   "adot": 7.06,
                   "yac": 532.0,
                   "catchPct": 71.43,
-                  "totalEpa": 52.61,
+                  "totalEpa": 52.54,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -34863,7 +34696,7 @@
                   "adot": 6.59,
                   "yac": 215.0,
                   "catchPct": 66.67,
-                  "totalEpa": 22.7,
+                  "totalEpa": 22.59,
                   "source": "SumerSports 2026"
                 }
               },
@@ -34983,7 +34816,7 @@
                   "adot": 7.06,
                   "yac": 532.0,
                   "catchPct": 71.43,
-                  "totalEpa": 52.61,
+                  "totalEpa": 52.54,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -35040,7 +34873,7 @@
                   "adot": 6.59,
                   "yac": 215.0,
                   "catchPct": 66.67,
-                  "totalEpa": 22.7,
+                  "totalEpa": 22.59,
                   "source": "SumerSports 2026"
                 }
               },
@@ -35315,7 +35148,7 @@
                 "adot": 13.66,
                 "yac": 226.0,
                 "catchPct": 67.09,
-                "totalEpa": 61.16,
+                "totalEpa": 61.42,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -35503,7 +35336,7 @@
                 "adot": 8.63,
                 "yac": 265.0,
                 "catchPct": 74.63,
-                "totalEpa": 41.69,
+                "totalEpa": 41.55,
                 "source": "SumerSports 2026"
               }
             },
@@ -35761,7 +35594,7 @@
                   "adot": 5.96,
                   "yac": 659.0,
                   "catchPct": 73.63,
-                  "totalEpa": 72.9,
+                  "totalEpa": 74.42,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -35811,7 +35644,7 @@
                   "i5PassAttempts": 0
                 },
                 "routeEfficiency": {
-                  "routesRun": 259,
+                  "routesRun": 260,
                   "yprr": 0.55,
                   "tprr": 0.12,
                   "targetSharePct": 6.9,
@@ -35932,7 +35765,7 @@
                   "adot": 5.96,
                   "yac": 659.0,
                   "catchPct": 73.63,
-                  "totalEpa": 72.9,
+                  "totalEpa": 74.42,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -36047,7 +35880,7 @@
                   "i5PassAttempts": 0
                 },
                 "routeEfficiency": {
-                  "routesRun": 259,
+                  "routesRun": 260,
                   "yprr": 0.55,
                   "tprr": 0.12,
                   "targetSharePct": 6.9,
@@ -36092,7 +35925,7 @@
                   "adot": 5.96,
                   "yac": 659.0,
                   "catchPct": 73.63,
-                  "totalEpa": 72.9,
+                  "totalEpa": 74.42,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -36167,7 +36000,7 @@
                   "i5PassAttempts": 0
                 },
                 "routeEfficiency": {
-                  "routesRun": 259,
+                  "routesRun": 260,
                   "yprr": 0.55,
                   "tprr": 0.12,
                   "targetSharePct": 6.9,
@@ -36416,7 +36249,7 @@
                 "adot": 11.02,
                 "yac": 190.0,
                 "catchPct": 60.44,
-                "totalEpa": 46.51,
+                "totalEpa": 46.63,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -36510,7 +36343,7 @@
                 "adot": 10.03,
                 "yac": 187.0,
                 "catchPct": 79.03,
-                "totalEpa": 67.07,
+                "totalEpa": 66.79,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -36854,7 +36687,7 @@
                   "adot": 10.94,
                   "yac": 67.0,
                   "catchPct": 44.78,
-                  "totalEpa": 23.59,
+                  "totalEpa": 24.06,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -36911,7 +36744,7 @@
                   "adot": 15.67,
                   "yac": 55.0,
                   "catchPct": 60.0,
-                  "totalEpa": 13.12,
+                  "totalEpa": 15.09,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -36968,7 +36801,7 @@
                   "adot": 3.96,
                   "yac": 161.0,
                   "catchPct": 69.57,
-                  "totalEpa": 4.94,
+                  "totalEpa": 4.92,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -37063,7 +36896,7 @@
                   "adot": 10.94,
                   "yac": 67.0,
                   "catchPct": 44.78,
-                  "totalEpa": 23.59,
+                  "totalEpa": 24.06,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -37120,7 +36953,7 @@
                   "adot": 15.67,
                   "yac": 55.0,
                   "catchPct": 60.0,
-                  "totalEpa": 13.12,
+                  "totalEpa": 15.09,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -37177,7 +37010,7 @@
                   "adot": 3.96,
                   "yac": 161.0,
                   "catchPct": 69.57,
-                  "totalEpa": 4.94,
+                  "totalEpa": 4.92,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -37297,7 +37130,7 @@
                   "adot": 10.94,
                   "yac": 67.0,
                   "catchPct": 44.78,
-                  "totalEpa": 23.59,
+                  "totalEpa": 24.06,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -37390,7 +37223,7 @@
                   "adot": 3.96,
                   "yac": 161.0,
                   "catchPct": 69.57,
-                  "totalEpa": 4.94,
+                  "totalEpa": 4.92,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -37661,7 +37494,7 @@
                 "adot": 17.43,
                 "yac": 61.0,
                 "catchPct": 56.52,
-                "totalEpa": 20.38,
+                "totalEpa": 20.46,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -37755,7 +37588,7 @@
                 "adot": 11.69,
                 "yac": 149.0,
                 "catchPct": 62.3,
-                "totalEpa": 44.28,
+                "totalEpa": 44.56,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -37849,7 +37682,7 @@
                 "adot": 2.42,
                 "yac": 227.0,
                 "catchPct": 80.77,
-                "totalEpa": 14.66,
+                "totalEpa": 14.28,
                 "source": "SumerSports 2026"
               }
             },
@@ -38099,7 +37932,7 @@
                   "adot": 8.0,
                   "yac": 126.0,
                   "catchPct": 63.49,
-                  "totalEpa": 26.18,
+                  "totalEpa": 26.28,
                   "source": "SumerSports 2026"
                 }
               },
@@ -38196,7 +38029,7 @@
                   "adot": 2.33,
                   "yac": 43.0,
                   "catchPct": 77.78,
-                  "totalEpa": 8.25,
+                  "totalEpa": 8.46,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -38255,7 +38088,7 @@
                   "adot": 8.0,
                   "yac": 126.0,
                   "catchPct": 63.49,
-                  "totalEpa": 26.18,
+                  "totalEpa": 26.28,
                   "source": "SumerSports 2026"
                 }
               },
@@ -38316,7 +38149,7 @@
                   "adot": 8.89,
                   "yac": 19.0,
                   "catchPct": 44.44,
-                  "totalEpa": 4.59,
+                  "totalEpa": 4.64,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -38436,7 +38269,7 @@
                   "adot": 8.0,
                   "yac": 126.0,
                   "catchPct": 63.49,
-                  "totalEpa": 26.18,
+                  "totalEpa": 26.28,
                   "source": "SumerSports 2026"
                 }
               },
@@ -38472,7 +38305,7 @@
                   "adot": 2.33,
                   "yac": 43.0,
                   "catchPct": 77.78,
-                  "totalEpa": 8.25,
+                  "totalEpa": 8.46,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -38529,7 +38362,7 @@
                   "adot": 8.89,
                   "yac": 19.0,
                   "catchPct": 44.44,
-                  "totalEpa": 4.59,
+                  "totalEpa": 4.64,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -38767,7 +38600,7 @@
                 "adot": 10.8,
                 "yac": 586.0,
                 "catchPct": 73.65,
-                "totalEpa": 162.44,
+                "totalEpa": 165.09,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -38861,7 +38694,7 @@
                 "adot": 9.88,
                 "yac": 91.0,
                 "catchPct": 57.5,
-                "totalEpa": 11.03,
+                "totalEpa": 10.93,
                 "source": "SumerSports 2026"
               },
               "primaryCorner": {
@@ -38955,7 +38788,7 @@
                 "adot": 3.39,
                 "yac": 231.0,
                 "catchPct": 66.67,
-                "totalEpa": 25.55,
+                "totalEpa": 25.32,
                 "source": "SumerSports 2026"
               }
             },
@@ -39213,7 +39046,7 @@
                   "adot": 8.5,
                   "yac": 148.0,
                   "catchPct": 69.23,
-                  "totalEpa": 43.25,
+                  "totalEpa": 43.27,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -39299,7 +39132,7 @@
                   "i5PassAttempts": 0
                 },
                 "routeEfficiency": {
-                  "routesRun": 38,
+                  "routesRun": 39,
                   "yprr": 0.18,
                   "tprr": 0.05,
                   "targetSharePct": 0.61,
@@ -39401,7 +39234,7 @@
                   "adot": 8.5,
                   "yac": 148.0,
                   "catchPct": 69.23,
-                  "totalEpa": 43.25,
+                  "totalEpa": 43.27,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -39544,7 +39377,7 @@
                   "i5PassAttempts": 0
                 },
                 "routeEfficiency": {
-                  "routesRun": 38,
+                  "routesRun": 39,
                   "yprr": 0.18,
                   "tprr": 0.05,
                   "targetSharePct": 0.61,
@@ -39589,7 +39422,7 @@
                   "adot": 8.5,
                   "yac": 148.0,
                   "catchPct": 69.23,
-                  "totalEpa": 43.25,
+                  "totalEpa": 43.27,
                   "source": "SumerSports 2026"
                 },
                 "primaryCorner": {
@@ -40402,24 +40235,7 @@
                   "totalEpa": 4.19,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Justin Walley",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Favorable",
-                  "targets": 59,
-                  "cmpPct": 64.0,
-                  "yptAllowed": 6.6,
-                  "passerRatingAllowed": 94.6,
-                  "adotAllowed": 6.4,
-                  "tdAllowed": 2,
-                  "intCount": 0,
-                  "rank": 143,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.62,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -40459,24 +40275,7 @@
                   "totalEpa": 9.87,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Justin Walley",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Favorable",
-                  "targets": 59,
-                  "cmpPct": 64.0,
-                  "yptAllowed": 6.6,
-                  "passerRatingAllowed": 94.6,
-                  "adotAllowed": 6.4,
-                  "tdAllowed": 2,
-                  "intCount": 0,
-                  "rank": 143,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.62,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -40668,24 +40467,7 @@
                   "totalEpa": 9.87,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Justin Walley",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Favorable",
-                  "targets": 59,
-                  "cmpPct": 64.0,
-                  "yptAllowed": 6.6,
-                  "passerRatingAllowed": 94.6,
-                  "adotAllowed": 6.4,
-                  "tdAllowed": 2,
-                  "intCount": 0,
-                  "rank": 143,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.62,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -40782,24 +40564,7 @@
                   "totalEpa": 4.19,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Justin Walley",
-                  "spot": "Nickel (slot)",
-                  "alignment": "Slot",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Favorable",
-                  "targets": 59,
-                  "cmpPct": 64.0,
-                  "yptAllowed": 6.6,
-                  "passerRatingAllowed": 94.6,
-                  "adotAllowed": 6.4,
-                  "tdAllowed": 2,
-                  "intCount": 0,
-                  "rank": 143,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.62,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": true
@@ -45983,75 +45748,75 @@
               "isProxy": null
             },
             "teShort": {
-              "name": "Pat Freiermuth",
+              "name": "Darnell Washington",
               "position": "TE",
-              "espnId": "4361411",
-              "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4361411.png",
+              "espnId": "4430802",
+              "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png",
               "stats": [
                 {
                   "key": "recYds",
                   "label": "REC YDS",
-                  "value": 34.3,
-                  "baselineL6": 32.8,
+                  "value": 33.3,
+                  "baselineL6": 31.8,
                   "sosMultiplier": 1.046
                 },
                 {
                   "key": "rec",
                   "label": "REC",
-                  "value": 3.19,
-                  "baselineL6": 3.5,
+                  "value": 1.52,
+                  "baselineL6": 1.67,
                   "sosMultiplier": 0.911
                 },
                 {
                   "key": "recTd",
                   "label": "REC TD",
-                  "value": 0.25,
-                  "baselineL6": 0.33,
+                  "value": 0.0,
+                  "baselineL6": 0.0,
                   "sosMultiplier": 0.75
                 }
               ],
               "baselineNote": "L6 usage \u00d7 W10\u2013W15 SOS-adjusted matchup multiplier",
-              "roleBadge": "TE1",
+              "roleBadge": "TE2",
               "rzSplits": {
-                "rzCarries": 1,
-                "rzTargets": 11,
-                "rzTds": 6,
+                "rzCarries": 0,
+                "rzTargets": 8,
+                "rzTds": 2,
                 "rzPassAttempts": 0,
-                "i10Carries": 1,
+                "i10Carries": 0,
                 "i10Targets": 5,
-                "i10Tds": 5,
+                "i10Tds": 2,
                 "i10PassAttempts": 0,
-                "i5Carries": 1,
+                "i5Carries": 0,
                 "i5Targets": 4,
-                "i5Tds": 4,
+                "i5Tds": 2,
                 "i5PassAttempts": 0
               },
               "ngs": {
-                "avgSeparation": 3.05,
-                "avgCushion": 6.078,
-                "avgIntendedAirYards": 5.869,
+                "avgSeparation": 3.064,
+                "avgCushion": 5.67,
+                "avgIntendedAirYards": 6.766,
                 "ryoe": null,
                 "avgTimeToThrow": null,
                 "source": "nflverse nextgen_stats 2026 REG weeks 1-15"
               },
               "tacticalContext": {
-                "blitzTargets": 16,
+                "blitzTargets": 15,
                 "blitzCarries": 0,
-                "blitzYards": 95.0,
+                "blitzYards": 112.0,
                 "heavyBoxTargets": 4,
-                "heavyBoxCarries": 2,
-                "heavyBoxYards": 6.0,
+                "heavyBoxCarries": 0,
+                "heavyBoxYards": 33.0,
                 "note": "Opponent looks from 2026 FTN charting joined to weeks 1-15 PBP"
               },
               "routeEfficiency": {
-                "routesRun": 385,
-                "yprr": 1.12,
-                "tprr": 0.15,
-                "targetSharePct": 13.29,
-                "adot": 6.98,
-                "yac": 207.0,
-                "catchPct": 77.97,
-                "totalEpa": 37.29,
+                "routesRun": 229,
+                "yprr": 1.53,
+                "tprr": 0.17,
+                "targetSharePct": 9.01,
+                "adot": 5.5,
+                "yac": 225.0,
+                "catchPct": 65.0,
+                "totalEpa": 22.47,
                 "source": "SumerSports 2026"
               }
             },
@@ -46441,39 +46206,28 @@
                 "isProxy": null
               },
               {
-                "name": "Darnell Washington",
-                "position": "TE",
-                "espnId": "4430802",
-                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png",
-                "roleBadge": "TE2",
-                "snapPctL4": 65.3,
-                "targetsOrCarries": 40,
-                "rzTouches": 8,
-                "ydsPerGame": 27.0,
+                "name": "Rico Dowdle",
+                "position": "RB",
+                "espnId": "4038815",
+                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4038815.png",
+                "roleBadge": "RB2",
+                "snapPctL4": 34.5,
+                "targetsOrCarries": 120,
+                "rzTouches": 16,
+                "ydsPerGame": 42.2,
                 "rzSplits": {
-                  "rzCarries": 0,
-                  "rzTargets": 8,
-                  "rzTds": 2,
+                  "rzCarries": 13,
+                  "rzTargets": 3,
+                  "rzTds": 1,
                   "rzPassAttempts": 0,
-                  "i10Carries": 0,
-                  "i10Targets": 5,
-                  "i10Tds": 2,
+                  "i10Carries": 4,
+                  "i10Targets": 2,
+                  "i10Tds": 1,
                   "i10PassAttempts": 0,
-                  "i5Carries": 0,
-                  "i5Targets": 4,
-                  "i5Tds": 2,
+                  "i5Carries": 1,
+                  "i5Targets": 0,
+                  "i5Tds": 0,
                   "i5PassAttempts": 0
-                },
-                "routeEfficiency": {
-                  "routesRun": 229,
-                  "yprr": 1.53,
-                  "tprr": 0.17,
-                  "targetSharePct": 9.01,
-                  "adot": 5.5,
-                  "yac": 225.0,
-                  "catchPct": 65.0,
-                  "totalEpa": 22.47,
-                  "source": "SumerSports 2026"
                 }
               }
             ],
@@ -46534,42 +46288,6 @@
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": null
-              },
-              {
-                "name": "Darnell Washington",
-                "position": "TE",
-                "espnId": "4430802",
-                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png",
-                "roleBadge": "TE2",
-                "snapPctL4": 65.3,
-                "targetsOrCarries": 40,
-                "rzTouches": 8,
-                "ydsPerGame": 27.0,
-                "rzSplits": {
-                  "rzCarries": 0,
-                  "rzTargets": 8,
-                  "rzTds": 2,
-                  "rzPassAttempts": 0,
-                  "i10Carries": 0,
-                  "i10Targets": 5,
-                  "i10Tds": 2,
-                  "i10PassAttempts": 0,
-                  "i5Carries": 0,
-                  "i5Targets": 4,
-                  "i5Tds": 2,
-                  "i5PassAttempts": 0
-                },
-                "routeEfficiency": {
-                  "routesRun": 229,
-                  "yprr": 1.53,
-                  "tprr": 0.17,
-                  "targetSharePct": 9.01,
-                  "adot": 5.5,
-                  "yac": 225.0,
-                  "catchPct": 65.0,
-                  "totalEpa": 22.47,
-                  "source": "SumerSports 2026"
-                }
               },
               {
                 "name": "Roman Wilson",
@@ -46684,6 +46402,42 @@
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": null
+              },
+              {
+                "name": "Robert Tonyan",
+                "position": "TE",
+                "espnId": "2975674",
+                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/2975674.png",
+                "roleBadge": "TE3",
+                "snapPctL4": 13.8,
+                "targetsOrCarries": 4,
+                "rzTouches": 1,
+                "ydsPerGame": 2.8,
+                "rzSplits": {
+                  "rzCarries": 0,
+                  "rzTargets": 1,
+                  "rzTds": 0,
+                  "rzPassAttempts": 0,
+                  "i10Carries": 0,
+                  "i10Targets": 0,
+                  "i10Tds": 0,
+                  "i10PassAttempts": 0,
+                  "i5Carries": 0,
+                  "i5Targets": 0,
+                  "i5Tds": 0,
+                  "i5PassAttempts": 0
+                },
+                "routeEfficiency": {
+                  "routesRun": 21,
+                  "yprr": 0.52,
+                  "tprr": 0.19,
+                  "targetSharePct": 0.9,
+                  "adot": 4.5,
+                  "yac": 6.0,
+                  "catchPct": 75.0,
+                  "totalEpa": -0.73,
+                  "source": "SumerSports 2026"
+                }
               }
             ],
             "short": [
@@ -46770,42 +46524,6 @@
                 }
               },
               {
-                "name": "Darnell Washington",
-                "position": "TE",
-                "espnId": "4430802",
-                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4430802.png",
-                "roleBadge": "TE2",
-                "snapPctL4": 65.3,
-                "targetsOrCarries": 40,
-                "rzTouches": 8,
-                "ydsPerGame": 27.0,
-                "rzSplits": {
-                  "rzCarries": 0,
-                  "rzTargets": 8,
-                  "rzTds": 2,
-                  "rzPassAttempts": 0,
-                  "i10Carries": 0,
-                  "i10Targets": 5,
-                  "i10Tds": 2,
-                  "i10PassAttempts": 0,
-                  "i5Carries": 0,
-                  "i5Targets": 4,
-                  "i5Tds": 2,
-                  "i5PassAttempts": 0
-                },
-                "routeEfficiency": {
-                  "routesRun": 229,
-                  "yprr": 1.53,
-                  "tprr": 0.17,
-                  "targetSharePct": 9.01,
-                  "adot": 5.5,
-                  "yac": 225.0,
-                  "catchPct": 65.0,
-                  "totalEpa": 22.47,
-                  "source": "SumerSports 2026"
-                }
-              },
-              {
                 "name": "Michael Pittman",
                 "position": "WR",
                 "espnId": "4035687",
@@ -46854,6 +46572,63 @@
                   "tdAllowed": 3,
                   "intCount": 0,
                   "rank": 17,
+                  "rankTotal": 176,
+                  "oppPtsPerTgt": 1.58,
+                  "source": "Edgehalla"
+                },
+                "shadowRiskProxy": false,
+                "shadowRiskReason": null,
+                "isProxy": null
+              },
+              {
+                "name": "Roman Wilson",
+                "position": "WR",
+                "espnId": "4431492",
+                "headshotUrl": "https://a.espncdn.com/i/headshots/nfl/players/full/4431492.png",
+                "roleBadge": "WR4",
+                "snapPctL4": 14.3,
+                "targetsOrCarries": 36,
+                "rzTouches": 3,
+                "ydsPerGame": 31.9,
+                "rzSplits": {
+                  "rzCarries": 0,
+                  "rzTargets": 3,
+                  "rzTds": 1,
+                  "rzPassAttempts": 0,
+                  "i10Carries": 0,
+                  "i10Targets": 1,
+                  "i10Tds": 0,
+                  "i10PassAttempts": 0,
+                  "i5Carries": 0,
+                  "i5Targets": 0,
+                  "i5Tds": 0,
+                  "i5PassAttempts": 0
+                },
+                "routeEfficiency": {
+                  "routesRun": 187,
+                  "yprr": 1.71,
+                  "tprr": 0.19,
+                  "targetSharePct": 11.21,
+                  "adot": 17.14,
+                  "yac": 98.0,
+                  "catchPct": 55.56,
+                  "totalEpa": 28.2,
+                  "source": "SumerSports 2026"
+                },
+                "primaryCorner": {
+                  "name": "Mike Jackson",
+                  "spot": "Right corner",
+                  "alignment": "Left outside",
+                  "alignmentBasis": "depth chart",
+                  "matchupTier": "Neutral",
+                  "targets": 35,
+                  "cmpPct": 60.0,
+                  "yptAllowed": 6.5,
+                  "passerRatingAllowed": 76.6,
+                  "adotAllowed": 7.4,
+                  "tdAllowed": 1,
+                  "intCount": 1,
+                  "rank": 96,
                   "rankTotal": 176,
                   "oppPtsPerTgt": 1.58,
                   "source": "Edgehalla"
@@ -47111,24 +46886,7 @@
                 "totalEpa": 18.59,
                 "source": "SumerSports 2026"
               },
-              "primaryCorner": {
-                "name": "Nate Wiggins",
-                "spot": "Left corner",
-                "alignment": "Right outside",
-                "alignmentBasis": "depth chart",
-                "matchupTier": "Tough",
-                "targets": 48,
-                "cmpPct": 54.0,
-                "yptAllowed": 6.1,
-                "passerRatingAllowed": 79.6,
-                "adotAllowed": 9.4,
-                "tdAllowed": 1,
-                "intCount": 0,
-                "rank": 41,
-                "rankTotal": 176,
-                "oppPtsPerTgt": 1.6,
-                "source": "Edgehalla"
-              },
+              "primaryCorner": null,
               "shadowRiskProxy": false,
               "shadowRiskReason": null,
               "isProxy": null
@@ -47663,24 +47421,7 @@
                   "totalEpa": 4.1,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Nate Wiggins",
-                  "spot": "Left corner",
-                  "alignment": "Right outside",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Tough",
-                  "targets": 48,
-                  "cmpPct": 54.0,
-                  "yptAllowed": 6.1,
-                  "passerRatingAllowed": 79.6,
-                  "adotAllowed": 9.4,
-                  "tdAllowed": 1,
-                  "intCount": 0,
-                  "rank": 41,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.6,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": null
@@ -47815,24 +47556,7 @@
                   "totalEpa": 4.1,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Nate Wiggins",
-                  "spot": "Left corner",
-                  "alignment": "Right outside",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Tough",
-                  "targets": 48,
-                  "cmpPct": 54.0,
-                  "yptAllowed": 6.1,
-                  "passerRatingAllowed": 79.6,
-                  "adotAllowed": 9.4,
-                  "tdAllowed": 1,
-                  "intCount": 0,
-                  "rank": 41,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.6,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": null
@@ -48042,24 +47766,7 @@
                   "totalEpa": 4.1,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Nate Wiggins",
-                  "spot": "Left corner",
-                  "alignment": "Right outside",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Tough",
-                  "targets": 48,
-                  "cmpPct": 54.0,
-                  "yptAllowed": 6.1,
-                  "passerRatingAllowed": 79.6,
-                  "adotAllowed": 9.4,
-                  "tdAllowed": 1,
-                  "intCount": 0,
-                  "rank": 41,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.6,
-                  "source": "Edgehalla"
-                },
+                "primaryCorner": null,
                 "shadowRiskProxy": false,
                 "shadowRiskReason": null,
                 "isProxy": null
@@ -48819,26 +48526,9 @@
                   "totalEpa": 0.6,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Tyson Campbell",
-                  "spot": "Right corner",
-                  "alignment": "Left outside",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 64,
-                  "cmpPct": 58.0,
-                  "yptAllowed": 7.9,
-                  "passerRatingAllowed": 92.4,
-                  "adotAllowed": 12.5,
-                  "tdAllowed": 3,
-                  "intCount": 1,
-                  "rank": 68,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.53,
-                  "source": "Edgehalla"
-                },
-                "shadowRiskProxy": true,
-                "shadowRiskReason": "Man-heavy defense (42.5% Man, #1) + elite outside CB (Denzel Ward, 4.5 YPT, 52.9 rtg)",
+                "primaryCorner": null,
+                "shadowRiskProxy": false,
+                "shadowRiskReason": null,
                 "isProxy": true
               },
               {
@@ -49011,26 +48701,9 @@
                   "totalEpa": 0.6,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Tyson Campbell",
-                  "spot": "Right corner",
-                  "alignment": "Left outside",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 64,
-                  "cmpPct": 58.0,
-                  "yptAllowed": 7.9,
-                  "passerRatingAllowed": 92.4,
-                  "adotAllowed": 12.5,
-                  "tdAllowed": 3,
-                  "intCount": 1,
-                  "rank": 68,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.53,
-                  "source": "Edgehalla"
-                },
-                "shadowRiskProxy": true,
-                "shadowRiskReason": "Man-heavy defense (42.5% Man, #1) + elite outside CB (Denzel Ward, 4.5 YPT, 52.9 rtg)",
+                "primaryCorner": null,
+                "shadowRiskProxy": false,
+                "shadowRiskReason": null,
                 "isProxy": true
               }
             ],
@@ -49167,26 +48840,9 @@
                   "totalEpa": 0.6,
                   "source": "SumerSports 2026"
                 },
-                "primaryCorner": {
-                  "name": "Tyson Campbell",
-                  "spot": "Right corner",
-                  "alignment": "Left outside",
-                  "alignmentBasis": "depth chart",
-                  "matchupTier": "Neutral",
-                  "targets": 64,
-                  "cmpPct": 58.0,
-                  "yptAllowed": 7.9,
-                  "passerRatingAllowed": 92.4,
-                  "adotAllowed": 12.5,
-                  "tdAllowed": 3,
-                  "intCount": 1,
-                  "rank": 68,
-                  "rankTotal": 176,
-                  "oppPtsPerTgt": 1.53,
-                  "source": "Edgehalla"
-                },
-                "shadowRiskProxy": true,
-                "shadowRiskReason": "Man-heavy defense (42.5% Man, #1) + elite outside CB (Denzel Ward, 4.5 YPT, 52.9 rtg)",
+                "primaryCorner": null,
+                "shadowRiskProxy": false,
+                "shadowRiskReason": null,
                 "isProxy": true
               }
             ],
@@ -62314,24 +61970,7 @@
                 "totalEpa": 60.01,
                 "source": "SumerSports 2026"
               },
-              "primaryCorner": {
-                "name": "Deommodore Lenoir",
-                "spot": "Right corner",
-                "alignment": "Left outside",
-                "alignmentBasis": "depth chart",
-                "matchupTier": "Neutral",
-                "targets": 77,
-                "cmpPct": 58.0,
-                "yptAllowed": 6.5,
-                "passerRatingAllowed": 103.7,
-                "adotAllowed": 13.1,
-                "tdAllowed": 6,
-                "intCount": 0,
-                "rank": 78,
-                "rankTotal": 176,
-                "oppPtsPerTgt": 1.63,
-                "source": "Edgehalla"
-              },
+              "primaryCorner": null,
               "shadowRiskProxy": false,
               "shadowRiskReason": null,
               "isProxy": null
@@ -67932,7 +67571,7 @@
       "name": "Sharp Football Analysis Coverage Schemes",
       "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
       "updatedLabel": "Dec 15",
-      "fetchedAt": "2026-12-26T08:00:15Z",
+      "fetchedAt": "2026-12-26T17:27:13Z",
       "ok": true,
       "teamCount": 32,
       "playerCount": null
@@ -67941,7 +67580,7 @@
       "name": "Sharp Football Analysis Positional Coverage Stats",
       "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-stats-by-position/",
       "updatedLabel": "Dec 15",
-      "fetchedAt": "2026-12-26T08:00:15Z",
+      "fetchedAt": "2026-12-26T17:27:13Z",
       "ok": true,
       "teamCount": 32,
       "playerCount": null
@@ -67950,7 +67589,7 @@
       "name": "SumerSports Wide Receiver Efficiency",
       "url": "https://sumersports.com/players/wide-receiver/",
       "updatedLabel": "2026 Season",
-      "fetchedAt": "2026-12-26T08:00:15Z",
+      "fetchedAt": "2026-12-26T17:27:13Z",
       "ok": true,
       "teamCount": null,
       "playerCount": 211
@@ -67959,7 +67598,7 @@
       "name": "SumerSports Tight End Efficiency",
       "url": "https://sumersports.com/players/tight-end/",
       "updatedLabel": "2026 Season",
-      "fetchedAt": "2026-12-26T08:00:15Z",
+      "fetchedAt": "2026-12-26T17:27:13Z",
       "ok": true,
       "teamCount": null,
       "playerCount": 140
@@ -67972,7 +67611,7 @@
         "https://sumersports.com/players/tight-end/"
       ],
       "updatedLabel": "2026 Season",
-      "fetchedAt": "2026-12-26T08:00:15Z",
+      "fetchedAt": "2026-12-26T17:27:13Z",
       "ok": true
     },
     "edgehalla": {
@@ -67983,7 +67622,7 @@
         "https://www.edgehalla.com/nfl/cornerbacks"
       ],
       "updatedLabel": "Week 16 2026",
-      "fetchedAt": "2026-12-26T17:02:37Z",
+      "fetchedAt": "2026-12-26T17:27:12Z",
       "ok": true,
       "matchupRows": 161,
       "cornerbackRows": 176,
