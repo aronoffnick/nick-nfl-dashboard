@@ -15,6 +15,8 @@ import CoverageTab from './CoverageTab.jsx'
 import Touchdowns from './Touchdowns.jsx'
 import Stocks from './Stocks.jsx'
 import FieldZoneHeatMap from './FieldZoneHeatMap.jsx'
+import PlayArtPreview from './PlayArtPreview.jsx'
+import './playArtPreview.css'
 import TeamEruptionScatter from './TeamEruptionScatter.jsx'
 import PlayerMatchupScatter from './PlayerMatchupScatter.jsx'
 import { injuryFeedLabel } from './statusFeed.js'
@@ -62,6 +64,18 @@ function Historical({data,defense,roster,window,selectedPositions}){
 }
 function ProjectionFilters({title,items,selected,onToggle}){
   return <fieldset className="projection-filter-group"><legend>{title}</legend>{items.map(([key,name])=><label key={key}><input type="checkbox" checked={selected.includes(key)} onChange={()=>onToggle(key)}/>{name}</label>)}</fieldset>
+}
+function MatchupLabPanel({ week, away, home }) {
+  const [previewOn, setPreviewOn] = useState(false)
+  return <>
+    <div className="play-art-preview-switch" role="group" aria-label="Matchup Lab view">
+      <button type="button" aria-pressed={!previewOn} onClick={() => setPreviewOn(false)}>Current Matchup Lab</button>
+      <button type="button" aria-pressed={previewOn} onClick={() => setPreviewOn(true)}>Play-art preview</button>
+    </div>
+    {previewOn
+      ? <PlayArtPreview week={week} />
+      : <FieldZoneHeatMap week={week} away={away} home={home} />}
+  </>
 }
 
 export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantage,onClose}){
@@ -177,7 +191,7 @@ export default function MatchupExplorer({saveProp,data,matchup,halfLife,advantag
       {tab==='stats'&&statsView==='stocks'&&<Stocks week={data.week} away={matchup.away.abbr} home={matchup.home.abbr}/>}
       {tab==='stats'&&statsView==='eruption'&&<TeamEruptionScatter week={data.week}/>}
       {tab==='stats'&&statsView==='players'&&<PlayerMatchupScatter week={data.week}/>}
-      {tab==='stats'&&statsView==='zones'&&<FieldZoneHeatMap week={data.week} away={matchup.away} home={matchup.home}/>}
+      {tab==='stats'&&statsView==='zones'&&<MatchupLabPanel week={data.week} away={matchup.away} home={matchup.home}/>}
     {tab==='bets'&&betsView==='projections'&&<div className="projection-filters" aria-label="Player projection filters">
       <ProjectionFilters title="Teams" items={[[matchup.away.id,matchup.away.name],[matchup.home.id,matchup.home.name]]} selected={projectionTeams} onToggle={key=>toggle(setProjectionTeams,projectionTeams,key)}/>
       <ProjectionFilters title="Positions" items={positions.map(value=>[value,value])} selected={projectionPositions} onToggle={key=>toggle(setProjectionPositions,projectionPositions,key)}/>
