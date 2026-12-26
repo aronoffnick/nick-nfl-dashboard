@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "test": "node --test tests/*.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
