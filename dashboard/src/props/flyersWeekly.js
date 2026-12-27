@@ -720,14 +720,14 @@ function startedAt(row, now) {
 }
 
 function preserveStartedModelOnly(fresh, previous, now) {
-  const kept = (previous || []).filter(row => startedAt(row, now)).map(row => ({
+  const kept = (previous || []).filter(row => startedAt(row, now)).map(row => ({ ...row }))
+  const open = rankRows((fresh || []).filter(row => !startedAt(row, now))).map(row => ({
     ...row,
     frozen: false,
     rankAtFreeze: null,
     inTop10AtFreeze: false,
   }))
-  const open = (fresh || []).filter(row => !startedAt(row, now))
-  return rankRows([...kept, ...open]).map(row => ({ ...row, frozen: false, rankAtFreeze: null, inTop10AtFreeze: false }))
+  return [...kept, ...open]
 }
 
 function marketMetaList(player) {
@@ -788,13 +788,8 @@ function applyFreeze(rows, previous, now) {
   const out = []
   const seen = new Set()
   for (const row of prevKept) {
-    out.push(row.frozen ? { ...row } : {
-      ...row,
-      frozen: true,
-      frozenAt: row.frozenAt || new Date(now).toISOString(),
-      rankAtFreeze: row.rankAtFreeze ?? row.rank ?? null,
-      inTop10AtFreeze: row.inTop10AtFreeze ?? ((row.rankAtFreeze ?? row.rank ?? 99) <= 10),
-    })
+    // A game that has already started keeps the saved row unchanged.
+    out.push({ ...row })
     seen.add(row.id)
   }
   const fresh = []
@@ -830,11 +825,11 @@ function applyFreeze(rows, previous, now) {
   }
   const kept = out.filter(row => {
     const kick = Date.parse(row.kickoffUtc)
-    if (row.frozen) return true
+    if (row.frozen || (Number.isFinite(kick) && kick <= now)) return true
     return !Number.isFinite(kick) || kick > now
   })
-  const locked = kept.filter(row => row.frozen)
-  const open = rankRows(kept.filter(row => !row.frozen))
+  const locked = kept.filter(row => row.frozen || started(row))
+  const open = rankRows(kept.filter(row => !row.frozen && !started(row)))
   return [...locked, ...open]
 }
 

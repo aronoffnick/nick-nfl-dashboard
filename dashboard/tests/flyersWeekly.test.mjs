@@ -188,8 +188,7 @@ test('a frozen game is unchanged on the next run, and a post-kickoff price is no
   assert.equal(ruledOutBeforeKick.rows.length, 0)
   const startedUnfrozen = buildBoard(feed([player()], quotes), { now: '2026-12-11T01:20:00Z', previous: early })
   assert.equal(startedUnfrozen.rows.length, early.rows.length)
-  assert.equal(startedUnfrozen.rows.every(row => row.frozen), true)
-  assert.deepEqual(startedUnfrozen.rows.map(row => row.id), early.rows.map(row => row.id))
+  assert.deepEqual(startedUnfrozen.rows, early.rows)
   const lostPrice = buildBoard(feed([player()], []), { now: '2026-12-10T20:00:00Z', previous: early })
   assert.equal(lostPrice.rows.some(row => row.id === early.rows[0].id), false)
   const lostOut = buildBoard(feed([player({ status: { state: 'out', label: 'Out' } })], []), { now: '2026-12-10T20:00:00Z', previous: early })
@@ -209,7 +208,7 @@ test('a frozen game is unchanged on the next run, and a post-kickoff price is no
     now: '2026-12-11T01:20:00Z',
     previous: { ...frozen, modelOnly: [startedModel] },
   })
-  assert.equal(laterModel.modelOnly.some(row => row.id === 'started-model' && row.score === 18.5), true)
+  assert.deepEqual(laterModel.modelOnly.find(row => row.id === 'started-model'), startedModel)
   assert.equal(laterModel.modelOnly.some(row => row.id !== 'started-model' && Date.parse(row.kickoffUtc) <= Date.parse('2026-12-11T01:20:00Z')), false)
 })
 
