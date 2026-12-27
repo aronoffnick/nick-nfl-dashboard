@@ -2,9 +2,7 @@ import { useRef, useState } from 'react'
 import previewData from '../data/play-art-preview-wk16.json'
 import HeadshotAvatar from './HeadshotAvatar.jsx'
 import {
-  DEFAULT_GAME_KEY,
-  DEFAULT_OFFENSE,
-  PREVIEW_WEEK,
+  PLAY_ART_WEEK,
   arrowHead,
   coverageLabel,
   coverageRows,
@@ -12,8 +10,10 @@ import {
   findGame,
   findSide,
   formatPctPoints,
+  gameKeyOf,
   illustratedRoutes,
   openingCoverage,
+  openingGameKey,
   playerAnchor,
   playerById,
   playerStatRows,
@@ -35,12 +35,20 @@ function CoverageBars({ rows, unavailableNote }) {
   </ul>
 }
 
-export default function PlayArtPreview({ week }) {
-  const payload = week === PREVIEW_WEEK ? previewData : null
-  const [gameKey, setGameKey] = useState(DEFAULT_GAME_KEY)
-  const [offense, setOffense] = useState(DEFAULT_OFFENSE)
+function openingSide(payload, away, home) {
+  const key = openingGameKey(payload, gameKeyOf(away?.abbr || away, home?.abbr || home))
+  const game = findGame(payload, key)
+  const offense = game?.away || game?.sides?.[0]?.offense
+  return { key, offense, side: findSide(game, offense) }
+}
+
+export default function PlayArtPreview({ week, away, home }) {
+  const payload = week === PLAY_ART_WEEK ? previewData : null
+  const opening = openingSide(payload, away, home)
+  const [gameKey, setGameKey] = useState(opening.key)
+  const [offense, setOffense] = useState(opening.offense)
   const [viewport, setViewport] = useState('midfield')
-  const [coverageKey, setCoverageKey] = useState(() => defaultCoverageKey(findSide(findGame(previewData, DEFAULT_GAME_KEY), DEFAULT_OFFENSE)))
+  const [coverageKey, setCoverageKey] = useState(() => defaultCoverageKey(opening.side))
   const [blitzOn, setBlitzOn] = useState(false)
   const game = findGame(payload, gameKey)
   const side = findSide(game, offense)
@@ -55,21 +63,22 @@ export default function PlayArtPreview({ week }) {
   }
 
   const mixRows = coverageRows(side?.coverageMix, payload?.coverages)
-  const opening = openingCoverage(side)
+  const openingLook = openingCoverage(side)
   const zones = coverageKey ? relevantZones(coverageKey, player, viewport) : []
   const routes = illustratedRoutes(player, viewport)
   const stats = playerStatRows(player, viewport)
   const mixUnavailable = !side?.coverageMix
-  const showingIllustration = mixUnavailable && coverageKey === opening.key
+  const showingIllustration = mixUnavailable && coverageKey === openingLook.key
+  const corner = player?.primaryCorner
 
   if (!payload) {
-    return <section className="play-art-preview" aria-label="Play-art preview">
-      <p className="pap-unavailable">Play-art preview data is only built for Week 16.</p>
+    return <section className="play-art-preview" aria-label="Matchup Lab play art">
+      <p className="pap-unavailable">Play art is built for Week 16. Use Classic view for this week.</p>
     </section>
   }
   if (!game || !side || !player) {
-    return <section className="play-art-preview" aria-label="Play-art preview">
-      <p className="pap-unavailable">Play-art preview is unavailable for this matchup.</p>
+    return <section className="play-art-preview" aria-label="Matchup Lab play art">
+      <p className="pap-unavailable">Play art is unavailable for this matchup.</p>
     </section>
   }
 
@@ -96,10 +105,10 @@ export default function PlayArtPreview({ week }) {
     ? [['EZ', 8], ['5', 22], ['10', 36], ['15', 50], ['20', 64], ['30', 80]]
     : [['OPP 20', 10], ['OPP 30', 24], ['OPP 40', 38], ['50', 58], ['OWN 40', 72], ['OWN 30', 88]]
 
-  return <section className="play-art-preview" aria-label="Matchup Lab play-art preview">
+  return <section className="play-art-preview" aria-label="Matchup Lab play art">
     <header className="pap-top">
       <div>
-        <p className="pap-kicker">MATCHUP LAB / PLAY-ART PREVIEW</p>
+        <p className="pap-kicker">MATCHUP LAB</p>
         <h3>
           <span>{side.offenseName} offense</span>
           <span className="pap-vs"> vs </span>
@@ -107,7 +116,6 @@ export default function PlayArtPreview({ week }) {
         </h3>
         <p className="pap-help">Routes are illustrations.</p>
       </div>
-      <span className="pap-badge">PREVIEW · NOT LIVE DATA CHANGE</span>
     </header>
 
     <div className="pap-toolbar">
@@ -117,7 +125,7 @@ export default function PlayArtPreview({ week }) {
           const nextKey = event.target.value
           const nextGame = findGame(payload, nextKey)
           setGameKey(nextKey)
-          const nextOffense = nextGame?.sides?.[0]?.offense || DEFAULT_OFFENSE
+          const nextOffense = nextGame?.sides?.[0]?.offense || nextGame?.away
           setOffense(nextOffense)
           resetForSide(findSide(nextGame, nextOffense))
         }}>
@@ -166,22 +174,19 @@ export default function PlayArtPreview({ week }) {
           {viewport === 'red_zone' ? <rect x="0" y="0" width="100" height="16" className="pap-endzone" /> : null}
           {yardMarks.map(([label, y]) => <g key={label}>
             <line x1="4" x2="96" y1={y} y2={y} className="pap-yard" />
-            <text x="3.2" y={y - 1.4} className="pap-yard-label">{label}</text>
-            <text x="96.8" y={y - 1.4} textAnchor="end" className="pap-yard-label">{label}</text>
+            <text x="68" y={y - 1.6} textAnchor="middle" className="pap-yard-label">{label}</text>
           </g>)}
           <line x1="4" x2="96" y1={losY} y2={losY} className="pap-los" />
-          {zones.map(zone => <g key={zone.id}>
-            <ellipse className="pap-zone" cx={zone.x} cy={zone.y} rx={zone.rx} ry={zone.ry} />
-            <text className="pap-zone-label" x={zone.x} y={zone.y + 1} textAnchor="middle">{zone.label}</text>
-          </g>)}
+          {zones.map(zone => <ellipse key={zone.id} className="pap-zone" cx={zone.x} cy={zone.y} rx={zone.rx} ry={zone.ry} />)}
           {blitzOn ? <>
-            <ellipse className="pap-blitz-oval" cx="3.6" cy={Math.min(94, losY + 24)} rx="2.8" ry="4.4" />
-            <ellipse className="pap-blitz-oval" cx="96.4" cy={Math.min(94, losY + 24)} rx="2.8" ry="4.4" />
+            <ellipse className="pap-blitz-oval" cx="6.4" cy={losY - 1} rx="3.1" ry="5.2" />
+            <ellipse className="pap-blitz-oval" cx="93.6" cy={losY - 1} rx="3.1" ry="5.2" />
           </> : null}
           {routes.map(route => <g key={route.id}>
             <path className={route.kind === 'run' ? 'pap-run' : 'pap-route'} d={route.d} />
             <polygon className="pap-arrow" points={arrowHead(route.prev, route.end)} />
           </g>)}
+          {zones.map(zone => <text key={`${zone.id}-label`} className="pap-zone-label" x={zone.x + (zone.labelDx || 0)} y={zone.y - zone.ry * 0.28 + (zone.labelDy || 0)} textAnchor="middle">{zone.label}</text>)}
         </svg>
         {side.players.map(item => {
           const anchor = playerAnchor(item, viewport)
@@ -211,9 +216,10 @@ export default function PlayArtPreview({ week }) {
           <HeadshotAvatar name={player.name} url={player.headshotUrl} team={side.offense} size={48} className="pap-avatar" />
           <div>
             <strong>{player.name}</strong>
-            <span>{player.position} · {player.align} · {viewport === 'red_zone' ? 'Red zone' : 'Midfield'}</span>
+            <span>{player.roleBadge || player.position} · {player.align} · {viewport === 'red_zone' ? 'Red zone' : 'Midfield'}</span>
           </div>
         </div>
+        {corner?.name ? <p className="pap-matchup">Likely CB {corner.name}{corner.alignment ? ` · ${corner.alignment}` : ''}{corner.yptAllowed != null ? ` · ${corner.yptAllowed} YPT` : ''}{player.shadowRiskProxy ? ' · shadow risk' : ''}</p> : null}
         <dl className="pap-stats">
           {stats.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
         </dl>

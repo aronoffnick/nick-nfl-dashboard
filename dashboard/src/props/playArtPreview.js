@@ -1,6 +1,20 @@
-export const PREVIEW_WEEK = 16
-export const DEFAULT_GAME_KEY = 'CIN-IND'
-export const DEFAULT_OFFENSE = 'CIN'
+export const PLAY_ART_WEEK = 16
+
+export function gameKeyOf(away, home) {
+  const left = String(away || '').toUpperCase()
+  const right = String(home || '').toUpperCase()
+  return left && right ? `${left}-${right}` : null
+}
+
+export function openingGameKey(payload, preferredKey, now = Date.now()) {
+  if (preferredKey && findGame(payload, preferredKey)) return preferredKey
+  const games = payload?.games || []
+  const upcoming = games.find(game => {
+    const kickoff = Date.parse(game.kickoffUtc || '')
+    return Number.isFinite(kickoff) && kickoff >= now - 4 * 60 * 60 * 1000
+  })
+  return upcoming?.gameKey || games[games.length - 1]?.gameKey || null
+}
 
 export function mostCommonCoverage(mix) {
   if (!mix || typeof mix !== 'object') return null
@@ -162,14 +176,14 @@ const ZONE_LIBRARY = {
     { id: 'flat-right', label: 'FLAT', x: 80, y: 46, rx: 11, ry: 7, roles: ['Z', 'RB'] },
   ],
   COVER_3: [
-    { id: 'deep-left', label: 'DEEP THIRD', x: 22, y: 20, rx: 18, ry: 12, roles: ['X', 'TE'] },
+    { id: 'deep-left', label: 'DEEP THIRD', x: 24, y: 20, rx: 18, ry: 12, roles: ['X', 'TE'], labelDx: 4 },
     { id: 'deep-mid', label: 'DEEP MIDDLE', x: 50, y: 18, rx: 18, ry: 12, roles: ['SL', 'TE', 'Z', 'X'] },
-    { id: 'deep-right', label: 'DEEP THIRD', x: 78, y: 20, rx: 18, ry: 12, roles: ['Z', 'SL'] },
-    { id: 'curl-left', label: 'CURL', x: 34, y: 38, rx: 12, ry: 8, roles: ['X', 'TE'] },
+    { id: 'deep-right', label: 'DEEP THIRD', x: 76, y: 20, rx: 18, ry: 12, roles: ['Z', 'SL'], labelDx: -4 },
+    { id: 'curl-left', label: 'CURL', x: 36, y: 36, rx: 12, ry: 8, roles: ['X', 'TE'], labelDy: -2 },
     { id: 'hook', label: 'HOOK', x: 50, y: 40, rx: 12, ry: 8, roles: ['SL', 'RB', 'QB'] },
-    { id: 'curl-right', label: 'CURL', x: 66, y: 38, rx: 12, ry: 8, roles: ['Z', 'SL'] },
-    { id: 'flat-left', label: 'FLAT', x: 14, y: 50, rx: 10, ry: 6, roles: ['X', 'RB', 'TE'] },
-    { id: 'flat-right', label: 'FLAT', x: 86, y: 50, rx: 10, ry: 6, roles: ['Z', 'RB'] },
+    { id: 'curl-right', label: 'CURL', x: 64, y: 36, rx: 12, ry: 8, roles: ['Z', 'SL'], labelDy: -2 },
+    { id: 'flat-left', label: 'FLAT', x: 14, y: 44, rx: 10, ry: 6, roles: ['X', 'RB', 'TE'] },
+    { id: 'flat-right', label: 'FLAT', x: 86, y: 44, rx: 10, ry: 6, roles: ['Z', 'RB'] },
   ],
   COVER_4: [
     { id: 'q-left', label: 'QUARTER', x: 18, y: 22, rx: 14, ry: 11, roles: ['X'] },
@@ -245,30 +259,30 @@ export function illustratedRoutes(player, viewport) {
   const role = player.role
   if (role === 'X') {
     return [
-      routeFromPoints('go', 'Go', [start, [origin.x - 1, deep]]),
-      routeFromPoints('slant', 'Slant', [start, [origin.x + 3, los - 10], [origin.x + 11, mid]]),
-      routeFromPoints('out', 'Out', [start, [origin.x - 1, los - 12], [Math.max(5, origin.x - 8), los - 12]]),
+      routeFromPoints('go', 'Go', [start, [8, los - 16], [8, deep + 2]]),
+      routeFromPoints('slant', 'Slant', [start, [origin.x + 4, los - 12], [origin.x + 10, los - 18]]),
+      routeFromPoints('out', 'Out', [start, [origin.x - 2, los - 3], [Math.max(10, origin.x - 5), los - 2]]),
     ]
   }
   if (role === 'Z') {
     return [
-      routeFromPoints('go', 'Go', [start, [origin.x + 1, deep]]),
-      routeFromPoints('dig', 'Dig', [start, [origin.x, mid], [origin.x - 12, mid]]),
-      routeFromPoints('comeback', 'Comeback', [start, [origin.x, los - 12], [origin.x + 4, los - 7]]),
+      routeFromPoints('go', 'Go', [start, [92, los - 16], [92, deep + 2]]),
+      routeFromPoints('dig', 'Dig', [start, [origin.x - 4, los - 12], [origin.x - 10, los - 18]]),
+      routeFromPoints('comeback', 'Comeback', [start, [origin.x + 2, los - 3], [Math.min(90, origin.x + 5), los - 2]]),
     ]
   }
   if (role === 'SL') {
     return [
-      routeFromPoints('seam', 'Seam', [start, [origin.x - 2, deep + 2]]),
-      routeFromPoints('option', 'Option', [start, [origin.x + 1, mid], [origin.x + 8, mid - 3]]),
-      routeFromPoints('sit', 'Sit', [start, [origin.x - 6, los - 8]]),
+      routeFromPoints('seam', 'Seam', [start, [origin.x + 4, deep + 6], [origin.x + 6, deep + 2]]),
+      routeFromPoints('option', 'Option', [start, [origin.x + 2, mid + 4], [origin.x + 7, mid + 1]]),
+      routeFromPoints('sit', 'Sit', [start, [origin.x - 4, los - 6]]),
     ]
   }
   if (role === 'TE') {
     return [
-      routeFromPoints('seam', 'Seam', [start, [origin.x + 3, deep + 6]]),
-      routeFromPoints('out', 'Out', [start, [origin.x - 1, los - 10], [origin.x - 9, los - 10]]),
-      routeFromPoints('flat', 'Flat', [start, [origin.x - 8, los - 2]]),
+      routeFromPoints('seam', 'Seam', [start, [origin.x + 6, deep + 8], [origin.x + 8, deep + 6]]),
+      routeFromPoints('out', 'Out', [start, [origin.x - 2, los - 7], [origin.x - 8, los - 6]]),
+      routeFromPoints('flat', 'Flat', [start, [origin.x - 6, los - 1]]),
     ]
   }
   if (role === 'RB') {

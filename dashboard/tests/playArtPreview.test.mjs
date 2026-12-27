@@ -11,6 +11,7 @@ import {
   illustratedRoutes,
   mostCommonCoverage,
   openingCoverage,
+  openingGameKey,
   playerStatRows,
   relevantZones,
 } from '../src/props/playArtPreview.js'
@@ -75,8 +76,9 @@ async function withDom(run) {
 
 test('preview data covers every Week 16 game and does not invent Colts coverage mix', () => {
   assert.equal(payload.games.length, 16)
-  assert.equal(payload.meta.defaultGameKey, 'CIN-IND')
-  assert.equal(payload.meta.defaultOffense, 'CIN')
+  assert.equal(payload.meta.defaultGameKey, null)
+  assert.equal(openingGameKey(payload, 'CIN-IND'), 'CIN-IND')
+  assert.notEqual(openingGameKey(payload, null, Date.parse('2026-12-27T23:00:00Z')), 'CIN-IND')
   const cin = findSide(findGame(payload, 'CIN-IND'), 'CIN')
   assert.equal(cin.coverageMix, null)
   assert.equal(cin.coverageMixNote, 'unavailable')
@@ -90,11 +92,13 @@ test('preview data covers every Week 16 game and does not invent Colts coverage 
   assert.equal(defaultCoverageKey(cin), 'COVER_3')
   assert.equal(cin.blitzRatePct, 21.11)
   const chase = cin.players.find(player => player.name === "Ja'Marr Chase")
-  const brown = cin.players.find(player => player.role === 'RB')
+  const rb = cin.players.find(player => player.role === 'RB')
   assert.equal(chase.splits.midfield.targets, 99)
   assert.equal(chase.splits.red_zone.targets, 20)
-  assert.equal(brown.name, 'Chase Brown')
-  assert.equal(brown.splits.midfield.carries, 112)
+  assert.equal(chase.primaryCorner?.name, 'Charvarius Ward')
+  assert.equal(rb.name, 'Samaje Perine')
+  assert.equal(cin.players.some(player => player.name === 'Chase Brown'), false)
+  assert.ok(Number.isFinite(rb.splits.midfield.carries))
   const ind = findSide(findGame(payload, 'CIN-IND'), 'IND')
   assert.equal(mostCommonCoverage(ind.coverageMix), 'COVER_3')
   assert.equal(ind.coverageMix.COVER_3, coverage.games['CIN-IND'].offenses.IND.mix.COVER_3)
@@ -104,23 +108,23 @@ test('preview data covers every Week 16 game and does not invent Colts coverage 
 test('selected player stats and zones stay scoped to that player', () => {
   const cin = findSide(findGame(payload, 'CIN-IND'), 'CIN')
   const chase = cin.players.find(player => player.role === 'X')
-  const brown = cin.players.find(player => player.role === 'RB')
+  const rb = cin.players.find(player => player.role === 'RB')
   const chaseStats = playerStatRows(chase, 'midfield')
   assert.equal(chaseStats.find(row => row.label === 'Targets').value, '99')
-  const brownStats = playerStatRows(brown, 'red_zone')
-  assert.equal(brownStats.find(row => row.label === 'Carries').value, String(brown.splits.red_zone.carries))
+  const rbStats = playerStatRows(rb, 'red_zone')
+  assert.equal(rbStats.find(row => row.label === 'Carries').value, String(rb.splits.red_zone.carries))
   const chaseZones = relevantZones('COVER_2', chase, 'midfield')
-  const brownZones = relevantZones('COVER_2', brown, 'midfield')
+  const rbZones = relevantZones('COVER_2', rb, 'midfield')
   assert.ok(chaseZones.some(zone => zone.id === 'deep-left'))
   assert.equal(chaseZones.some(zone => zone.id === 'deep-right'), false)
-  assert.ok(brownZones.some(zone => zone.id === 'flat-left' || zone.id === 'middle'))
-  assert.ok(illustratedRoutes(brown, 'midfield').some(route => route.id === 'inside'))
-  assert.ok(illustratedRoutes(brown, 'red_zone').some(route => route.id === 'bounce-left'))
-  assert.equal(illustratedRoutes(brown, 'red_zone').some(route => route.id === 'swing-left'), false)
+  assert.ok(rbZones.some(zone => zone.id === 'flat-left' || zone.id === 'middle'))
+  assert.ok(illustratedRoutes(rb, 'midfield').some(route => route.id === 'inside'))
+  assert.ok(illustratedRoutes(rb, 'red_zone').some(route => route.id === 'bounce-left'))
+  assert.equal(illustratedRoutes(rb, 'red_zone').some(route => route.id === 'swing-left'), false)
   assert.ok(illustratedRoutes(chase, 'red_zone').length >= 2)
 })
 
-test('play-art preview interactions: field position, players, coverage, blitz, games', async () => {
+test('play-art interactions: field position, players, coverage, blitz, games', async () => {
   await withDom(async ({ server, setRoot }) => {
     const [{ createElement, act }, { createRoot }, preview] = await Promise.all([
       import('react'),
@@ -133,13 +137,15 @@ test('play-art preview interactions: field position, players, coverage, blitz, g
     await act(async () => {
       root = createRoot(mount)
       setRoot(root)
-      root.render(createElement(preview.default, { week: 16 }))
+      root.render(createElement(preview.default, { week: 16, away: { abbr: 'CIN' }, home: { abbr: 'IND' } }))
     })
     await act(async () => { await waitFor(() => document.querySelector('.play-art-preview')) })
 
     assert.match(document.querySelector('.pap-top')?.textContent || '', /Bengals offense/)
     assert.match(document.querySelector('.pap-top')?.textContent || '', /Colts defense/)
     assert.match(document.body.textContent, /Routes are illustrations/)
+    assert.equal(document.body.textContent.includes('PREVIEW'), false)
+    assert.match(document.body.textContent, /Likely CB Charvarius Ward/)
     assert.match(document.body.textContent, /Illustrative Cover 3 shell/)
     assert.equal(document.querySelector('.pap-unavailable')?.textContent.includes('unavailable'), true)
     assert.ok(document.querySelectorAll('.pap-zone').length >= 1)
@@ -157,9 +163,9 @@ test('play-art preview interactions: field position, players, coverage, blitz, g
     assert.equal(higgins.getAttribute('aria-pressed'), 'true')
     assert.match(document.querySelector('.pap-player-card')?.textContent || '', /Tee Higgins/)
 
-    const brown = [...document.querySelectorAll('.pap-player')].find(button => button.getAttribute('aria-label')?.includes('Chase Brown'))
-    await act(async () => { brown.click() })
-    assert.match(document.querySelector('.pap-player-card')?.textContent || '', /Chase Brown/)
+    const rb = [...document.querySelectorAll('.pap-player')].find(button => button.getAttribute('aria-label')?.includes('Samaje Perine'))
+    await act(async () => { rb.click() })
+    assert.match(document.querySelector('.pap-player-card')?.textContent || '', /Samaje Perine/)
     assert.equal(document.querySelector('.pap-stats')?.textContent.includes('Carries'), true)
     assert.ok(document.querySelectorAll('.pap-run').length >= 2)
     assert.ok(document.querySelectorAll('.pap-arrow').length >= 2)

@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Build the Week 16 play-art preview slice from verified free data.
+"""Build the Week 16 play-art slice from verified free data.
 
 Reads the two-viewport nflverse extract plus existing dashboard coverage and
 Matchup Lab files. Writes dashboard/src/data/play-art-preview-wk16.json.
 Does not invent coverage mixes, routes, or player stats.
+Out, IR, and Doubtful players from the live status feed are left off.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +20,8 @@ DEFAULT_PBP = Path(
 COVERAGE = ROOT / "src/data/coverage-wk16.json"
 PROP_ZONES = ROOT / "src/data/prop-zones-wk16.json"
 OUT = ROOT / "src/data/play-art-preview-wk16.json"
+STATUS_URL = "https://nick-nfl-dashboard.vercel.app/api/status"
+OUT_STATUSES = {"out", "ir", "injured reserve", "doubtful", "inactive"}
 
 STARTER_SLOTS = (
     ("wrDeep", "X", "left"),
@@ -92,13 +96,29 @@ def player_index(players: list[dict]) -> dict[str, dict]:
     return by_espn
 
 
-def slot_receiver(team: str, taken: set[str], players: list[dict]) -> dict | None:
+def load_out_ids() -> set[str]:
+    try:
+        with urllib.request.urlopen(STATUS_URL, timeout=20) as response:
+            payload = json.loads(response.read().decode())
+    except Exception:
+        return set()
+    out = set()
+    for team in (payload.get("teams") or {}).values():
+        for row in team.get("out") or []:
+            status = str(row.get("status") or "").strip().lower()
+            espn = str(row.get("id") or "")
+            if espn and status in OUT_STATUSES:
+                out.add(espn)
+    return out
+
+
+def slot_receiver(team: str, taken: set[str], players: list[dict], out_ids: set[str]) -> dict | None:
     candidates = []
     for row in players:
         if row.get("team") != team or row.get("position") != "WR":
             continue
         espn = str(row.get("espn_id") or "")
-        if not espn or espn in taken:
+        if not espn or espn in taken or espn in out_ids:
             continue
         targets = ((row.get("splits") or {}).get("midfield") or {}).get("targets") or 0
         candidates.append((targets, row.get("name") or "", row))
@@ -118,6 +138,9 @@ def formation_player(card: dict, role: str, align: str, source: dict | None) -> 
         "position": card.get("position") or (source or {}).get("position"),
         "role": role,
         "align": align,
+        "roleBadge": card.get("roleBadge"),
+        "primaryCorner": card.get("primaryCorner"),
+        "shadowRiskProxy": bool(card.get("shadowRiskProxy")),
         "headshotUrl": card.get("headshotUrl") or headshot(espn),
         "liveStatus": (source or {}).get("live_status"),
         "splits": {
@@ -127,16 +150,19 @@ def formation_player(card: dict, role: str, align: str, source: dict | None) -> 
     }
 
 
-def offense_side(view: dict, team: str, players: list[dict], by_espn: dict[str, dict]) -> dict:
+def offense_side(view: dict, team: str, players: list[dict], by_espn: dict[str, dict], out_ids: set[str]) -> dict:
     taken = set()
     formation = []
     for slot, role, align in STARTER_SLOTS:
         card = (view.get("players") or {}).get(slot) or {}
         espn = str(card.get("espnId") or "")
+        if espn and espn in out_ids:
+            continue
         if espn:
             taken.add(espn)
-        formation.append(formation_player(card, role, align, by_espn.get(espn)))
-    extra = slot_receiver(team, taken, players)
+        if card.get("name"):
+            formation.append(formation_player(card, role, align, by_espn.get(espn)))
+    extra = slot_receiver(team, taken, players, out_ids)
     if extra:
         formation.insert(
             2,
@@ -179,6 +205,7 @@ def main() -> None:
     coverage = json.loads(COVERAGE.read_text())
     prop_zones = json.loads(PROP_ZONES.read_text())
     by_espn = player_index(pbp["players"])
+    out_ids = load_out_ids()
     games = []
     for matchup in pbp["week16_matchups"]:
         key = matchup["game_key"]
@@ -194,7 +221,7 @@ def main() -> None:
             offense = raw["offense"]
             defense = raw["defense"]
             mix_row = ((cov.get("offenses") or {}).get(offense) or {})
-            side = offense_side(view, offense, pbp["players"], by_espn)
+            side = offense_side(view, offense, pbp["players"], by_espn, out_ids)
             side.update(
                 {
                     "coverageMix": mix_row.get("mix"),
@@ -220,6 +247,7 @@ def main() -> None:
                 "gameday": matchup.get("gameday"),
                 "weekday": matchup.get("weekday"),
                 "kickoffEt": matchup.get("kickoff_et"),
+                "kickoffUtc": lab.get("kickoffUtc"),
                 "playedInPbp": matchup.get("played_in_pbp"),
                 "sides": sides,
             }
@@ -229,9 +257,10 @@ def main() -> None:
         "meta": {
             "week": 16,
             "season": 2026,
-            "preview": True,
-            "defaultGameKey": "CIN-IND",
-            "defaultOffense": "CIN",
+            "defaultGameKey": None,
+            "defaultOffense": None,
+            "excludedOutCount": len(out_ids),
+            "matchupLabGeneratedAtEt": (prop_zones.get("meta") or {}).get("generatedAtEt"),
             "viewportBuckets": {
                 "midfield": "own 30 to opponent 20 (20 < yardline_100 <= 70)",
                 "red_zone": "opponent 20 into the end zone (yardline_100 <= 20)",
