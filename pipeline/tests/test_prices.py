@@ -76,6 +76,73 @@ class PriceTest(unittest.TestCase):
         apply_parlay_prices(parlay, MARKETS, when, {"DEN": {"price": -178, "book": "DraftKings"}}, refresh=True)
         self.assertEqual(parlay["legs"][0]["price"], -110)
 
+    def test_refresh_keeps_touchdowns_on_the_overall_best_and_saves_the_flyers_book(self):
+        markets = {
+            "td": [{
+                "player": "Tre Tucker",
+                "point": 0.5,
+                "over": {
+                    "bestAmerican": 262,
+                    "bestBook": "novig",
+                    "quotes": [
+                        {"book": "novig", "american": 262},
+                        {"book": "fanduel", "american": 255},
+                        {"book": "draftkings", "american": 250},
+                        {"book": "betparx", "american": 260},
+                    ],
+                },
+            }],
+            "td2": [],
+        }
+        game = {"key": "TEN@LV", "sides": [{"rows": [{
+            "confident": {"player": "Tre Tucker", "prop": "Anytime TD", "price": "+260", "book": "FanDuel"},
+            "relativelySafe": None,
+            "upside": [],
+        }]}]}
+        when = "Dec 27, 7:05 AM ET"
+        apply_td_prices(game, markets, when, "https://getoddy.com/example", refresh=True)
+        pick = game["sides"][0]["rows"][0]["confident"]
+        self.assertEqual(pick["price"], "+262")
+        self.assertEqual(pick["book"], "Novig")
+        self.assertEqual(pick["flyersPrice"], "+255")
+        self.assertEqual(pick["flyersBook"], "FanDuel")
+        self.assertEqual(pick["asOf"], when)
+        apply_td_prices(game, markets, "Dec 27, 8:05 AM ET", "https://getoddy.com/example", refresh=True)
+        pick = game["sides"][0]["rows"][0]["confident"]
+        self.assertEqual(pick["price"], "+262")
+        self.assertEqual(pick["book"], "Novig")
+        self.assertEqual(pick["flyersPrice"], "+255")
+        self.assertEqual(pick["flyersBook"], "FanDuel")
+        self.assertEqual(pick["asOf"], "Dec 27, 8:05 AM ET")
+
+    def test_refresh_does_not_invent_a_flyers_price_when_only_unsupported_books_quote(self):
+        markets = {
+            "td": [{
+                "player": "Jalen Coker",
+                "point": 0.5,
+                "over": {
+                    "bestAmerican": 249,
+                    "bestBook": "novig",
+                    "quotes": [
+                        {"book": "novig", "american": 249},
+                        {"book": "betparx", "american": 245},
+                    ],
+                },
+            }],
+            "td2": [],
+        }
+        game = {"key": "CAR@PIT", "sides": [{"rows": [{
+            "confident": {"player": "Jalen Coker", "prop": "Anytime TD", "price": "+260", "book": "BetMGM", "flyersPrice": "+260", "flyersBook": "BetMGM"},
+            "relativelySafe": None,
+            "upside": [],
+        }]}]}
+        apply_td_prices(game, markets, "Dec 27, 7:05 AM ET", "https://getoddy.com/example", refresh=True)
+        pick = game["sides"][0]["rows"][0]["confident"]
+        self.assertEqual(pick["price"], "+249")
+        self.assertEqual(pick["book"], "Novig")
+        self.assertNotIn("flyersPrice", pick)
+        self.assertNotIn("flyersBook", pick)
+
 
 if __name__ == "__main__":
     unittest.main()

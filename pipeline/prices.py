@@ -4,7 +4,10 @@
 The dashboard never calls this. A weekly run writes prices that are still
 blank and leaves a saved price alone. `--refresh` and `--game-day` overwrite
 saved prop prices from a new static snapshot and update priceSnapshot.asOf
-and props_asof. A parlay prop with no exact line uses the nearest quoted
+and props_asof. Touchdowns keep getoddy's overall best book. Each touchdown
+pick also stores flyersPrice and flyersBook from the best Flyers-supported
+book on that same snapshot, so a later Flyers build does not drop a row
+when the overall best book is unsupported. A parlay prop with no exact line uses the nearest quoted
 line only when the gap is within the line_match tolerance, and that price
 is marked nearest-line. A wider gap, or a player with no quote, stays blank.
 A nearest-line price is refreshed with the snapshot rather than kept stale.
@@ -24,6 +27,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+from flyers_books import REGULATED, book_key  # noqa: E402
 from line_match import clear_nearest_line, is_nearest_line, stamp_nearest_line  # noqa: E402
 from nflboard.correlation import rescore_parlay  # noqa: E402
 from nflboard.logic import TEAM_NAMES, name_key, recompute_gaps  # noqa: E402
@@ -62,6 +66,45 @@ def slug(away: str, home: str, day: str) -> str:
     return f"{nick(away)}-{nick(home)}-{day}"
 
 
+def flyers_book_key(value) -> str | None:
+    """Map a getoddy book id or label onto a Flyers-supported book."""
+    raw = str(value or "")
+    key = book_key(raw) or book_key(BOOKS.get(raw, raw))
+    if key:
+        return key
+    compact = "".join(ch for ch in raw.lower() if ch.isalnum())
+    if compact in {"williamhill", "williamhillus", "caesars", "caesarssportsbook"}:
+        return "caesars"
+    return None
+
+
+def flyers_quote_from_side(side_row, fallback_price=None, fallback_book=None):
+    """Best American price among Flyers-supported books on this getoddy side."""
+    best = None
+    for quote in (side_row or {}).get("quotes") or []:
+        key = flyers_book_key(quote.get("book"))
+        if not key:
+            continue
+        try:
+            american = int(round(float(quote.get("american"))))
+        except (TypeError, ValueError):
+            continue
+        if american == 0:
+            continue
+        label = REGULATED[key]
+        if best is None or american > best["price"] or (american == best["price"] and label < best["book"]):
+            best = {"price": american, "book": label}
+    if best:
+        return best
+    key = flyers_book_key(fallback_book)
+    if key and fallback_price not in (None, ""):
+        try:
+            return {"price": int(round(float(fallback_price))), "book": REGULATED[key]}
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
 def quote_for(markets, market, player, side, line):
     rows = (markets or {}).get(market) or []
     target = name_key(player)
@@ -81,6 +124,10 @@ def quote_for(markets, market, player, side, line):
         if price is None or not book:
             return None
         found = {"price": int(round(float(price))), "book": BOOKS.get(book, book), "line": point}
+        flyers = flyers_quote_from_side(side_row, found["price"], found["book"])
+        if flyers:
+            found["flyersPrice"] = flyers["price"]
+            found["flyersBook"] = flyers["book"]
         other_key = "under" if side_key == "over" else "over"
         other = (row.get(other_key) or {}).get("bestAmerican")
         if other not in (None, "", 0):
@@ -94,6 +141,26 @@ def quote_for(markets, market, player, side, line):
     if nearest is not None and abs(float(nearest.get("point")) - float(line)) > 0.01:
         return {"mismatch": nearest.get("point")}
     return None
+
+
+def _stamp_flyers_price(pick, found, refresh=False):
+    """Keep Touchdowns on the overall best book and save the Flyers-supported price."""
+    if not isinstance(pick, dict):
+        return False
+    changed = False
+    flyers_price = found.get("flyersPrice") if isinstance(found, dict) else None
+    flyers_book = found.get("flyersBook") if isinstance(found, dict) else None
+    if flyers_price is not None and flyers_book:
+        text = american_text(flyers_price)
+        if pick.get("flyersPrice") != text or pick.get("flyersBook") != flyers_book:
+            pick["flyersPrice"] = text
+            pick["flyersBook"] = flyers_book
+            changed = True
+    elif refresh and ("flyersPrice" in pick or "flyersBook" in pick):
+        pick.pop("flyersPrice", None)
+        pick.pop("flyersBook", None)
+        changed = True
+    return changed
 
 
 def _priced_picks(game) -> int:
@@ -131,9 +198,12 @@ def apply_td_prices(game, markets, when, url, refresh=False):
                     continue
                 price = american_text(found["price"])
                 book = found["book"]
+                flyers_changed = _stamp_flyers_price(pick, found, refresh=refresh)
                 if pick.get("price") == price and pick.get("book") == book:
                     if refresh:
                         pick["asOf"] = when
+                    if flyers_changed:
+                        filled += 1
                     continue
                 pick["price"] = price
                 pick["book"] = book
