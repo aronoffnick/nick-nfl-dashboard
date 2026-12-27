@@ -10,7 +10,7 @@ import { FLYER_MIN_HIT_RATE, MIN_SIMILARITY } from './flyersView.js'
 import { resultLabel } from './flyersGrade.js'
 import { DISCLAIMER, marketLabel } from './flyersWeeklyConfig.js'
 import { THRESHOLDS } from './thresholds.js'
-import { filterRows, parseFlyerQuery, sortRows } from './flyersWeekly.js'
+import { filterRows, parseFlyerQuery, rankRows, sortRows } from './flyersWeekly.js'
 import {
   aggregateWeekFlyers,
   filterWeekFlyers,
@@ -223,7 +223,7 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
     return counts
   }, [ranked])
   const modelOnlyVisible = useMemo(
-    () => (board?.modelOnly || []).filter(row => keepFlyerRow(row, book)),
+    () => rankRows((board?.modelOnly || []).filter(row => keepFlyerRow(row, book))),
     [board, book],
   )
 
