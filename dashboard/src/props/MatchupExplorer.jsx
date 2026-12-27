@@ -66,14 +66,13 @@ function ProjectionFilters({title,items,selected,onToggle}){
   return <fieldset className="projection-filter-group"><legend>{title}</legend>{items.map(([key,name])=><label key={key}><input type="checkbox" checked={selected.includes(key)} onChange={()=>onToggle(key)}/>{name}</label>)}</fieldset>
 }
 function MatchupLabPanel({ week, away, home }) {
-  const playArtReady = week === 16
-  const [classicOn, setClassicOn] = useState(!playArtReady)
+  const [classicOn, setClassicOn] = useState(false)
   return <>
     <div className="play-art-preview-switch" role="group" aria-label="Matchup Lab view">
-      <button type="button" aria-pressed={!classicOn} disabled={!playArtReady} onClick={() => setClassicOn(false)}>Play art</button>
+      <button type="button" aria-pressed={!classicOn} onClick={() => setClassicOn(false)}>Play art</button>
       <button type="button" aria-pressed={classicOn} onClick={() => setClassicOn(true)}>Classic view</button>
     </div>
-    {classicOn || !playArtReady
+    {classicOn
       ? <FieldZoneHeatMap week={week} away={away} home={home} />
       : <PlayArtPreview week={week} away={away} home={home} />}
   </>

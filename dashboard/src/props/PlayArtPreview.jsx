@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react'
-import previewData from '../data/play-art-preview-wk16.json'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { fileForWeek, subscribeWeekFiles } from '../data/weekFiles.js'
 import HeadshotAvatar from './HeadshotAvatar.jsx'
+import { buildPlayArtPayload, withoutRuledOut } from './playArtData.js'
+import { useAvailability } from './statusContext.js'
 import {
-  PLAY_ART_WEEK,
   arrowHead,
   coverageLabel,
   coverageRows,
@@ -43,8 +44,23 @@ function openingSide(payload, away, home) {
 }
 
 export default function PlayArtPreview({ week, away, home }) {
-  const payload = week === PLAY_ART_WEEK ? previewData : null
+  const [, setTick] = useState(0)
+  useEffect(() => subscribeWeekFiles(() => setTick(value => value + 1)), [])
+  const propZones = fileForWeek('propZones', week)
+  const coverage = fileForWeek('coverage', week)
+  const splits = fileForWeek('playArtSplits', week)
+  const book = useAvailability()
+  const payload = useMemo(() => {
+    if (!propZones.data) return null
+    return withoutRuledOut(buildPlayArtPayload({
+      week,
+      propZones: propZones.data,
+      coverage: coverage.data,
+      splits: splits.data,
+    }), book, splits.data)
+  }, [week, propZones.data, coverage.data, splits.data, book])
   const opening = openingSide(payload, away, home)
+  const openedKey = gameKeyOf(away?.abbr || away, home?.abbr || home)
   const [gameKey, setGameKey] = useState(opening.key)
   const [offense, setOffense] = useState(opening.offense)
   const [viewport, setViewport] = useState('midfield')
@@ -55,6 +71,23 @@ export default function PlayArtPreview({ week, away, home }) {
   const [playerId, setPlayerId] = useState(side?.players?.[0]?.id || null)
   const player = playerById(side, playerId)
   const fieldRef = useRef(null)
+
+  useEffect(() => {
+    if (!payload) return
+    const next = openingSide(payload, away, home)
+    setGameKey(next.key)
+    setOffense(next.offense)
+    setCoverageKey(defaultCoverageKey(next.side))
+    setPlayerId(next.side?.players?.[0]?.id || null)
+    setBlitzOn(false)
+  }, [openedKey, week, Boolean(payload)])
+
+  useEffect(() => {
+    if (!side) return
+    if (!playerById(side, playerId) || !(side.players || []).some(item => item.id === playerId)) {
+      setPlayerId(side.players?.[0]?.id || null)
+    }
+  }, [side, playerId])
 
   function resetForSide(nextSide) {
     setCoverageKey(defaultCoverageKey(nextSide))
@@ -71,9 +104,14 @@ export default function PlayArtPreview({ week, away, home }) {
   const showingIllustration = mixUnavailable && coverageKey === openingLook.key
   const corner = player?.primaryCorner
 
+  if (propZones.loading || coverage.loading || splits.loading) {
+    return <section className="play-art-preview" aria-label="Matchup Lab play art">
+      <p className="pap-unavailable">Loading Week {week} play art…</p>
+    </section>
+  }
   if (!payload) {
     return <section className="play-art-preview" aria-label="Matchup Lab play art">
-      <p className="pap-unavailable">Play art is built for Week 16. Use Classic view for this week.</p>
+      <p className="pap-unavailable">No Week {week} Matchup Lab file yet. Use Classic view once that week’s data is refreshed.</p>
     </section>
   }
   if (!game || !side || !player) {
@@ -158,6 +196,7 @@ export default function PlayArtPreview({ week, away, home }) {
       <button type="button" className="pap-blitz" aria-pressed={blitzOn} onClick={() => setBlitzOn(value => !value)}>Blitz</button>
     </div>
     {showingIllustration ? <p className="pap-note">Illustrative {coverageLabel(payload.coverages, coverageKey)} shell. Coverage mix unavailable.</p> : null}
+    {!showingIllustration && side.coverageStaleFrom ? <p className="pap-note">Coverage mix is the {side.coverageStaleFrom} mix, carried forward and labeled stale.</p> : null}
 
       <div className="pap-board">
       <div className="pap-field-wrap">

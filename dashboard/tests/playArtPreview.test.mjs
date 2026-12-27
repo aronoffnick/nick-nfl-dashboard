@@ -15,9 +15,13 @@ import {
   playerStatRows,
   relevantZones,
 } from '../src/props/playArtPreview.js'
+import { buildPlayArtPayload, withoutRuledOut } from '../src/props/playArtData.js'
+import { availabilityBook } from '../src/availability.js'
 
-const payload = JSON.parse(readFileSync(new URL('../src/data/play-art-preview-wk16.json', import.meta.url)))
+const propZones = JSON.parse(readFileSync(new URL('../src/data/prop-zones-wk16.json', import.meta.url)))
 const coverage = JSON.parse(readFileSync(new URL('../src/data/coverage-wk16.json', import.meta.url)))
+const splits = JSON.parse(readFileSync(new URL('../src/data/play-art-splits-wk16.json', import.meta.url)))
+const payload = buildPlayArtPayload({ week: 16, propZones, coverage, splits })
 
 function waitFor(read, timeout = 20000) {
   const start = Date.now()
@@ -76,7 +80,6 @@ async function withDom(run) {
 
 test('preview data covers every Week 16 game and does not invent Colts coverage mix', () => {
   assert.equal(payload.games.length, 16)
-  assert.equal(payload.meta.defaultGameKey, null)
   assert.equal(openingGameKey(payload, 'CIN-IND'), 'CIN-IND')
   assert.notEqual(openingGameKey(payload, null, Date.parse('2026-12-27T23:00:00Z')), 'CIN-IND')
   const cin = findSide(findGame(payload, 'CIN-IND'), 'CIN')
@@ -126,20 +129,24 @@ test('selected player stats and zones stay scoped to that player', () => {
 
 test('play-art interactions: field position, players, coverage, blitz, games', async () => {
   await withDom(async ({ server, setRoot }) => {
-    const [{ createElement, act }, { createRoot }, preview] = await Promise.all([
+    const [{ createElement, act }, { createRoot }, preview, weekFiles, status] = await Promise.all([
       import('react'),
       import('react-dom/client'),
       server.ssrLoadModule('/src/props/PlayArtPreview.jsx'),
+      server.ssrLoadModule('/src/data/weekFiles.js'),
+      server.ssrLoadModule('/src/props/statusContext.js'),
     ])
+    await weekFiles.preloadWeek(16)
     const mount = document.createElement('div')
     document.body.appendChild(mount)
     let root
     await act(async () => {
       root = createRoot(mount)
       setRoot(root)
-      root.render(createElement(preview.default, { week: 16, away: { abbr: 'CIN' }, home: { abbr: 'IND' } }))
+      root.render(createElement(status.AvailabilityContext.Provider, { value: { teams: {} } },
+        createElement(preview.default, { week: 16, away: { abbr: 'CIN' }, home: { abbr: 'IND' } })))
     })
-    await act(async () => { await waitFor(() => document.querySelector('.play-art-preview')) })
+    await act(async () => { await waitFor(() => document.querySelector('.pap-field')) })
 
     assert.match(document.querySelector('.pap-top')?.textContent || '', /Bengals offense/)
     assert.match(document.querySelector('.pap-top')?.textContent || '', /Colts defense/)
@@ -204,4 +211,26 @@ test('play-art interactions: field position, players, coverage, blitz, games', a
     await act(async () => { await waitFor(() => document.querySelector('.pap-top')?.textContent.includes('Chiefs offense')) })
     assert.match(document.querySelector('.pap-top')?.textContent || '', /49ers defense/)
   })
+})
+
+test('live status removes a newly ruled-out starter and Week 17 play art can be built', () => {
+  const cin = findSide(findGame(payload, 'CIN-IND'), 'CIN')
+  const chase = cin.players.find(player => player.name === "Ja'Marr Chase")
+  const book = availabilityBook({
+    status: { teams: { CIN: { out: [{ id: chase.espnId, name: chase.name, status: 'Out' }] } } },
+  })
+  const filtered = withoutRuledOut(payload, book, splits)
+  const next = findSide(findGame(filtered, 'CIN-IND'), 'CIN')
+  assert.equal(next.players.some(player => player.name === "Ja'Marr Chase"), false)
+  assert.ok(next.players.some(player => player.role === 'X'))
+
+  const week17Zones = JSON.parse(readFileSync(new URL('../src/data/prop-zones-wk17.json', import.meta.url)))
+  const week17Coverage = JSON.parse(readFileSync(new URL('../src/data/coverage-wk17.json', import.meta.url)))
+  const week17 = buildPlayArtPayload({ week: 17, propZones: week17Zones, coverage: week17Coverage, splits: null })
+  assert.ok(week17.games.length >= 1)
+  const bal = findGame(week17, 'BAL-CIN')
+  assert.ok(bal)
+  assert.equal(findSide(bal, 'BAL').players.length >= 5, true)
+  assert.equal(week17Coverage.games['WAS-JAX'] != null, true)
+  assert.ok(findGame(week17, 'WSH-JAX'))
 })

@@ -1,8 +1,11 @@
-export const PLAY_ART_WEEK = 16
-
 export function gameKeyOf(away, home) {
-  const left = String(away || '').toUpperCase()
-  const right = String(home || '').toUpperCase()
+  const alias = { WAS: 'WSH', LA: 'LAR', JAC: 'JAX' }
+  const canon = value => {
+    const key = String(value || '').toUpperCase()
+    return alias[key] || key
+  }
+  const left = canon(away)
+  const right = canon(home)
   return left && right ? `${left}-${right}` : null
 }
 

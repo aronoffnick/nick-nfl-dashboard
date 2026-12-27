@@ -37,6 +37,17 @@ PBP_WEEKS = (1, 15)
 TEAM_WINDOW = 8
 PLAYER_WINDOW = 6
 SOS_WEEKS = (10, 15)
+
+
+def set_stats_window(week: int) -> None:
+    """Use completed weeks before the slate week. Week 16 stays weeks 1-15."""
+    global PBP_WEEKS, SOS_WEEKS
+    end = 18 if int(week) > 18 else max(1, int(week) - 1)
+    start_sos = max(1, end - 5)
+    PBP_WEEKS = (1, end)
+    SOS_WEEKS = (start_sos, end)
+    import prop_zones_v2 as v2
+    v2.PBP_WEEKS = PBP_WEEKS
 SATURDAY_GAMES = ["CIN-IND", "WSH-MIN"]
 SATURDAY_TEAMS = ["CIN", "IND", "MIN", "WSH"]
 SKILL = ("QB", "RB", "WR", "TE")
@@ -1475,9 +1486,9 @@ def build_payload(
             "generatedAtUtc": now.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "generatedAtEt": now.astimezone(ET).strftime("%Y-%m-%d %I:%M %p ET"),
             "sources": {
-                "pbp": f"nflverse play_by_play_{season}.parquet REG weeks 1-15",
-                "stats": f"nflverse stats_player_week_{season}.csv REG weeks 1-15",
-                "snaps": f"nflverse snap_counts_{season}.csv REG weeks 1-15",
+                "pbp": f"nflverse play_by_play_{season}.parquet REG weeks {PBP_WEEKS[0]}-{PBP_WEEKS[1]}",
+                "stats": f"nflverse stats_player_week_{season}.csv REG weeks {PBP_WEEKS[0]}-{PBP_WEEKS[1]}",
+                "snaps": f"nflverse snap_counts_{season}.csv REG weeks {PBP_WEEKS[0]}-{PBP_WEEKS[1]}",
                 "roster": f"nflverse roster_{season}.csv latest week for availability",
                 "players": "nflverse players.csv ESPN ids",
                 "games": "nflverse games.csv",
@@ -1586,6 +1597,7 @@ def main():
     parser.add_argument("--status-file", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    set_stats_window(args.week)
     root = args.root.resolve()
     files = ensure_files(args.season, root, args.cache)
     cache = args.cache or cache_dir(root)
