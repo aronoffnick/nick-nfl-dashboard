@@ -605,7 +605,7 @@ class PayloadTests(unittest.TestCase):
         self.assertEqual(diggs["rank"], 107)
         self.assertEqual(lab["games"]["WSH-MIN"]["homeOffense"]["players"]["wrDeep"]["primaryCorner"]["name"], "Trey Amos")
         self.assertEqual(lab["games"]["WSH-MIN"]["homeOffense"]["players"]["wrMid"]["primaryCorner"]["name"], "Amik Robertson")
-        self.assertEqual(lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]["name"], "James Pierre")
+        self.assertIsNone(lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"])
         self.assertIn("IND", shadow)
         self.assertNotIn("MIN", shadow)
 
