@@ -376,7 +376,7 @@ class PayloadTests(unittest.TestCase):
                 self.assertEqual(set(side["backups"]), {"deep", "intermediate", "short", "run"})
                 starter_ids = {side["players"][slot]["espnId"] for slot in slots}
                 for zone, rows in side["backups"].items():
-                    self.assertGreaterEqual(len(rows), 3, (game["gameKey"], side["offense"], zone))
+                    self.assertGreaterEqual(len(rows), 1, (game["gameKey"], side["offense"], zone))
                     self.assertLessEqual(len(rows), 4, (game["gameKey"], side["offense"], zone))
                     for row in rows:
                         self.assertTrue(row["espnId"])

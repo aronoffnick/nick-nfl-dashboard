@@ -1552,7 +1552,7 @@ def build_payload(
     payload = attach_v3(payload, v3_sources if v3_sources is not None else load_v3_sources())
     payload = attach_v31(
         payload,
-        v31_sources if v31_sources is not None else load_edgehalla_sources(),
+        v31_sources if v31_sources is not None else load_edgehalla_sources(week=week),
         availability=availability_index(status, roster),
     )
     assert_no_bad_numbers(payload)
@@ -1564,6 +1564,7 @@ def load_edgehalla_sources(
     now: datetime | None = None,
     fixture_dir: Path | None = None,
     fixture_fallback: bool = True,
+    week: int | None = None,
 ) -> dict:
     """Load Edgehalla WR/CB sources for the prop-zone generator.
 
@@ -1578,6 +1579,7 @@ def load_edgehalla_sources(
         "now": now,
         "fixture_dir": fixture_dir,
         "fixture_fallback": fixture_fallback,
+        "week": week,
     }
     if fetcher is not None:
         kwargs["fetcher"] = fetcher

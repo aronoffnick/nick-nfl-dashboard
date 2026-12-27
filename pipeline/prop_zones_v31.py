@@ -406,6 +406,10 @@ def available_matchup(matchup: dict | None, defense: str | None, availability: d
     """Keep the first listed Edgehalla CB who is not Out/IR/Doubtful. Else None."""
     if not matchup:
         return None
+    opponent = canon_team(matchup.get("opponent"))
+    wanted = canon_team(defense)
+    if opponent and wanted and opponent != wanted:
+        return None
     corners = list(matchup.get("likelyCorners") or [])
     if not corners and matchup.get("likelyCornerName"):
         corners = [{
@@ -577,11 +581,17 @@ def load_edgehalla_fixtures(fixture_dir: Path | None = None) -> dict | None:
     }
 
 
+def fixture_week_number(label: str | None) -> int | None:
+    match = re.search(r"Week\s+(\d+)", str(label or ""), re.I)
+    return int(match.group(1)) if match else None
+
+
 def load_v31_sources(
     fetcher=fetch_html,
     now: datetime | None = None,
     fixture_dir: Path | None = None,
     fixture_fallback: bool = True,
+    week: int | None = None,
 ) -> dict:
     attempted_at = _iso_utc(now)
     matchups = {"updatedLabel": None, "rows": [], "matchupRows": 0}
@@ -614,7 +624,15 @@ def load_v31_sources(
     fetched_at: str | None = attempted_at if ok else None
     if not ok and fixture_fallback:
         fixtures = load_edgehalla_fixtures(fixture_dir)
-        if fixtures:
+        fixture_week = fixture_week_number((fixtures or {}).get("matchups", {}).get("updatedLabel"))
+        if fixtures and week is not None and fixture_week != int(week):
+            print(
+                f"warning: Edgehalla live fetch failed; Week {fixture_week} fixtures do not match Week {week}. "
+                "Leaving likely cornerbacks unavailable."
+            )
+            matchups = {"updatedLabel": None, "rows": [], "matchupRows": 0}
+            corners = {"updatedLabel": None, "rows": [], "cornerbackRows": 0, "teamCount": 0}
+        elif fixtures:
             matchups = fixtures["matchups"]
             corners = fixtures["corners"]
             fallback = True

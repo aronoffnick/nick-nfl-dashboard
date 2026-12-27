@@ -231,6 +231,9 @@ test('live status removes a newly ruled-out starter and Week 17 play art can be 
   const bal = findGame(week17, 'BAL-CIN')
   assert.ok(bal)
   assert.equal(findSide(bal, 'BAL').players.length >= 5, true)
+  const week17Chase = week17Zones.matchupLab.games['BAL-CIN'].homeOffense.players.wrDeep
+  assert.equal(week17Chase.name, "Ja'Marr Chase")
+  assert.equal(week17Chase.primaryCorner, null)
   assert.equal(week17Coverage.games['WAS-JAX'] != null, true)
   assert.ok(findGame(week17, 'WSH-JAX'))
 })

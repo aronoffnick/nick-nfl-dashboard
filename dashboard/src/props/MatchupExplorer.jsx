@@ -3,7 +3,7 @@ import { bundledHistory } from '../data/historyFile.js'
 import { getRosters } from './data.js'
 import { bindHistoryPlayers } from './bindHistory.js'
 import { findTdGame } from './tdRiskBoard.js'
-import { fileForWeek } from '../data/weekFiles.js'
+import { fileForWeek, subscribeWeekFiles } from '../data/weekFiles.js'
 import { frozenPick, lookupBoardGame, officialPickText, scoreOutputLabel, winnerOutputLabel, winnerProbText } from '../boardFile.js'
 import { valid, historyFor, sides, positionOf, sampleRows, isSeasonWindow } from './model.js'
 import AccuracyNote from './AccuracyNote.jsx'
@@ -66,13 +66,18 @@ function ProjectionFilters({title,items,selected,onToggle}){
   return <fieldset className="projection-filter-group"><legend>{title}</legend>{items.map(([key,name])=><label key={key}><input type="checkbox" checked={selected.includes(key)} onChange={()=>onToggle(key)}/>{name}</label>)}</fieldset>
 }
 function MatchupLabPanel({ week, away, home }) {
+  const [, setTick] = useState(0)
+  useEffect(() => subscribeWeekFiles(() => setTick(value => value + 1)), [])
+  const lab = fileForWeek('propZones', week)
   const [classicOn, setClassicOn] = useState(false)
+  const playArtReady = lab.matched
+  const showClassic = classicOn || (!lab.loading && !playArtReady)
   return <>
     <div className="play-art-preview-switch" role="group" aria-label="Matchup Lab view">
-      <button type="button" aria-pressed={!classicOn} onClick={() => setClassicOn(false)}>Play art</button>
-      <button type="button" aria-pressed={classicOn} onClick={() => setClassicOn(true)}>Classic view</button>
+      <button type="button" aria-pressed={!showClassic} disabled={!playArtReady} onClick={() => setClassicOn(false)}>Play art</button>
+      <button type="button" aria-pressed={showClassic} onClick={() => setClassicOn(true)}>Classic view</button>
     </div>
-    {classicOn
+    {showClassic
       ? <FieldZoneHeatMap week={week} away={away} home={home} />
       : <PlayArtPreview week={week} away={away} home={home} />}
   </>
