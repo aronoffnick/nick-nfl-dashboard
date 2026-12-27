@@ -16,7 +16,7 @@
       "td-riskscale-wk16.json"
     ],
     "note": "Each quote is copied from the saved week files named here. This build does not fetch a sportsbook. asOf is the timestamp already stored on that saved price.",
-    "count": 353
+    "count": 352
   },
   "games": [
     {
@@ -15256,77 +15256,6 @@
       "kickoffEt": "Sun Dec 27, 1:00 PM ET"
     },
     {
-      "espnId": "15864",
-      "gsisId": "00-0030565",
-      "name": "Geno Smith",
-      "team": "NYJ",
-      "pos": "QB",
-      "gameId": "401873151",
-      "opp": "NE",
-      "tier": "QB",
-      "gamesPlayed": 14,
-      "starter": true,
-      "qbNotPrimary": false,
-      "qbUncertain": false,
-      "status": {
-        "state": "questionable",
-        "label": "Questionable"
-      },
-      "snap": {
-        "last3": null,
-        "season": null
-      },
-      "usage": {
-        "last3": {
-          "targetsPg": 0,
-          "carriesPg": 2.33,
-          "rzPg": 0
-        },
-        "season": {
-          "targetsPg": 0,
-          "carriesPg": 2.29,
-          "rzPg": 0
-        }
-      },
-      "baseline": {
-        "rushYds": {
-          "mu0": 5.79,
-          "sigma": 11.0579
-        },
-        "passYds": {
-          "mu0": 219.79,
-          "sigma": 62.3337
-        }
-      },
-      "tdShare": 0.0033,
-      "priorTdShare": 0.05002464268112371,
-      "coverage": null,
-      "defense": {
-        "factors": {
-          "rushYds": 0.92,
-          "rec": null,
-          "recYds": null,
-          "passYds": 1.02,
-          "td": 0.79
-        },
-        "coverage": {
-          "man": 0.2671,
-          "zone": 0.7329,
-          "stale": true
-        }
-      },
-      "vacated": {
-        "deltaTargetsPg": 0.0,
-        "deltaCarriesPg": 0.0,
-        "deltaRzPg": 0.0,
-        "outPlayers": []
-      },
-      "impliedPts": 22.0,
-      "impliedSource": "market",
-      "kickoffUtc": "2026-12-27T18:00Z",
-      "kickoffEt": "Sun Dec 27, 1:00 PM ET"
-    },
-    {
       "espnId": "4569618",
       "gsisId": "00-0037740",
       "name": "Garrett Wilson",
@@ -29439,21 +29368,6 @@
       "price": 1900,
       "book": "DraftKings",
       "bookKey": "draftkings",
-      "asOf": "Dec 27, 1:01 PM ET",
-      "source": "pipeline",
-      "sourceFile": "td-riskscale-wk16.json",
-      "sourceGame": "NE@NYJ",
-      "oppositePrice": null
-    },
-    {
-      "espnId": "15864",
-      "market": "atd",
-      "threshold": null,
-      "lineType": "plus",
-      "side": "over",
-      "price": 1500,
-      "book": "Fanatics",
-      "bookKey": "fanatics",
       "asOf": "Dec 27, 1:01 PM ET",
       "source": "pipeline",
       "sourceFile": "td-riskscale-wk16.json",
