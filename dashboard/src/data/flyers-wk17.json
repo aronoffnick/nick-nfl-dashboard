@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "season": 2026,
   "week": 17,
-  "generatedAt": "2026-12-27T04:27:32.798Z",
+  "generatedAt": "2026-12-27T14:35:56.193Z",
   "disclaimer": "Model estimates for research and entertainment, not advice. Prices are static snapshots from regulated US sportsbooks, not live quotes. Nothing here places a bet.",
   "config": {
     "version": "fly-1",
@@ -48,9 +48,9 @@
   "state": "unpriced",
   "counts": {
     "shown": 0,
-    "droppedNoPrice": 369,
+    "droppedNoPrice": 367,
     "droppedStale": 0,
-    "modelOnly": 369
+    "modelOnly": 367
   },
   "rows": [],
   "modelOnly": [
@@ -340,6 +340,63 @@
       "inTop10AtFreeze": false
     },
     {
+      "id": "wk17:401873169:4723086:td2:null",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4723086",
+      "name": "Colston Loveland",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "TE",
+      "tier": "TE1",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1750,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.054,
+      "mktP": 0.054,
+      "pModel": 0.054,
+      "fairP": 0.054,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 91.7,
+        "V": 63.9,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 57.4,
+      "tierGrade": "B",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "DET give up +35% TDs to TEs vs avg",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~0.8 touches/g (+26%)",
+        "CHI implied 28 pts"
+      ],
+      "rank": 6,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
       "id": "wk17:401873171:4429059:atd:null",
       "gameId": "401873171",
       "kickoffUtc": "2027-01-05T01:15Z",
@@ -390,63 +447,6 @@
       "drivers": [
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~6.6 touches/g (+43%)",
         "GB give up +35% TDs to RBs vs avg",
-        "Snaps 50"
-      ],
-      "rank": 6,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4723086:td2:null",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4723086",
-      "name": "Colston Loveland",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "TE",
-      "tier": "TE1",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1877,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0506,
-      "mktP": 0.0506,
-      "pModel": 0.0506,
-      "fairP": 0.0506,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 91.7,
-        "V": 46.2,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 54,
-      "tierGrade": "B",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "DET give up +35% TDs to TEs vs avg",
-        "CHI implied 28 pts",
         "Snaps 50"
       ],
       "rank": 7,
@@ -568,6 +568,234 @@
       "inTop10AtFreeze": false
     },
     {
+      "id": "wk17:401873169:4259545:rec:6",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4259545",
+      "name": "D'Andre Swift",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "rec",
+      "threshold": 6,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 545,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1551,
+      "mktP": 0.1551,
+      "pModel": 0.1551,
+      "fairP": 0.1551,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 53.3,
+        "V": 62.6,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.6
+      },
+      "roleCertainty": 0.95,
+      "score": 49.9,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~0.6 targets/g (+25%)",
+        "CHI implied 28 pts",
+        "DET give up +12% receptions to RBs vs avg"
+      ],
+      "rank": 10,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:2973405:rec:8",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "2973405",
+      "name": "Kalif Raymond",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR3",
+      "market": "rec",
+      "threshold": 8,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1774,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0533,
+      "mktP": 0.0533,
+      "pModel": 0.0533,
+      "fairP": 0.0533,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 58.3,
+        "V": 50.6,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 48.5,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "DET give up +15% receptions to WRs vs avg",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~1.1 targets/g (+20%)"
+      ],
+      "rank": 11,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4685278:rec:8",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4685278",
+      "name": "Luther Burden III",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "rec",
+      "threshold": 8,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 286,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.2591,
+      "mktP": 0.2591,
+      "pModel": 0.2591,
+      "fairP": 0.2591,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 58.3,
+        "V": 50.5,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 48.5,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "DET give up +15% receptions to WRs vs avg",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~1.1 targets/g (+20%)"
+      ],
+      "rank": 12,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4431299:rec:8",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4431299",
+      "name": "Rome Odunze",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "rec",
+      "threshold": 8,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 655,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1324,
+      "mktP": 0.1324,
+      "pModel": 0.1324,
+      "fairP": 0.1324,
+      "edgePp": 0,
+      "evPct": -0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 58.3,
+        "V": 50.5,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.1
+      },
+      "roleCertainty": 0.95,
+      "score": 48.4,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "DET give up +15% receptions to WRs vs avg",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~0.9 targets/g (+20%)"
+      ],
+      "rank": 13,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
       "id": "wk17:401873165:4595348:td2:null",
       "gameId": "401873165",
       "kickoffUtc": "2027-01-03T18:00Z",
@@ -619,7 +847,7 @@
         "NYG implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 10,
+      "rank": 14,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -676,7 +904,7 @@
         "NO give up +12% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 11,
+      "rank": 15,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -732,7 +960,7 @@
         "1 WR out (Carnell Tate) frees ~2.9 targets/g (+40%)",
         "Snaps 50"
       ],
-      "rank": 12,
+      "rank": 16,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -789,7 +1017,64 @@
         "SF implied 31.5 pts",
         "Snaps 50"
       ],
-      "rank": 13,
+      "rank": 17,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4259545:rushYds:100",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4259545",
+      "name": "D'Andre Swift",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "RB",
+      "tier": "RB1",
+      "market": "rushYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 769,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1151,
+      "mktP": 0.1151,
+      "pModel": 0.1151,
+      "fairP": 0.1151,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 0,
+        "V": 100,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.4
+      },
+      "roleCertainty": 0.95,
+      "score": 46.8,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~18.7 carries/g (+140…",
+        "CHI implied 28 pts",
+        "Snaps 50"
+      ],
+      "rank": 18,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -845,7 +1130,7 @@
         "2 TE out (Michael Mayer, Deven Thompkins) frees ~1 touches/g (+22%)",
         "LV implied 24.3 pts"
       ],
-      "rank": 14,
+      "rank": 19,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -902,7 +1187,7 @@
         "1 WR out (Carnell Tate) frees ~1 targets/g (+26%)",
         "Snaps 50"
       ],
-      "rank": 15,
+      "rank": 20,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -959,7 +1244,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 16,
+      "rank": 21,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1015,7 +1300,64 @@
         "2 TE out (Michael Mayer, Deven Thompkins) frees ~0.8 touches/g (+21%)",
         "LV implied 24.3 pts"
       ],
-      "rank": 17,
+      "rank": 22,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4685278:td2:null",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4685278",
+      "name": "Luther Burden III",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1079,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0848,
+      "mktP": 0.0848,
+      "pModel": 0.0848,
+      "fairP": 0.0848,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 43.3,
+        "V": 50.5,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.4
+      },
+      "roleCertainty": 0.95,
+      "score": 45.7,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~1.1 touches/g (+20%)",
+        "Snaps 50"
+      ],
+      "rank": 23,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1071,7 +1413,64 @@
         "NYG implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 18,
+      "rank": 24,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4431299:td2:null",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4431299",
+      "name": "Rome Odunze",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "td2",
+      "threshold": null,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 1079,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.0848,
+      "mktP": 0.0848,
+      "pModel": 0.0848,
+      "fairP": 0.0848,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 43.3,
+        "V": 50.5,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.3
+      },
+      "roleCertainty": 0.95,
+      "score": 45.7,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~0.9 touches/g (+20%)",
+        "Snaps 50"
+      ],
+      "rank": 25,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1128,7 +1527,7 @@
         "GB give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 19,
+      "rank": 26,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1185,12 +1584,12 @@
         "GB give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 20,
+      "rank": 27,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
     {
-      "id": "wk17:401873169:2973405:rec:8",
+      "id": "wk17:401873169:2973405:atd:null",
       "gameId": "401873169",
       "kickoffUtc": "2027-01-03T21:25Z",
       "kickoffEt": "Sun Jan 3, 4:25 PM ET",
@@ -1200,140 +1599,26 @@
       "opp": "DET",
       "pos": "WR",
       "tier": "WR3",
-      "market": "rec",
-      "threshold": 8,
+      "market": "atd",
+      "threshold": null,
       "lineType": "plus",
       "pushAt": null,
-      "price": 2129,
+      "price": 543,
       "book": "Model",
       "bookKey": null,
       "priceAsOf": null,
       "priceAsOfEt": null,
       "books": [],
-      "impBook": 0.0449,
-      "mktP": 0.0449,
-      "pModel": 0.0449,
-      "fairP": 0.0449,
+      "impBook": 0.1556,
+      "mktP": 0.1556,
+      "pModel": 0.1556,
+      "fairP": 0.1556,
       "edgePp": 0,
-      "evPct": 0,
+      "evPct": 0.1,
       "modelGapPp": 0,
       "components": {
-        "M": 58.3,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 45.3,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "DET give up +15% receptions to WRs vs avg",
-        "Snaps 50"
-      ],
-      "rank": 21,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4685278:rec:8",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4685278",
-      "name": "Luther Burden III",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "rec",
-      "threshold": 8,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 336,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.2294,
-      "mktP": 0.2294,
-      "pModel": 0.2294,
-      "fairP": 0.2294,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 58.3,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.5
-      },
-      "roleCertainty": 0.95,
-      "score": 45.3,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "DET give up +15% receptions to WRs vs avg",
-        "Snaps 50"
-      ],
-      "rank": 22,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4259545:rec:6",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4259545",
-      "name": "D'Andre Swift",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "rec",
-      "threshold": 6,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 666,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1306,
-      "mktP": 0.1306,
-      "pModel": 0.1306,
-      "fairP": 0.1306,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 53.3,
-        "V": 37.9,
+        "M": 43.3,
+        "V": 47.7,
         "S": 50,
         "T": 78.6,
         "P": 33.5
@@ -1353,67 +1638,9 @@
       "frozen": false,
       "drivers": [
         "CHI implied 28 pts",
-        "DET give up +12% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 23,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4431299:rec:8",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4431299",
-      "name": "Rome Odunze",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "rec",
-      "threshold": 8,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 775,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1142,
-      "mktP": 0.1142,
-      "pModel": 0.1142,
-      "fairP": 0.1142,
-      "edgePp": 0,
-      "evPct": -0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 58.3,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.2
-      },
-      "roleCertainty": 0.95,
-      "score": 45.2,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "DET give up +15% receptions to WRs vs avg",
-        "Snaps 50"
-      ],
-      "rank": 24,
+      "rank": 28,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1470,7 +1697,7 @@
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~2.4 touches/g (+31%)",
         "Snaps 50"
       ],
-      "rank": 25,
+      "rank": 29,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1527,7 +1754,7 @@
         "1 WR out (Carnell Tate) frees ~1 targets/g (+26%)",
         "Snaps 50"
       ],
-      "rank": 26,
+      "rank": 30,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1583,7 +1810,7 @@
         "LV implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 27,
+      "rank": 31,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1640,7 +1867,7 @@
         "DAL implied 27.5 pts",
         "Snaps 50"
       ],
-      "rank": 28,
+      "rank": 32,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1697,7 +1924,7 @@
         "DAL implied 27.5 pts",
         "Snaps 50"
       ],
-      "rank": 29,
+      "rank": 33,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1753,7 +1980,121 @@
         "CIN implied 28.8 pts",
         "Snaps 50"
       ],
-      "rank": 30,
+      "rank": 34,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4685278:recYds:100",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4685278",
+      "name": "Luther Burden III",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR1",
+      "market": "recYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 471,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.1753,
+      "mktP": 0.1753,
+      "pModel": 0.1753,
+      "fairP": 0.1753,
+      "edgePp": 0,
+      "evPct": 0.1,
+      "modelGapPp": 0,
+      "components": {
+        "M": 36.7,
+        "V": 50.5,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.6
+      },
+      "roleCertainty": 0.95,
+      "score": 44.5,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~1.1 targets/g (+20%)",
+        "Snaps 50"
+      ],
+      "rank": 35,
+      "rankAtFreeze": null,
+      "inTop10AtFreeze": false
+    },
+    {
+      "id": "wk17:401873169:4431299:recYds:100",
+      "gameId": "401873169",
+      "kickoffUtc": "2027-01-03T21:25Z",
+      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
+      "espnId": "4431299",
+      "name": "Rome Odunze",
+      "team": "CHI",
+      "opp": "DET",
+      "pos": "WR",
+      "tier": "WR2",
+      "market": "recYds",
+      "threshold": 100,
+      "lineType": "plus",
+      "pushAt": null,
+      "price": 391,
+      "book": "Model",
+      "bookKey": null,
+      "priceAsOf": null,
+      "priceAsOfEt": null,
+      "books": [],
+      "impBook": 0.2036,
+      "mktP": 0.2036,
+      "pModel": 0.2036,
+      "fairP": 0.2036,
+      "edgePp": 0,
+      "evPct": 0,
+      "modelGapPp": 0,
+      "components": {
+        "M": 36.7,
+        "V": 50.5,
+        "S": 50,
+        "T": 78.6,
+        "P": 33.2
+      },
+      "roleCertainty": 0.95,
+      "score": 44.4,
+      "tierGrade": "C",
+      "flags": [
+        "cov-stale",
+        "no-snaps",
+        "unpriced",
+        "model-only"
+      ],
+      "status": "Active",
+      "priced": false,
+      "configVersion": "fly-1",
+      "frozen": false,
+      "drivers": [
+        "CHI implied 28 pts",
+        "3 RB out (Kyle Monangai, Stephen Carlson) frees ~0.9 targets/g (+20%)",
+        "Snaps 50"
+      ],
+      "rank": 36,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1809,7 +2150,7 @@
         "3 WR out (Drake London, Bijan Robinson) frees ~3.5 targets/g (+50%)",
         "Snaps 50"
       ],
-      "rank": 31,
+      "rank": 37,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1866,7 +2207,7 @@
         "GB implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 32,
+      "rank": 38,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1922,7 +2263,7 @@
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~2.3 targets/g (+31%)",
         "Snaps 50"
       ],
-      "rank": 33,
+      "rank": 39,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -1978,7 +2319,7 @@
         "CIN give up +30% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 34,
+      "rank": 40,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2035,7 +2376,7 @@
         "DAL implied 27.5 pts",
         "Snaps 50"
       ],
-      "rank": 35,
+      "rank": 41,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2091,7 +2432,7 @@
         "3 WR out (Drake London, Bijan Robinson) frees ~3.7 targets/g (+65%)",
         "Snaps 50"
       ],
-      "rank": 36,
+      "rank": 42,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2148,7 +2489,7 @@
         "DAL implied 27.5 pts",
         "Snaps 50"
       ],
-      "rank": 37,
+      "rank": 43,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2204,119 +2545,7 @@
         "NYG implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 38,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4685278:td2:null",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4685278",
-      "name": "Luther Burden III",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1155,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0797,
-      "mktP": 0.0797,
-      "pModel": 0.0797,
-      "fairP": 0.0797,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 43.3,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 42.4,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 39,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4431299:td2:null",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4431299",
-      "name": "Rome Odunze",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 1155,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0797,
-      "mktP": 0.0797,
-      "pModel": 0.0797,
-      "fairP": 0.0797,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 43.3,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 42.4,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 40,
+      "rank": 44,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2373,63 +2602,7 @@
         "GB give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 41,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:2973405:atd:null",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "2973405",
-      "name": "Kalif Raymond",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR3",
-      "market": "atd",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 564,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1507,
-      "mktP": 0.1507,
-      "pModel": 0.1507,
-      "fairP": 0.1507,
-      "edgePp": 0,
-      "evPct": 0.1,
-      "modelGapPp": 0,
-      "components": {
-        "M": 43.3,
-        "V": 31.7,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.5
-      },
-      "roleCertainty": 0.95,
-      "score": 42.1,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 42,
+      "rank": 45,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2485,7 +2658,7 @@
         "3 WR out (Drake London, Bijan Robinson) frees ~3.7 touches/g (+65%)",
         "Snaps 50"
       ],
-      "rank": 43,
+      "rank": 46,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2541,7 +2714,7 @@
         "3 WR out (Drake London, Bijan Robinson) frees ~2.3 touches/g (+44%)",
         "Snaps 50"
       ],
-      "rank": 44,
+      "rank": 47,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2597,7 +2770,7 @@
         "CIN give up +18% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 45,
+      "rank": 48,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2654,7 +2827,7 @@
         "GB implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 46,
+      "rank": 49,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2711,7 +2884,7 @@
         "GB give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 47,
+      "rank": 50,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2766,7 +2939,7 @@
         "LV give up +35% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 48,
+      "rank": 51,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2821,7 +2994,7 @@
         "LV give up +35% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 49,
+      "rank": 52,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2868,7 +3041,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "n/a",
+      "status": "Active",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -2876,7 +3049,7 @@
         "CIN implied 28.8 pts",
         "Snaps 50"
       ],
-      "rank": 50,
+      "rank": 53,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2933,7 +3106,7 @@
         "PHI give up +14% rush yds to QBs vs avg",
         "Snaps 50"
       ],
-      "rank": 51,
+      "rank": 54,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -2990,7 +3163,7 @@
         "PHI give up +14% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 52,
+      "rank": 55,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3046,7 +3219,7 @@
         "DAL implied 27.5 pts",
         "Snaps 50"
       ],
-      "rank": 53,
+      "rank": 56,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3103,119 +3276,7 @@
         "NO give up +17% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 54,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4685278:recYds:100",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4685278",
-      "name": "Luther Burden III",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR1",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 541,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.156,
-      "mktP": 0.156,
-      "pModel": 0.156,
-      "fairP": 0.156,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 36.7,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 41.2,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 55,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4431299:recYds:100",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4431299",
-      "name": "Rome Odunze",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "WR",
-      "tier": "WR2",
-      "market": "recYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 456,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1798,
-      "mktP": 0.1798,
-      "pModel": 0.1798,
-      "fairP": 0.1798,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 36.7,
-        "V": 33.6,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 41.2,
-      "tierGrade": "C",
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 56,
+      "rank": 57,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3272,7 +3333,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 57,
+      "rank": 58,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3328,7 +3389,7 @@
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~1.7 targets/g (+24%)",
         "Snaps 50"
       ],
-      "rank": 58,
+      "rank": 59,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3375,7 +3436,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "n/a",
+      "status": "Active",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -3383,7 +3444,7 @@
         "CIN implied 28.8 pts",
         "Snaps 50"
       ],
-      "rank": 59,
+      "rank": 60,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3439,7 +3500,7 @@
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~1.7 targets/g (+24%)",
         "Snaps 50"
       ],
-      "rank": 60,
+      "rank": 61,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3494,7 +3555,7 @@
         "LV give up +35% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 61,
+      "rank": 62,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3549,7 +3610,7 @@
         "LV give up +35% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 62,
+      "rank": 63,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3604,7 +3665,7 @@
         "LV give up +35% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 63,
+      "rank": 64,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3661,7 +3722,7 @@
         "MIA give up +10% rec yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 64,
+      "rank": 65,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3718,7 +3779,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 65,
+      "rank": 66,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3774,7 +3835,7 @@
         "GB implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 66,
+      "rank": 67,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3830,7 +3891,7 @@
         "TEN give up +23% rec yds to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 67,
+      "rank": 68,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3886,7 +3947,7 @@
         "LV implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 68,
+      "rank": 69,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3942,7 +4003,7 @@
         "TEN give up +21% receptions to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 69,
+      "rank": 70,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -3998,7 +4059,7 @@
         "TEN give up +21% receptions to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 70,
+      "rank": 71,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4055,7 +4116,7 @@
         "WAS give up +11% rec yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 71,
+      "rank": 72,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4112,7 +4173,7 @@
         "WAS give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 72,
+      "rank": 73,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4169,7 +4230,7 @@
         "WAS give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 73,
+      "rank": 74,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4226,7 +4287,7 @@
         "DAL implied 27.5 pts",
         "Snaps 50"
       ],
-      "rank": 74,
+      "rank": 75,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4282,7 +4343,7 @@
         "4 RB out (Saquon Barkley, Will Shipley) frees ~1.7 touches/g (+28%)",
         "Snaps 50"
       ],
-      "rank": 75,
+      "rank": 76,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4339,7 +4400,7 @@
         "WAS give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 76,
+      "rank": 77,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4396,7 +4457,7 @@
         "KC implied 26.5 pts",
         "Snaps 50"
       ],
-      "rank": 77,
+      "rank": 78,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4453,7 +4514,7 @@
         "KC implied 26.5 pts",
         "Snaps 50"
       ],
-      "rank": 78,
+      "rank": 79,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4510,7 +4571,7 @@
         "WAS give up +10% receptions to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 79,
+      "rank": 80,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4566,7 +4627,7 @@
         "CIN give up +12% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 80,
+      "rank": 81,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4623,7 +4684,7 @@
         "WAS give up +10% receptions to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 81,
+      "rank": 82,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4680,7 +4741,7 @@
         "NO give up +35% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 82,
+      "rank": 83,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4736,7 +4797,7 @@
         "BUF implied 31 pts",
         "Snaps 50"
       ],
-      "rank": 83,
+      "rank": 84,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4792,7 +4853,7 @@
         "BUF implied 31 pts",
         "Snaps 50"
       ],
-      "rank": 84,
+      "rank": 85,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4848,7 +4909,7 @@
         "SEA implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 85,
+      "rank": 86,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4903,7 +4964,7 @@
         "NYG implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 86,
+      "rank": 87,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -4959,7 +5020,7 @@
         "TEN give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 87,
+      "rank": 88,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5014,7 +5075,7 @@
         "IND give up +35% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 88,
+      "rank": 89,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5070,7 +5131,7 @@
         "BUF implied 31 pts",
         "Snaps 50"
       ],
-      "rank": 89,
+      "rank": 90,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5126,7 +5187,7 @@
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~1.7 targets/g (+24%)",
         "Snaps 50"
       ],
-      "rank": 90,
+      "rank": 91,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5182,7 +5243,7 @@
         "BUF implied 31 pts",
         "Snaps 50"
       ],
-      "rank": 91,
+      "rank": 92,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5237,7 +5298,7 @@
         "NYG implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 92,
+      "rank": 93,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5293,7 +5354,7 @@
         "GB implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 93,
+      "rank": 94,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5349,7 +5410,7 @@
         "TEN give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 94,
+      "rank": 95,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5404,7 +5465,7 @@
         "NYJ give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 95,
+      "rank": 96,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5460,7 +5521,7 @@
         "GB implied 25.5 pts",
         "Snaps 50"
       ],
-      "rank": 96,
+      "rank": 97,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5516,7 +5577,7 @@
         "BUF implied 31 pts",
         "Snaps 50"
       ],
-      "rank": 97,
+      "rank": 98,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5573,7 +5634,7 @@
         "SF implied 31.5 pts",
         "Snaps 50"
       ],
-      "rank": 98,
+      "rank": 99,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5628,7 +5689,7 @@
         "NYJ give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 99,
+      "rank": 100,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5683,7 +5744,7 @@
         "LV implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 100,
+      "rank": 101,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5739,7 +5800,7 @@
         "TEN give up +23% rec yds to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 101,
+      "rank": 102,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5796,7 +5857,7 @@
         "LAC give up +10% TDs to QBs vs avg",
         "Snaps 50"
       ],
-      "rank": 102,
+      "rank": 103,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5852,7 +5913,7 @@
         "TB give up +23% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 103,
+      "rank": 104,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5908,7 +5969,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 104,
+      "rank": 105,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -5964,7 +6025,7 @@
         "LV implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 105,
+      "rank": 106,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6020,7 +6081,7 @@
         "3 TE out (Marlin Klein, Jawhar Jordan) frees ~1.4 targets/g (+27%)",
         "Snaps 50"
       ],
-      "rank": 106,
+      "rank": 107,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6076,7 +6137,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 107,
+      "rank": 108,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6132,7 +6193,7 @@
         "4 RB out (Saquon Barkley, Will Shipley) frees ~1.3 touches/g (+23%)",
         "Snaps 50"
       ],
-      "rank": 108,
+      "rank": 109,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6188,7 +6249,7 @@
         "4 RB out (Saquon Barkley, Will Shipley) frees ~1.3 targets/g (+23%)",
         "Snaps 50"
       ],
-      "rank": 109,
+      "rank": 110,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6244,7 +6305,7 @@
         "SEA implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 110,
+      "rank": 111,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6300,7 +6361,7 @@
         "Weak: Fair 22.4% vs 22.4% implied at +346 Model",
         "Weak: 2 WR out (Rashod Bateman, Devontez Walker) frees ~1.7 targets/g…"
       ],
-      "rank": 111,
+      "rank": 112,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6355,7 +6416,7 @@
         "CIN implied 28.8 pts",
         "Snaps 50"
       ],
-      "rank": 112,
+      "rank": 113,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6411,7 +6472,7 @@
         "ATL give up +33% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 113,
+      "rank": 114,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6469,7 +6530,7 @@
         "MIA give up +10% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 114,
+      "rank": 115,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6527,7 +6588,7 @@
         "MIA give up +10% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 115,
+      "rank": 116,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6583,7 +6644,7 @@
         "Weak: Fair 11.7% vs 11.7% implied at +756 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 116,
+      "rank": 117,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6640,7 +6701,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 117,
+      "rank": 118,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6695,7 +6756,7 @@
         "NYG implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 118,
+      "rank": 119,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6750,7 +6811,7 @@
         "LV give up +21% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 119,
+      "rank": 120,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6806,7 +6867,7 @@
         "Weak: Fair 14.7% vs 14.7% implied at +581 Model",
         "Weak: Matchup 45"
       ],
-      "rank": 120,
+      "rank": 121,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6861,7 +6922,7 @@
         "LV give up +10% rec yds to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 121,
+      "rank": 122,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -6915,62 +6976,6 @@
       "frozen": false,
       "drivers": [
         "DAL implied 27.5 pts",
-        "Snaps 50"
-      ],
-      "rank": 122,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4259545:rushYds:100",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4259545",
-      "name": "D'Andre Swift",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "RB",
-      "tier": "RB1",
-      "market": "rushYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 2143,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.0446,
-      "mktP": 0.0446,
-      "pModel": 0.0446,
-      "fairP": 0.0446,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 0,
-        "V": 31.1,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.3
-      },
-      "roleCertainty": 0.95,
-      "score": 33.7,
-      "tierGrade": null,
-      "flags": [
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Active",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
         "Snaps 50"
       ],
       "rank": 123,
@@ -10227,63 +10232,6 @@
       "inTop10AtFreeze": false
     },
     {
-      "id": "wk17:401873169:4608686:td2:null",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4608686",
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "RB",
-      "tier": "RB2",
-      "market": "td2",
-      "threshold": null,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 505,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1653,
-      "mktP": 0.1653,
-      "pModel": 0.1653,
-      "fairP": 0.1653,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 26.7,
-        "V": 45.3,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.4
-      },
-      "roleCertainty": 0.69,
-      "score": 30,
-      "tierGrade": null,
-      "flags": [
-        "Q",
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Questionable",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 182,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
       "id": "wk17:401873157:3046439:atd:null",
       "gameId": "401873157",
       "kickoffUtc": "2027-01-04T01:20Z",
@@ -10335,7 +10283,7 @@
         "DEN give up +29% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 183,
+      "rank": 182,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10391,7 +10339,7 @@
         "SEA implied 25 pts",
         "Snaps 50"
       ],
-      "rank": 184,
+      "rank": 183,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10447,7 +10395,7 @@
         "ATL give up +33% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 185,
+      "rank": 184,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10504,7 +10452,7 @@
         "WAS give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 186,
+      "rank": 185,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10560,7 +10508,7 @@
         "Weak: Fair 13.8% vs 13.8% implied at +624 Model",
         "Weak: Matchup 40"
       ],
-      "rank": 187,
+      "rank": 186,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10615,7 +10563,7 @@
         "Weak: Fair 26.2% vs 26.2% implied at +281 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 188,
+      "rank": 187,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10670,7 +10618,7 @@
         "Weak: Fair 9.5% vs 9.5% implied at +951 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 189,
+      "rank": 188,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10726,7 +10674,7 @@
         "Weak: Fair 23.6% vs 23.6% implied at +323 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 190,
+      "rank": 189,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10782,7 +10730,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 191,
+      "rank": 190,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10838,7 +10786,7 @@
         "Weak: Fair 21.3% vs 21.3% implied at +369 Model",
         "Weak: Matchup 43.3"
       ],
-      "rank": 192,
+      "rank": 191,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10894,7 +10842,7 @@
         "Weak: Fair 9.6% vs 9.6% implied at +939 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 193,
+      "rank": 192,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -10949,7 +10897,7 @@
         "Weak: Fair 6.1% vs 6.1% implied at +1539 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 194,
+      "rank": 193,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11005,7 +10953,7 @@
         "KC implied 26.5 pts",
         "Snaps 50"
       ],
-      "rank": 195,
+      "rank": 194,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11061,7 +11009,7 @@
         "Weak: Fair 22.5% vs 22.5% implied at +344 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 196,
+      "rank": 195,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11116,7 +11064,7 @@
         "LV give up +21% TDs to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 197,
+      "rank": 196,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11172,7 +11120,7 @@
         "Weak: Fair 4.2% vs 4.2% implied at +2257 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 198,
+      "rank": 197,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11227,7 +11175,7 @@
         "Weak: Fair 6.8% vs 6.8% implied at +1377 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 199,
+      "rank": 198,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11283,7 +11231,7 @@
         "Weak: Fair 17% vs 17% implied at +489 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 200,
+      "rank": 199,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11339,7 +11287,7 @@
         "ATL give up +12% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 201,
+      "rank": 200,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11394,7 +11342,7 @@
         "Weak: Fair 24.9% vs 24.9% implied at +302 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 202,
+      "rank": 201,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11450,7 +11398,7 @@
         "BUF give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 203,
+      "rank": 202,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11506,7 +11454,7 @@
         "TB give up +16% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 204,
+      "rank": 203,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11561,7 +11509,7 @@
         "LV implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 205,
+      "rank": 204,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11617,7 +11565,7 @@
         "Weak: Fair 4.4% vs 4.4% implied at +2198 Model",
         "Weak: 1 TE out (Pat Freiermuth) frees ~0.5 targets/g (+19%)"
       ],
-      "rank": 206,
+      "rank": 205,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11673,7 +11621,7 @@
         "CLE give up +23% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 207,
+      "rank": 206,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11729,7 +11677,7 @@
         "BUF give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 208,
+      "rank": 207,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11785,7 +11733,7 @@
         "1 WR out (Carnell Tate) frees ~0.7 touches/g (+26%)",
         "Snaps 50"
       ],
-      "rank": 209,
+      "rank": 208,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11841,7 +11789,7 @@
         "Weak: Fair 15.2% vs 15.2% implied at +556 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 210,
+      "rank": 209,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11897,7 +11845,7 @@
         "BUF give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 211,
+      "rank": 210,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -11953,7 +11901,7 @@
         "ATL give up +10% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 212,
+      "rank": 211,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12009,7 +11957,7 @@
         "4 RB out (Saquon Barkley, Will Shipley) frees ~0.6 targets/g (+23%)",
         "Snaps 50"
       ],
-      "rank": 213,
+      "rank": 212,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12065,7 +12013,7 @@
         "NE give up +18% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 214,
+      "rank": 213,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12121,7 +12069,7 @@
         "Weak: Fair 20.1% vs 20.1% implied at +397 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 215,
+      "rank": 214,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12177,7 +12125,7 @@
         "Weak: Fair 14.8% vs 14.8% implied at +578 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 216,
+      "rank": 215,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12233,7 +12181,7 @@
         "Weak: Fair 9% vs 9% implied at +1013 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 217,
+      "rank": 216,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12289,7 +12237,7 @@
         "CHI implied 28 pts",
         "Snaps 50"
       ],
-      "rank": 218,
+      "rank": 217,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12345,7 +12293,7 @@
         "Weak: Fair 6.8% vs 6.8% implied at +1383 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 219,
+      "rank": 218,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12401,7 +12349,7 @@
         "Weak: Fair 14.2% vs 14.2% implied at +602 Model",
         "Weak: 1 WR out (Tre Harris) frees ~1.3 touches/g (+19%)"
       ],
-      "rank": 220,
+      "rank": 219,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12456,7 +12404,7 @@
         "Weak: Fair 9.6% vs 9.6% implied at +942 Model",
         "Weak: Matchup 40"
       ],
-      "rank": 221,
+      "rank": 220,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12513,7 +12461,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 222,
+      "rank": 221,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12569,7 +12517,7 @@
         "Weak: Fair 5.1% vs 5.1% implied at +1873 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 223,
+      "rank": 222,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12625,7 +12573,7 @@
         "Weak: Fair 5.7% vs 5.7% implied at +1658 Model",
         "Weak: Matchup 46.7"
       ],
-      "rank": 224,
+      "rank": 223,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12681,7 +12629,7 @@
         "Weak: Fair 7.2% vs 7.2% implied at +1279 Model",
         "Weak: Matchup 46.7"
       ],
-      "rank": 225,
+      "rank": 224,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12736,7 +12684,7 @@
         "Weak: Fair 20.7% vs 20.7% implied at +383 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 226,
+      "rank": 225,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12792,7 +12740,7 @@
         "BUF give up +19% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 227,
+      "rank": 226,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12848,7 +12796,7 @@
         "Weak: Fair 24.7% vs 24.7% implied at +305 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 228,
+      "rank": 227,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12903,7 +12851,7 @@
         "NYJ give up +10% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 229,
+      "rank": 228,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -12959,7 +12907,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 230,
+      "rank": 229,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13015,7 +12963,7 @@
         "Weak: Fair 10.8% vs 10.8% implied at +829 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 231,
+      "rank": 230,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13071,7 +13019,7 @@
         "TB give up +11% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 232,
+      "rank": 231,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13127,7 +13075,7 @@
         "DEN give up +19% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 233,
+      "rank": 232,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13183,7 +13131,7 @@
         "Weak: Fair 12.4% vs 12.4% implied at +705 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 234,
+      "rank": 233,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13239,7 +13187,7 @@
         "DEN give up +29% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 235,
+      "rank": 234,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13295,7 +13243,7 @@
         "Weak: Fair 5.1% vs 5.1% implied at +1865 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 236,
+      "rank": 235,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13351,7 +13299,7 @@
         "DEN give up +18% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 237,
+      "rank": 236,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13407,7 +13355,7 @@
         "Weak: Fair 15.5% vs 15.5% implied at +546 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 238,
+      "rank": 237,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13463,7 +13411,7 @@
         "Weak: Fair 4.6% vs 4.6% implied at +2061 Model",
         "Weak: 1 TE out (Pat Freiermuth) frees ~0.5 targets/g (+19%)"
       ],
-      "rank": 239,
+      "rank": 238,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13519,7 +13467,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 240,
+      "rank": 239,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13574,7 +13522,7 @@
         "Weak: Fair 22.8% vs 22.8% implied at +339 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 241,
+      "rank": 240,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13629,7 +13577,7 @@
         "Weak: Fair 4.9% vs 4.9% implied at +1961 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 242,
+      "rank": 241,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13685,7 +13633,7 @@
         "Weak: Fair 13.2% vs 13.2% implied at +657 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 243,
+      "rank": 242,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13740,7 +13688,7 @@
         "Weak: Fair 8% vs 8% implied at +1145 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 244,
+      "rank": 243,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13795,64 +13743,7 @@
         "LV implied 24.3 pts",
         "Snaps 50"
       ],
-      "rank": 245,
-      "rankAtFreeze": null,
-      "inTop10AtFreeze": false
-    },
-    {
-      "id": "wk17:401873169:4608686:rushYds:100",
-      "gameId": "401873169",
-      "kickoffUtc": "2027-01-03T21:25Z",
-      "kickoffEt": "Sun Jan 3, 4:25 PM ET",
-      "espnId": "4608686",
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "opp": "DET",
-      "pos": "RB",
-      "tier": "RB2",
-      "market": "rushYds",
-      "threshold": 100,
-      "lineType": "plus",
-      "pushAt": null,
-      "price": 695,
-      "book": "Model",
-      "bookKey": null,
-      "priceAsOf": null,
-      "priceAsOfEt": null,
-      "books": [],
-      "impBook": 0.1258,
-      "mktP": 0.1258,
-      "pModel": 0.1258,
-      "fairP": 0.1258,
-      "edgePp": 0,
-      "evPct": 0,
-      "modelGapPp": 0,
-      "components": {
-        "M": 0,
-        "V": 46.7,
-        "S": 50,
-        "T": 78.6,
-        "P": 33.5
-      },
-      "roleCertainty": 0.69,
-      "score": 26.5,
-      "tierGrade": null,
-      "flags": [
-        "Q",
-        "cov-stale",
-        "no-snaps",
-        "unpriced",
-        "model-only"
-      ],
-      "status": "Questionable",
-      "priced": false,
-      "configVersion": "fly-1",
-      "frozen": false,
-      "drivers": [
-        "CHI implied 28 pts",
-        "Snaps 50"
-      ],
-      "rank": 246,
+      "rank": 244,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13908,7 +13799,7 @@
         "Weak: Fair 3% vs 3% implied at +3186 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 247,
+      "rank": 245,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -13964,7 +13855,7 @@
         "1 RB out (Bucky Irving) frees ~1.4 touches/g (+42%)",
         "Snaps 50"
       ],
-      "rank": 248,
+      "rank": 246,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14020,7 +13911,7 @@
         "Weak: Fair 19.7% vs 19.7% implied at +408 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 249,
+      "rank": 247,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14075,7 +13966,7 @@
         "Weak: Fair 9.1% vs 9.1% implied at +998 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 250,
+      "rank": 248,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14131,7 +14022,7 @@
         "KC implied 26.5 pts",
         "Snaps 50"
       ],
-      "rank": 251,
+      "rank": 249,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14187,7 +14078,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 252,
+      "rank": 250,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14243,7 +14134,7 @@
         "Weak: Fair 13% vs 13% implied at +672 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 253,
+      "rank": 251,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14299,7 +14190,7 @@
         "Weak: Fair 5.4% vs 5.4% implied at +1755 Model",
         "Weak: Matchup 41.7"
       ],
-      "rank": 254,
+      "rank": 252,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14355,7 +14246,7 @@
         "Weak: Fair 10.6% vs 10.6% implied at +847 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 255,
+      "rank": 253,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14411,7 +14302,7 @@
         "Weak: Fair 5.7% vs 5.7% implied at +1642 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 256,
+      "rank": 254,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14467,7 +14358,7 @@
         "Weak: Fair 24.9% vs 24.9% implied at +302 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 257,
+      "rank": 255,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14523,7 +14414,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 258,
+      "rank": 256,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14578,7 +14469,7 @@
         "Weak: Fair 3.5% vs 3.5% implied at +2741 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 259,
+      "rank": 257,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14634,7 +14525,7 @@
         "DEN give up +29% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 260,
+      "rank": 258,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14690,7 +14581,7 @@
         "Weak: Fair 14% vs 14% implied at +617 Model",
         "Weak: Matchup 48.3"
       ],
-      "rank": 261,
+      "rank": 259,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14746,7 +14637,7 @@
         "BUF give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 262,
+      "rank": 260,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14802,7 +14693,7 @@
         "Weak: Fair 7.7% vs 7.7% implied at +1193 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 263,
+      "rank": 261,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14858,7 +14749,7 @@
         "Weak: Fair 12.2% vs 12.2% implied at +717 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 264,
+      "rank": 262,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14914,7 +14805,7 @@
         "Weak: Fair 28.1% vs 28.1% implied at +257 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 265,
+      "rank": 263,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -14970,7 +14861,7 @@
         "Weak: Fair 14.2% vs 14.2% implied at +605 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 266,
+      "rank": 264,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15026,7 +14917,7 @@
         "Weak: Fair 5.3% vs 5.3% implied at +1776 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 267,
+      "rank": 265,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15082,7 +14973,7 @@
         "Weak: Fair 24.2% vs 24.2% implied at +313 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 268,
+      "rank": 266,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15138,7 +15029,7 @@
         "Weak: Fair 4.7% vs 4.7% implied at +2024 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 269,
+      "rank": 267,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15194,7 +15085,7 @@
         "Weak: Fair 3.7% vs 3.7% implied at +2581 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 270,
+      "rank": 268,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15250,7 +15141,7 @@
         "Weak: Fair 3.8% vs 3.8% implied at +2549 Model",
         "Weak: 1 WR out (Tre Harris) frees ~1.3 targets/g (+19%)"
       ],
-      "rank": 271,
+      "rank": 269,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15306,7 +15197,7 @@
         "Weak: Fair 18.5% vs 18.5% implied at +439 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 272,
+      "rank": 270,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15362,7 +15253,7 @@
         "Weak: Fair 4.7% vs 4.7% implied at +2010 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 273,
+      "rank": 271,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15418,7 +15309,7 @@
         "Weak: Fair 24.2% vs 24.2% implied at +313 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 274,
+      "rank": 272,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15474,7 +15365,7 @@
         "Weak: Fair 6.9% vs 6.9% implied at +1351 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 275,
+      "rank": 273,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15530,7 +15421,7 @@
         "Weak: Fair 5.8% vs 5.8% implied at +1632 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 276,
+      "rank": 274,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15586,7 +15477,7 @@
         "Weak: Fair 3.3% vs 3.3% implied at +2893 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 277,
+      "rank": 275,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15642,7 +15533,7 @@
         "Weak: Fair 3.9% vs 3.9% implied at +2475 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 278,
+      "rank": 276,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15698,7 +15589,7 @@
         "DET implied 24.5 pts",
         "Snaps 50"
       ],
-      "rank": 279,
+      "rank": 277,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15753,7 +15644,7 @@
         "Weak: Fair 4.4% vs 4.4% implied at +2176 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 280,
+      "rank": 278,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15809,7 +15700,7 @@
         "Weak: Fair 5.3% vs 5.3% implied at +1796 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 281,
+      "rank": 279,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15865,7 +15756,7 @@
         "Weak: Fair 15.3% vs 15.3% implied at +553 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 282,
+      "rank": 280,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15921,7 +15812,7 @@
         "BUF give up +12% TDs to WRs vs avg",
         "Snaps 50"
       ],
-      "rank": 283,
+      "rank": 281,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -15977,7 +15868,7 @@
         "Weak: Fair 24% vs 24% implied at +317 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 284,
+      "rank": 282,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16032,7 +15923,7 @@
         "Weak: Fair 28.4% vs 28.4% implied at +252 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 285,
+      "rank": 283,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16088,7 +15979,7 @@
         "ATL give up +10% rush yds to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 286,
+      "rank": 284,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16144,7 +16035,7 @@
         "Weak: Fair 24.5% vs 24.5% implied at +308 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 287,
+      "rank": 285,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16200,7 +16091,7 @@
         "Weak: Fair 10.2% vs 10.2% implied at +885 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 288,
+      "rank": 286,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16256,7 +16147,7 @@
         "Weak: Fair 18.9% vs 18.9% implied at +429 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 289,
+      "rank": 287,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16312,7 +16203,7 @@
         "Weak: Fair 12.4% vs 12.4% implied at +710 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 290,
+      "rank": 288,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16368,7 +16259,7 @@
         "Weak: Fair 22.6% vs 22.6% implied at +343 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 291,
+      "rank": 289,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16424,7 +16315,7 @@
         "DEN give up +19% rec yds to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 292,
+      "rank": 290,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16480,7 +16371,7 @@
         "Weak: Fair 10.1% vs 10.1% implied at +890 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 293,
+      "rank": 291,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16536,7 +16427,7 @@
         "Weak: Fair 12.1% vs 12.1% implied at +727 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 294,
+      "rank": 292,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16592,7 +16483,7 @@
         "Weak: Fair 10.8% vs 10.8% implied at +829 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 295,
+      "rank": 293,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16648,7 +16539,7 @@
         "JAX implied 27 pts",
         "Snaps 50"
       ],
-      "rank": 296,
+      "rank": 294,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16704,7 +16595,7 @@
         "DEN give up +29% TDs to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 297,
+      "rank": 295,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16760,7 +16651,7 @@
         "DEN give up +18% receptions to TEs vs avg",
         "Snaps 50"
       ],
-      "rank": 298,
+      "rank": 296,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16816,7 +16707,7 @@
         "Weak: Fair 5.9% vs 5.9% implied at +1585 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 299,
+      "rank": 297,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16872,7 +16763,7 @@
         "Weak: Fair 9.2% vs 9.2% implied at +988 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 300,
+      "rank": 298,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16920,7 +16811,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "n/a",
+      "status": "Active",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -16928,7 +16819,7 @@
         "Weak: Fair 26.9% vs 26.9% implied at +272 Model",
         "Weak: Matchup 45"
       ],
-      "rank": 301,
+      "rank": 299,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -16984,7 +16875,7 @@
         "Weak: Fair 3.2% vs 3.2% implied at +3024 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 302,
+      "rank": 300,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17040,7 +16931,7 @@
         "Weak: Fair 9.7% vs 9.7% implied at +930 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 303,
+      "rank": 301,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17096,7 +16987,7 @@
         "Weak: Fair 4.9% vs 4.9% implied at +1932 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 304,
+      "rank": 302,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17152,7 +17043,7 @@
         "KC implied 26.5 pts",
         "Snaps 50"
       ],
-      "rank": 305,
+      "rank": 303,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17208,7 +17099,7 @@
         "Weak: Fair 3.2% vs 3.2% implied at +3018 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 306,
+      "rank": 304,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17264,7 +17155,7 @@
         "Weak: Fair 10.6% vs 10.6% implied at +840 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 307,
+      "rank": 305,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17320,7 +17211,7 @@
         "Weak: Fair 11% vs 11% implied at +814 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 308,
+      "rank": 306,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17376,7 +17267,7 @@
         "Weak: Fair 5.5% vs 5.5% implied at +1724 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 309,
+      "rank": 307,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17431,7 +17322,7 @@
         "Weak: Fair 5.1% vs 5.1% implied at +1843 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 310,
+      "rank": 308,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17487,7 +17378,7 @@
         "Weak: Fair 7.8% vs 7.8% implied at +1180 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 311,
+      "rank": 309,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17543,7 +17434,7 @@
         "Weak: Fair 8.3% vs 8.3% implied at +1103 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 312,
+      "rank": 310,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17599,7 +17490,7 @@
         "Weak: Fair 13.4% vs 13.4% implied at +645 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 313,
+      "rank": 311,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17655,7 +17546,7 @@
         "Weak: Fair 7.9% vs 7.9% implied at +1159 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 314,
+      "rank": 312,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17711,7 +17602,7 @@
         "Weak: Fair 6.5% vs 6.5% implied at +1451 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 315,
+      "rank": 313,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17767,7 +17658,7 @@
         "Weak: Fair 4.7% vs 4.7% implied at +2027 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 316,
+      "rank": 314,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17823,7 +17714,7 @@
         "Weak: Fair 3.1% vs 3.1% implied at +3086 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 317,
+      "rank": 315,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17880,7 +17771,7 @@
         "Weak: Fair 15.1% vs 15.1% implied at +564 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 318,
+      "rank": 316,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17937,7 +17828,7 @@
         "Weak: Fair 18.4% vs 18.4% implied at +443 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 319,
+      "rank": 317,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -17993,7 +17884,7 @@
         "Weak: Fair 4.1% vs 4.1% implied at +2328 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 320,
+      "rank": 318,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18049,7 +17940,7 @@
         "Weak: Fair 3.3% vs 3.3% implied at +2940 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 321,
+      "rank": 319,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18105,7 +17996,7 @@
         "Weak: Fair 17.2% vs 17.2% implied at +482 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 322,
+      "rank": 320,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18162,7 +18053,7 @@
         "DEN give up +11% receptions to RBs vs avg",
         "Snaps 50"
       ],
-      "rank": 323,
+      "rank": 321,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18218,7 +18109,7 @@
         "Weak: Fair 28.3% vs 28.3% implied at +254 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 324,
+      "rank": 322,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18274,7 +18165,7 @@
         "Weak: Fair 9.8% vs 9.8% implied at +922 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 325,
+      "rank": 323,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18331,7 +18222,7 @@
         "Weak: Fair 3.5% vs 3.5% implied at +2775 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 326,
+      "rank": 324,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18387,7 +18278,7 @@
         "Weak: Fair 18.4% vs 18.4% implied at +443 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 327,
+      "rank": 325,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18443,7 +18334,7 @@
         "Weak: Fair 9.2% vs 9.2% implied at +988 Model",
         "Weak: Matchup 38.3"
       ],
-      "rank": 328,
+      "rank": 326,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18500,7 +18391,7 @@
         "Weak: Fair 4.2% vs 4.2% implied at +2273 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 329,
+      "rank": 327,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18556,7 +18447,7 @@
         "Weak: Fair 18.1% vs 18.1% implied at +452 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 330,
+      "rank": 328,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18613,7 +18504,7 @@
         "4 RB out (Saquon Barkley, Will Shipley) frees ~0.8 targets/g (+27%)",
         "Snaps 50"
       ],
-      "rank": 331,
+      "rank": 329,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18669,7 +18560,7 @@
         "Weak: Fair 3.3% vs 3.3% implied at +2975 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 332,
+      "rank": 330,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18726,7 +18617,7 @@
         "4 RB out (Saquon Barkley, Will Shipley) frees ~10.4 touches/g (+104%)",
         "Snaps 50"
       ],
-      "rank": 333,
+      "rank": 331,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18782,7 +18673,7 @@
         "Weak: Fair 15.6% vs 15.6% implied at +541 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 334,
+      "rank": 332,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18838,7 +18729,7 @@
         "Weak: Fair 10.7% vs 10.7% implied at +832 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 335,
+      "rank": 333,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18894,7 +18785,7 @@
         "Weak: Fair 5.5% vs 5.5% implied at +1724 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 336,
+      "rank": 334,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -18950,7 +18841,7 @@
         "Weak: Fair 20.6% vs 20.6% implied at +386 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 337,
+      "rank": 335,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19006,7 +18897,7 @@
         "Weak: Fair 19% vs 19% implied at +426 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 338,
+      "rank": 336,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19062,7 +18953,7 @@
         "Weak: Fair 19.7% vs 19.7% implied at +407 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 339,
+      "rank": 337,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19118,7 +19009,7 @@
         "Weak: Fair 20.1% vs 20.1% implied at +399 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 340,
+      "rank": 338,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19174,7 +19065,7 @@
         "Weak: Fair 15% vs 15% implied at +567 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 341,
+      "rank": 339,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19230,7 +19121,7 @@
         "Weak: Fair 5.8% vs 5.8% implied at +1618 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 342,
+      "rank": 340,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19286,7 +19177,7 @@
         "Weak: Fair 7.5% vs 7.5% implied at +1238 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 343,
+      "rank": 341,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19342,7 +19233,7 @@
         "Weak: Fair 11.5% vs 11.5% implied at +767 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 344,
+      "rank": 342,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19398,7 +19289,7 @@
         "Weak: Fair 24.1% vs 24.1% implied at +314 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 345,
+      "rank": 343,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19455,7 +19346,7 @@
         "Weak: Fair 6.2% vs 6.2% implied at +1506 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 346,
+      "rank": 344,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19510,7 +19401,7 @@
         "Weak: Fair 28.6% vs 28.6% implied at +250 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 347,
+      "rank": 345,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19565,7 +19456,7 @@
         "Weak: Fair 4.5% vs 4.5% implied at +2101 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 348,
+      "rank": 346,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19621,7 +19512,7 @@
         "Weak: Fair 21.4% vs 21.4% implied at +368 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 349,
+      "rank": 347,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19677,7 +19568,7 @@
         "Weak: Fair 18.4% vs 18.4% implied at +445 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 350,
+      "rank": 348,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19733,7 +19624,7 @@
         "Weak: Fair 17.6% vs 17.6% implied at +469 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 351,
+      "rank": 349,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19789,7 +19680,7 @@
         "Weak: Fair 15.2% vs 15.2% implied at +560 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 352,
+      "rank": 350,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19845,7 +19736,7 @@
         "Weak: Fair 6.6% vs 6.6% implied at +1420 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 353,
+      "rank": 351,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19901,7 +19792,7 @@
         "Weak: Fair 7.8% vs 7.8% implied at +1181 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 354,
+      "rank": 352,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -19957,7 +19848,7 @@
         "Weak: Fair 6.6% vs 6.6% implied at +1411 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 355,
+      "rank": 353,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20005,7 +19896,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "n/a",
+      "status": "Active",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -20013,7 +19904,7 @@
         "Weak: Fair 6.4% vs 6.4% implied at +1472 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 356,
+      "rank": 354,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20069,7 +19960,7 @@
         "Weak: Fair 5.6% vs 5.6% implied at +1692 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 357,
+      "rank": 355,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20125,7 +20016,7 @@
         "Weak: Fair 6.8% vs 6.8% implied at +1367 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 358,
+      "rank": 356,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20173,7 +20064,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "n/a",
+      "status": "Active",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -20181,7 +20072,7 @@
         "Weak: Fair 11.2% vs 11.2% implied at +789 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 359,
+      "rank": 357,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20237,7 +20128,7 @@
         "Weak: Fair 7% vs 7% implied at +1330 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 360,
+      "rank": 358,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20285,7 +20176,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "n/a",
+      "status": "Active",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -20293,7 +20184,7 @@
         "Weak: Fair 14% vs 14% implied at +612 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 361,
+      "rank": 359,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20349,7 +20240,7 @@
         "Weak: Fair 3.2% vs 3.2% implied at +3047 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 362,
+      "rank": 360,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20405,7 +20296,7 @@
         "Weak: Fair 26.2% vs 26.2% implied at +281 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 363,
+      "rank": 361,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20461,7 +20352,7 @@
         "Weak: Fair 16% vs 16% implied at +525 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 364,
+      "rank": 362,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20517,7 +20408,7 @@
         "Weak: Fair 17.7% vs 17.7% implied at +466 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 365,
+      "rank": 363,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20573,7 +20464,7 @@
         "Weak: Fair 21.2% vs 21.2% implied at +371 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 366,
+      "rank": 364,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20621,7 +20512,7 @@
         "unpriced",
         "model-only"
       ],
-      "status": "Active",
+      "status": "n/a",
       "priced": false,
       "configVersion": "fly-1",
       "frozen": false,
@@ -20629,7 +20520,7 @@
         "Weak: Fair 18.4% vs 18.4% implied at +443 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 367,
+      "rank": 365,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20685,7 +20576,7 @@
         "Weak: Fair 3.8% vs 3.8% implied at +2539 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 368,
+      "rank": 366,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     },
@@ -20742,7 +20633,7 @@
         "Weak: Fair 5.7% vs 5.7% implied at +1653 Model",
         "Weak: Snaps 50"
       ],
-      "rank": 369,
+      "rank": 367,
       "rankAtFreeze": null,
       "inTop10AtFreeze": false
     }
@@ -21920,36 +21811,6 @@
     },
     {
       "name": "Colston Loveland",
-      "team": "CHI",
-      "reason": "no price",
-      "market": "rec"
-    },
-    {
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "reason": "no price",
-      "market": "atd"
-    },
-    {
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "reason": "no price",
-      "market": "td2"
-    },
-    {
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "reason": "no price",
-      "market": "rushYds"
-    },
-    {
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "reason": "no price",
-      "market": "recYds"
-    },
-    {
-      "name": "Kyle Monangai",
       "team": "CHI",
       "reason": "no price",
       "market": "rec"
