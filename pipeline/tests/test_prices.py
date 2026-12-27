@@ -47,10 +47,27 @@ class PriceTest(unittest.TestCase):
         self.assertEqual(pick["book"], "theScore Bet")
         self.assertEqual(game["priceSnapshot"]["asOf"], when)
         self.assertEqual(game["priceSnapshot"]["playersPriced"], 1)
+        self.assertEqual(pick["asOf"], when)
+
+    def test_refresh_does_not_stamp_a_missing_quote_as_fresh(self):
+        game = {
+            "key": "DEN@PIT",
+            "priceSnapshot": {"asOf": "Nov 27, 11:00 AM ET"},
+            "sides": [{"rows": [{
+                "confident": {"player": "Nobody", "prop": "Anytime TD", "price": "+400", "book": "DraftKings"},
+                "relativelySafe": None,
+                "upside": [],
+            }]}],
+        }
+        apply_td_prices(game, {"td": MARKETS["td"], "td2": []}, "Nov 29, 12:45 PM ET", "https://getoddy.com/example", refresh=True)
+        pick = game["sides"][0]["rows"][0]["confident"]
+        self.assertEqual(pick["price"], "+400")
+        self.assertEqual(pick["asOf"], "Nov 27, 11:00 AM ET")
         parlay = {"legs": [{
             "kind": "prop", "player": "Jonah Coleman", "market": "Rush yds", "side": "Over", "line": 74.5,
             "price": -105, "book": "Old Book", "priced": True, "asof": "Nov 27, 2:23 PM ET",
         }], "snapshot": {"props_asof": "Nov 27, 2:23 PM ET"}}
+        when = "Nov 29, 12:45 PM ET"
         apply_parlay_prices(parlay, MARKETS, when, {}, refresh=True)
         self.assertEqual(parlay["legs"][0]["price"], -110)
         self.assertEqual(parlay["legs"][0]["book"], "FanDuel")

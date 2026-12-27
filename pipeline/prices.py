@@ -113,6 +113,7 @@ def _team_market(leg) -> bool:
 
 def apply_td_prices(game, markets, when, url, refresh=False):
     filled = 0
+    previous_asof = (game.get("priceSnapshot") or {}).get("asOf")
     for side in game.get("sides") or []:
         for row in side.get("rows") or []:
             picks = [row.get("confident"), row.get("relativelySafe"), *(row.get("upside") or [])]
@@ -124,13 +125,20 @@ def apply_td_prices(game, markets, when, url, refresh=False):
                     continue
                 found = quote_for(markets, market, pick.get("player"), side_name, line)
                 if not found or found.get("mismatch") is not None or "price" not in found:
+                    # Keep a saved price, but do not stamp it with this refresh.
+                    if refresh and pick.get("price") not in (None, "") and not pick.get("asOf") and previous_asof:
+                        pick["asOf"] = previous_asof
                     continue
                 price = american_text(found["price"])
                 book = found["book"]
                 if pick.get("price") == price and pick.get("book") == book:
+                    if refresh:
+                        pick["asOf"] = when
                     continue
                 pick["price"] = price
                 pick["book"] = book
+                if refresh:
+                    pick["asOf"] = when
                 filled += 1
     note = "Refreshed from a static getoddy snapshot. Not a live price." if refresh else "Saved when the weekly job ran. Not a live price."
     if refresh:
@@ -363,10 +371,19 @@ def main():
     parser.add_argument("--week", type=int)
     parser.add_argument("--auto", action="store_true")
     parser.add_argument("--game-day", action="store_true", help="Refresh prices on games kicking off today, Eastern time")
+    parser.add_argument("--date", action="append", default=[], help="Eastern date YYYY-MM-DD. Repeat to refresh only those days.")
     parser.add_argument("--refresh", action="store_true", help="Overwrite saved prop prices from a new static snapshot and update asOf")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     root = args.root.resolve()
+    if args.date:
+        if not args.week:
+            raise SystemExit("--date needs --week")
+        for raw in args.date:
+            day = datetime.fromisoformat(raw).date()
+            print(f"prices for {day.isoformat()}")
+            price_week(root, args.season, args.week, only_date=day, refresh=True)
+        return
     if args.game_day:
         today = datetime.now(ET).date()
         if args.week:
