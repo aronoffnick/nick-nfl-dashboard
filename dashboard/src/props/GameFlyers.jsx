@@ -3,6 +3,8 @@ import { fileForWeek, subscribeWeekFiles } from '../data/weekFiles.js'
 import Flyers from './Flyers.jsx'
 import { marketLabel } from './flyersWeeklyConfig.js'
 import { rowsForMatchup } from './flyersWeekly.js'
+import { keepFlyerRow } from './weekFlyers.js'
+import { useAvailability } from './statusContext.js'
 import './weeklyFlyers.css'
 
 export const RANKING_PENDING = 'ranking appears once props are priced'
@@ -14,6 +16,7 @@ function odds(price) {
 }
 
 export default function GameFlyers({ data, matchup, roster, halfLife, lookbackWindow, includeBackups }) {
+  const book = useAvailability()
   const [tick, setTick] = useState(0)
   useEffect(() => subscribeWeekFiles(() => setTick(value => value + 1)), [])
   const file = useMemo(() => {
@@ -21,8 +24,9 @@ export default function GameFlyers({ data, matchup, roster, halfLife, lookbackWi
     return fileForWeek('flyers', data?.week)
   }, [tick, data?.week])
   const ranked = useMemo(
-    () => rowsForMatchup(file.data?.rows || [], matchup?.away?.abbr, matchup?.home?.abbr),
-    [file, matchup],
+    () => rowsForMatchup(file.data?.rows || [], matchup?.away?.abbr, matchup?.home?.abbr)
+      .filter(row => keepFlyerRow(row, book)),
+    [file, matchup, book],
   )
   return <div className="game-flyers" aria-label="Game Flyers">
     {ranked.length ? <section className="game-flyers-rank" aria-label="This game's weekly ranking">

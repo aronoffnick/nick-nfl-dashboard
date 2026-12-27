@@ -182,6 +182,18 @@ test('a frozen game is unchanged on the next run, and a post-kickoff price is no
   assert.deepEqual(again.rows, frozen.rows)
   const latePrice = buildBoard(feed([player()], [{ espnId: '0000001', market: 'atd', threshold: null, price: 450, book: 'DraftKings', asOf: '2026-12-11T02:00:00Z' }]), { now: '2026-12-11T01:00:00Z' })
   assert.equal(latePrice.rows.filter(row => row.frozen).length, 0)
+  const ruledOutAfterFreeze = buildBoard(feed([player({ status: { state: 'out', label: 'Out' } })], quotes), { now: '2026-12-11T01:20:00Z', previous: frozen })
+  assert.deepEqual(ruledOutAfterFreeze.rows, frozen.rows)
+  const ruledOutBeforeKick = buildBoard(feed([player({ status: { state: 'out', label: 'Out' } })], quotes), { now: '2026-12-10T20:00:00Z', previous: early })
+  assert.equal(ruledOutBeforeKick.rows.length, 0)
+  const startedUnfrozen = buildBoard(feed([player()], quotes), { now: '2026-12-11T01:20:00Z', previous: early })
+  assert.equal(startedUnfrozen.rows.length, early.rows.length)
+  assert.equal(startedUnfrozen.rows.every(row => row.frozen), true)
+  assert.deepEqual(startedUnfrozen.rows.map(row => row.id), early.rows.map(row => row.id))
+  const lostPrice = buildBoard(feed([player()], []), { now: '2026-12-10T20:00:00Z', previous: early })
+  assert.equal(lostPrice.rows.some(row => row.id === early.rows[0].id), true)
+  const lostOut = buildBoard(feed([player({ status: { state: 'out', label: 'Out' } })], []), { now: '2026-12-10T20:00:00Z', previous: early })
+  assert.equal(lostOut.rows.length, 0)
 })
 
 test('default sort is score, then EV, then name, and filters rebuild rank', () => {

@@ -692,7 +692,8 @@ export function buildBoard(feed, options = {}) {
   const ranked = rankRows(priced)
   const frozen = applyFreeze(ranked, options.previous?.rows || [], now)
   const ranking = frozen.filter(row => row.priced !== false)
-  const state = ranking.length ? 'ready' : (quoteMarkets > 0 && staleMarkets === quoteMarkets ? 'stale' : 'unpriced')
+  const carried = carryForwardOpenRows(ranking, options.previous?.rows || [], feed, now)
+  const state = carried.length ? 'ready' : (quoteMarkets > 0 && staleMarkets === quoteMarkets ? 'stale' : 'unpriced')
   return {
     schemaVersion: 1,
     season: feed?.season ?? null,
@@ -700,17 +701,35 @@ export function buildBoard(feed, options = {}) {
     generatedAt: options.generatedAt || new Date(now).toISOString(),
     disclaimer: DISCLAIMER,
     config: CONFIG,
-    state: ranking.length ? 'ready' : state,
+    state: carried.length ? 'ready' : state,
     counts: {
-      shown: ranking.filter(row => row.score >= TIER_C).length,
+      shown: carried.filter(row => row.score >= TIER_C).length,
       droppedNoPrice,
       droppedStale,
       modelOnly: modelOnly.length,
     },
-    rows: ranking,
+    rows: carried,
     modelOnly: rankRows(modelOnly).map(row => ({ ...row, frozen: false, rankAtFreeze: null, inTop10AtFreeze: false })),
     dropped,
   }
+}
+
+function carryForwardOpenRows(rows, previous, feed, now) {
+  const available = new Set((feed?.players || []).filter(player => !unavailable(player) && !player.inactive).map(player => String(player.espnId)))
+  const seen = new Set((rows || []).map(row => row.id))
+  const extra = []
+  for (const row of previous || []) {
+    if (seen.has(row.id) || row.frozen) continue
+    if (!available.has(String(row.espnId))) continue
+    const kick = Date.parse(row.kickoffUtc)
+    if (Number.isFinite(kick) && kick <= now) continue
+    extra.push({ ...row, frozen: false })
+    seen.add(row.id)
+  }
+  if (!extra.length) return rows
+  const frozen = (rows || []).filter(row => row.frozen)
+  const open = rankRows([...(rows || []).filter(row => !row.frozen), ...extra])
+  return [...frozen, ...open]
 }
 
 function marketMetaList(player) {
@@ -759,13 +778,25 @@ export function sortRows(rows, key = 'score', direction = 'desc') {
 }
 
 function applyFreeze(rows, previous, now) {
-  const prevFrozen = (previous || []).filter(row => row.frozen)
-  const frozenGames = new Set(prevFrozen.map(row => String(row.gameId)))
   const lead = FREEZE_LEAD_MIN * 60 * 1000
+  const started = row => {
+    const kick = Date.parse(row.kickoffUtc)
+    return Number.isFinite(kick) && kick <= now
+  }
+  // Keep every saved row for a game that has already started, including a
+  // row the last build left unfrozen because Flyers missed the kickoff tick.
+  const prevKept = (previous || []).filter(row => row.frozen || started(row))
+  const frozenGames = new Set(prevKept.map(row => String(row.gameId)))
   const out = []
   const seen = new Set()
-  for (const row of prevFrozen) {
-    out.push({ ...row })
+  for (const row of prevKept) {
+    out.push(row.frozen ? { ...row } : {
+      ...row,
+      frozen: true,
+      frozenAt: row.frozenAt || new Date(now).toISOString(),
+      rankAtFreeze: row.rankAtFreeze ?? row.rank ?? null,
+      inTop10AtFreeze: row.inTop10AtFreeze ?? ((row.rankAtFreeze ?? row.rank ?? 99) <= 10),
+    })
     seen.add(row.id)
   }
   const fresh = []

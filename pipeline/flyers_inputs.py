@@ -19,11 +19,10 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from flyers_books import book_key  # noqa: E402
 from nflboard.distribution import dispersion  # noqa: E402
 from nflboard.game_predict import qb1_situation  # noqa: E402
-from nflboard.logic import CARRY_HALF_LIFE, RECENT_USAGE_GAMES, _game_weight, market_implied_points, name_key  # noqa: E402
+from nflboard.logic import CARRY_HALF_LIFE, ET, RECENT_USAGE_GAMES, _game_weight, market_implied_points, name_key  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
-INJURIES = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
 SNAP_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/snap_counts_{season}.csv"
 MARKET_NAME = {"recYds": "Rec yds", "rec": "Receptions", "rushYds": "Rush yds", "passYds": "Pass yds"}
 SKILL = {"QB", "RB", "WR", "TE", "FB"}
@@ -282,7 +281,11 @@ def _with_dropped(statuses, td):
             if not any(token in reason.lower() for token in ("out", "inactive", "reserve", "suspended", "doubtful", "roster")):
                 continue
             key = (name_key(row.get("player")), row.get("team"))
-            merged.setdefault(key, {"state": "out" if "roster" not in reason.lower() else "inactive", "label": reason})
+            incoming = {"state": "out" if "roster" not in reason.lower() else "inactive", "label": reason}
+            prior = merged.get(key) or {}
+            # A same-day Out / roster drop wins over a stale Questionable tag.
+            if not prior or not _is_out(prior.get("state")):
+                merged[key] = incoming
     return merged
 
 
@@ -290,24 +293,22 @@ def _statuses(fetch):
     if not fetch:
         return {}
     try:
-        from nflboard.availability import parse_injuries, parse_questionable
-        payload = json.loads(_fetch(INJURIES))
-    except Exception as exc:  # noqa: BLE001
+        from nflboard.availability import fetch_availability
+        availability = fetch_availability(datetime.now(ET).date())
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — keep the previous board when ESPN is down
         print(f"ESPN injuries were not used ({exc}).")
         return {}
     out = {}
-    for abbr, players in (parse_injuries(payload) or {}).items():
+    for abbr, players in (availability or {}).items():
         for name, status in (players or {}).items():
+            if str(name).isdigit():
+                continue
             out[(name_key(name), abbr)] = {"state": str(status).lower(), "label": status}
-    for abbr, players in (parse_questionable(payload) or {}).items():
+    for abbr, players in (getattr(availability, "questionable", None) or {}).items():
         for name, status in (players or {}).items():
+            if str(name).isdigit():
+                continue
             out.setdefault((name_key(name), abbr), {"state": "questionable", "label": status or "Questionable"})
-    from nflboard.availability import reported_active
-
-    # An Active line on the current injury report clears a stale Questionable tag.
-    for abbr, players in (reported_active(payload) or {}).items():
-        for name, status in (players or {}).items():
-            out[(name_key(name), abbr)] = {"state": "active", "label": status or "Active"}
     return out
 
 
@@ -507,8 +508,15 @@ def _recent(series) -> bool:
 
 
 def _is_out(state: str) -> bool:
-    text = str(state or "").lower()
-    return any(token in text for token in ("out", "ir", "doubtful", "inactive", "suspended", "pup", "nfi", "exempt", "cel"))
+    text = str(state or "").strip().lower()
+    if not text or text in {"active", "probable", "questionable", "unknown", "n/a"}:
+        return False
+    if text in {"out", "ir", "pup", "nfi", "doubtful", "inactive", "suspended"}:
+        return True
+    return any(token in text for token in (
+        "out", "injured reserve", "doubtful", "inactive", "suspended",
+        "pup", "nfi", "exempt", "physically unable", "commissioner",
+    ))
 
 
 def _quotes(td, anytime, ids):

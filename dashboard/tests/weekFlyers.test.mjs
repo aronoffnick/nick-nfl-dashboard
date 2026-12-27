@@ -88,6 +88,9 @@ test('week flyers drop Out, Doubtful, Inactive, and IR the same way the game boa
   const book = availabilityBook({ status: { teams: { NYG: { out: [{ name: 'Ace Player', team: 'NYG', status: 'Out' }] } } } })
   assert.equal(keepFlyerRow({ ...base, status: 'Active' }, book), false)
   assert.equal(keepFlyerRow({ ...base, player: '' }, book), true)
+  assert.equal(keepFlyerRow({ name: 'Ace Player', espnId: '1', team: 'NYG', status: 'Questionable' }, book), false)
+  assert.equal(keepFlyerRow({ name: 'Ace Player', espnId: '1', team: 'NYG', status: 'Questionable' }, null), true)
+  assert.equal(keepFlyerRow({ name: 'Ace Player', espnId: '1', team: 'NYG', status: 'Out' }, null), false)
 })
 
 test('one bad game does not drop the rest of the week', () => {
@@ -108,6 +111,7 @@ test('one bad game does not drop the rest of the week', () => {
 test('the week board reuses the in-game filter and does not copy threshold numbers', () => {
   const source = readFileSync(new URL('../src/props/weekFlyers.js', import.meta.url), 'utf8')
   const view = readFileSync(new URL('../src/props/WeeklyFlyers.jsx', import.meta.url), 'utf8')
+  const game = readFileSync(new URL('../src/props/GameFlyers.jsx', import.meta.url), 'utf8')
   const flyers = readFileSync(new URL('../src/props/Flyers.jsx', import.meta.url), 'utf8')
   assert.equal(source.includes('0.3') || source.includes('0.51'), false)
   assert.match(view, /breakoutFlyerRows/)
@@ -118,6 +122,11 @@ test('the week board reuses the in-game filter and does not copy threshold numbe
   assert.match(view, /Hit rate/)
   assert.match(flyers, /export function breakoutFlyerRows/)
   assert.match(flyers, /selectFlyerRows/)
+  assert.match(view, /keepFlyerRow\(row, book\)/)
+  assert.match(view, /modelOnlyVisible/)
+  assert.match(game, /keepFlyerRow\(row, book\)/)
+  assert.match(game, /useAvailability/)
+  assert.equal(/score\s*>=\s*35|minScore|TIER_C/.test(game), false)
   assert.equal(FLYER_MIN_HIT_RATE, 0.3)
   assert.equal(MIN_SIMILARITY, 0.51)
   assert.match(DISCLAIMER, /not advice/)
