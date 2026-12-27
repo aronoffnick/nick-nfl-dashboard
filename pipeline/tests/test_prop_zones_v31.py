@@ -96,8 +96,9 @@ class ParserTests(unittest.TestCase):
         def boom(url):
             raise TimeoutError(f"offline {url}")
 
-        loaded = v31.load_v31_sources(fetcher=boom)
+        loaded = v31.load_v31_sources(fetcher=boom, fixture_fallback=False)
         self.assertFalse(loaded["ok"])
+        self.assertFalse(loaded["fallback"])
         self.assertEqual(loaded["matchups"]["rows"], [])
         payload = {
             "meta": {"methodology": "base", "sources": {}},
@@ -132,13 +133,63 @@ class ParserTests(unittest.TestCase):
         self.assertFalse(chase["shadowRiskProxy"])
         self.assertNotIn("primaryCorner", out["matchupLab"]["games"]["CIN-IND"]["awayOffense"]["players"]["qb"])
         self.assertFalse(out["externalSources"]["edgehalla"]["ok"])
-        self.assertTrue(out["externalSources"]["edgehalla"]["fetchedAt"])
+        self.assertIsNone(out["externalSources"]["edgehalla"]["fetchedAt"])
+        self.assertTrue(out["externalSources"]["edgehalla"]["fetchedAtUnknown"])
+
+    def test_checkpoint_html_falls_back_to_repo_fixtures_without_faking_fetch_time(self):
+        def blocked(url):
+            return "<html><body>Vercel Security Checkpoint x-vercel-challenge</body></html>"
+
+        loaded = v31.load_v31_sources(fetcher=blocked)
+        stamp = loaded["externalSources"]["edgehalla"]
+        self.assertFalse(loaded["ok"])
+        self.assertTrue(loaded["fallback"])
+        self.assertTrue(stamp["fallback"])
+        self.assertFalse(stamp["ok"])
+        self.assertIsNone(stamp["fetchedAt"])
+        self.assertTrue(stamp["fetchedAtUnknown"])
+        self.assertEqual(stamp["matchupRows"], 161)
+        self.assertEqual(stamp["cornerbackRows"], 176)
+
+        payload = {
+            "meta": {"methodology": "base", "sources": {}},
+            "externalSources": {},
+            "matchupLab": {
+                "games": {
+                    "CIN-IND": {
+                        "awayOffense": {
+                            "offense": "CIN",
+                            "defense": "IND",
+                            "tacticalOverlay": {"coverageScheme": {"manRatePct": 22.7, "manRank": 10}},
+                            "players": {"wrDeep": {"name": "Ja'Marr Chase", "position": "WR", "roleBadge": "WR1"}},
+                            "backups": {"deep": []},
+                        },
+                        "homeOffense": {
+                            "offense": "IND",
+                            "defense": "CIN",
+                            "tacticalOverlay": {},
+                            "players": {},
+                            "backups": {"deep": []},
+                        },
+                    }
+                }
+            },
+        }
+        out = v31.attach_v31(payload, loaded)
+        chase = out["matchupLab"]["games"]["CIN-IND"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]
+        self.assertEqual(chase["name"], "Charvarius Ward")
+        self.assertTrue(out["externalSources"]["edgehalla"]["fallback"])
+        self.assertIsNone(out["externalSources"]["edgehalla"]["fetchedAt"])
 
     def test_attach_wires_primary_corner_and_shadow_proxy(self):
         loaded = _sources()
         self.assertTrue(loaded["ok"])
+        self.assertFalse(loaded["fallback"])
         self.assertEqual(loaded["externalSources"]["edgehalla"]["matchupRows"], 161)
         self.assertEqual(loaded["externalSources"]["edgehalla"]["cornerbackRows"], 176)
+        self.assertTrue(loaded["externalSources"]["edgehalla"]["fetchedAt"])
+        self.assertFalse(loaded["externalSources"]["edgehalla"]["fetchedAtUnknown"])
+        self.assertFalse(loaded["externalSources"]["edgehalla"]["fallback"])
         payload = {
             "meta": {"methodology": "base", "sources": {}},
             "externalSources": {},

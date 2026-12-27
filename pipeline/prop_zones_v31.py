@@ -1,14 +1,17 @@
 """Matchup Lab v3.1: free Edgehalla WR/CB likely matchups and CB coverage stats.
 
-Uses two public SSR HTML pages. No paid APIs and no API keys. A failed fetch
-logs a warning and leaves primaryCorner / shadow fields null.
+Uses two public SSR HTML pages. No paid APIs and no API keys. A failed live
+fetch falls back to the repo Week 16 fixtures when those files parse, and the
+source stamp records that fallback instead of a fresh successful fetch.
 """
 from __future__ import annotations
 
 import html as htmlmod
+import json
 import re
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 from nflboard.aliases import alias_keys
 from nflboard.logic import name_key
@@ -25,6 +28,14 @@ from prop_zones_v3 import (
 UTC = timezone.utc
 EDGEHALLA_MATCHUPS_URL = "https://www.edgehalla.com/nfl/cornerbacks/matchups"
 EDGEHALLA_CORNERS_URL = "https://www.edgehalla.com/nfl/cornerbacks"
+EDGEHALLA_FIXTURE_DIR = Path(__file__).resolve().parent / "tests" / "fixtures"
+EDGEHALLA_MATCHUPS_FIXTURE = "edgehalla-wr-cb-matchups.html"
+EDGEHALLA_CORNERS_FIXTURE = "edgehalla-cornerbacks.html"
+EDGEHALLA_FIXTURE_META = "edgehalla-source.json"
+EDGEHALLA_FIXTURE_SOURCE = (
+    "pipeline/tests/fixtures/edgehalla-wr-cb-matchups.html and "
+    "pipeline/tests/fixtures/edgehalla-cornerbacks.html"
+)
 SHADOW_MAN_RATE = 28.0
 SHADOW_MAN_RANK = 10
 SHADOW_ELITE_RANK = 25
@@ -481,22 +492,98 @@ def build_primary_corner(matchup: dict | None, corner: dict | None) -> dict | No
     }
 
 
-def _source_stamp(url: str, urls: list[str], updated: str | None, fetched_at: str, ok: bool, extra: dict | None = None) -> dict:
+def _source_stamp(
+    url: str,
+    urls: list[str],
+    updated: str | None,
+    fetched_at: str | None,
+    ok: bool,
+    extra: dict | None = None,
+) -> dict:
     stamp = {
         "name": "Edgehalla Likely WR/CB Matchups & CB Coverage",
         "url": url,
         "urls": urls,
         "updatedLabel": updated,
         "fetchedAt": fetched_at,
+        "fetchedAtUnknown": fetched_at is None,
         "ok": ok,
+        "fallback": False,
     }
     if extra:
         stamp.update(extra)
     return stamp
 
 
-def load_v31_sources(fetcher=fetch_html, now: datetime | None = None) -> dict:
-    fetched_at = (now or datetime.now(tz=UTC)).astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+def _iso_utc(now: datetime | None = None) -> str:
+    stamp = now or datetime.now(tz=UTC)
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=UTC)
+    return stamp.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _known_fetch_time(value) -> str | None:
+    """Return a recorded fetch timestamp, or None when the time is unknown."""
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text.lower() in {"unknown", "null", "none"}:
+        return None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def fixture_original_fetched_at(fixture_dir: Path | None = None) -> str | None:
+    """Original live-fetch time stored with the fixtures, if the repo recorded one."""
+    folder = Path(fixture_dir) if fixture_dir is not None else EDGEHALLA_FIXTURE_DIR
+    meta_path = folder / EDGEHALLA_FIXTURE_META
+    if not meta_path.exists():
+        return None
+    try:
+        meta = json.loads(meta_path.read_text())
+    except (OSError, json.JSONDecodeError, TypeError, ValueError):
+        return None
+    if not isinstance(meta, dict):
+        return None
+    return _known_fetch_time(meta.get("fetchedAt"))
+
+
+def load_edgehalla_fixtures(fixture_dir: Path | None = None) -> dict | None:
+    """Parse the repo Week 16 Edgehalla HTML fixtures. None if they are missing or empty."""
+    folder = Path(fixture_dir) if fixture_dir is not None else EDGEHALLA_FIXTURE_DIR
+    matchups_path = folder / EDGEHALLA_MATCHUPS_FIXTURE
+    corners_path = folder / EDGEHALLA_CORNERS_FIXTURE
+    if not matchups_path.exists() or not corners_path.exists():
+        return None
+    try:
+        matchups = parse_edgehalla_matchups(matchups_path.read_text())
+        corners = parse_edgehalla_cornerbacks(corners_path.read_text())
+    except OSError:
+        return None
+    if matchups.get("matchupRows", 0) == 0 or corners.get("cornerbackRows", 0) == 0:
+        return None
+    fetched_at = fixture_original_fetched_at(folder)
+    return {
+        "matchups": matchups,
+        "corners": corners,
+        "fetchedAt": fetched_at,
+        "fetchedAtUnknown": fetched_at is None,
+        "fixtureDir": str(folder),
+    }
+
+
+def load_v31_sources(
+    fetcher=fetch_html,
+    now: datetime | None = None,
+    fixture_dir: Path | None = None,
+    fixture_fallback: bool = True,
+) -> dict:
+    attempted_at = _iso_utc(now)
     matchups = {"updatedLabel": None, "rows": [], "matchupRows": 0}
     corners = {"updatedLabel": None, "rows": [], "cornerbackRows": 0, "teamCount": 0}
     ok = True
@@ -522,24 +609,49 @@ def load_v31_sources(fetcher=fetch_html, now: datetime | None = None) -> dict:
         print(f"warning: Edgehalla cornerbacks fetch/parse failed ({exc}); leaving CB stats null")
     if matchups.get("matchupRows", 0) == 0 or corners.get("cornerbackRows", 0) == 0:
         ok = False
+
+    fallback = False
+    fetched_at: str | None = attempted_at if ok else None
+    if not ok and fixture_fallback:
+        fixtures = load_edgehalla_fixtures(fixture_dir)
+        if fixtures:
+            matchups = fixtures["matchups"]
+            corners = fixtures["corners"]
+            fallback = True
+            fetched_at = fixtures["fetchedAt"]
+            print(
+                "warning: Edgehalla live fetch failed; using repo Week 16 fixtures "
+                f"({EDGEHALLA_FIXTURE_SOURCE}). Original fetch time is "
+                f"{fetched_at or 'unknown'}."
+            )
+        else:
+            matchups = {"updatedLabel": None, "rows": [], "matchupRows": 0}
+            corners = {"updatedLabel": None, "rows": [], "cornerbackRows": 0, "teamCount": 0}
+
     stamp = _source_stamp(
         EDGEHALLA_MATCHUPS_URL,
         [EDGEHALLA_MATCHUPS_URL, EDGEHALLA_CORNERS_URL],
-        matchups.get("updatedLabel") or "Week 16 2026",
+        matchups.get("updatedLabel") or ("Week 16 2026" if ok or fallback else None),
         fetched_at,
         ok,
         {
             "matchupRows": matchups.get("matchupRows") or 0,
             "cornerbackRows": corners.get("cornerbackRows") or 0,
             "teamCount": corners.get("teamCount") or 0,
+            "fallback": fallback,
+            "fetchedAtUnknown": fetched_at is None,
         },
     )
+    if fallback:
+        stamp["fallbackSource"] = EDGEHALLA_FIXTURE_SOURCE
+        stamp["liveFetchedAt"] = attempted_at
     return {
         "fetchedAt": fetched_at,
         "externalSources": {"edgehalla": stamp},
         "matchups": matchups,
         "corners": corners,
         "ok": ok,
+        "fallback": fallback,
         "errors": errors,
     }
 
