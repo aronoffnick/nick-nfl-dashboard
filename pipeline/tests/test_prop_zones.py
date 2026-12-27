@@ -1,12 +1,16 @@
 import json
 import math
+import shutil
+import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
 
 import prop_zones as pz
 import prop_zones_v2 as v2
+import prop_zones_v31 as v31
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk16.json"
@@ -492,8 +496,20 @@ class PayloadTests(unittest.TestCase):
         for key in ("sharpCoverageSchemes", "sharpPositionalYpt", "sumerSports", "edgehalla"):
             self.assertIn(key, sources)
             self.assertTrue(sources[key]["url"])
-            self.assertTrue(sources[key]["fetchedAt"])
             self.assertTrue(sources[key]["updatedLabel"])
+        for key in ("sharpCoverageSchemes", "sharpPositionalYpt", "sumerSports"):
+            self.assertTrue(sources[key]["fetchedAt"])
+        edgehalla = sources["edgehalla"]
+        if edgehalla.get("fallback"):
+            self.assertFalse(edgehalla["ok"])
+            if edgehalla.get("fetchedAtUnknown"):
+                self.assertIsNone(edgehalla["fetchedAt"])
+            else:
+                self.assertTrue(edgehalla["fetchedAt"])
+        else:
+            self.assertTrue(edgehalla["ok"])
+            self.assertTrue(edgehalla["fetchedAt"])
+            self.assertFalse(edgehalla.get("fetchedAtUnknown"))
         self.assertEqual(sources["edgehalla"]["matchupRows"], 161)
         self.assertEqual(sources["edgehalla"]["cornerbackRows"], 176)
         self.assertEqual(sources["sharpCoverageSchemes"]["teamCount"], 32)
@@ -592,6 +608,92 @@ class PayloadTests(unittest.TestCase):
         self.assertEqual(lab["games"]["WSH-MIN"]["awayOffense"]["players"]["wrDeep"]["primaryCorner"]["name"], "James Pierre")
         self.assertIn("IND", shadow)
         self.assertNotIn("MIN", shadow)
+
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+MATCHUPS_HTML = (FIXTURES / "edgehalla-wr-cb-matchups.html").read_text()
+CORNERS_HTML = (FIXTURES / "edgehalla-cornerbacks.html").read_text()
+CHECKPOINT_HTML = "<html><body>Vercel Security Checkpoint</body></html>"
+
+
+def _live_fixture_fetcher(url):
+    return {
+        v31.EDGEHALLA_MATCHUPS_URL: MATCHUPS_HTML,
+        v31.EDGEHALLA_CORNERS_URL: CORNERS_HTML,
+    }[url]
+
+
+class EdgehallaFallbackMetadataTests(unittest.TestCase):
+    def test_live_success_records_real_fetch_time(self):
+        now = datetime(2026, 12, 26, 17, 27, 12, tzinfo=timezone.utc)
+        loaded = pz.load_edgehalla_sources(fetcher=_live_fixture_fetcher, now=now)
+        stamp = loaded["externalSources"]["edgehalla"]
+        self.assertTrue(loaded["ok"])
+        self.assertFalse(loaded["fallback"])
+        self.assertTrue(stamp["ok"])
+        self.assertFalse(stamp["fallback"])
+        self.assertEqual(stamp["fetchedAt"], "2026-12-26T17:27:12Z")
+        self.assertFalse(stamp["fetchedAtUnknown"])
+        self.assertEqual(stamp["matchupRows"], 161)
+        self.assertEqual(stamp["cornerbackRows"], 176)
+
+    def test_checkpoint_fallback_records_fallback_and_unknown_original_time(self):
+        def blocked(url):
+            return CHECKPOINT_HTML
+
+        now = datetime(2026, 12, 26, 23, 24, 41, tzinfo=timezone.utc)
+        loaded = pz.load_edgehalla_sources(fetcher=blocked, now=now)
+        stamp = loaded["externalSources"]["edgehalla"]
+        self.assertFalse(loaded["ok"])
+        self.assertTrue(loaded["fallback"])
+        self.assertFalse(stamp["ok"])
+        self.assertTrue(stamp["fallback"])
+        self.assertEqual(stamp["fallbackSource"], v31.EDGEHALLA_FIXTURE_SOURCE)
+        self.assertIsNone(stamp["fetchedAt"])
+        self.assertTrue(stamp["fetchedAtUnknown"])
+        self.assertNotEqual(stamp["fetchedAt"], "2026-12-26T23:24:41Z")
+        self.assertEqual(stamp["liveFetchedAt"], "2026-12-26T23:24:41Z")
+        self.assertEqual(stamp["matchupRows"], 161)
+        self.assertEqual(stamp["cornerbackRows"], 176)
+        self.assertEqual(len(loaded["matchups"]["rows"]), 161)
+
+    def test_fixture_fallback_preserves_known_original_fetch_time(self):
+        def boom(url):
+            raise TimeoutError(f"offline {url}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            shutil.copy(FIXTURES / "edgehalla-wr-cb-matchups.html", folder / "edgehalla-wr-cb-matchups.html")
+            shutil.copy(FIXTURES / "edgehalla-cornerbacks.html", folder / "edgehalla-cornerbacks.html")
+            (folder / "edgehalla-source.json").write_text(json.dumps({
+                "fetchedAt": "2026-12-26T17:27:12Z",
+            }))
+            now = datetime(2026, 12, 26, 23, 24, 41, tzinfo=timezone.utc)
+            loaded = pz.load_edgehalla_sources(fetcher=boom, now=now, fixture_dir=folder)
+        stamp = loaded["externalSources"]["edgehalla"]
+        self.assertTrue(stamp["fallback"])
+        self.assertFalse(stamp["ok"])
+        self.assertEqual(stamp["fetchedAt"], "2026-12-26T17:27:12Z")
+        self.assertFalse(stamp["fetchedAtUnknown"])
+        self.assertNotEqual(stamp["fetchedAt"], stamp["liveFetchedAt"])
+
+    def test_missing_fixtures_leave_fetch_time_unknown(self):
+        def boom(url):
+            raise TimeoutError(f"offline {url}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            loaded = pz.load_edgehalla_sources(
+                fetcher=boom,
+                now=datetime(2026, 12, 26, 23, 24, 41, tzinfo=timezone.utc),
+                fixture_dir=Path(tmp),
+            )
+        stamp = loaded["externalSources"]["edgehalla"]
+        self.assertFalse(loaded["ok"])
+        self.assertFalse(loaded["fallback"])
+        self.assertFalse(stamp["ok"])
+        self.assertIsNone(stamp["fetchedAt"])
+        self.assertTrue(stamp["fetchedAtUnknown"])
+        self.assertEqual(loaded["matchups"]["rows"], [])
 
 
 if __name__ == "__main__":
