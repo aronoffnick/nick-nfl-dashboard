@@ -564,16 +564,24 @@ def _quotes(td, anytime, ids, week=None):
 
 
 def _take_pick(quotes, pick, ids, snapshot_asof=None, source_file=None, source_game=None):
-    if not isinstance(pick, dict) or pick.get("price") in (None, ""):
+    if not isinstance(pick, dict):
         return
-    key = book_key(pick.get("book"))
+    # Touchdowns keep the overall best book. Flyers use the saved supported-book
+    # price when prices.py recorded one from the same snapshot.
+    price = pick.get("flyersPrice")
+    book = pick.get("flyersBook")
+    if price in (None, "") or not book:
+        price = pick.get("price")
+        book = pick.get("book")
+    if price in (None, ""):
+        return
+    key = book_key(book)
     if not key:
         return
     prop = str(pick.get("prop") or "")
     market = "td2" if prop.startswith("2") else "atd" if "TD" in prop else None
     if market is None:
         return
-    price = pick.get("price")
     try:
         price = int(str(price).replace("+", ""))
     except (TypeError, ValueError):
@@ -586,7 +594,7 @@ def _take_pick(quotes, pick, ids, snapshot_asof=None, source_file=None, source_g
         "lineType": "plus",
         "side": "over",
         "price": price,
-        "book": pick.get("book"),
+        "book": book,
         "bookKey": key,
         "asOf": pick.get("asOf") or snapshot_asof,
         "source": pick.get("priceSource") or "pipeline",
