@@ -37,6 +37,17 @@ PBP_WEEKS = (1, 15)
 TEAM_WINDOW = 8
 PLAYER_WINDOW = 6
 SOS_WEEKS = (10, 15)
+
+
+def set_stats_window(week: int) -> None:
+    """Use completed weeks before the slate week. Week 16 stays weeks 1-15."""
+    global PBP_WEEKS, SOS_WEEKS
+    end = 18 if int(week) > 18 else max(1, int(week) - 1)
+    start_sos = max(1, end - 5)
+    PBP_WEEKS = (1, end)
+    SOS_WEEKS = (start_sos, end)
+    import prop_zones_v2 as v2
+    v2.PBP_WEEKS = PBP_WEEKS
 SATURDAY_GAMES = ["CIN-IND", "WSH-MIN"]
 SATURDAY_TEAMS = ["CIN", "IND", "MIN", "WSH"]
 SKILL = ("QB", "RB", "WR", "TE")
@@ -1475,9 +1486,9 @@ def build_payload(
             "generatedAtUtc": now.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "generatedAtEt": now.astimezone(ET).strftime("%Y-%m-%d %I:%M %p ET"),
             "sources": {
-                "pbp": f"nflverse play_by_play_{season}.parquet REG weeks 1-15",
-                "stats": f"nflverse stats_player_week_{season}.csv REG weeks 1-15",
-                "snaps": f"nflverse snap_counts_{season}.csv REG weeks 1-15",
+                "pbp": f"nflverse play_by_play_{season}.parquet REG weeks {PBP_WEEKS[0]}-{PBP_WEEKS[1]}",
+                "stats": f"nflverse stats_player_week_{season}.csv REG weeks {PBP_WEEKS[0]}-{PBP_WEEKS[1]}",
+                "snaps": f"nflverse snap_counts_{season}.csv REG weeks {PBP_WEEKS[0]}-{PBP_WEEKS[1]}",
                 "roster": f"nflverse roster_{season}.csv latest week for availability",
                 "players": "nflverse players.csv ESPN ids",
                 "games": "nflverse games.csv",
@@ -1541,7 +1552,7 @@ def build_payload(
     payload = attach_v3(payload, v3_sources if v3_sources is not None else load_v3_sources())
     payload = attach_v31(
         payload,
-        v31_sources if v31_sources is not None else load_edgehalla_sources(),
+        v31_sources if v31_sources is not None else load_edgehalla_sources(week=week),
         availability=availability_index(status, roster),
     )
     assert_no_bad_numbers(payload)
@@ -1553,6 +1564,7 @@ def load_edgehalla_sources(
     now: datetime | None = None,
     fixture_dir: Path | None = None,
     fixture_fallback: bool = True,
+    week: int | None = None,
 ) -> dict:
     """Load Edgehalla WR/CB sources for the prop-zone generator.
 
@@ -1567,6 +1579,7 @@ def load_edgehalla_sources(
         "now": now,
         "fixture_dir": fixture_dir,
         "fixture_fallback": fixture_fallback,
+        "week": week,
     }
     if fetcher is not None:
         kwargs["fetcher"] = fetcher
@@ -1586,6 +1599,7 @@ def main():
     parser.add_argument("--status-file", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    set_stats_window(args.week)
     root = args.root.resolve()
     files = ensure_files(args.season, root, args.cache)
     cache = args.cache or cache_dir(root)

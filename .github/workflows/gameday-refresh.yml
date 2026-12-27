@@ -192,6 +192,12 @@ jobs:
           run_py pipeline/stocks.py
           run_py pipeline/breakout.py
           run_py pipeline/momentum.py
+          SLATE_WEEK="$WEEK"
+          if [ -z "$SLATE_WEEK" ]; then
+            SLATE_WEEK=$(python -c 'from pathlib import Path; weeks=sorted(int(path.stem.split("wk")[-1]) for path in Path("dashboard/src/data").glob("board-wk*.json")); print(weeks[-1])')
+          fi
+          python pipeline/prop_zones.py --season "$SEASON" --week "$SLATE_WEEK"
+          python dashboard/scripts/build-play-art-splits.py --season "$SEASON" --week "$SLATE_WEEK"
           python pipeline/mismatch_learning.py --season "$SEASON"
       - name: Rebuild backup quarterback overrides
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'

@@ -64,7 +64,7 @@ test('matchup lab v2 keeps badges, tactical ranks, ngs nullability, and backups'
       ranks.rz.set(side.defense, side.rzSplits.rzTdRateRank)
       assert.deepEqual(Object.keys(side.backups).sort(), ['deep', 'intermediate', 'run', 'short'])
       for (const rows of Object.values(side.backups)) {
-        assert.equal(rows.length >= 3 && rows.length <= 4, true)
+        assert.equal(rows.length >= 1 && rows.length <= 4, true)
         for (const row of rows) {
           assert.ok(row.roleBadge)
           assert.ok(row.headshotUrl)

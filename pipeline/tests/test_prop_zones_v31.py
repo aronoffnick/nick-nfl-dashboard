@@ -140,7 +140,7 @@ class ParserTests(unittest.TestCase):
         def blocked(url):
             return "<html><body>Vercel Security Checkpoint x-vercel-challenge</body></html>"
 
-        loaded = v31.load_v31_sources(fetcher=blocked)
+        loaded = v31.load_v31_sources(fetcher=blocked, week=16)
         stamp = loaded["externalSources"]["edgehalla"]
         self.assertFalse(loaded["ok"])
         self.assertTrue(loaded["fallback"])
@@ -390,6 +390,32 @@ class ParserTests(unittest.TestCase):
                             self.assertTrue(math.isfinite(value))
         self.assertEqual(bleed, [])
         self.assertEqual(shadow_bleed, [])
+
+    def test_wrong_week_fixture_does_not_reuse_another_opponent(self):
+        def blocked(url):
+            raise TimeoutError(f"offline {url}")
+
+        loaded = v31.load_v31_sources(fetcher=blocked, week=17)
+        self.assertFalse(loaded["fallback"])
+        self.assertEqual(loaded["matchups"]["rows"], [])
+        week16 = v31.lookup_matchup(
+            v31._matchup_index(v31.parse_edgehalla_matchups(MATCHUPS)["rows"]),
+            "CIN",
+            "Ja'Marr Chase",
+        )
+        self.assertEqual(week16["opponent"], "IND")
+        self.assertIsNone(v31.available_matchup(week16, "BAL", None))
+        self.assertEqual(v31.available_matchup(week16, "IND", None)["likelyCornerName"], "Charvarius Ward")
+
+    def test_week_17_file_does_not_show_week_16_corners(self):
+        path = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk17.json"
+        if not path.exists():
+            self.skipTest("prop-zones-wk17.json has not been generated")
+        payload = json.loads(path.read_text())
+        cin = payload["matchupLab"]["games"]["BAL-CIN"]["homeOffense"]["players"]
+        self.assertIsNone(cin["wrDeep"].get("primaryCorner"))
+        self.assertIsNone(cin["wrMid"].get("primaryCorner"))
+        self.assertNotEqual((cin["wrDeep"].get("primaryCorner") or {}).get("name"), "Charvarius Ward")
 
 
 if __name__ == "__main__":

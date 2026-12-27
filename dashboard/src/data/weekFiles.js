@@ -26,6 +26,7 @@ const groups = {
   flyers: import.meta.glob('./flyers-wk*.json'),
   flyersGrades: import.meta.glob('./flyers-grades-*.json'),
   propZones: import.meta.glob('./prop-zones-wk*.json'),
+  playArtSplits: import.meta.glob('./play-art-splits-wk*.json'),
 }
 
 const cache = new Map()
