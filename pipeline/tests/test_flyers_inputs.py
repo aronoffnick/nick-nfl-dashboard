@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from flyers_books import book_key  # noqa: E402
-from flyers_inputs import _idle, _ranks, implied_points, redistribute
+from flyers_inputs import _idle, _is_out, _quotes, _ranks, _with_dropped, implied_points, redistribute
 
 
 class FlyersInputTest(unittest.TestCase):
@@ -43,6 +43,41 @@ class FlyersInputTest(unittest.TestCase):
         members = [(("e", "SEA"), early), (("z", "SEA"), late)]
         ranks = _ranks([(key, series) for key, series in members if not _idle(series, weeks)], weeks)
         self.assertEqual(ranks, {"zach charbonnet": 1})
+
+    def test_out_doubtful_ir_and_inactive_are_unavailable_and_questionable_stays(self):
+        for state in ("Out", "Doubtful", "Inactive", "Injured Reserve", "IR", "PUP"):
+            self.assertTrue(_is_out(state), state)
+        self.assertFalse(_is_out("Questionable"))
+        self.assertFalse(_is_out("Active"))
+        self.assertFalse(_is_out("n/a"))
+
+    def test_touchdown_drops_override_a_stale_questionable_tag(self):
+        statuses = {("pat freiermuth", "PIT"): {"state": "questionable", "label": "Questionable"}}
+        td = {"games": [{"dropped": [{"player": "Pat Freiermuth", "team": "PIT", "reason": "Out"}]}]}
+        merged = _with_dropped(statuses, td)
+        self.assertEqual(merged[("pat freiermuth", "PIT")]["label"], "Out")
+        self.assertTrue(_is_out(merged[("pat freiermuth", "PIT")]["state"]))
+
+    def test_quotes_record_the_saved_touchdown_file_and_original_asof(self):
+        td = {
+            "games": [{
+                "key": "CAR@PIT",
+                "priceSnapshot": {"asOf": "Dec 25, 9:57 PM ET"},
+                "sides": [{"rows": [{"confident": {
+                    "player": "Example Receiver",
+                    "team": "CAR",
+                    "prop": "Anytime TD",
+                    "price": "+450",
+                    "book": "DraftKings",
+                    "espnId": "1",
+                }}]}],
+            }],
+        }
+        quotes = _quotes(td, {}, {}, 16)
+        self.assertEqual(len(quotes), 1)
+        self.assertEqual(quotes[0]["asOf"], "Dec 25, 9:57 PM ET")
+        self.assertEqual(quotes[0]["sourceFile"], "td-riskscale-wk16.json")
+        self.assertEqual(quotes[0]["sourceGame"], "CAR@PIT")
 
 
 if __name__ == "__main__":

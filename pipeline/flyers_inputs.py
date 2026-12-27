@@ -19,11 +19,10 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from flyers_books import book_key  # noqa: E402
 from nflboard.distribution import dispersion  # noqa: E402
 from nflboard.game_predict import qb1_situation  # noqa: E402
-from nflboard.logic import CARRY_HALF_LIFE, RECENT_USAGE_GAMES, _game_weight, market_implied_points, name_key  # noqa: E402
+from nflboard.logic import CARRY_HALF_LIFE, ET, RECENT_USAGE_GAMES, _game_weight, market_implied_points, name_key  # noqa: E402
 from nflboard.store import data_dir, read_json, write_json  # noqa: E402
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}&limit=100"
-INJURIES = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries"
 SNAP_URL = "https://github.com/nflverse/nflverse-data/releases/download/stats_player/snap_counts_{season}.csv"
 MARKET_NAME = {"recYds": "Rec yds", "rec": "Receptions", "rushYds": "Rush yds", "passYds": "Pass yds"}
 SKILL = {"QB", "RB", "WR", "TE", "FB"}
@@ -115,14 +114,22 @@ def build_inputs(root: Path, season: int, week: int, fetch=True) -> dict:
     logs = _logs(history, week)
     statuses = _statuses(fetch) if fetch else {}
     players = _players(logs, factors, ids, games, td_cov, coverage, _with_dropped(statuses, td), season, week, history)
-    quotes = _quotes(td, anytime, ids)
+    quotes = _quotes(td, anytime, ids, week)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    quote_files = [f"td-riskscale-wk{week}.json"]
+    if anytime:
+        quote_files.append(f"anytime-td-wk{week}.json")
     return {
         "schemaVersion": 1,
         "season": season,
         "week": week,
         "generatedAt": now,
         "holdByMarket": {"atd": 0.12, "td2": 0.15, "rushYds": 0.12, "recYds": 0.12, "rec": 0.10, "passYds": 0.10},
+        "quotesSource": {
+            "files": quote_files,
+            "note": "Each quote is copied from the saved week files named here. This build does not fetch a sportsbook. asOf is the timestamp already stored on that saved price.",
+            "count": len(quotes),
+        },
         "games": list(games.values()),
         "players": players,
         "quotes": quotes,
@@ -282,7 +289,11 @@ def _with_dropped(statuses, td):
             if not any(token in reason.lower() for token in ("out", "inactive", "reserve", "suspended", "doubtful", "roster")):
                 continue
             key = (name_key(row.get("player")), row.get("team"))
-            merged.setdefault(key, {"state": "out" if "roster" not in reason.lower() else "inactive", "label": reason})
+            incoming = {"state": "out" if "roster" not in reason.lower() else "inactive", "label": reason}
+            prior = merged.get(key) or {}
+            # A same-day Out / roster drop wins over a stale Questionable tag.
+            if not prior or not _is_out(prior.get("state")):
+                merged[key] = incoming
     return merged
 
 
@@ -290,24 +301,38 @@ def _statuses(fetch):
     if not fetch:
         return {}
     try:
-        from nflboard.availability import parse_injuries, parse_questionable
-        payload = json.loads(_fetch(INJURIES))
-    except Exception as exc:  # noqa: BLE001
+        from nflboard.availability import fetch_availability
+        availability = fetch_availability(datetime.now(ET).date())
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 — keep the previous board when ESPN is down
         print(f"ESPN injuries were not used ({exc}).")
         return {}
     out = {}
-    for abbr, players in (parse_injuries(payload) or {}).items():
+    for abbr, players in (availability or {}).items():
         for name, status in (players or {}).items():
+            if str(name).isdigit():
+                continue
             out[(name_key(name), abbr)] = {"state": str(status).lower(), "label": status}
-    for abbr, players in (parse_questionable(payload) or {}).items():
+    for abbr, players in (getattr(availability, "questionable", None) or {}).items():
         for name, status in (players or {}).items():
+            if str(name).isdigit():
+                continue
             out.setdefault((name_key(name), abbr), {"state": "questionable", "label": status or "Questionable"})
-    from nflboard.availability import reported_active
-
+    try:
+        from nflboard.availability import LEAGUE_URL, fetch_json, reported_active
+        payload = fetch_json(LEAGUE_URL)
+    except Exception as exc:  # noqa: BLE001 — keep the statuses already read
+        print(f"ESPN Active lines were not used ({exc}).")
+        return out
     # An Active line on the current injury report clears a stale Questionable tag.
+    # A current Out or inactive designation still wins.
     for abbr, players in (reported_active(payload) or {}).items():
         for name, status in (players or {}).items():
-            out[(name_key(name), abbr)] = {"state": "active", "label": status or "Active"}
+            if str(name).isdigit():
+                continue
+            key = (name_key(name), abbr)
+            if key in out and _is_out(out[key]["state"]):
+                continue
+            out[key] = {"state": "active", "label": status or "Active"}
     return out
 
 
@@ -507,28 +532,38 @@ def _recent(series) -> bool:
 
 
 def _is_out(state: str) -> bool:
-    text = str(state or "").lower()
-    return any(token in text for token in ("out", "ir", "doubtful", "inactive", "suspended", "pup", "nfi", "exempt", "cel"))
+    text = str(state or "").strip().lower()
+    if not text or text in {"active", "probable", "questionable", "unknown", "n/a"}:
+        return False
+    if text in {"out", "ir", "pup", "nfi", "doubtful", "inactive", "suspended"}:
+        return True
+    return any(token in text for token in (
+        "out", "injured reserve", "doubtful", "inactive", "suspended",
+        "pup", "nfi", "exempt", "physically unable", "commissioner",
+    ))
 
 
-def _quotes(td, anytime, ids):
+def _quotes(td, anytime, ids, week=None):
     quotes = []
+    anytime_file = f"anytime-td-wk{week}.json" if week else "anytime-td"
+    td_file = f"td-riskscale-wk{week}.json" if week else "td-riskscale"
     for row in anytime.get("quotes") or []:
         key = book_key(row.get("book") or row.get("bookKey"))
         if not key or row.get("price") is None:
             continue
-        quotes.append({**row, "bookKey": key, "market": row.get("market") or "atd"})
+        quotes.append({**row, "bookKey": key, "market": row.get("market") or "atd", "sourceFile": anytime_file})
     for game in td.get("games") or []:
+        snapshot_asof = (game.get("priceSnapshot") or {}).get("asOf")
         for side in game.get("sides") or []:
             for block in side.get("rows") or []:
                 for slot in ("confident", "relativelySafe"):
-                    _take_pick(quotes, block.get(slot), ids, (game.get("priceSnapshot") or {}).get("asOf"))
+                    _take_pick(quotes, block.get(slot), ids, snapshot_asof, td_file, game.get("key"))
                 for pick in block.get("upside") or []:
-                    _take_pick(quotes, pick, ids, (game.get("priceSnapshot") or {}).get("asOf"))
+                    _take_pick(quotes, pick, ids, snapshot_asof, td_file, game.get("key"))
     return quotes
 
 
-def _take_pick(quotes, pick, ids, snapshot_asof=None):
+def _take_pick(quotes, pick, ids, snapshot_asof=None, source_file=None, source_game=None):
     if not isinstance(pick, dict) or pick.get("price") in (None, ""):
         return
     key = book_key(pick.get("book"))
@@ -555,6 +590,8 @@ def _take_pick(quotes, pick, ids, snapshot_asof=None):
         "bookKey": key,
         "asOf": pick.get("asOf") or snapshot_asof,
         "source": pick.get("priceSource") or "pipeline",
+        "sourceFile": source_file,
+        "sourceGame": source_game,
         "oppositePrice": None,
     })
 
