@@ -148,9 +148,20 @@ matchups against that defense.
 
 ## Graceful fallback
 
-- Network error, HTTP 429 checkpoint, or empty parse → `externalSources.edgehalla.ok = false`.
-- WR cards keep `primaryCorner: null`.
-- Shadow fields stay false/`null`.
+- Network error, HTTP 429 checkpoint, or empty parse → live
+  `externalSources.edgehalla.ok = false`.
+- If the repo Week 16 Edgehalla fixtures parse, the generator uses those
+  rows and records `fallback: true` plus `fallbackSource`. That stamp is
+  not a fresh successful live fetch.
+- Fixture `fetchedAt` is the original live-fetch time only when
+  `pipeline/tests/fixtures/edgehalla-source.json` records one. If that
+  time is unknown, `fetchedAt` stays JSON `null` and
+  `fetchedAtUnknown` is `true`. The current run time is not invented as
+  the fixture fetch time.
+- A successful live fetch still records `ok: true`, `fallback: false`,
+  and the real fetch time.
+- If fixtures are missing or empty, WR cards keep `primaryCorner: null`.
+- Shadow fields stay false/`null` when Edgehalla rows are unavailable.
 - The rest of Matchup Lab (Sharp, SumerSports, zones, backups) still
   renders.
 - Empty strings are never written; missing numbers stay JSON `null`.
@@ -189,7 +200,8 @@ Keep the UI contract stable:
 - Do not rename `primaryCorner`, `routeEfficiency`, `coverageScheme`, or
   `positionalYpt`.
 - New sources belong in `externalSources` with `url`, `updatedLabel`,
-  `fetchedAt`, and `ok`.
+  `fetchedAt`, and `ok`. Edgehalla fixture fallbacks also record
+  `fallback`, `fetchedAtUnknown`, and `fallbackSource`.
 - Put fetch/parse in a new `pipeline/prop_zones_v3x.py` module and call it
   after `attach_v31`. Do not rewrite pick, parlay, or predictor files.
 

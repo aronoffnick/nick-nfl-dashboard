@@ -1541,11 +1541,36 @@ def build_payload(
     payload = attach_v3(payload, v3_sources if v3_sources is not None else load_v3_sources())
     payload = attach_v31(
         payload,
-        v31_sources if v31_sources is not None else load_v31_sources(),
+        v31_sources if v31_sources is not None else load_edgehalla_sources(),
         availability=availability_index(status, roster),
     )
     assert_no_bad_numbers(payload)
     return payload
+
+
+def load_edgehalla_sources(
+    fetcher=None,
+    now: datetime | None = None,
+    fixture_dir: Path | None = None,
+    fixture_fallback: bool = True,
+) -> dict:
+    """Load Edgehalla WR/CB sources for the prop-zone generator.
+
+    A successful live fetch records the real fetch time and ``ok: true``.
+    If the live pages fail or hit a checkpoint, Week 16 repo fixtures are
+    used when they parse. That fallback is recorded on the stamp, the
+    original fixture fetch time is preserved when the repo knows it, and
+    an unknown original time stays unknown instead of being replaced with
+    the current run time.
+    """
+    kwargs = {
+        "now": now,
+        "fixture_dir": fixture_dir,
+        "fixture_fallback": fixture_fallback,
+    }
+    if fetcher is not None:
+        kwargs["fetcher"] = fetcher
+    return load_v31_sources(**kwargs)
 
 
 def load_json(path: Path) -> dict:
