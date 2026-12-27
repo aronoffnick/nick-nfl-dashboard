@@ -191,9 +191,26 @@ test('a frozen game is unchanged on the next run, and a post-kickoff price is no
   assert.equal(startedUnfrozen.rows.every(row => row.frozen), true)
   assert.deepEqual(startedUnfrozen.rows.map(row => row.id), early.rows.map(row => row.id))
   const lostPrice = buildBoard(feed([player()], []), { now: '2026-12-10T20:00:00Z', previous: early })
-  assert.equal(lostPrice.rows.some(row => row.id === early.rows[0].id), true)
+  assert.equal(lostPrice.rows.some(row => row.id === early.rows[0].id), false)
   const lostOut = buildBoard(feed([player({ status: { state: 'out', label: 'Out' } })], []), { now: '2026-12-10T20:00:00Z', previous: early })
   assert.equal(lostOut.rows.length, 0)
+  const startedModel = {
+    id: 'started-model',
+    gameId: '401873109',
+    kickoffUtc: '2026-12-11T01:15:00Z',
+    espnId: '0000001',
+    name: 'Example Receiver',
+    team: 'ABC',
+    market: 'rec',
+    score: 18.5,
+    evPct: 0,
+  }
+  const laterModel = buildBoard(feed([player({ status: { state: 'out', label: 'Out' } })], quotes), {
+    now: '2026-12-11T01:20:00Z',
+    previous: { ...frozen, modelOnly: [startedModel] },
+  })
+  assert.equal(laterModel.modelOnly.some(row => row.id === 'started-model' && row.score === 18.5), true)
+  assert.equal(laterModel.modelOnly.some(row => row.id !== 'started-model' && Date.parse(row.kickoffUtc) <= Date.parse('2026-12-11T01:20:00Z')), false)
 })
 
 test('default sort is score, then EV, then name, and filters rebuild rank', () => {
@@ -244,4 +261,5 @@ test('flyers modules do not read private picks or the breakouts board', () => {
     try { text = source(file) } catch { continue }
     assert.equal(/private-picks|picks\.csv|structures\.csv|breakouts-board|breakoutsBoard|shrink_prob_to_market/.test(text), false, file)
   }
+  assert.equal(source('../src/props/flyersWeekly.js').includes('carryForwardOpenRows'), false)
 })

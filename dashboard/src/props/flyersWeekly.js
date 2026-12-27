@@ -692,8 +692,8 @@ export function buildBoard(feed, options = {}) {
   const ranked = rankRows(priced)
   const frozen = applyFreeze(ranked, options.previous?.rows || [], now)
   const ranking = frozen.filter(row => row.priced !== false)
-  const carried = carryForwardOpenRows(ranking, options.previous?.rows || [], feed, now)
-  const state = carried.length ? 'ready' : (quoteMarkets > 0 && staleMarkets === quoteMarkets ? 'stale' : 'unpriced')
+  const keptModelOnly = preserveStartedModelOnly(modelOnly, options.previous?.modelOnly || [], now)
+  const state = ranking.length ? 'ready' : (quoteMarkets > 0 && staleMarkets === quoteMarkets ? 'stale' : 'unpriced')
   return {
     schemaVersion: 1,
     season: feed?.season ?? null,
@@ -701,35 +701,33 @@ export function buildBoard(feed, options = {}) {
     generatedAt: options.generatedAt || new Date(now).toISOString(),
     disclaimer: DISCLAIMER,
     config: CONFIG,
-    state: carried.length ? 'ready' : state,
+    state: ranking.length ? 'ready' : state,
     counts: {
-      shown: carried.filter(row => row.score >= TIER_C).length,
+      shown: ranking.filter(row => row.score >= TIER_C).length,
       droppedNoPrice,
       droppedStale,
-      modelOnly: modelOnly.length,
+      modelOnly: keptModelOnly.length,
     },
-    rows: carried,
-    modelOnly: rankRows(modelOnly).map(row => ({ ...row, frozen: false, rankAtFreeze: null, inTop10AtFreeze: false })),
+    rows: ranking,
+    modelOnly: keptModelOnly,
     dropped,
   }
 }
 
-function carryForwardOpenRows(rows, previous, feed, now) {
-  const available = new Set((feed?.players || []).filter(player => !unavailable(player) && !player.inactive).map(player => String(player.espnId)))
-  const seen = new Set((rows || []).map(row => row.id))
-  const extra = []
-  for (const row of previous || []) {
-    if (seen.has(row.id) || row.frozen) continue
-    if (!available.has(String(row.espnId))) continue
-    const kick = Date.parse(row.kickoffUtc)
-    if (Number.isFinite(kick) && kick <= now) continue
-    extra.push({ ...row, frozen: false })
-    seen.add(row.id)
-  }
-  if (!extra.length) return rows
-  const frozen = (rows || []).filter(row => row.frozen)
-  const open = rankRows([...(rows || []).filter(row => !row.frozen), ...extra])
-  return [...frozen, ...open]
+function startedAt(row, now) {
+  const kick = Date.parse(row?.kickoffUtc)
+  return Number.isFinite(kick) && kick <= now
+}
+
+function preserveStartedModelOnly(fresh, previous, now) {
+  const kept = (previous || []).filter(row => startedAt(row, now)).map(row => ({
+    ...row,
+    frozen: false,
+    rankAtFreeze: null,
+    inTop10AtFreeze: false,
+  }))
+  const open = (fresh || []).filter(row => !startedAt(row, now))
+  return rankRows([...kept, ...open]).map(row => ({ ...row, frozen: false, rankAtFreeze: null, inTop10AtFreeze: false }))
 }
 
 function marketMetaList(player) {

@@ -114,14 +114,22 @@ def build_inputs(root: Path, season: int, week: int, fetch=True) -> dict:
     logs = _logs(history, week)
     statuses = _statuses(fetch) if fetch else {}
     players = _players(logs, factors, ids, games, td_cov, coverage, _with_dropped(statuses, td), season, week, history)
-    quotes = _quotes(td, anytime, ids)
+    quotes = _quotes(td, anytime, ids, week)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    quote_files = [f"td-riskscale-wk{week}.json"]
+    if anytime:
+        quote_files.append(f"anytime-td-wk{week}.json")
     return {
         "schemaVersion": 1,
         "season": season,
         "week": week,
         "generatedAt": now,
         "holdByMarket": {"atd": 0.12, "td2": 0.15, "rushYds": 0.12, "recYds": 0.12, "rec": 0.10, "passYds": 0.10},
+        "quotesSource": {
+            "files": quote_files,
+            "note": "Each quote is copied from the saved week files named here. This build does not fetch a sportsbook. asOf is the timestamp already stored on that saved price.",
+            "count": len(quotes),
+        },
         "games": list(games.values()),
         "players": players,
         "quotes": quotes,
@@ -309,6 +317,22 @@ def _statuses(fetch):
             if str(name).isdigit():
                 continue
             out.setdefault((name_key(name), abbr), {"state": "questionable", "label": status or "Questionable"})
+    try:
+        from nflboard.availability import LEAGUE_URL, fetch_json, reported_active
+        payload = fetch_json(LEAGUE_URL)
+    except Exception as exc:  # noqa: BLE001 — keep the statuses already read
+        print(f"ESPN Active lines were not used ({exc}).")
+        return out
+    # An Active line on the current injury report clears a stale Questionable tag.
+    # A current Out or inactive designation still wins.
+    for abbr, players in (reported_active(payload) or {}).items():
+        for name, status in (players or {}).items():
+            if str(name).isdigit():
+                continue
+            key = (name_key(name), abbr)
+            if key in out and _is_out(out[key]["state"]):
+                continue
+            out[key] = {"state": "active", "label": status or "Active"}
     return out
 
 
@@ -519,24 +543,27 @@ def _is_out(state: str) -> bool:
     ))
 
 
-def _quotes(td, anytime, ids):
+def _quotes(td, anytime, ids, week=None):
     quotes = []
+    anytime_file = f"anytime-td-wk{week}.json" if week else "anytime-td"
+    td_file = f"td-riskscale-wk{week}.json" if week else "td-riskscale"
     for row in anytime.get("quotes") or []:
         key = book_key(row.get("book") or row.get("bookKey"))
         if not key or row.get("price") is None:
             continue
-        quotes.append({**row, "bookKey": key, "market": row.get("market") or "atd"})
+        quotes.append({**row, "bookKey": key, "market": row.get("market") or "atd", "sourceFile": anytime_file})
     for game in td.get("games") or []:
+        snapshot_asof = (game.get("priceSnapshot") or {}).get("asOf")
         for side in game.get("sides") or []:
             for block in side.get("rows") or []:
                 for slot in ("confident", "relativelySafe"):
-                    _take_pick(quotes, block.get(slot), ids, (game.get("priceSnapshot") or {}).get("asOf"))
+                    _take_pick(quotes, block.get(slot), ids, snapshot_asof, td_file, game.get("key"))
                 for pick in block.get("upside") or []:
-                    _take_pick(quotes, pick, ids, (game.get("priceSnapshot") or {}).get("asOf"))
+                    _take_pick(quotes, pick, ids, snapshot_asof, td_file, game.get("key"))
     return quotes
 
 
-def _take_pick(quotes, pick, ids, snapshot_asof=None):
+def _take_pick(quotes, pick, ids, snapshot_asof=None, source_file=None, source_game=None):
     if not isinstance(pick, dict) or pick.get("price") in (None, ""):
         return
     key = book_key(pick.get("book"))
@@ -563,6 +590,8 @@ def _take_pick(quotes, pick, ids, snapshot_asof=None):
         "bookKey": key,
         "asOf": pick.get("asOf") or snapshot_asof,
         "source": pick.get("priceSource") or "pipeline",
+        "sourceFile": source_file,
+        "sourceGame": source_game,
         "oppositePrice": None,
     })
 
