@@ -284,6 +284,12 @@ test('github workflow schedules the refresh and keeps both dispatch triggers', (
   assert.match(yml, /steps\.slot\.outputs\.skip != 'true'/)
   assert.match(yml, /steps\.mode\.outputs\.skip != 'true'/)
   assert.match(yml, /cancel-in-progress: false/)
+  const flyersStep = yml.split('- name: Build weekly Flyers')[1] || ''
+  assert.match(yml, /python pipeline\/flyers_inputs\.py --season "\$SEASON" --week "\$WEEK"/)
+  assert.match(yml, /node dashboard\/scripts\/build-flyers\.mjs --season "\$SEASON" --week "\$WEEK"/)
+  assert.match(flyersStep, /python pipeline\/flyers_inputs\.py --season "\$SEASON" --auto/)
+  assert.match(flyersStep, /node dashboard\/scripts\/build-flyers\.mjs --season "\$SEASON" --auto/)
+  assert.equal(/mode == 'weekly'/.test(flyersStep.split('- name:')[0]), false)
   const archive = readFileSync(new URL('../../.github/workflows/bets-archive.yml', import.meta.url), 'utf8')
   assert.match(archive, /cron: '37 4 \* \* 0'/)
   assert.equal(archive.includes('7,22,37,52 0-5,12-23'), false)

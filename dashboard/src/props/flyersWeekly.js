@@ -692,6 +692,7 @@ export function buildBoard(feed, options = {}) {
   const ranked = rankRows(priced)
   const frozen = applyFreeze(ranked, options.previous?.rows || [], now)
   const ranking = frozen.filter(row => row.priced !== false)
+  const keptModelOnly = preserveStartedModelOnly(modelOnly, options.previous?.modelOnly || [], now)
   const state = ranking.length ? 'ready' : (quoteMarkets > 0 && staleMarkets === quoteMarkets ? 'stale' : 'unpriced')
   return {
     schemaVersion: 1,
@@ -705,12 +706,28 @@ export function buildBoard(feed, options = {}) {
       shown: ranking.filter(row => row.score >= TIER_C).length,
       droppedNoPrice,
       droppedStale,
-      modelOnly: modelOnly.length,
+      modelOnly: keptModelOnly.length,
     },
     rows: ranking,
-    modelOnly: rankRows(modelOnly).map(row => ({ ...row, frozen: false, rankAtFreeze: null, inTop10AtFreeze: false })),
+    modelOnly: keptModelOnly,
     dropped,
   }
+}
+
+function startedAt(row, now) {
+  const kick = Date.parse(row?.kickoffUtc)
+  return Number.isFinite(kick) && kick <= now
+}
+
+function preserveStartedModelOnly(fresh, previous, now) {
+  const kept = (previous || []).filter(row => startedAt(row, now)).map(row => ({ ...row }))
+  const open = rankRows((fresh || []).filter(row => !startedAt(row, now))).map(row => ({
+    ...row,
+    frozen: false,
+    rankAtFreeze: null,
+    inTop10AtFreeze: false,
+  }))
+  return [...kept, ...open]
 }
 
 function marketMetaList(player) {
@@ -759,12 +776,19 @@ export function sortRows(rows, key = 'score', direction = 'desc') {
 }
 
 function applyFreeze(rows, previous, now) {
-  const prevFrozen = (previous || []).filter(row => row.frozen)
-  const frozenGames = new Set(prevFrozen.map(row => String(row.gameId)))
   const lead = FREEZE_LEAD_MIN * 60 * 1000
+  const started = row => {
+    const kick = Date.parse(row.kickoffUtc)
+    return Number.isFinite(kick) && kick <= now
+  }
+  // Keep every saved row for a game that has already started, including a
+  // row the last build left unfrozen because Flyers missed the kickoff tick.
+  const prevKept = (previous || []).filter(row => row.frozen || started(row))
+  const frozenGames = new Set(prevKept.map(row => String(row.gameId)))
   const out = []
   const seen = new Set()
-  for (const row of prevFrozen) {
+  for (const row of prevKept) {
+    // A game that has already started keeps the saved row unchanged.
     out.push({ ...row })
     seen.add(row.id)
   }
@@ -801,11 +825,11 @@ function applyFreeze(rows, previous, now) {
   }
   const kept = out.filter(row => {
     const kick = Date.parse(row.kickoffUtc)
-    if (row.frozen) return true
+    if (row.frozen || (Number.isFinite(kick) && kick <= now)) return true
     return !Number.isFinite(kick) || kick > now
   })
-  const locked = kept.filter(row => row.frozen)
-  const open = rankRows(kept.filter(row => !row.frozen))
+  const locked = kept.filter(row => row.frozen || started(row))
+  const open = rankRows(kept.filter(row => !row.frozen && !started(row)))
   return [...locked, ...open]
 }
 

@@ -149,10 +149,10 @@ export function presentFlyerRow(item, matchup) {
 
 /** Same Out / Doubtful / Inactive / IR rule as the in-game board. Questionable stays. */
 export function keepFlyerRow(row, book) {
-  if (!row?.player) return true
+  if (!row?.player && !row?.name) return true
   return !playerIsOut({
-    name: row.player,
-    id: row.playerId,
+    name: row.player || row.name,
+    id: row.playerId || row.espnId,
     team: row.team,
     status: row.status,
     injury: row.injury,

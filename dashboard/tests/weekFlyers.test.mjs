@@ -4,6 +4,7 @@ import test from 'node:test'
 import { FLYER_MIN_HIT_RATE, MIN_SIMILARITY } from '../src/props/flyersView.js'
 import { DISCLAIMER } from '../src/props/flyersWeeklyConfig.js'
 import { availabilityBook } from '../src/availability.js'
+import { rankRows } from '../src/props/flyersWeekly.js'
 import {
   aggregateWeekFlyers,
   attachFlyerPrices,
@@ -88,6 +89,9 @@ test('week flyers drop Out, Doubtful, Inactive, and IR the same way the game boa
   const book = availabilityBook({ status: { teams: { NYG: { out: [{ name: 'Ace Player', team: 'NYG', status: 'Out' }] } } } })
   assert.equal(keepFlyerRow({ ...base, status: 'Active' }, book), false)
   assert.equal(keepFlyerRow({ ...base, player: '' }, book), true)
+  assert.equal(keepFlyerRow({ name: 'Ace Player', espnId: '1', team: 'NYG', status: 'Questionable' }, book), false)
+  assert.equal(keepFlyerRow({ name: 'Ace Player', espnId: '1', team: 'NYG', status: 'Questionable' }, null), true)
+  assert.equal(keepFlyerRow({ name: 'Ace Player', espnId: '1', team: 'NYG', status: 'Out' }, null), false)
 })
 
 test('one bad game does not drop the rest of the week', () => {
@@ -105,9 +109,32 @@ test('one bad game does not drop the rest of the week', () => {
   assert.equal(rows[0].home, 'NYG')
 })
 
+test('the displayed model ladder sorts started and upcoming rows by saved score before the first 40', () => {
+  const started = Array.from({ length: 40 }, (_, index) => ({
+    id: `started-${index}`,
+    name: `Started ${index}`,
+    score: 10 + index / 10,
+    evPct: 0,
+    kickoffUtc: '2026-12-26T21:30:00Z',
+  }))
+  const upcoming = [
+    { id: 'sun-high', name: 'Sunday High', score: 41.2, evPct: 1, kickoffUtc: '2026-12-27T18:00:00Z' },
+    { id: 'mon-high', name: 'Monday High', score: 39.5, evPct: 1, kickoffUtc: '2026-12-29T01:15:00Z' },
+  ]
+  const saved = [...started, ...upcoming]
+  const displayed = rankRows(saved).slice(0, 40)
+  assert.equal(saved[0].id, 'started-0')
+  assert.equal(displayed.some(row => row.id === 'sun-high'), true)
+  assert.equal(displayed.some(row => row.id === 'mon-high'), true)
+  assert.equal(displayed[0].id, 'sun-high')
+  assert.deepEqual(displayed.map(row => row.rank), displayed.map((_, index) => index + 1))
+  assert.equal(new Set(displayed.map(row => row.rank)).size, displayed.length)
+})
+
 test('the week board reuses the in-game filter and does not copy threshold numbers', () => {
   const source = readFileSync(new URL('../src/props/weekFlyers.js', import.meta.url), 'utf8')
   const view = readFileSync(new URL('../src/props/WeeklyFlyers.jsx', import.meta.url), 'utf8')
+  const game = readFileSync(new URL('../src/props/GameFlyers.jsx', import.meta.url), 'utf8')
   const flyers = readFileSync(new URL('../src/props/Flyers.jsx', import.meta.url), 'utf8')
   assert.equal(source.includes('0.3') || source.includes('0.51'), false)
   assert.match(view, /breakoutFlyerRows/)
@@ -118,6 +145,13 @@ test('the week board reuses the in-game filter and does not copy threshold numbe
   assert.match(view, /Hit rate/)
   assert.match(flyers, /export function breakoutFlyerRows/)
   assert.match(flyers, /selectFlyerRows/)
+  assert.match(view, /keepFlyerRow\(row, book\)/)
+  assert.match(view, /modelOnlyVisible/)
+  assert.match(view, /rankRows\(\(board\?\.modelOnly \|\| \[\]\)\.filter\(row => keepFlyerRow\(row, book\)\)\)/)
+  assert.match(view, /modelOnlyVisible\.slice\(0, 40\)/)
+  assert.match(game, /keepFlyerRow\(row, book\)/)
+  assert.match(game, /useAvailability/)
+  assert.equal(/score\s*>=\s*35|minScore|TIER_C/.test(game), false)
   assert.equal(FLYER_MIN_HIT_RATE, 0.3)
   assert.equal(MIN_SIMILARITY, 0.51)
   assert.match(DISCLAIMER, /not advice/)

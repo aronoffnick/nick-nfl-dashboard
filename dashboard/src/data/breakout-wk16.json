@@ -66,7 +66,7 @@
       "opponent": "JAX",
       "games": 14,
       "score": 5,
-      "implied": 26.0,
+      "implied": 26.75,
       "signals": {
         "redZoneShare": 0.382,
         "inside10Share": 0.448,
@@ -87,7 +87,7 @@
       "opponent": "KC",
       "games": 14,
       "score": 5,
-      "implied": 24.5,
+      "implied": 25.0,
       "signals": {
         "redZoneShare": 0.36,
         "inside10Share": 0.367,
@@ -108,7 +108,7 @@
       "opponent": "LV",
       "games": 14,
       "score": 5,
-      "implied": 24.25,
+      "implied": 24.75,
       "signals": {
         "redZoneShare": 0.381,
         "inside10Share": 0.441,
@@ -169,19 +169,15 @@
       "opponent": "SF",
       "games": 11,
       "score": 5,
-      "implied": 22.0,
+      "implied": 22.5,
       "signals": {
         "redZoneShare": 0.411,
         "inside10Share": 0.569,
         "snapShareRising": true,
         "opportunitiesRising": true
       },
-      "flags": [
-        "underdog"
-      ],
-      "negative": {
-        "underdogBy3": 0.76
-      }
+      "flags": [],
+      "negative": {}
     },
     {
       "name": "Rhamondre Stevenson",
@@ -190,7 +186,7 @@
       "opponent": "NYJ",
       "games": 14,
       "score": 5,
-      "implied": 19.25,
+      "implied": 19.5,
       "signals": {
         "redZoneShare": 0.305,
         "inside10Share": 0.333,
@@ -198,11 +194,9 @@
         "opportunitiesRising": true
       },
       "flags": [
-        "underdog",
         "qbChange"
       ],
       "negative": {
-        "underdogBy3": 0.76,
         "qbChange": 0.82
       }
     },
@@ -234,7 +228,7 @@
       "opponent": "DAL",
       "games": 12,
       "score": 4,
-      "implied": 29.5,
+      "implied": 29.75,
       "signals": {
         "redZoneShare": 0.288,
         "inside10Share": 0.286,
@@ -272,7 +266,7 @@
       "opponent": "TEN",
       "games": 14,
       "score": 4,
-      "implied": 27.25,
+      "implied": 27.75,
       "signals": {
         "redZoneShare": 0.346,
         "inside10Share": 0.309,
@@ -310,7 +304,7 @@
       "opponent": "CLE",
       "games": 14,
       "score": 4,
-      "implied": 22.25,
+      "implied": 22.75,
       "signals": {
         "redZoneShare": 0.504,
         "inside10Share": 0.574,
@@ -327,7 +321,7 @@
       "opponent": "NO",
       "games": 14,
       "score": 4,
-      "implied": 19.5,
+      "implied": 18.5,
       "signals": {
         "redZoneShare": 0.211,
         "inside10Share": 0.15,
@@ -378,23 +372,6 @@
       "negative": {}
     },
     {
-      "name": "Aaron Jones",
-      "team": "MIN",
-      "position": "RB",
-      "opponent": "WAS",
-      "games": 14,
-      "score": 3,
-      "implied": 24.75,
-      "signals": {
-        "redZoneShare": 0.296,
-        "inside10Share": 0.286,
-        "snapShareRising": false,
-        "opportunitiesRising": false
-      },
-      "flags": [],
-      "negative": {}
-    },
-    {
       "name": "Jonah Coleman",
       "team": "DEN",
       "position": "RB",
@@ -416,13 +393,30 @@
       }
     },
     {
+      "name": "Aaron Jones",
+      "team": "MIN",
+      "position": "RB",
+      "opponent": "WAS",
+      "games": 14,
+      "score": 3,
+      "implied": 24.25,
+      "signals": {
+        "redZoneShare": 0.296,
+        "inside10Share": 0.286,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
       "name": "Braelon Allen",
       "team": "NYJ",
       "position": "RB",
       "opponent": "NE",
       "games": 14,
       "score": 3,
-      "implied": 22.25,
+      "implied": 22.0,
       "signals": {
         "redZoneShare": 0.304,
         "inside10Share": 0.22,
@@ -439,7 +433,7 @@
       "opponent": "NE",
       "games": 9,
       "score": 3,
-      "implied": 22.25,
+      "implied": 22.0,
       "signals": {
         "redZoneShare": 0.208,
         "inside10Share": 0.28,
@@ -473,7 +467,7 @@
       "opponent": "BAL",
       "games": 11,
       "score": 3,
-      "implied": 19.25,
+      "implied": 19.75,
       "signals": {
         "redZoneShare": 0.289,
         "inside10Share": 0.327,
@@ -513,27 +507,6 @@
       }
     },
     {
-      "name": "Jacory Croskey-Merritt",
-      "team": "WAS",
-      "position": "RB",
-      "opponent": "MIN",
-      "games": 10,
-      "score": 3,
-      "implied": 17.75,
-      "signals": {
-        "redZoneShare": 0.25,
-        "inside10Share": 0.229,
-        "snapShareRising": true,
-        "opportunitiesRising": false
-      },
-      "flags": [
-        "underdog"
-      ],
-      "negative": {
-        "underdogBy3": 0.76
-      }
-    },
-    {
       "name": "Kyren Williams",
       "team": "LAR",
       "position": "RB",
@@ -545,6 +518,27 @@
         "redZoneShare": 0.28,
         "inside10Share": 0.342,
         "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Jacory Croskey-Merritt",
+      "team": "WAS",
+      "position": "RB",
+      "opponent": "MIN",
+      "games": 10,
+      "score": 3,
+      "implied": 17.25,
+      "signals": {
+        "redZoneShare": 0.25,
+        "inside10Share": 0.229,
+        "snapShareRising": true,
         "opportunitiesRising": false
       },
       "flags": [
@@ -563,7 +557,7 @@
       "opponent": "JAX",
       "games": 14,
       "score": 5,
-      "implied": 26.0,
+      "implied": 26.75,
       "signals": {
         "redZoneShare": 0.382,
         "inside10Share": 0.448,
@@ -584,7 +578,7 @@
       "opponent": "KC",
       "games": 14,
       "score": 5,
-      "implied": 24.5,
+      "implied": 25.0,
       "signals": {
         "redZoneShare": 0.36,
         "inside10Share": 0.367,
@@ -605,7 +599,7 @@
       "opponent": "LV",
       "games": 14,
       "score": 5,
-      "implied": 24.25,
+      "implied": 24.75,
       "signals": {
         "redZoneShare": 0.381,
         "inside10Share": 0.441,
@@ -666,19 +660,15 @@
       "opponent": "SF",
       "games": 11,
       "score": 5,
-      "implied": 22.0,
+      "implied": 22.5,
       "signals": {
         "redZoneShare": 0.411,
         "inside10Share": 0.569,
         "snapShareRising": true,
         "opportunitiesRising": true
       },
-      "flags": [
-        "underdog"
-      ],
-      "negative": {
-        "underdogBy3": 0.76
-      }
+      "flags": [],
+      "negative": {}
     },
     {
       "name": "Rhamondre Stevenson",
@@ -687,7 +677,7 @@
       "opponent": "NYJ",
       "games": 14,
       "score": 5,
-      "implied": 19.25,
+      "implied": 19.5,
       "signals": {
         "redZoneShare": 0.305,
         "inside10Share": 0.333,
@@ -695,11 +685,9 @@
         "opportunitiesRising": true
       },
       "flags": [
-        "underdog",
         "qbChange"
       ],
       "negative": {
-        "underdogBy3": 0.76,
         "qbChange": 0.82
       }
     },
@@ -731,7 +719,7 @@
       "opponent": "DAL",
       "games": 12,
       "score": 4,
-      "implied": 29.5,
+      "implied": 29.75,
       "signals": {
         "redZoneShare": 0.288,
         "inside10Share": 0.286,
@@ -769,7 +757,7 @@
       "opponent": "TEN",
       "games": 14,
       "score": 4,
-      "implied": 27.25,
+      "implied": 27.75,
       "signals": {
         "redZoneShare": 0.346,
         "inside10Share": 0.309,
@@ -807,7 +795,7 @@
       "opponent": "CLE",
       "games": 14,
       "score": 4,
-      "implied": 22.25,
+      "implied": 22.75,
       "signals": {
         "redZoneShare": 0.504,
         "inside10Share": 0.574,
@@ -824,7 +812,7 @@
       "opponent": "NO",
       "games": 14,
       "score": 4,
-      "implied": 19.5,
+      "implied": 18.5,
       "signals": {
         "redZoneShare": 0.211,
         "inside10Share": 0.15,
@@ -875,23 +863,6 @@
       "negative": {}
     },
     {
-      "name": "Aaron Jones",
-      "team": "MIN",
-      "position": "RB",
-      "opponent": "WAS",
-      "games": 14,
-      "score": 3,
-      "implied": 24.75,
-      "signals": {
-        "redZoneShare": 0.296,
-        "inside10Share": 0.286,
-        "snapShareRising": false,
-        "opportunitiesRising": false
-      },
-      "flags": [],
-      "negative": {}
-    },
-    {
       "name": "Jonah Coleman",
       "team": "DEN",
       "position": "RB",
@@ -913,13 +884,30 @@
       }
     },
     {
+      "name": "Aaron Jones",
+      "team": "MIN",
+      "position": "RB",
+      "opponent": "WAS",
+      "games": 14,
+      "score": 3,
+      "implied": 24.25,
+      "signals": {
+        "redZoneShare": 0.296,
+        "inside10Share": 0.286,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
       "name": "Braelon Allen",
       "team": "NYJ",
       "position": "RB",
       "opponent": "NE",
       "games": 14,
       "score": 3,
-      "implied": 22.25,
+      "implied": 22.0,
       "signals": {
         "redZoneShare": 0.304,
         "inside10Share": 0.22,
@@ -936,7 +924,7 @@
       "opponent": "NE",
       "games": 9,
       "score": 3,
-      "implied": 22.25,
+      "implied": 22.0,
       "signals": {
         "redZoneShare": 0.208,
         "inside10Share": 0.28,
@@ -970,7 +958,7 @@
       "opponent": "BAL",
       "games": 11,
       "score": 3,
-      "implied": 19.25,
+      "implied": 19.75,
       "signals": {
         "redZoneShare": 0.289,
         "inside10Share": 0.327,
@@ -1010,27 +998,6 @@
       }
     },
     {
-      "name": "Jacory Croskey-Merritt",
-      "team": "WAS",
-      "position": "RB",
-      "opponent": "MIN",
-      "games": 10,
-      "score": 3,
-      "implied": 17.75,
-      "signals": {
-        "redZoneShare": 0.25,
-        "inside10Share": 0.229,
-        "snapShareRising": true,
-        "opportunitiesRising": false
-      },
-      "flags": [
-        "underdog"
-      ],
-      "negative": {
-        "underdogBy3": 0.76
-      }
-    },
-    {
       "name": "Kyren Williams",
       "team": "LAR",
       "position": "RB",
@@ -1052,13 +1019,34 @@
       }
     },
     {
+      "name": "Jacory Croskey-Merritt",
+      "team": "WAS",
+      "position": "RB",
+      "opponent": "MIN",
+      "games": 10,
+      "score": 3,
+      "implied": 17.25,
+      "signals": {
+        "redZoneShare": 0.25,
+        "inside10Share": 0.229,
+        "snapShareRising": true,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
       "name": "Ameer Abdullah",
       "team": "JAX",
       "position": "RB",
       "opponent": "DAL",
       "games": 12,
       "score": 2,
-      "implied": 29.5,
+      "implied": 29.75,
       "signals": {
         "redZoneShare": 0.059,
         "inside10Share": 0.036,
@@ -1075,7 +1063,7 @@
       "opponent": "DAL",
       "games": 13,
       "score": 2,
-      "implied": 29.5,
+      "implied": 29.75,
       "signals": {
         "redZoneShare": 0.131,
         "inside10Share": 0.167,
@@ -1113,7 +1101,7 @@
       "opponent": "TEN",
       "games": 14,
       "score": 2,
-      "implied": 27.25,
+      "implied": 27.75,
       "signals": {
         "redZoneShare": 0.169,
         "inside10Share": 0.2,
@@ -1126,23 +1114,6 @@
       "negative": {
         "qbChange": 0.82
       }
-    },
-    {
-      "name": "Kyle Monangai",
-      "team": "CHI",
-      "position": "RB",
-      "opponent": "GB",
-      "games": 9,
-      "score": 2,
-      "implied": 25.5,
-      "signals": {
-        "redZoneShare": 0.158,
-        "inside10Share": 0.207,
-        "snapShareRising": true,
-        "opportunitiesRising": true
-      },
-      "flags": [],
-      "negative": {}
     },
     {
       "name": "Travis Etienne",
@@ -1166,24 +1137,24 @@
       }
     },
     {
-      "name": "Sean Tucker",
-      "team": "TB",
+      "name": "Tyler Goodson",
+      "team": "DAL",
       "position": "RB",
-      "opponent": "ATL",
-      "games": 9,
+      "opponent": "JAX",
+      "games": 6,
       "score": 2,
-      "implied": 22.25,
+      "implied": 26.75,
       "signals": {
-        "redZoneShare": 0.061,
-        "inside10Share": 0.098,
+        "redZoneShare": 0.075,
+        "inside10Share": 0.011,
         "snapShareRising": true,
         "opportunitiesRising": true
       },
       "flags": [
-        "priorSpike"
+        "underdog"
       ],
       "negative": {
-        "priorSpike": 0.63
+        "underdogBy3": 0.76
       }
     },
     {
@@ -1252,6 +1223,27 @@
       }
     },
     {
+      "name": "Sean Tucker",
+      "team": "TB",
+      "position": "RB",
+      "opponent": "ATL",
+      "games": 9,
+      "score": 2,
+      "implied": 21.75,
+      "signals": {
+        "redZoneShare": 0.061,
+        "inside10Share": 0.098,
+        "snapShareRising": true,
+        "opportunitiesRising": true
+      },
+      "flags": [
+        "priorSpike"
+      ],
+      "negative": {
+        "priorSpike": 0.63
+      }
+    },
+    {
       "name": "Jaylen Warren",
       "team": "PIT",
       "position": "RB",
@@ -1281,7 +1273,7 @@
       "opponent": "BAL",
       "games": 5,
       "score": 2,
-      "implied": 19.25,
+      "implied": 19.75,
       "signals": {
         "redZoneShare": 0.01,
         "inside10Share": 0.0,
@@ -1302,7 +1294,7 @@
       "opponent": "BAL",
       "games": 9,
       "score": 2,
-      "implied": 19.25,
+      "implied": 19.75,
       "signals": {
         "redZoneShare": 0.082,
         "inside10Share": 0.082,
@@ -1386,23 +1378,6 @@
       }
     },
     {
-      "name": "Chase Brown",
-      "team": "CIN",
-      "position": "RB",
-      "opponent": "IND",
-      "games": 14,
-      "score": 1,
-      "implied": 32.0,
-      "signals": {
-        "redZoneShare": 0.188,
-        "inside10Share": 0.212,
-        "snapShareRising": true,
-        "opportunitiesRising": false
-      },
-      "flags": [],
-      "negative": {}
-    },
-    {
       "name": "Ty Johnson",
       "team": "BUF",
       "position": "RB",
@@ -1462,6 +1437,23 @@
       }
     },
     {
+      "name": "Jonathon Brooks",
+      "team": "CAR",
+      "position": "RB",
+      "opponent": "PIT",
+      "games": 5,
+      "score": 1,
+      "implied": 22.75,
+      "signals": {
+        "redZoneShare": 0.033,
+        "inside10Share": 0.012,
+        "snapShareRising": false,
+        "opportunitiesRising": true
+      },
+      "flags": [],
+      "negative": {}
+    },
+    {
       "name": "Seth McGowan",
       "team": "IND",
       "position": "RB",
@@ -1485,30 +1477,13 @@
       }
     },
     {
-      "name": "Jonathon Brooks",
-      "team": "CAR",
-      "position": "RB",
-      "opponent": "PIT",
-      "games": 5,
-      "score": 1,
-      "implied": 22.75,
-      "signals": {
-        "redZoneShare": 0.033,
-        "inside10Share": 0.012,
-        "snapShareRising": false,
-        "opportunitiesRising": true
-      },
-      "flags": [],
-      "negative": {}
-    },
-    {
       "name": "Justice Hill",
       "team": "BAL",
       "position": "RB",
       "opponent": "CLE",
       "games": 14,
       "score": 1,
-      "implied": 22.25,
+      "implied": 22.75,
       "signals": {
         "redZoneShare": 0.074,
         "inside10Share": 0.049,
@@ -1567,7 +1542,7 @@
       "opponent": "BAL",
       "games": 9,
       "score": 1,
-      "implied": 19.25,
+      "implied": 19.75,
       "signals": {
         "redZoneShare": 0.062,
         "inside10Share": 0.041,
@@ -1590,7 +1565,7 @@
       "opponent": "NO",
       "games": 9,
       "score": 1,
-      "implied": 19.5,
+      "implied": 18.5,
       "signals": {
         "redZoneShare": 0.088,
         "inside10Share": 0.1,
@@ -1613,7 +1588,7 @@
       "opponent": "MIN",
       "games": 11,
       "score": 1,
-      "implied": 17.75,
+      "implied": 17.25,
       "signals": {
         "redZoneShare": 0.09,
         "inside10Share": 0.083,
@@ -1695,7 +1670,7 @@
       "opponent": "JAX",
       "games": 3,
       "score": 0,
-      "implied": 26.0,
+      "implied": 26.75,
       "signals": {
         "redZoneShare": 0.006,
         "inside10Share": 0.0,
@@ -1733,7 +1708,7 @@
       "opponent": "KC",
       "games": 14,
       "score": 0,
-      "implied": 24.5,
+      "implied": 25.0,
       "signals": {
         "redZoneShare": 0.127,
         "inside10Share": 0.114,
@@ -1750,7 +1725,7 @@
       "opponent": "WAS",
       "games": 10,
       "score": 0,
-      "implied": 24.75,
+      "implied": 24.25,
       "signals": {
         "redZoneShare": 0.173,
         "inside10Share": 0.214,
@@ -1822,27 +1797,6 @@
       }
     },
     {
-      "name": "Emmett Johnson",
-      "team": "KC",
-      "position": "RB",
-      "opponent": "SF",
-      "games": 14,
-      "score": 0,
-      "implied": 22.0,
-      "signals": {
-        "redZoneShare": 0.124,
-        "inside10Share": 0.086,
-        "snapShareRising": false,
-        "opportunitiesRising": false
-      },
-      "flags": [
-        "underdog"
-      ],
-      "negative": {
-        "underdogBy3": 0.76
-      }
-    },
-    {
       "name": "Najee Harris",
       "team": "NYG",
       "position": "RB",
@@ -1862,6 +1816,23 @@
       "negative": {
         "underdogBy3": 0.76
       }
+    },
+    {
+      "name": "Emmett Johnson",
+      "team": "KC",
+      "position": "RB",
+      "opponent": "SF",
+      "games": 14,
+      "score": 0,
+      "implied": 22.5,
+      "signals": {
+        "redZoneShare": 0.124,
+        "inside10Share": 0.086,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [],
+      "negative": {}
     },
     {
       "name": "MarShawn Lloyd",
@@ -1936,52 +1907,6 @@
       "negative": {}
     },
     {
-      "name": "Brian Robinson",
-      "team": "ATL",
-      "position": "RB",
-      "opponent": "TB",
-      "games": 7,
-      "score": 0,
-      "implied": 19.25,
-      "signals": {
-        "redZoneShare": 0.078,
-        "inside10Share": 0.075,
-        "snapShareRising": false,
-        "opportunitiesRising": false
-      },
-      "flags": [
-        "underdog",
-        "qbChange"
-      ],
-      "negative": {
-        "underdogBy3": 0.76,
-        "qbChange": 0.82
-      }
-    },
-    {
-      "name": "Khalil Herbert",
-      "team": "ATL",
-      "position": "RB",
-      "opponent": "TB",
-      "games": 7,
-      "score": 0,
-      "implied": 19.25,
-      "signals": {
-        "redZoneShare": 0.016,
-        "inside10Share": 0.0,
-        "snapShareRising": false,
-        "opportunitiesRising": false
-      },
-      "flags": [
-        "underdog",
-        "qbChange"
-      ],
-      "negative": {
-        "underdogBy3": 0.76,
-        "qbChange": 0.82
-      }
-    },
-    {
       "name": "Rico Dowdle",
       "team": "PIT",
       "position": "RB",
@@ -2011,10 +1936,52 @@
       "opponent": "NYJ",
       "games": 14,
       "score": 0,
-      "implied": 19.25,
+      "implied": 19.5,
       "signals": {
         "redZoneShare": 0.105,
         "inside10Share": 0.067,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "qbChange"
+      ],
+      "negative": {
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Jeremiyah Love",
+      "team": "ARI",
+      "position": "RB",
+      "opponent": "NO",
+      "games": 6,
+      "score": 0,
+      "implied": 18.5,
+      "signals": {
+        "redZoneShare": 0.116,
+        "inside10Share": 0.087,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog"
+      ],
+      "negative": {
+        "underdogBy3": 0.76
+      }
+    },
+    {
+      "name": "Brian Robinson",
+      "team": "ATL",
+      "position": "RB",
+      "opponent": "TB",
+      "games": 7,
+      "score": 0,
+      "implied": 18.75,
+      "signals": {
+        "redZoneShare": 0.078,
+        "inside10Share": 0.075,
         "snapShareRising": false,
         "opportunitiesRising": false
       },
@@ -2028,16 +1995,39 @@
       }
     },
     {
-      "name": "Jeremiyah Love",
-      "team": "ARI",
+      "name": "Khalil Herbert",
+      "team": "ATL",
       "position": "RB",
-      "opponent": "NO",
+      "opponent": "TB",
+      "games": 7,
+      "score": 0,
+      "implied": 18.75,
+      "signals": {
+        "redZoneShare": 0.016,
+        "inside10Share": 0.0,
+        "snapShareRising": false,
+        "opportunitiesRising": false
+      },
+      "flags": [
+        "underdog",
+        "qbChange"
+      ],
+      "negative": {
+        "underdogBy3": 0.76,
+        "qbChange": 0.82
+      }
+    },
+    {
+      "name": "Ronnie Rivers",
+      "team": "LAR",
+      "position": "RB",
+      "opponent": "SEA",
       "games": 6,
       "score": 0,
-      "implied": 19.5,
+      "implied": 17.5,
       "signals": {
-        "redZoneShare": 0.116,
-        "inside10Share": 0.087,
+        "redZoneShare": 0.013,
+        "inside10Share": 0.0,
         "snapShareRising": false,
         "opportunitiesRising": false
       },
@@ -2055,31 +2045,10 @@
       "opponent": "MIN",
       "games": 13,
       "score": 0,
-      "implied": 17.75,
+      "implied": 17.25,
       "signals": {
         "redZoneShare": 0.13,
         "inside10Share": 0.167,
-        "snapShareRising": false,
-        "opportunitiesRising": false
-      },
-      "flags": [
-        "underdog"
-      ],
-      "negative": {
-        "underdogBy3": 0.76
-      }
-    },
-    {
-      "name": "Ronnie Rivers",
-      "team": "LAR",
-      "position": "RB",
-      "opponent": "SEA",
-      "games": 6,
-      "score": 0,
-      "implied": 17.5,
-      "signals": {
-        "redZoneShare": 0.013,
-        "inside10Share": 0.0,
         "snapShareRising": false,
         "opportunitiesRising": false
       },
@@ -2189,17 +2158,6 @@
         "low baseline"
       ],
       "points": 1,
-      "ranked": false
-    },
-    {
-      "name": "Austin Hooper",
-      "team": "ATL",
-      "position": "TE",
-      "opponent": "TB",
-      "flags": [
-        "low baseline"
-      ],
-      "points": 2,
       "ranked": false
     },
     {
@@ -2661,19 +2619,6 @@
       "ranked": false
     },
     {
-      "name": "Colbie Young",
-      "team": "CIN",
-      "position": "WR",
-      "opponent": "IND",
-      "flags": [
-        "implied total",
-        "favorite",
-        "low baseline"
-      ],
-      "points": 3,
-      "ranked": false
-    },
-    {
       "name": "Dohnte Meyers",
       "team": "CIN",
       "position": "WR",
@@ -2787,17 +2732,6 @@
       "opponent": "BAL",
       "flags": [
         "snap share"
-      ],
-      "points": 1,
-      "ranked": false
-    },
-    {
-      "name": "Isaiah Bond",
-      "team": "CLE",
-      "position": "WR",
-      "opponent": "BAL",
-      "flags": [
-        "low baseline"
       ],
       "points": 1,
       "ranked": false
@@ -3546,10 +3480,9 @@
       "position": "TE",
       "opponent": "SF",
       "flags": [
-        "low baseline",
-        "game total"
+        "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -3569,10 +3502,9 @@
       "position": "TE",
       "opponent": "SF",
       "flags": [
-        "low baseline",
-        "game total"
+        "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -3592,10 +3524,9 @@
       "position": "TE",
       "opponent": "SF",
       "flags": [
-        "snap share",
-        "game total"
+        "snap share"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4022,20 +3953,6 @@
       "ranked": false
     },
     {
-      "name": "Jeshaun Jones",
-      "team": "MIN",
-      "position": "WR",
-      "opponent": "WAS",
-      "flags": [
-        "implied total",
-        "favorite",
-        "home",
-        "low baseline"
-      ],
-      "points": 4,
-      "ranked": false
-    },
-    {
       "name": "Jordan Addison",
       "team": "MIN",
       "position": "WR",
@@ -4145,20 +4062,6 @@
       "ranked": false
     },
     {
-      "name": "Bryce Lance",
-      "team": "NO",
-      "position": "WR",
-      "opponent": "ARI",
-      "flags": [
-        "implied total",
-        "favorite",
-        "home",
-        "low baseline"
-      ],
-      "points": 4,
-      "ranked": false
-    },
-    {
       "name": "Chris Olave",
       "team": "NO",
       "position": "WR",
@@ -4257,17 +4160,6 @@
       "ranked": false
     },
     {
-      "name": "Darnell Mooney",
-      "team": "NYG",
-      "position": "WR",
-      "opponent": "DET",
-      "flags": [
-        "low baseline"
-      ],
-      "points": 1,
-      "ranked": false
-    },
-    {
       "name": "Isaiah Likely",
       "team": "NYG",
       "position": "TE",
@@ -4331,10 +4223,9 @@
       "position": "WR",
       "opponent": "NE",
       "flags": [
-        "favorite",
         "home"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4343,10 +4234,9 @@
       "position": "WR",
       "opponent": "NE",
       "flags": [
-        "favorite",
         "home"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4355,19 +4245,7 @@
       "position": "WR",
       "opponent": "NE",
       "flags": [
-        "favorite",
         "home",
-        "low baseline"
-      ],
-      "points": 3,
-      "ranked": false
-    },
-    {
-      "name": "Jelani Woods",
-      "team": "NYJ",
-      "position": "TE",
-      "opponent": "NE",
-      "flags": [
         "low baseline"
       ],
       "points": 2,
@@ -4401,11 +4279,10 @@
       "position": "WR",
       "opponent": "NE",
       "flags": [
-        "favorite",
         "home",
         "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4425,10 +4302,9 @@
       "position": "WR",
       "opponent": "NE",
       "flags": [
-        "favorite",
         "home"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4437,24 +4313,10 @@
       "position": "WR",
       "opponent": "NE",
       "flags": [
-        "favorite",
         "home",
         "low baseline"
       ],
-      "points": 3,
-      "ranked": false
-    },
-    {
-      "name": "Tim Patrick",
-      "team": "NYJ",
-      "position": "WR",
-      "opponent": "NE",
-      "flags": [
-        "favorite",
-        "home",
-        "low baseline"
-      ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4605,18 +4467,6 @@
       "ranked": false
     },
     {
-      "name": "Kaden Wetjen",
-      "team": "PIT",
-      "position": "WR",
-      "opponent": "CAR",
-      "flags": [
-        "home",
-        "low baseline"
-      ],
-      "points": 2,
-      "ranked": false
-    },
-    {
       "name": "Max Hurleman",
       "team": "PIT",
       "position": "WR",
@@ -4638,17 +4488,6 @@
         "low baseline"
       ],
       "points": 2,
-      "ranked": false
-    },
-    {
-      "name": "Pat Freiermuth",
-      "team": "PIT",
-      "position": "TE",
-      "opponent": "CAR",
-      "flags": [
-        "snap share"
-      ],
-      "points": 1,
       "ranked": false
     },
     {
@@ -4778,10 +4617,9 @@
       "opponent": "KC",
       "flags": [
         "implied total",
-        "favorite",
         "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4790,10 +4628,9 @@
       "position": "TE",
       "opponent": "KC",
       "flags": [
-        "low baseline",
-        "game total"
+        "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4803,10 +4640,9 @@
       "opponent": "KC",
       "flags": [
         "implied total",
-        "favorite",
         "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4815,10 +4651,9 @@
       "position": "TE",
       "opponent": "KC",
       "flags": [
-        "snap share",
-        "game total"
+        "snap share"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4828,10 +4663,9 @@
       "opponent": "KC",
       "flags": [
         "implied total",
-        "favorite",
         "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4840,10 +4674,9 @@
       "position": "WR",
       "opponent": "KC",
       "flags": [
-        "implied total",
-        "favorite"
+        "implied total"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4852,10 +4685,9 @@
       "position": "WR",
       "opponent": "KC",
       "flags": [
-        "implied total",
-        "favorite"
+        "implied total"
       ],
-      "points": 2,
+      "points": 1,
       "ranked": false
     },
     {
@@ -4865,10 +4697,9 @@
       "opponent": "KC",
       "flags": [
         "implied total",
-        "favorite",
         "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {
@@ -4877,10 +4708,9 @@
       "position": "TE",
       "opponent": "KC",
       "flags": [
-        "low baseline",
-        "game total"
+        "low baseline"
       ],
-      "points": 3,
+      "points": 2,
       "ranked": false
     },
     {

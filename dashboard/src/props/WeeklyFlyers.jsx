@@ -10,7 +10,7 @@ import { FLYER_MIN_HIT_RATE, MIN_SIMILARITY } from './flyersView.js'
 import { resultLabel } from './flyersGrade.js'
 import { DISCLAIMER, marketLabel } from './flyersWeeklyConfig.js'
 import { THRESHOLDS } from './thresholds.js'
-import { filterRows, parseFlyerQuery, sortRows } from './flyersWeekly.js'
+import { filterRows, parseFlyerQuery, rankRows, sortRows } from './flyersWeekly.js'
 import {
   aggregateWeekFlyers,
   filterWeekFlyers,
@@ -204,8 +204,10 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
       hideQuestionable: filters.hideQuestionable,
       showAll: filters.showAll,
     })
-    return sortRows(rows, pricedSort.key, pricedSort.dir).map((row, index) => ({ ...row, rank: index + 1 }))
-  }, [board, filters, pricedSort])
+    return sortRows(rows, pricedSort.key, pricedSort.dir)
+      .filter(row => keepFlyerRow(row, book))
+      .map((row, index) => ({ ...row, rank: index + 1 }))
+  }, [board, filters, pricedSort, book])
 
   const pricedVisible = useMemo(() => {
     const counts = {}
@@ -220,6 +222,10 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
     for (const row of ranked) counts[row.espnId] = (counts[row.espnId] || 0) + 1
     return counts
   }, [ranked])
+  const modelOnlyVisible = useMemo(
+    () => rankRows((board?.modelOnly || []).filter(row => keepFlyerRow(row, book))),
+    [board, book],
+  )
 
   function hitHeader(key, label) {
     const active = sort.key === key
@@ -342,7 +348,7 @@ export default function WeeklyFlyers({ data, matchups, halfLife, roster, onOpenG
           </tr>
         })}</tbody>
       </table></div> : null}
-      {(board?.modelOnly || []).length ? <details><summary>Model ladder, unpriced, not graded ({board.modelOnly.length})</summary><p>These rungs have no regulated-book price. The number is the model probability, not a sportsbook quote, and it is never graded.</p><ul>{board.modelOnly.slice(0, 40).map(row => <li key={row.id}>{row.name} {row.team} {marketLabel(row.market, row.threshold)} · model {pct(row.pModel)} · score {num(row.score)}</li>)}</ul></details> : null}
+      {modelOnlyVisible.length ? <details><summary>Model ladder, unpriced, not graded ({modelOnlyVisible.length})</summary><p>These rungs have no regulated-book price. The number is the model probability, not a sportsbook quote, and it is never graded.</p><ul>{modelOnlyVisible.slice(0, 40).map(row => <li key={row.id}>{row.name} {row.team} {marketLabel(row.market, row.threshold)} · model {pct(row.pModel)} · score {num(row.score)}</li>)}</ul></details> : null}
       {(board?.dropped || []).length ? <details><summary>Dropped ({board.dropped.length})</summary><ul>{board.dropped.slice(0, 80).map((row, index) => <li key={`${row.name}-${row.market}-${index}`}>{row.name} {row.team} · {row.reason}{row.market ? ` · ${row.market}` : ''}</li>)}</ul></details> : null}
       <GradeTable grades={gradesFile} week={data?.week} />
     </details>

@@ -96,6 +96,23 @@ test('matchup lab v2 keeps badges, tactical ranks, ngs nullability, and backups'
   }
 })
 
+test('edgehalla fixture fallback metadata stays honest for Matchup Lab consumers', () => {
+  const edgehalla = payload.externalSources?.edgehalla
+  assert.ok(edgehalla)
+  assert.equal(edgehalla.updatedLabel, 'Week 16 2026')
+  if (edgehalla.fallback) {
+    assert.equal(edgehalla.ok, false)
+    assert.ok(edgehalla.fallbackSource)
+    if (edgehalla.fetchedAtUnknown) assert.equal(edgehalla.fetchedAt, null)
+    else assert.equal(typeof edgehalla.fetchedAt, 'string')
+  } else {
+    assert.equal(edgehalla.ok, true)
+    assert.equal(typeof edgehalla.fetchedAt, 'string')
+  }
+  const edgeBit = edgehalla.updatedLabel ? `Edgehalla (${edgehalla.updatedLabel})` : 'Edgehalla'
+  assert.equal(edgeBit, 'Edgehalla (Week 16 2026)')
+})
+
 test('rank legend and headshot fallback helpers stay compact', () => {
   assert.equal(RANK_LEGEND, 'Capsules: #1 = best unit (fewest allowed on defense) · Zones: #1 = softest / most allowed')
   assert.equal(playerInitials("Ja'Marr Chase"), 'JC')
