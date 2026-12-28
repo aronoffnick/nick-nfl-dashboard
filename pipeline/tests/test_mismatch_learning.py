@@ -210,6 +210,41 @@ class ArchiveTest(unittest.TestCase):
             again = json.loads((data / "parlay-archive-wk12.json").read_text())
             self.assertEqual(again["legs"][0]["price"], saved["legs"][0]["price"])
 
+    def test_finished_games_freeze_before_the_week_is_complete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "dashboard" / "src" / "data"
+            data.mkdir(parents=True)
+            write_json(data / "parlays-wk16.json", {"week": 16, "games": {
+                "HOU-PHI": {"legs": [
+                    {"kind": "ml", "player": "Texans moneyline", "team": "HOU", "market": "ML", "side": "Yes", "price": -120, "p": 0.55},
+                    {"kind": "ml", "player": "Eagles moneyline", "team": "PHI", "market": "ML", "side": "Yes", "price": 100, "p": 0.45},
+                ]},
+                "NYG-DET": {"legs": [
+                    {"kind": "ml", "player": "Giants moneyline", "team": "NYG", "market": "ML", "side": "Yes", "price": 150, "p": 0.4},
+                    {"kind": "ml", "player": "Lions moneyline", "team": "DET", "market": "ML", "side": "Yes", "price": -170, "p": 0.6},
+                ]},
+            }})
+            history = {"games": [
+                {"week": 16, "away": {"abbr": "HOU", "points": 17}, "home": {"abbr": "PHI", "points": 13}},
+            ]}
+            first = refresh_archives(root, history, 2026)
+            self.assertFalse(first[0]["frozen"])
+            self.assertEqual(first[0]["frozenGames"], ["HOU-PHI"])
+            saved = json.loads((data / "parlay-archive-wk16.json").read_text())
+            self.assertEqual(saved["legs"][0]["price"], -120)
+            parlay = json.loads((data / "parlays-wk16.json").read_text())
+            parlay["games"]["HOU-PHI"]["legs"][0]["price"] = -500
+            parlay["games"]["NYG-DET"]["legs"][0]["price"] = 200
+            write_json(data / "parlays-wk16.json", parlay)
+            refresh_archives(root, history, 2026)
+            again = json.loads((data / "parlay-archive-wk16.json").read_text())
+            hou = next(leg for leg in again["legs"] if leg["game"] == "HOU-PHI" and leg["team"] == "HOU")
+            nyg = next(leg for leg in again["legs"] if leg["game"] == "NYG-DET" and leg["team"] == "NYG")
+            self.assertEqual(hou["price"], -120)
+            self.assertEqual(nyg["price"], 200)
+            self.assertFalse(again["frozen"])
+
     def test_a_partial_week_stays_open_and_an_empty_slate_does_not_move(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -225,6 +260,7 @@ class ArchiveTest(unittest.TestCase):
             archive = json.loads((data / "parlay-archive-wk13.json").read_text())
             self.assertFalse(archive["frozen"])
             self.assertEqual(len(archive["legs"]), 2)
+            self.assertEqual(archive.get("frozenGames"), [])
             thresholds = summary["thresholds"]
             self.assertEqual(thresholds["minEdge"], 0.05)
             self.assertEqual(thresholds["minRatio"], 1.25)

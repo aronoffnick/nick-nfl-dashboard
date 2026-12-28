@@ -74,7 +74,13 @@ function stampOf(value) {
 }
 
 function asList(value) {
-  return Array.isArray(value) ? value : []
+  if (Array.isArray(value)) return value
+  if (value && typeof value === 'object') {
+    return Object.entries(value).map(([id, item]) => (
+      item && typeof item === 'object' ? { id: item.id || id, ...item } : null
+    )).filter(Boolean)
+  }
+  return []
 }
 
 function sanitizeProp(item, season) {
@@ -239,6 +245,14 @@ export function choosePick(stored, incoming, kickoff, now = Date.now()) {
     const kick = Date.parse(kickoff)
     if (Number.isFinite(saved) && saved < kick) return incoming
     return null
+  }
+  if (!settled(stored) && !rowTeam(stored) && rowTeam(incoming)) {
+    const next = { ...stored }
+    if (incoming.winnerAbbr) next.winnerAbbr = incoming.winnerAbbr
+    if (incoming.winnerId != null && incoming.winnerId !== '') next.winnerId = incoming.winnerId
+    if (incoming.team) next.team = incoming.team
+    if (settled(incoming)) next.result = incoming.result
+    return next
   }
   if (!settled(stored) && settled(incoming) && samePickTeam(stored, incoming)) {
     return { ...stored, result: incoming.result }
