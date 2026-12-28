@@ -215,6 +215,7 @@ function attempt() {
   if (decision === 'skip') return
   if (decision !== 'now') {
     timer = setTimeout(attempt, decision)
+    if (typeof timer.unref === 'function') timer.unref()
     return
   }
   // Claim the slot before the request so another tab does not post too.
@@ -235,4 +236,5 @@ export function schedulePicksSync(next) {
   if (typeof localStorage === 'undefined') return
   clearTimeout(timer)
   timer = setTimeout(attempt, DEBOUNCE_MS)
+  if (typeof timer.unref === 'function') timer.unref()
 }
