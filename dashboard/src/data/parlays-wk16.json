@@ -68391,6 +68391,11 @@
           "team": "MIA",
           "reason": "not the starting quarterback",
           "label": "Kyle McCord"
+        },
+        {
+          "player": "Malik Willis",
+          "team": "MIA",
+          "reason": "Out"
         }
       ],
       "legs": [
@@ -70112,99 +70117,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:malik willis:Rush yds:Over:24.5",
-          "kind": "prop",
-          "player": "Malik Willis",
-          "team": "MIA",
-          "pos": "QB",
-          "market": "Rush yds",
-          "side": "Over",
-          "line": 24.5,
-          "label": "Malik Willis over 24.5 Rush yds",
-          "card_label": "Malik Willis \u00b7 over 24.5 rushing yards",
-          "p": 0.506,
-          "modelP": 0.524,
-          "normalP": 0.507,
-          "mu": 25.8721,
-          "sigma": 23.18,
-          "sigmaSource": "player",
-          "sigmaN": 9,
-          "modelLine": 24.5,
-          "pLine": 25.5,
-          "center": 24.9,
-          "center_kind": "mean",
-          "season": "Over in 5 of 9",
-          "price": -107,
-          "book": "Novig",
-          "price_str": "-107 Novig \u00b7 nearest line 25.5 (model 24.5, +1)",
-          "asof": "Dec 27, 12:56 PM ET",
-          "priced": true,
-          "direction": "over",
-          "rating": 51,
-          "flags": "nearest line, not the model line",
-          "confidence": "",
-          "model_edge_pct": 1.6,
-          "defense": "LAC",
-          "espnId": "4242512",
-          "value": {
-            "implied": 0.5169,
-            "devig": 0.4978,
-            "edge": 0.0082,
-            "ev": -0.0211,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": false,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.24858270715787523,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.24858270715787523
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.01,
-              "offense": 1.0,
-              "defense": 1.01,
-              "primary": "passYds"
-            },
-            "stocks": {
-              "meanExcess": -0.234,
-              "volatility": 8.773,
-              "sharpe": -0.027,
-              "upsideCapture": 0.721,
-              "downsideCapture": 0.916,
-              "beta": 0.719,
-              "skew": 0.134,
-              "tailRate": 0.043,
-              "qbCorrelation": null
-            },
-            "breakout": null,
-            "scores": {
-              "signal": 0.24858270715787523,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.010000000000000009,
-              "stocks": -0.027
-            }
-          },
-          "boost": 1.0,
-          "bookLine": 25.5,
-          "lineDiff": 1,
-          "oppositePrice": -109,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.4978
-        },
-        {
           "id": "prop:quentin johnston:Rec yds:Under:39.5",
           "kind": "prop",
           "player": "Quentin Johnston",
@@ -71165,99 +71077,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:malik willis:Pass yds:Under:172.5",
-          "kind": "prop",
-          "player": "Malik Willis",
-          "team": "MIA",
-          "pos": "QB",
-          "market": "Pass yds",
-          "side": "Under",
-          "line": 172.5,
-          "label": "Malik Willis under 172.5 Pass yds",
-          "card_label": "Malik Willis \u00b7 under 172.5 passing yards",
-          "p": 0.584,
-          "modelP": 0.481,
-          "normalP": 0.502,
-          "mu": 175.2871,
-          "sigma": 57.35,
-          "sigmaSource": "player",
-          "sigmaN": 9,
-          "modelLine": 172.5,
-          "pLine": 187.5,
-          "center": 172.2,
-          "center_kind": "mean",
-          "season": "Under in 4 of 9",
-          "price": -115,
-          "book": "BetRivers",
-          "price_str": "-115 BetRivers \u00b7 nearest line 187.5 (model 172.5, +15)",
-          "asof": "Dec 27, 12:56 PM ET",
-          "priced": true,
-          "direction": "under",
-          "rating": 58,
-          "flags": "nearest line, not the model line",
-          "confidence": "",
-          "model_edge_pct": -0.2,
-          "defense": "LAC",
-          "espnId": "4242512",
-          "value": {
-            "implied": 0.5349,
-            "devig": 0.5,
-            "edge": 0.084,
-            "ev": 0.0918,
-            "vigRemoved": true,
-            "value": true,
-            "mismatch": false,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 0.24858270715787523,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.24858270715787523
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.01,
-              "offense": 1.0,
-              "defense": 1.01,
-              "primary": "passYds"
-            },
-            "stocks": {
-              "meanExcess": -0.234,
-              "volatility": 8.773,
-              "sharpe": -0.027,
-              "upsideCapture": 0.721,
-              "downsideCapture": 0.916,
-              "beta": 0.719,
-              "skew": 0.134,
-              "tailRate": 0.043,
-              "qbCorrelation": null
-            },
-            "breakout": null,
-            "scores": {
-              "signal": 0.24858270715787523,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.010000000000000009,
-              "stocks": -0.027
-            }
-          },
-          "boost": 1.0,
-          "bookLine": 187.5,
-          "lineDiff": 15,
-          "oppositePrice": -115,
-          "priceSource": "nearest-line",
-          "source": "nearest-line",
-          "market_p": 0.5
-        },
-        {
           "id": "prop:david njoku:Receptions:Over:2.5",
           "kind": "prop",
           "player": "David Njoku",
@@ -72020,7 +71839,6 @@
         "prop:jalen tolbert:Receptions:Under:1.5|prop:oronde gadsden:Receptions:Over:1.5": 0.12,
         "prop:chris bell:Receptions:Over:1.5|prop:jalen tolbert:Receptions:Under:1.5": 0.003,
         "prop:jalen tolbert:Receptions:Under:1.5|prop:ladd mcconkey:Receptions:Under:3.5": -0.12,
-        "prop:jalen tolbert:Receptions:Under:1.5|prop:malik willis:Pass yds:Under:172.5": 0.26,
         "prop:david njoku:Receptions:Over:2.5|prop:jalen tolbert:Receptions:Under:1.5": 0.12,
         "prop:jalen tolbert:Receptions:Under:1.5|prop:keaton mitchell:Receptions:Over:1.5": 0.12,
         "prop:jalen tolbert:Rec yds:Over:19.5|prop:jalen tolbert:Receptions:Under:1.5": -0.7476,
@@ -72043,7 +71861,6 @@
         "prop:charlie kolar:Receptions:Over:1.5|prop:ollie gordon:Receptions:Under:2.5": 0.12,
         "prop:ollie gordon:Receptions:Under:2.5|prop:oronde gadsden:Receptions:Over:1.5": 0.12,
         "prop:ladd mcconkey:Receptions:Under:3.5|prop:ollie gordon:Receptions:Under:2.5": -0.12,
-        "prop:malik willis:Pass yds:Under:172.5|prop:ollie gordon:Receptions:Under:2.5": 0.0003,
         "prop:david njoku:Receptions:Over:2.5|prop:ollie gordon:Receptions:Under:2.5": 0.12,
         "prop:keaton mitchell:Receptions:Over:1.5|prop:ollie gordon:Receptions:Under:2.5": 0.12,
         "prop:caleb douglas:Receptions:Under:3.5|prop:quentin johnston:Receptions:Under:2.5": -0.12,
@@ -72070,7 +71887,6 @@
         "prop:ollie gordon:Rec yds:Under:10.5|prop:oronde gadsden:Rec yds:Under:15.5": -0.18,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:ollie gordon:Rec yds:Under:10.5": -0.1003,
         "prop:ladd mcconkey:Rec yds:Over:50.5|prop:ollie gordon:Rec yds:Under:10.5": 0.18,
-        "prop:malik willis:Pass yds:Under:172.5|prop:ollie gordon:Rec yds:Under:10.5": 0.1349,
         "prop:jalen tolbert:Rec yds:Over:19.5|prop:ollie gordon:Rec yds:Under:10.5": -0.0767,
         "prop:caleb douglas:Receptions:Under:3.5|prop:kevin coleman:Receptions:Under:1.5": -0.1674,
         "prop:caleb douglas:Receptions:Under:3.5|prop:omarion hampton:Receptions:Under:1.5": -0.12,
@@ -72080,10 +71896,8 @@
         "prop:caleb douglas:Receptions:Under:3.5|prop:chris bell:Receptions:Over:1.5": 0.267,
         "prop:caleb douglas:Receptions:Under:3.5|prop:ladd mcconkey:Receptions:Under:3.5": -0.12,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:caleb douglas:Receptions:Under:3.5": -0.5964,
-        "prop:caleb douglas:Receptions:Under:3.5|prop:malik willis:Pass yds:Under:172.5": 0.1964,
         "prop:caleb douglas:Receptions:Under:3.5|prop:david njoku:Receptions:Over:2.5": 0.12,
         "prop:caleb douglas:Receptions:Under:3.5|prop:keaton mitchell:Receptions:Over:1.5": 0.12,
-        "prop:kaytron allen:Rush yds:Under:11.5|prop:malik willis:Pass yds:Under:172.5": -0.12,
         "ml:LAC|prop:kaytron allen:Rush yds:Under:11.5": 0.22,
         "ml:MIA|prop:kaytron allen:Rush yds:Under:11.5": -0.1232,
         "prop:kevin coleman:Rec yds:Under:17.5|prop:kevin coleman:Receptions:Under:1.5": 0.7291,
@@ -72093,10 +71907,8 @@
         "prop:kevin coleman:Receptions:Under:1.5|prop:oronde gadsden:Receptions:Over:1.5": 0.12,
         "prop:chris bell:Receptions:Over:1.5|prop:kevin coleman:Receptions:Under:1.5": -0.0791,
         "prop:kevin coleman:Receptions:Under:1.5|prop:ladd mcconkey:Receptions:Under:3.5": -0.12,
-        "prop:kevin coleman:Receptions:Under:1.5|prop:malik willis:Pass yds:Under:172.5": 0.0506,
         "prop:david njoku:Receptions:Over:2.5|prop:kevin coleman:Receptions:Under:1.5": 0.12,
         "prop:keaton mitchell:Receptions:Over:1.5|prop:kevin coleman:Receptions:Under:1.5": 0.12,
-        "prop:malik willis:Pass yds:Under:172.5|prop:ollie gordon:Rush yds:Under:70.5": -0.2496,
         "ml:LAC|prop:ollie gordon:Rush yds:Under:70.5": 0.22,
         "ml:MIA|prop:ollie gordon:Rush yds:Under:70.5": -0.5904,
         "prop:david njoku:Rec yds:Under:27.5|prop:kevin coleman:Rec yds:Under:17.5": -0.18,
@@ -72107,7 +71919,6 @@
         "prop:kevin coleman:Rec yds:Under:17.5|prop:oronde gadsden:Rec yds:Under:15.5": -0.18,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:kevin coleman:Rec yds:Under:17.5": 0.3958,
         "prop:kevin coleman:Rec yds:Under:17.5|prop:ladd mcconkey:Rec yds:Over:50.5": 0.18,
-        "prop:kevin coleman:Rec yds:Under:17.5|prop:malik willis:Pass yds:Under:172.5": 0.1342,
         "prop:greg dulcich:Rec yds:Over:36.5|prop:kevin coleman:Rec yds:Under:17.5": 0.0474,
         "prop:jalen tolbert:Rec yds:Over:19.5|prop:kevin coleman:Rec yds:Under:17.5": -0.1496,
         "ml:MIA|prop:kevin coleman:Rec yds:Under:17.5": -0.0327,
@@ -72118,7 +71929,6 @@
         "prop:greg dulcich:Receptions:Under:3.5|prop:oronde gadsden:Receptions:Over:1.5": 0.12,
         "prop:chris bell:Receptions:Over:1.5|prop:greg dulcich:Receptions:Under:3.5": -0.3493,
         "prop:greg dulcich:Receptions:Under:3.5|prop:ladd mcconkey:Receptions:Under:3.5": -0.12,
-        "prop:greg dulcich:Receptions:Under:3.5|prop:malik willis:Pass yds:Under:172.5": 0.2304,
         "prop:david njoku:Receptions:Over:2.5|prop:greg dulcich:Receptions:Under:3.5": 0.12,
         "prop:greg dulcich:Receptions:Under:3.5|prop:keaton mitchell:Receptions:Over:1.5": 0.12,
         "prop:greg dulcich:Rec yds:Over:36.5|prop:greg dulcich:Receptions:Under:3.5": -0.7,
@@ -72150,7 +71960,6 @@
         "prop:greg dulcich:Rec yds:Over:36.5|prop:keandre lambert smith:Rec yds:Over:17.5": -0.18,
         "prop:jalen tolbert:Rec yds:Over:19.5|prop:keandre lambert smith:Rec yds:Over:17.5": -0.18,
         "ml:LAC|prop:keandre lambert smith:Rec yds:Over:17.5": -0.214,
-        "prop:malik willis:Pass yds:Under:172.5|prop:malik willis:Rush yds:Over:24.5": 0.0068,
         "prop:chris bell:Rec yds:Over:20.5|prop:quentin johnston:Rec yds:Under:39.5": 0.18,
         "prop:justin herbert:Pass yds:Under:194.5|prop:quentin johnston:Rec yds:Under:39.5": 0.5657,
         "prop:charlie kolar:Rec yds:Under:17.5|prop:quentin johnston:Rec yds:Under:39.5": 0.0869,
@@ -72165,7 +71974,6 @@
         "prop:chris bell:Rec yds:Over:20.5|prop:oronde gadsden:Rec yds:Under:15.5": 0.18,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:chris bell:Rec yds:Over:20.5": 0.0684,
         "prop:chris bell:Rec yds:Over:20.5|prop:ladd mcconkey:Rec yds:Over:50.5": -0.18,
-        "prop:chris bell:Rec yds:Over:20.5|prop:malik willis:Pass yds:Under:172.5": -0.5007,
         "prop:chris bell:Rec yds:Over:20.5|prop:greg dulcich:Rec yds:Over:36.5": 0.233,
         "prop:chris bell:Rec yds:Over:20.5|prop:jalen tolbert:Rec yds:Over:19.5": 0.097,
         "ml:MIA|prop:chris bell:Rec yds:Over:20.5": 0.0139,
@@ -72174,7 +71982,6 @@
         "prop:justin herbert:Pass yds:Under:194.5|prop:justin herbert:Rush yds:Under:22.5": -0.2557,
         "prop:justin herbert:Pass yds:Under:194.5|prop:oronde gadsden:Rec yds:Under:15.5": 0.3382,
         "prop:justin herbert:Pass yds:Under:194.5|prop:ladd mcconkey:Rec yds:Over:50.5": -0.2626,
-        "prop:justin herbert:Pass yds:Under:194.5|prop:malik willis:Pass yds:Under:172.5": -0.15,
         "prop:david njoku:Receptions:Over:2.5|prop:justin herbert:Pass yds:Under:194.5": -0.187,
         "prop:justin herbert:Pass yds:Under:194.5|prop:keaton mitchell:Receptions:Over:1.5": 0.0016,
         "prop:justin herbert:Pass yds:Under:194.5|prop:keaton mitchell:Rush yds:Over:16.5": 0.031,
@@ -72185,7 +71992,6 @@
         "prop:charlie kolar:Rec yds:Under:17.5|prop:jalen tolbert:Rec yds:Over:19.5": 0.18,
         "ml:LAC|prop:charlie kolar:Rec yds:Under:17.5": 0.0309,
         "prop:chris bell:Receptions:Over:1.5|prop:ladd mcconkey:Receptions:Under:3.5": 0.12,
-        "prop:chris bell:Receptions:Over:1.5|prop:malik willis:Pass yds:Under:172.5": -0.3684,
         "prop:chris bell:Receptions:Over:1.5|prop:david njoku:Receptions:Over:2.5": -0.12,
         "prop:chris bell:Receptions:Over:1.5|prop:keaton mitchell:Receptions:Over:1.5": -0.12,
         "prop:ladd mcconkey:Rec yds:Over:50.5|prop:ladd mcconkey:Receptions:Under:3.5": -0.6783,
@@ -72196,16 +72002,12 @@
         "prop:jalen tolbert:Rec yds:Over:19.5|prop:oronde gadsden:Rec yds:Under:15.5": 0.18,
         "ml:LAC|prop:oronde gadsden:Rec yds:Under:15.5": -0.0516,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:ladd mcconkey:Rec yds:Over:50.5": -0.18,
-        "prop:caleb douglas:Rec yds:Over:52.5|prop:malik willis:Pass yds:Under:172.5": -0.3675,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:greg dulcich:Rec yds:Over:36.5": -0.0154,
         "prop:caleb douglas:Rec yds:Over:52.5|prop:jalen tolbert:Rec yds:Over:19.5": -0.0187,
         "ml:MIA|prop:caleb douglas:Rec yds:Over:52.5": 0.1895,
         "prop:greg dulcich:Rec yds:Over:36.5|prop:ladd mcconkey:Rec yds:Over:50.5": -0.18,
         "prop:jalen tolbert:Rec yds:Over:19.5|prop:ladd mcconkey:Rec yds:Over:50.5": -0.18,
         "ml:LAC|prop:ladd mcconkey:Rec yds:Over:50.5": 0.107,
-        "prop:greg dulcich:Rec yds:Over:36.5|prop:malik willis:Pass yds:Under:172.5": -0.3695,
-        "prop:jalen tolbert:Rec yds:Over:19.5|prop:malik willis:Pass yds:Under:172.5": -0.4,
-        "ml:MIA|prop:malik willis:Pass yds:Under:172.5": -0.097,
         "prop:keaton mitchell:Receptions:Over:1.5|prop:keaton mitchell:Rush yds:Over:16.5": 0.4675,
         "prop:greg dulcich:Rec yds:Over:36.5|prop:jalen tolbert:Rec yds:Over:19.5": -0.2065,
         "ml:MIA|prop:greg dulcich:Rec yds:Over:36.5": 0.3165,
@@ -72314,12 +72116,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jalen tolbert:Receptions:Under:1.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:jalen tolbert:Receptions:Under:1.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -72380,12 +72176,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:jalen tolbert:Receptions:Under:1.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.26,
-          "rule": "qb_pass_wr_receptions",
-          "n": "structural",
-          "scope": "same-team"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:jalen tolbert:Receptions:Under:1.5": {
           "r": 0.12,
@@ -72524,12 +72314,6 @@
           "scope": "same-player",
           "empirical": 0.5362
         },
-        "prop:keandre lambert smith:Receptions:Under:1.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:keandre lambert smith:Receptions:Under:1.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -72591,12 +72375,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:keandre lambert smith:Receptions:Under:1.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:keandre lambert smith:Receptions:Under:1.5": {
           "r": 0.12,
@@ -72726,12 +72504,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:malik willis:Rush yds:Over:24.5|prop:ollie gordon:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:ollie gordon:Receptions:Under:2.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -72791,13 +72563,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:ollie gordon:Receptions:Under:2.5": {
-          "r": 0.0003,
-          "rule": "qb_pass_rb_receptions",
-          "n": 7,
-          "scope": "same-team",
-          "empirical": -0.1136
         },
         "prop:david njoku:Receptions:Over:2.5|prop:ollie gordon:Receptions:Under:2.5": {
           "r": 0.12,
@@ -72921,12 +72686,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:malik willis:Rush yds:Over:24.5|prop:quentin johnston:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:quentin johnston:Rec yds:Under:39.5|prop:quentin johnston:Receptions:Under:2.5": {
           "r": 0.5687,
           "rule": "same_player_rec_yards_receptions",
@@ -72989,12 +72748,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:quentin johnston:Receptions:Under:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:quentin johnston:Receptions:Under:2.5": {
           "r": -0.0908,
@@ -73112,12 +72865,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:malik willis:Rush yds:Over:24.5|prop:omarion hampton:Rush yds:Under:65.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:omarion hampton:Rush yds:Under:65.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -73178,12 +72925,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:omarion hampton:Rush yds:Under:65.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:omarion hampton:Rush yds:Under:65.5": {
           "r": 0.0,
@@ -73296,12 +73037,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:malik willis:Rush yds:Over:24.5|prop:ollie gordon:Rec yds:Under:10.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:ollie gordon:Rec yds:Under:10.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -73363,13 +73098,6 @@
           "rule": "opposing_pass_catcher_yards",
           "n": "structural",
           "scope": "opposing"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:ollie gordon:Rec yds:Under:10.5": {
-          "r": 0.1349,
-          "rule": "qb_pass_rb_rec_yards",
-          "n": 7,
-          "scope": "same-team",
-          "empirical": 0.129
         },
         "prop:david njoku:Receptions:Over:2.5|prop:ollie gordon:Rec yds:Under:10.5": {
           "r": 0.0,
@@ -73476,12 +73204,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:caleb douglas:Receptions:Under:3.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:caleb douglas:Receptions:Under:3.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -73543,13 +73265,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:caleb douglas:Receptions:Under:3.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.1964,
-          "rule": "qb_pass_wr_receptions",
-          "n": 6,
-          "scope": "same-team",
-          "empirical": 0.1116
         },
         "prop:caleb douglas:Receptions:Under:3.5|prop:david njoku:Receptions:Over:2.5": {
           "r": 0.12,
@@ -73647,12 +73362,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:kaytron allen:Rush yds:Under:11.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:kaytron allen:Rush yds:Under:11.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -73712,12 +73421,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:kaytron allen:Rush yds:Under:11.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.12,
-          "rule": "rb_rush_qb_pass",
-          "n": "structural",
-          "scope": "same-team"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:kaytron allen:Rush yds:Under:11.5": {
           "r": 0.0,
@@ -73812,12 +73515,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:kevin coleman:Receptions:Under:1.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:kevin coleman:Receptions:Under:1.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -73878,13 +73575,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:kevin coleman:Receptions:Under:1.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0506,
-          "rule": "qb_pass_wr_receptions",
-          "n": 8,
-          "scope": "same-team",
-          "empirical": -0.1588
         },
         "prop:david njoku:Receptions:Over:2.5|prop:kevin coleman:Receptions:Under:1.5": {
           "r": 0.12,
@@ -73970,12 +73660,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:malik willis:Rush yds:Over:24.5|prop:ollie gordon:Rush yds:Under:70.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:ollie gordon:Rush yds:Under:70.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -74035,13 +73719,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:ollie gordon:Rush yds:Under:70.5": {
-          "r": -0.2496,
-          "rule": "rb_rush_qb_pass",
-          "n": 7,
-          "scope": "same-team",
-          "empirical": -0.3978
         },
         "prop:david njoku:Receptions:Over:2.5|prop:ollie gordon:Rush yds:Under:70.5": {
           "r": 0.0,
@@ -74122,12 +73799,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:kevin coleman:Rec yds:Under:17.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:kevin coleman:Rec yds:Under:17.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": -0.18,
           "rule": "opposing_pass_catcher_yards",
@@ -74189,13 +73860,6 @@
           "rule": "opposing_pass_catcher_yards",
           "n": "structural",
           "scope": "opposing"
-        },
-        "prop:kevin coleman:Rec yds:Under:17.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.1342,
-          "rule": "qb_pass_wr_rec_yards",
-          "n": 8,
-          "scope": "same-team",
-          "empirical": -0.1316
         },
         "prop:david njoku:Receptions:Over:2.5|prop:kevin coleman:Rec yds:Under:17.5": {
           "r": 0.0,
@@ -74272,12 +73936,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:malik willis:Rush yds:Over:24.5|prop:omarion hampton:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:omarion hampton:Receptions:Under:1.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -74338,12 +73996,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:omarion hampton:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:omarion hampton:Receptions:Under:1.5": {
           "r": 0.0,
@@ -74411,12 +74063,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:greg dulcich:Receptions:Under:3.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:greg dulcich:Receptions:Under:3.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
           "rule": null,
@@ -74478,13 +74124,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:greg dulcich:Receptions:Under:3.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.2304,
-          "rule": "qb_pass_te_receptions",
-          "n": 8,
-          "scope": "same-team",
-          "empirical": 0.2608
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:greg dulcich:Receptions:Under:3.5": {
           "r": 0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -74545,12 +74184,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:charlie kolar:Receptions:Over:1.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:charlie kolar:Receptions:Over:1.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
@@ -74615,12 +74248,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:charlie kolar:Receptions:Over:1.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:charlie kolar:Receptions:Over:1.5|prop:david njoku:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -74674,12 +74301,6 @@
           "rule": null,
           "n": "no paired rule",
           "scope": "same-team"
-        },
-        "prop:malik willis:Rush yds:Over:24.5|prop:oronde gadsden:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:oronde gadsden:Receptions:Over:1.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
@@ -74744,12 +74365,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:malik willis:Pass yds:Under:172.5|prop:oronde gadsden:Receptions:Over:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:oronde gadsden:Receptions:Over:1.5": {
           "r": 0.0,
           "rule": null,
@@ -74797,12 +74412,6 @@
           "rule": "te_wr_rec_yards",
           "n": "structural",
           "scope": "same-team"
-        },
-        "prop:david njoku:Rec yds:Under:27.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:david njoku:Rec yds:Under:27.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": -0.0128,
@@ -74867,12 +74476,6 @@
           "scope": "same-team",
           "empirical": 0.5021
         },
-        "prop:david njoku:Rec yds:Under:27.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Rec yds:Under:27.5|prop:david njoku:Receptions:Over:2.5": {
           "r": -0.7075,
           "rule": "same_player_rec_yards_receptions",
@@ -74912,12 +74515,6 @@
           "empirical": 0.1251
         },
         "ml:MIA|prop:david njoku:Rec yds:Under:27.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:keandre lambert smith:Rec yds:Over:17.5|prop:malik willis:Rush yds:Over:24.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -74988,12 +74585,6 @@
           "scope": "same-team",
           "empirical": -0.8791
         },
-        "prop:keandre lambert smith:Rec yds:Over:17.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:keandre lambert smith:Rec yds:Over:17.5": {
           "r": 0.0,
           "rule": null,
@@ -75036,115 +74627,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:malik willis:Rush yds:Over:24.5|prop:quentin johnston:Rec yds:Under:39.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:chris bell:Rec yds:Over:20.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:justin herbert:Pass yds:Under:194.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:charlie kolar:Rec yds:Under:17.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:chris bell:Receptions:Over:1.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:ladd mcconkey:Receptions:Under:3.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:justin herbert:Rush yds:Under:22.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:malik willis:Rush yds:Over:24.5|prop:oronde gadsden:Rec yds:Under:15.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:caleb douglas:Rec yds:Over:52.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:ladd mcconkey:Rec yds:Over:50.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0068,
-          "rule": "same_player_pass_rush",
-          "n": 9,
-          "scope": "same-player",
-          "empirical": 0.0583
-        },
-        "prop:david njoku:Receptions:Over:2.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:keaton mitchell:Receptions:Over:1.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:greg dulcich:Rec yds:Over:36.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:jalen tolbert:Rec yds:Over:19.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:keaton mitchell:Rush yds:Over:16.5|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:LAC|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:MIA|prop:malik willis:Rush yds:Over:24.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:chris bell:Rec yds:Over:20.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.18,
@@ -75203,12 +74685,6 @@
           "n": 11,
           "scope": "same-team",
           "empirical": -0.1012
-        },
-        "prop:malik willis:Pass yds:Under:172.5|prop:quentin johnston:Rec yds:Under:39.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
         },
         "prop:david njoku:Receptions:Over:2.5|prop:quentin johnston:Rec yds:Under:39.5": {
           "r": 0.0,
@@ -75303,13 +74779,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:chris bell:Rec yds:Over:20.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.5007,
-          "rule": "qb_pass_wr_rec_yards",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": 0.5902
-        },
         "prop:chris bell:Rec yds:Over:20.5|prop:david njoku:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -75402,12 +74871,6 @@
           "scope": "same-team",
           "empirical": 0.1526
         },
-        "prop:justin herbert:Pass yds:Under:194.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.15,
-          "rule": "opposing_qb_pass",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:justin herbert:Pass yds:Under:194.5": {
           "r": -0.187,
           "rule": "qb_pass_te_receptions",
@@ -75491,12 +74954,6 @@
           "scope": "same-team",
           "empirical": -0.3797
         },
-        "prop:charlie kolar:Rec yds:Under:17.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:charlie kolar:Rec yds:Under:17.5|prop:david njoku:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -75570,13 +75027,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:chris bell:Receptions:Over:1.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.3684,
-          "rule": "qb_pass_wr_receptions",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": 0.4647
-        },
         "prop:chris bell:Receptions:Over:1.5|prop:david njoku:Receptions:Over:2.5": {
           "r": -0.12,
           "rule": "opposing_pass_catcher_receptions",
@@ -75644,12 +75094,6 @@
           "scope": "same-player",
           "empirical": 0.808
         },
-        "prop:ladd mcconkey:Receptions:Under:3.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:ladd mcconkey:Receptions:Under:3.5": {
           "r": -0.1955,
           "rule": "te_wr_receptions",
@@ -75711,12 +75155,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:justin herbert:Rush yds:Under:22.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:justin herbert:Rush yds:Under:22.5": {
           "r": 0.0,
           "rule": null,
@@ -75772,12 +75210,6 @@
           "scope": "same-team",
           "empirical": -0.0294
         },
-        "prop:malik willis:Pass yds:Under:172.5|prop:oronde gadsden:Rec yds:Under:15.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:oronde gadsden:Rec yds:Under:15.5": {
           "r": 0.0,
           "rule": null,
@@ -75827,13 +75259,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:caleb douglas:Rec yds:Over:52.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.3675,
-          "rule": "qb_pass_wr_rec_yards",
-          "n": 6,
-          "scope": "same-team",
-          "empirical": 0.3243
-        },
         "prop:caleb douglas:Rec yds:Over:52.5|prop:david njoku:Receptions:Over:2.5": {
           "r": 0.0,
           "rule": null,
@@ -75879,12 +75304,6 @@
           "scope": "same-team",
           "empirical": 0.24
         },
-        "prop:ladd mcconkey:Rec yds:Over:50.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:david njoku:Receptions:Over:2.5|prop:ladd mcconkey:Rec yds:Over:50.5": {
           "r": 0.0,
           "rule": null,
@@ -75927,50 +75346,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:david njoku:Receptions:Over:2.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:keaton mitchell:Receptions:Over:1.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:greg dulcich:Rec yds:Over:36.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.3695,
-          "rule": "qb_pass_te_rec_yards",
-          "n": 8,
-          "scope": "same-team",
-          "empirical": 0.419
-        },
-        "prop:jalen tolbert:Rec yds:Over:19.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.4,
-          "rule": "qb_pass_wr_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
-        },
-        "prop:keaton mitchell:Rush yds:Over:16.5|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:LAC|prop:malik willis:Pass yds:Under:172.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:MIA|prop:malik willis:Pass yds:Under:172.5": {
-          "r": -0.097,
-          "rule": "qb_pass_team_margin",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": 0.041
         },
         "prop:david njoku:Receptions:Over:2.5|prop:keaton mitchell:Receptions:Over:1.5": {
           "r": 0.0,
