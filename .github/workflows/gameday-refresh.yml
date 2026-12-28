@@ -149,6 +149,9 @@ jobs:
         run: node dashboard/scripts/align-picks.mjs
       - if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         run: pip install -r pipeline/requirements.txt
+      - name: Grade finished pick-tracker results
+        if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
+        run: python pipeline/grade_picks.py --season 2026
       - name: Test the pipeline
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true'
         working-directory: pipeline
@@ -198,6 +201,7 @@ jobs:
           fi
           python pipeline/prop_zones.py --season "$SEASON" --week "$SLATE_WEEK"
           python dashboard/scripts/build-play-art-splits.py --season "$SEASON" --week "$SLATE_WEEK"
+          python pipeline/run.py --mode close --season "$SEASON"
           python pipeline/mismatch_learning.py --season "$SEASON"
       - name: Rebuild backup quarterback overrides
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
@@ -229,6 +233,8 @@ jobs:
           else
             python pipeline/prices.py --game-day --season "$SEASON"
           fi
+          python pipeline/run.py --mode close --season "$SEASON"
+          python pipeline/mismatch_learning.py --season "$SEASON" --no-tune
       - name: Fill blank props from The Odds API
         if: steps.slot.outputs.skip != 'true' && steps.mode.outputs.skip != 'true' && steps.mode.outputs.mode == 'gameday'
         env:
@@ -315,13 +321,13 @@ jobs:
             else
               git worktree add --force --detach "$RUNNER_TEMP/sync" HEAD
             fi
-            mkdir -p "$RUNNER_TEMP/sync/pipeline/state"
-            for path in pipeline/state/last_refresh_slot.json pipeline/state/odds_api_usage.json; do
+            mkdir -p "$RUNNER_TEMP/sync/pipeline/state" "$RUNNER_TEMP/sync/dashboard/src/data"
+            for path in pipeline/state/last_refresh_slot.json pipeline/state/odds_api_usage.json dashboard/src/data/picks-2026.json; do
               if [ -f "$path" ]; then cp "$path" "$RUNNER_TEMP/sync/$path"; fi
             done
             (
               cd "$RUNNER_TEMP/sync"
-              git add pipeline/state
+              git add pipeline/state dashboard/src/data/picks-2026.json
               if git diff --cached --quiet; then
                 echo "data-sync already current."
                 exit 0

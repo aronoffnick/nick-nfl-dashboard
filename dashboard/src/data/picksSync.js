@@ -7,6 +7,58 @@ const STAT_FROM_LABEL = {
   'Anytime TD': 'td',
 }
 
+function storageEntries(value) {
+  if (Array.isArray(value)) return value.map((item, index) => [String(item?.id ?? index), item])
+  return Object.entries(value || {})
+}
+
+function scorePair(game) {
+  if (!game) return null
+  const away = Number(game.final?.away?.points ?? game.away?.points ?? game.awayScore)
+  const home = Number(game.final?.home?.points ?? game.home?.points ?? game.homeScore)
+  if (!Number.isFinite(away) || !Number.isFinite(home)) return null
+  return [away, home]
+}
+
+function gradeBoardFromScore(pick, game) {
+  const scores = scorePair(game)
+  if (!scores) return pick?.result || game?.result || null
+  const [awayPoints, homePoints] = scores
+  if (pick?.tie || pick?.pickType === 'no-pick' || (!pick?.winnerAbbr && Number(pick?.margin) < 0.5)) return pick?.result || 'no-pick'
+  if (awayPoints === homePoints) return '–'
+  const winner = awayPoints > homePoints ? (game.away?.abbr || game.away) : (game.home?.abbr || game.home)
+  const picked = pick?.winnerAbbr
+  if (!picked || !winner) return pick?.result || game?.result || null
+  const canon = value => {
+    const key = String(value || '').toUpperCase()
+    if (key === 'WAS' || key === 'WSH') return 'WSH'
+    if (key === 'LA' || key === 'LAR') return 'LAR'
+    return key
+  }
+  return canon(picked) === canon(winner) ? 'W' : 'L'
+}
+
+function gradePropFromHistory(item, game) {
+  if (!game || !scorePair(game)) return item?.result || 'Pending'
+  const team = String(item.team || '').toUpperCase()
+  const name = String(item.player || '').trim().toLowerCase()
+  let player = null
+  for (const side of [game.away, game.home]) {
+    if (String(side?.abbr || '').toUpperCase() !== team && !(team === 'WAS' && String(side?.abbr || '').toUpperCase() === 'WSH')) continue
+    player = (side.playerBox?.players || []).find(row => String(row.name || '').trim().toLowerCase() === name)
+    if (player) break
+  }
+  if (!player) return item?.result || 'Pending'
+  const stat = item.stat || STAT_FROM_LABEL[item.metric]
+  const actual = stat === 'td' ? Number(player.rushTD || 0) + Number(player.recTD || 0) : Number(player[stat])
+  const line = Number(item.line)
+  const side = String(item.side || item.pick || '').toLowerCase()
+  if (!Number.isFinite(actual) || !Number.isFinite(line) || (side !== 'over' && side !== 'under')) return item?.result || 'Pending'
+  if (actual === line) return 'Push'
+  if (side === 'over') return actual > line ? 'Win' : 'Loss'
+  return actual < line ? 'Win' : 'Loss'
+}
+
 const BOARD_KEY = 'nick-nfl-board-picks-v1'
 const MONEYLINE_KEY = 'nfl-moneyline-picks-v1'
 const PROPS_KEY = 'nfl-tracked-props-v1'
@@ -34,27 +86,30 @@ function readKey(key) {
 export function normalizePicks(storage = {}, context = {}) {
   const games = new Map((context.games || []).map(game => [String(game.id), game]))
   const board = []
-  for (const [id, pick] of Object.entries(storage.board || {})) {
+  for (const [id, pick] of storageEntries(storage.board)) {
     if (!pick || typeof pick !== 'object') continue
     const game = games.get(String(id))
+    const graded = gradeBoardFromScore(pick, game)
     board.push({
       id: String(id),
       season: pick.season || context.season || null,
       week: weekNumber(pick.week || (game ? context.week : null)),
-      away: pick.away || game?.away || null,
-      home: pick.home || game?.home || null,
+      away: pick.away || game?.away?.abbr || (typeof game?.away === 'string' ? game.away : null),
+      home: pick.home || game?.home?.abbr || (typeof game?.home === 'string' ? game.home : null),
       winnerAbbr: pick.winnerAbbr || null,
       winnerId: pick.winnerId ?? null,
       margin: pick.margin ?? null,
       tie: Boolean(pick.tie),
-      result: game?.result || pick.result || null,
+      result: graded || pick.result || game?.result || null,
       savedAt: pick.savedAt || null,
       kickoff: pick.kickoff || pick.date || game?.date || null,
     })
   }
   const props = []
-  for (const [id, item] of Object.entries(storage.props || {})) {
+  for (const [id, item] of storageEntries(storage.props)) {
     if (!item || typeof item !== 'object') continue
+    const game = games.get(String(item.gameId || String(id).split(':')[0]))
+    const pending = !item.result || item.result === 'Pending'
     props.push({
       id: String(id),
       season: item.season || seasonNumber(item.week) || context.season || null,
@@ -66,26 +121,38 @@ export function normalizePicks(storage = {}, context = {}) {
       metric: item.metric,
       line: item.line,
       side: item.side || item.pick,
-      result: item.result || 'Pending',
+      result: pending ? gradePropFromHistory(item, game) : item.result,
       savedAt: item.savedAt || item.updatedAt || null,
+      kickoff: item.kickoff || item.date || game?.date || null,
     })
   }
   const moneylines = []
-  for (const [id, item] of Object.entries(storage.moneylines || {})) {
+  for (const [id, item] of storageEntries(storage.moneylines)) {
     if (!item || typeof item !== 'object') continue
     const parts = String(item.matchup || '').split('@')
+    const game = games.get(String(id))
+    let result = item.result || null
+    const scores = scorePair(game)
+    if (scores && (!result || result === 'Pending')) {
+      const [awayPoints, homePoints] = scores
+      if (awayPoints === homePoints) result = 'Push'
+      else {
+        const winner = awayPoints > homePoints ? (game.away?.abbr || game.away) : (game.home?.abbr || game.home)
+        result = String(item.team || '').toUpperCase() === String(winner || '').toUpperCase() ? 'Win' : 'Loss'
+      }
+    }
     moneylines.push({
       id: String(id),
       season: item.season || seasonNumber(item.week) || context.season || null,
       week: weekNumber(item.week),
-      away: item.away || parts[0]?.trim() || null,
-      home: item.home || parts[1]?.trim() || null,
+      away: item.away || parts[0]?.trim() || game?.away?.abbr || (typeof game?.away === 'string' ? game.away : null),
+      home: item.home || parts[1]?.trim() || game?.home?.abbr || (typeof game?.home === 'string' ? game.home : null),
       team: item.team,
       margin: item.margin ?? null,
-      result: item.result || null,
+      result,
       matchup: item.matchup || null,
       savedAt: item.savedAt || item.updatedAt || null,
-      kickoff: item.kickoff || item.date || null,
+      kickoff: item.kickoff || item.date || game?.date || null,
     })
   }
   return { season: context.season || seasonNumber(board[0]?.season) || 2026, props, board, moneylines }

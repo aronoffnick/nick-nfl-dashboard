@@ -530,8 +530,20 @@ def threshold_path(root: Path) -> Path:
     return data_dir(root) / "mismatch-thresholds.json"
 
 
+def _completed_games(parlay, history_index, week):
+    done = []
+    for key in (parlay or {}).get("games") or {}:
+        if _scored(history_index.get((week, key))):
+            done.append(key)
+    return done
+
+
 def refresh_archives(root: Path, history, season: int):
-    """Rewrite each week's compact archive until every game that week is final."""
+    """Keep priced legs for finished games, and freeze the week when every game is final.
+
+    A completed game's archived prices stay put even while later games that week
+    are still open. Unplayed games stay unfrozen and ungraded.
+    """
     index = index_history(history)
     written = []
     folder = data_dir(root)
@@ -542,14 +554,35 @@ def refresh_archives(root: Path, history, season: int):
         week = int(digits)
         existing = read_json(archive_path(root, week))
         if existing and existing.get("frozen"):
-            written.append({"week": week, "frozen": True, "legs": len(existing.get("legs") or [])})
+            written.append({
+                "week": week,
+                "frozen": True,
+                "legs": len(existing.get("legs") or []),
+                "frozenGames": list(existing.get("frozenGames") or []),
+            })
             continue
         parlay = read_json(path) or {}
-        legs = extract_legs(parlay)
+        current_legs = extract_legs(parlay)
+        frozen_games = []
+        for key in list((existing or {}).get("frozenGames") or []) + _completed_games(parlay, index, week):
+            if key not in frozen_games:
+                frozen_games.append(key)
+        if existing and frozen_games:
+            kept = [leg for leg in existing.get("legs") or [] if leg.get("game") in frozen_games]
+            fresh = [leg for leg in current_legs if leg.get("game") not in frozen_games]
+            legs = kept + fresh
+        else:
+            legs = current_legs
         frozen = week_is_complete(parlay, index, week)
-        payload = {"season": season, "week": week, "frozen": frozen, "legs": legs}
+        payload = {
+            "season": season,
+            "week": week,
+            "frozen": frozen,
+            "frozenGames": frozen_games,
+            "legs": legs,
+        }
         write_json(archive_path(root, week), payload)
-        written.append({"week": week, "frozen": frozen, "legs": len(legs)})
+        written.append({"week": week, "frozen": frozen, "legs": len(legs), "frozenGames": frozen_games})
     return written
 
 
@@ -572,7 +605,7 @@ def public_thresholds(result):
     }
 
 
-def run(root: Path, season: int = 2026):
+def run(root: Path, season: int = 2026, tune: bool = True):
     root = Path(root)
     history = read_json(data_dir(root) / f"history-{season}.json") or {"games": []}
     archives = refresh_archives(root, history, season)
@@ -581,19 +614,23 @@ def run(root: Path, season: int = 2026):
     calls = []
     for archive in load_archives(root):
         calls.extend(grade_archive(archive, index, current))
+    graded = len([call for call in calls if call["result"] != "push"])
+    if not tune:
+        return {"season": season, "archives": archives, "graded": graded, "thresholds": public_thresholds(current), "tuned": False}
     updated = drift(calls, current)
     payload = public_thresholds(updated)
     write_json(threshold_path(root), payload)
-    return {"season": season, "archives": archives, "graded": len([call for call in calls if call["result"] != "push"]), "thresholds": payload}
+    return {"season": season, "archives": archives, "graded": graded, "thresholds": payload, "tuned": True}
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Archive priced parlay legs and tune mismatch cutoffs")
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--no-tune", action="store_true", help="Freeze and grade archives without moving mismatch cutoffs")
     args = parser.parse_args(argv)
     import json
-    summary = run(args.root.resolve(), args.season)
+    summary = run(args.root.resolve(), args.season, tune=not args.no_tune)
     print(json.dumps(summary, indent=2))
     return summary
 

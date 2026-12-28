@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from nflboard.fetch import load_espn_ids, paths_for  # noqa: E402
+from nflboard.grade_picks import grade_picks  # noqa: E402
 from nflboard.history import write_history  # noqa: E402
 from nflboard.logic import build_week, score_week, select_weeks  # noqa: E402
 from nflboard.store import (  # noqa: E402
@@ -176,26 +177,64 @@ def build_one(root: Path, stats, schedule, pbp, season: int, week: int, mode: st
     return {"week": week, "mode": mode, "games": bundle["slate"], "files": written}
 
 
+def close_completed(root: Path, stats, schedule, season: int):
+    """Write history, grade stored picks, and rescore finished games. Does not rebuild boards."""
+    write_history(root, stats, schedule, season)
+    graded = grade_picks(root, season)
+    print(f"graded picks: {graded['graded']}")
+    scored = []
+    folder = data_dir(root)
+    history_games = (read_json(folder / f"history-{season}.json") or {}).get("games") or []
+    finals_by_week = {}
+    for game in history_games:
+        if game.get("week") is None:
+            continue
+        week = int(game["week"])
+        finals_by_week[week] = finals_by_week.get(week, 0) + 1
+    for week, finals in sorted(finals_by_week.items()):
+        if not (folder / f"scatter-wk{week}.json").exists():
+            continue
+        existing = read_json(folder / f"calibration-wk{week}.json") or {}
+        already = (
+            existing.get("gamesScored") == finals
+            and existing.get("partial") is False
+            and week not in {14, 15}
+        )
+        if already:
+            continue
+        payload = score_existing(root, stats, schedule, season, week)
+        if payload:
+            scored.append(week)
+    return {"graded": graded, "rescored": scored}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build dashboard files for an NFL week")
     parser.add_argument("--season", type=int, default=2026)
     parser.add_argument("--week", type=int, help="Week to build. Omit with --auto.")
     parser.add_argument("--auto", action="store_true", help="Pick the week from the schedule and the weekday")
-    parser.add_argument("--mode", choices=["fill", "full", "game-day"], help="fill keeps priced games; full rewrites the week; game-day rebuilds today's games, drops Out, Inactive, Doubtful, and roster IR/PUP/NFI, and drops quarterbacks who are not starting")
+    parser.add_argument("--mode", choices=["fill", "full", "game-day", "close"], help="fill keeps priced games; full rewrites the week; game-day rebuilds today's games, drops Out, Inactive, Doubtful, and roster IR/PUP/NFI, and drops quarterbacks who are not starting; close writes history and grades finished games")
     parser.add_argument("--dry-run", action="store_true", help="With --mode game-day, report players who would be removed and write nothing")
     parser.add_argument("--cache", type=Path, help="Directory for downloaded nflverse files")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
-    if args.mode != "game-day" and not args.week and not args.auto:
+    if args.mode not in {"game-day", "close"} and not args.week and not args.auto:
         parser.error("pass --week or --auto")
     root = args.root.resolve()
-    names = ("games", "stats") if args.mode == "game-day" else None
+    names = ("games", "stats") if args.mode in {"game-day", "close"} else None
     stats, schedule, pbp, espn_ids = load_frames(args.season, root, args.cache, names=names)
     if args.mode == "game-day":
         from nflboard.gameday import refresh_today
         refresh_today(root, stats, schedule, pbp, args.season, args.week, dry_run=args.dry_run, espn_ids=espn_ids)
+        if not args.dry_run:
+            close_completed(root, stats, schedule, args.season)
+        return
+    if args.mode == "close":
+        close_completed(root, stats, schedule, args.season)
         return
     rescored = []
+    write_history(root, stats, schedule, args.season)
+    grade_picks(root, args.season)
     if args.auto:
         plan = select_weeks(schedule, args.season)
         weeks = plan["targets"]
@@ -208,7 +247,6 @@ def main():
                 rescored.append(week)
     else:
         weeks = [args.week]
-    write_history(root, stats, schedule, args.season)
     reports = []
     for week in weeks:
         report = build_one(root, stats, schedule, pbp, args.season, week, args.mode, espn_ids=espn_ids)

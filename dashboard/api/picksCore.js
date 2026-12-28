@@ -74,7 +74,13 @@ function stampOf(value) {
 }
 
 function asList(value) {
-  return Array.isArray(value) ? value : []
+  if (Array.isArray(value)) return value
+  if (value && typeof value === 'object') {
+    return Object.entries(value).map(([id, item]) => (
+      item && typeof item === 'object' ? { id: item.id || id, ...item } : null
+    )).filter(Boolean)
+  }
+  return []
 }
 
 function sanitizeProp(item, season) {

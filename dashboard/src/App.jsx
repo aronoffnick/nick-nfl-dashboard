@@ -429,7 +429,12 @@ export default function App() {
     setHash(next)
   }
   function saveProp(key, record) {
-    const next = { ...props, [key]: record }
+    const stamped = {
+      ...record,
+      savedAt: record.savedAt || new Date().toISOString(),
+      kickoff: record.kickoff || record.date || null,
+    }
+    const next = { ...props, [key]: stamped }
     remember('nfl-tracked-props-v1', JSON.stringify(next))
     setProps(next)
   }
@@ -570,15 +575,22 @@ export default function App() {
   }, [result, data, snapshots, boardFile])
   useEffect(() => {
     if (!data) return
+    const historyGames = (data.games || []).map(game => ({
+      ...game,
+      result: card.marks[game.id] || null,
+    }))
+    const liveGames = (result?.matchups || []).map(game => ({
+      ...game,
+      away: game.away,
+      home: game.home,
+      result: card.marks[game.id] || null,
+    }))
+    const byId = new Map()
+    for (const game of [...historyGames, ...liveGames]) byId.set(String(game.id), game)
     schedulePicksSync({
       season: data.year,
       week: data.week,
-      games: (result?.matchups || []).map(game => ({
-        id: game.id,
-        away: game.away?.abbr,
-        home: game.home?.abbr,
-        result: card.marks[game.id] || null,
-      })),
+      games: [...byId.values()],
     })
   }, [data, result, snapshots, props, card])
   const historicalPicks = useMemo(() => backtest(data), [data])

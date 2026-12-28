@@ -29,6 +29,28 @@ test('stored tracker rows become the file the pipeline reads', () => {
   assert.equal(clean.props[0].week, 12)
   assert.equal(clean.board[0].away, 'MIA')
   assert.equal(clean.board[0].result, 'W')
+  const fromHistory = normalizePicks({
+    board: { mnf: { week: 15, away: 'NE', home: 'KC', winnerAbbr: 'KC', margin: 9.7 } },
+    props: { '401873139:2:rushYds': { weekNumber: 15, player: 'Test Back', team: 'KC', position: 'RB', stat: 'rushYds', line: 50.5, pick: 'Over', result: 'Pending' } },
+    moneylines: {},
+  }, {
+    season: 2026,
+    week: 16,
+    games: [{
+      id: 'mnf',
+      week: 15,
+      away: { abbr: 'NE', points: 23 },
+      home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
+    }, {
+      id: '401873139',
+      away: { abbr: 'NE', points: 23 },
+      home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
+    }],
+  })
+  assert.equal(fromHistory.board[0].result, 'L')
+  assert.equal(fromHistory.props[0].result, 'Win')
+  const objectProps = sanitizePicks({ props: { p1: { id: 'p1', week: 12, player: 'Alpha Back', team: 'BUF', position: 'RB', stat: 'rushYds', side: 'Over', line: 10 } } })
+  assert.equal(objectProps.props.length, 1)
   assert.equal(clean.moneylines[0].team, 'MIA')
   assert.equal(clean.moneylines[0].home, 'BUF')
   assert.equal(sanitizePicks({ props: [{ id: 'x', player: 'A', team: 'NOPE', position: 'RB', stat: 'rushYds', side: 'Over', line: 1, week: 12 }] }).props.length, 0)
