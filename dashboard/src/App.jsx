@@ -581,6 +581,7 @@ export default function App() {
       if (!Number.isFinite(away) || !Number.isFinite(home)) return []
       return [{
         ...game,
+        history: true,
         final: { away: { points: away }, home: { points: home } },
         result: card.marks[game.id] || null,
       }]
@@ -598,6 +599,7 @@ export default function App() {
       season: data.year,
       week: data.week,
       games: [...byId.values()],
+      historyGames: completedHistory,
     })
   }, [data, result, snapshots, props, card])
   const historicalPicks = useMemo(() => backtest(data), [data])

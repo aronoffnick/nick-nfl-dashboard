@@ -246,6 +246,14 @@ export function choosePick(stored, incoming, kickoff, now = Date.now()) {
     if (Number.isFinite(saved) && saved < kick) return incoming
     return null
   }
+  if (!settled(stored) && !rowTeam(stored) && rowTeam(incoming)) {
+    const next = { ...stored }
+    if (incoming.winnerAbbr) next.winnerAbbr = incoming.winnerAbbr
+    if (incoming.winnerId != null && incoming.winnerId !== '') next.winnerId = incoming.winnerId
+    if (incoming.team) next.team = incoming.team
+    if (settled(incoming)) next.result = incoming.result
+    return next
+  }
   if (!settled(stored) && settled(incoming) && samePickTeam(stored, incoming)) {
     return { ...stored, result: incoming.result }
   }

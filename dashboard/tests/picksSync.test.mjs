@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { spawnSync } from 'node:child_process'
 import test from 'node:test'
 import { mergePicks, persistenceMode, samePicks, sanitizePicks } from '../api/picksCore.js'
 import { pickFeedbackLine } from '../src/data/accuracyLines.js'
@@ -39,11 +44,20 @@ test('stored tracker rows become the file the pipeline reads', () => {
     games: [{
       id: 'mnf',
       week: 15,
+      history: true,
       away: { abbr: 'NE', points: 23 },
       home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
       final: { away: { points: 23 }, home: { points: 20 } },
     }, {
       id: '401873139',
+      history: true,
+      away: { abbr: 'NE', points: 23 },
+      home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
+      final: { away: { points: 23 }, home: { points: 20 } },
+    }],
+    historyGames: [{
+      id: '401873139',
+      history: true,
       away: { abbr: 'NE', points: 23 },
       home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
       final: { away: { points: 23 }, home: { points: 20 } },
@@ -93,6 +107,102 @@ test('an unfinished game with prior-game points stays ungraded', () => {
   })
   assert.equal(live.board[0].result, null)
   assert.equal(live.moneylines[0].result, 'Pending')
+})
+
+test('a blank stored board row adopts the incoming winner and result after kickoff', () => {
+  const stored = {
+    season: 2026,
+    props: [],
+    board: [{
+      id: '401873123', season: 2026, week: 14, away: 'PIT', home: 'JAX',
+      margin: 8.95, savedAt: '2026-12-15T00:09:46.260Z', kickoff: '2026-12-15T01:15:00.000Z',
+    }],
+    moneylines: [],
+  }
+  const incoming = {
+    season: 2026,
+    props: [],
+    board: [{
+      id: '401873123', season: 2026, week: 14, away: 'PIT', home: 'JAX',
+      winnerAbbr: 'JAX', winnerId: '30', margin: 8.95, result: 'W',
+      savedAt: '2026-12-15T00:09:46.260Z', kickoff: '2026-12-15T01:15:00.000Z',
+    }],
+    moneylines: [],
+  }
+  const merged = mergePicks(stored, incoming, { now: Date.parse('2026-12-16T00:00:00Z') })
+  assert.equal(merged.board[0].winnerAbbr, 'JAX')
+  assert.equal(merged.board[0].result, 'W')
+})
+
+test('a stored board row that already names a team is not overridden', () => {
+  const stored = {
+    season: 2026,
+    props: [],
+    board: [{
+      id: '401873123', season: 2026, week: 14, away: 'PIT', home: 'JAX',
+      winnerAbbr: 'PIT', winnerId: '23', margin: 8.95, kickoff: '2026-12-15T01:15:00.000Z',
+    }],
+    moneylines: [],
+  }
+  const incoming = {
+    season: 2026,
+    props: [],
+    board: [{
+      id: '401873123', season: 2026, week: 14, away: 'PIT', home: 'JAX',
+      winnerAbbr: 'JAX', winnerId: '30', result: 'W', kickoff: '2026-12-15T01:15:00.000Z',
+    }],
+    moneylines: [],
+  }
+  const merged = mergePicks(stored, incoming, { now: Date.parse('2026-12-16T00:00:00Z') })
+  assert.equal(merged.board[0].winnerAbbr, 'PIT')
+  assert.equal(merged.board[0].result ?? null, null)
+})
+
+test('live-final props stay pending unless the history game id matches', () => {
+  const storage = {
+    board: {},
+    props: { '401873139:2:rushYds': { weekNumber: 15, player: 'Test Back', team: 'KC', position: 'RB', stat: 'rushYds', line: 50.5, pick: 'Over', result: 'Pending' } },
+    moneylines: {},
+  }
+  const liveFinal = {
+    id: '401873139',
+    final: { away: { points: 23 }, home: { points: 20 } },
+    away: { abbr: 'NE', points: 17, playerBox: { players: [{ name: 'Test Back', rushYds: 12 }] } },
+    home: { abbr: 'KC', points: 10, playerBox: { players: [{ name: 'Test Back', rushYds: 12 }] } },
+  }
+  const liveOnly = normalizePicks(storage, { season: 2026, week: 16, games: [liveFinal], historyGames: [] })
+  assert.equal(liveOnly.props[0].result, 'Pending')
+  const withHistory = normalizePicks(storage, {
+    season: 2026,
+    week: 16,
+    games: [liveFinal],
+    historyGames: [{
+      id: '401873139',
+      history: true,
+      final: { away: { points: 23 }, home: { points: 20 } },
+      away: { abbr: 'NE', points: 23 },
+      home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
+    }],
+  })
+  assert.equal(withHistory.props[0].result, 'Win')
+})
+
+test('moneyline grading treats WAS and WSH as the same team', () => {
+  const graded = normalizePicks({
+    board: {},
+    props: {},
+    moneylines: { was: { week: 16, team: 'WAS', away: 'WSH', home: 'MIN', result: 'Pending' } },
+  }, {
+    season: 2026,
+    week: 16,
+    games: [{
+      id: 'was',
+      final: { away: { points: 17 }, home: { points: 10 } },
+      away: { abbr: 'WSH' },
+      home: { abbr: 'MIN' },
+    }],
+  })
+  assert.equal(graded.moneylines[0].result, 'Win')
 })
 
 test('a later sync keeps picks from the other browser and skips an unchanged file', () => {
@@ -157,6 +267,20 @@ test('data-sync merge keeps a concurrent pick and applies the run grade', () => 
   assert.equal(merged.board.some(row => row.id === 'concurrent' && row.winnerAbbr === 'NYG'), true)
   assert.equal(merged.board.find(row => row.id === '401873155')?.result ?? null, null)
   assert.equal(merged.moneylines.find(row => row.id === '401873144')?.result, 'Loss')
+})
+
+test('a malformed data-sync picks file fails the merge instead of becoming empty', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'picks-merge-'))
+  const current = join(dir, 'current.json')
+  const incoming = join(dir, 'run.json')
+  const out = join(dir, 'out.json')
+  writeFileSync(current, '{not json')
+  writeFileSync(incoming, JSON.stringify({ season: 2026, props: [], board: [], moneylines: [] }))
+  const script = join(dirname(fileURLToPath(import.meta.url)), '../scripts/merge-data-sync-picks.mjs')
+  const failed = spawnSync(process.execPath, [script, current, incoming, out], { encoding: 'utf8' })
+  assert.notEqual(failed.status, 0)
+  assert.match(failed.stderr, /could not be parsed/)
+  assert.equal(readFileSync(current, 'utf8'), '{not json')
 })
 
 test('a browser posts each set of picks once, at most every ten minutes', async () => {

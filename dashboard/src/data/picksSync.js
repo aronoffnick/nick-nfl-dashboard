@@ -38,13 +38,20 @@ function gradeBoardFromScore(pick, game) {
   return canon(picked) === canon(winner) ? 'W' : 'L'
 }
 
+function canonAbbr(value) {
+  const key = String(value || '').toUpperCase()
+  if (key === 'WAS' || key === 'WSH') return 'WSH'
+  if (key === 'LA' || key === 'LAR') return 'LAR'
+  return key
+}
+
 function gradePropFromHistory(item, game) {
-  if (!game || !scorePair(game)) return item?.result || 'Pending'
-  const team = String(item.team || '').toUpperCase()
+  if (!game || !scorePair(game) || game.history !== true) return item?.result || 'Pending'
+  const team = canonAbbr(item.team)
   const name = String(item.player || '').trim().toLowerCase()
   let player = null
   for (const side of [game.away, game.home]) {
-    if (String(side?.abbr || '').toUpperCase() !== team && !(team === 'WAS' && String(side?.abbr || '').toUpperCase() === 'WSH')) continue
+    if (canonAbbr(side?.abbr) !== team) continue
     player = (side.playerBox?.players || []).find(row => String(row.name || '').trim().toLowerCase() === name)
     if (player) break
   }
@@ -85,6 +92,7 @@ function readKey(key) {
 
 export function normalizePicks(storage = {}, context = {}) {
   const games = new Map((context.games || []).map(game => [String(game.id), game]))
+  const historyGames = new Map((context.historyGames || []).map(game => [String(game.id), game]))
   const board = []
   for (const [id, pick] of storageEntries(storage.board)) {
     if (!pick || typeof pick !== 'object') continue
@@ -108,7 +116,7 @@ export function normalizePicks(storage = {}, context = {}) {
   const props = []
   for (const [id, item] of storageEntries(storage.props)) {
     if (!item || typeof item !== 'object') continue
-    const game = games.get(String(item.gameId || String(id).split(':')[0]))
+    const game = historyGames.get(String(item.gameId || String(id).split(':')[0]))
     const pending = !item.result || item.result === 'Pending'
     props.push({
       id: String(id),
@@ -138,7 +146,7 @@ export function normalizePicks(storage = {}, context = {}) {
       if (awayPoints === homePoints) result = 'Push'
       else {
         const winner = awayPoints > homePoints ? (game.away?.abbr || game.away) : (game.home?.abbr || game.home)
-        result = String(item.team || '').toUpperCase() === String(winner || '').toUpperCase() ? 'Win' : 'Loss'
+        result = canonAbbr(item.team) === canonAbbr(winner) ? 'Win' : 'Loss'
       }
     }
     moneylines.push({
