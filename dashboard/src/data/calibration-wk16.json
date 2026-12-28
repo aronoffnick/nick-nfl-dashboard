@@ -4,23 +4,23 @@
   "partial": true,
   "gamesScored": 15,
   "gamesOnSlate": 16,
-  "matchedPlayers": 276,
+  "matchedPlayers": 274,
   "byStat": {
     "QB:passYds": {
-      "n": 30,
-      "mae": 59.86,
-      "bias": -31.83,
-      "meanPred": 224.1,
-      "meanActual": 192.27,
-      "clearedProjection": 0.333
+      "n": 29,
+      "mae": 59.83,
+      "bias": -35.03,
+      "meanPred": 225.89,
+      "meanActual": 190.86,
+      "clearedProjection": 0.31
     },
     "QB:rushYds": {
-      "n": 30,
-      "mae": 10.91,
-      "bias": -4.89,
-      "meanPred": 15.79,
-      "meanActual": 10.9,
-      "clearedProjection": 0.267
+      "n": 29,
+      "mae": 10.42,
+      "bias": -4.2,
+      "meanPred": 15.48,
+      "meanActual": 11.28,
+      "clearedProjection": 0.276
     },
     "RB:rec": {
       "n": 74,
@@ -47,28 +47,28 @@
       "clearedProjection": 0.392
     },
     "TE:rec": {
-      "n": 57,
-      "mae": 1.49,
-      "bias": -0.09,
-      "meanPred": 2.33,
+      "n": 56,
+      "mae": 1.5,
+      "bias": -0.11,
+      "meanPred": 2.36,
       "meanActual": 2.25,
-      "clearedProjection": 0.404
+      "clearedProjection": 0.393
     },
     "TE:recYds": {
-      "n": 57,
-      "mae": 14.97,
-      "bias": -1.8,
-      "meanPred": 24.8,
-      "meanActual": 23.0,
-      "clearedProjection": 0.368
+      "n": 56,
+      "mae": 15.19,
+      "bias": -1.79,
+      "meanPred": 25.09,
+      "meanActual": 23.3,
+      "clearedProjection": 0.375
     },
     "TE:rushYds": {
-      "n": 57,
-      "mae": 0.18,
+      "n": 56,
+      "mae": 0.19,
       "bias": 0.03,
       "meanPred": 0.07,
       "meanActual": 0.11,
-      "clearedProjection": 0.825
+      "clearedProjection": 0.821
     },
     "WR:rec": {
       "n": 115,
@@ -97,28 +97,28 @@
   },
   "touchdowns": {
     "anytime": {
-      "n": 276,
+      "n": 274,
       "predictedRate": 0.208,
-      "actualRate": 0.185,
-      "brier": 0.1331,
+      "actualRate": 0.186,
+      "brier": 0.1337,
       "bins": [
         {
           "lo": 0,
           "hi": 0.2,
-          "n": 162,
+          "n": 161,
           "hits": 12,
-          "sumPred": 15.301257101974318,
-          "predicted": 0.094,
-          "actual": 0.074
+          "sumPred": 15.252486526475032,
+          "predicted": 0.095,
+          "actual": 0.075
         },
         {
           "lo": 0.2,
           "hi": 0.4,
-          "n": 76,
+          "n": 75,
           "hits": 25,
-          "sumPred": 22.619170692856457,
-          "predicted": 0.298,
-          "actual": 0.329
+          "sumPred": 22.289490738892095,
+          "predicted": 0.297,
+          "actual": 0.333
         },
         {
           "lo": 0.4,
@@ -142,9 +142,9 @@
     },
     "byTier": {
       "confident": {
-        "n": 116,
+        "n": 115,
         "hits": 30,
-        "predicted": 0.314
+        "predicted": 0.313
       },
       "relativelySafe": {
         "n": 32,
@@ -152,9 +152,9 @@
         "predicted": 0.296
       },
       "upside": {
-        "n": 110,
+        "n": 109,
         "hits": 8,
-        "predicted": 0.132
+        "predicted": 0.133
       }
     },
     "bySlot": {
@@ -176,17 +176,17 @@
     }
   },
   "coverage": {
-    "compared": 153,
-    "brierBase": 0.1433,
-    "brierAdjusted": 0.1431,
+    "compared": 152,
+    "brierBase": 0.1442,
+    "brierAdjusted": 0.144,
     "helped": true,
     "damp": 1.0
   },
   "adjustments": {
     "projection": {
       "QB": {
-        "passYds": 0.975,
-        "rushYds": 1.05
+        "passYds": 0.973,
+        "rushYds": 1.06
       },
       "RB": {
         "rushYds": 1.021,
@@ -201,19 +201,19 @@
       "TE": {
         "rushYds": 0.9,
         "recYds": 1.001,
-        "rec": 0.989
+        "rec": 0.987
       }
     },
     "tdLambda": {
-      "QB": 1.002,
+      "QB": 1.014,
       "RB": 0.973,
       "WR": 1.002,
       "TE": 0.9
     },
     "tiers": {
-      "confident": 0.924,
+      "relativelySafe": 1.012,
       "upside": 0.915,
-      "relativelySafe": 1.012
+      "confident": 0.926
     },
     "bands": [
       {
@@ -224,7 +224,7 @@
       {
         "lo": 0.2,
         "hi": 0.4,
-        "scale": 0.953
+        "scale": 0.955
       },
       {
         "lo": 0.4,
@@ -249,22 +249,22 @@
     ],
     "byStat": {
       "QB:passYds": {
-        "n": 146,
-        "sumPred": 33406.8,
-        "sumActual": 32337.0,
-        "sumAbs": 8906.0
+        "n": 145,
+        "sumPred": 33234.600000000006,
+        "sumActual": 32104.0,
+        "sumAbs": 8845.199999999999
       },
       "QB:rushYds": {
-        "n": 146,
-        "sumPred": 2074.9,
+        "n": 145,
+        "sumPred": 2050.0,
         "sumActual": 2206.0,
-        "sumAbs": 1793.3
+        "sumAbs": 1768.4
       },
       "QB:td": {
-        "n": 146,
-        "sumPred": 26.939999999999998,
+        "n": 145,
+        "sumPred": 26.54,
         "sumActual": 27.0,
-        "sumAbs": 43.98
+        "sumAbs": 43.58
       },
       "RB:rushYds": {
         "n": 367,
@@ -315,61 +315,61 @@
         "sumAbs": 188.10999999999999
       },
       "TE:rushYds": {
-        "n": 290,
+        "n": 289,
         "sumPred": 22.0,
         "sumActual": 11.0,
         "sumAbs": 36.6
       },
       "TE:recYds": {
-        "n": 290,
-        "sumPred": 7135.2,
-        "sumActual": 7142.0,
-        "sumAbs": 4438.799999999999
+        "n": 289,
+        "sumPred": 7126.7,
+        "sumActual": 7136.0,
+        "sumAbs": 4436.299999999999
       },
       "TE:rec": {
-        "n": 290,
-        "sumPred": 687.5999999999999,
-        "sumActual": 679.0,
-        "sumAbs": 387.0
+        "n": 289,
+        "sumPred": 686.8,
+        "sumActual": 677.0,
+        "sumAbs": 385.8
       },
       "TE:td": {
-        "n": 290,
-        "sumPred": 57.13,
+        "n": 289,
+        "sumPred": 57.080000000000005,
         "sumActual": 48.0,
-        "sumAbs": 80.00999999999999
+        "sumAbs": 79.96
       }
     },
     "tiers": {
-      "confident": {
-        "n": 566,
-        "hits": 167,
-        "sumPred": 181.713
-      },
-      "upside": {
-        "n": 491,
-        "hits": 62,
-        "sumPred": 68.27099999999999
-      },
       "relativelySafe": {
         "n": 162,
         "hits": 50,
         "sumPred": 49.23800000000001
+      },
+      "upside": {
+        "n": 490,
+        "hits": 62,
+        "sumPred": 68.24799999999999
+      },
+      "confident": {
+        "n": 565,
+        "hits": 167,
+        "sumPred": 181.284
       }
     },
     "bands": [
       {
         "lo": 0,
         "hi": 0.2,
-        "n": 787,
+        "n": 786,
         "hits": 106,
-        "sumPred": 74.93986048322202
+        "sumPred": 74.89108990772274
       },
       {
         "lo": 0.2,
         "hi": 0.4,
-        "n": 389,
+        "n": 388,
         "hits": 106,
-        "sumPred": 111.85682061861435
+        "sumPred": 111.52714066464999
       },
       {
         "lo": 0.4,
@@ -415,24 +415,24 @@
   },
   "lines": [
     "Week 16 check (15 of 16 games final).",
-    "Anytime chance from expected touchdowns: predicted 21% versus actual 18% on 276 players (Brier 0.1331).",
-    "Touchdown-board tiers that scored: confident 30/116, relatively safe 13/32, upside 8/110.",
+    "Anytime chance from expected touchdowns: predicted 21% versus actual 19% on 274 players (Brier 0.1337).",
+    "Touchdown-board tiers that scored: confident 30/115, relatively safe 13/32, upside 8/109.",
     "Receiver touchdowns by listed slot: slot unknown 22/115.",
-    "Receiving yards: RB bias -2.1 (n=74); WR bias -2.3 (n=115); TE bias -1.8 (n=57). Bias is actual minus projection.",
-    "Receptions: RB bias +0.0 (n=74); WR bias +0.1 (n=115); TE bias -0.1 (n=57). Bias is actual minus projection.",
-    "Rushing yards: QB bias -4.9 (n=30); RB bias +2.3 (n=74); WR bias +0.2 (n=115); TE bias +0.0 (n=57). Bias is actual minus projection.",
-    "Passing yards: QB bias -31.8 (n=30). Bias is actual minus projection.",
-    "Poisson bins: 0\u201320% predicted 9% actual 7% (n=162); 20\u201340% predicted 30% actual 33% (n=76); 40\u201360% predicted 48% actual 28% (n=32); 60\u2013100% predicted 66% actual 83% (n=6).",
-    "Coverage multiplier Brier 0.1431 versus 0.1433 without it on 153 players.",
-    "Next week uses bounded scales: QB passYds \u00d70.97, QB rushYds \u00d71.05, RB rushYds \u00d71.02, RB recYds \u00d70.94, RB rec \u00d70.97, WR rushYds \u00d71.08, WR rec \u00d71.01, TE rushYds \u00d70.90, TE rec \u00d70.99, RB TDs \u00d70.97, TE TDs \u00d70.90."
+    "Receiving yards: RB bias -2.1 (n=74); WR bias -2.3 (n=115); TE bias -1.8 (n=56). Bias is actual minus projection.",
+    "Receptions: RB bias +0.0 (n=74); WR bias +0.1 (n=115); TE bias -0.1 (n=56). Bias is actual minus projection.",
+    "Rushing yards: QB bias -4.2 (n=29); RB bias +2.3 (n=74); WR bias +0.2 (n=115); TE bias +0.0 (n=56). Bias is actual minus projection.",
+    "Passing yards: QB bias -35.0 (n=29). Bias is actual minus projection.",
+    "Poisson bins: 0\u201320% predicted 10% actual 8% (n=161); 20\u201340% predicted 30% actual 33% (n=75); 40\u201360% predicted 48% actual 28% (n=32); 60\u2013100% predicted 66% actual 83% (n=6).",
+    "Coverage multiplier Brier 0.144 versus 0.1442 without it on 152 players.",
+    "Next week uses bounded scales: QB passYds \u00d70.97, QB rushYds \u00d71.06, RB rushYds \u00d71.02, RB recYds \u00d70.94, RB rec \u00d70.97, WR rushYds \u00d71.08, WR rec \u00d71.01, TE rushYds \u00d70.90, TE rec \u00d70.99, QB TDs \u00d71.01, RB TDs \u00d70.97, TE TDs \u00d70.90."
   ],
   "_feature_block": {
     "version": 1,
     "present": true,
     "season": 2026,
     "week": 16,
-    "rows": 1074,
-    "attached": 1068,
+    "rows": 1067,
+    "attached": 1061,
     "missing": 6,
     "skipped": 0,
     "caps": {
@@ -453,25 +453,25 @@
     },
     "signals": {
       "signal_score": {
-        "n": 1068,
+        "n": 1061,
         "missing": 6,
-        "mean": 2.471495,
-        "hitRate": 0.386704,
-        "baselineHitRate": 0.386704,
-        "lift": 0.025846,
-        "residualLift": 0.407874,
-        "brier": 0.236932,
-        "logLoss": 0.666763,
-        "baselineBrier": 0.237164,
-        "baselineLogLoss": 0.667251,
+        "mean": 2.472017,
+        "hitRate": 0.386428,
+        "baselineHitRate": 0.386428,
+        "lift": 0.024396,
+        "residualLift": 0.514061,
+        "brier": 0.236885,
+        "logLoss": 0.666668,
+        "baselineBrier": 0.237101,
+        "baselineLogLoss": 0.667123,
         "buckets": [
           {
             "label": "low",
-            "n": 354,
-            "hits": 135,
-            "hitRate": 0.381356,
-            "meanValue": 0.285868,
-            "meanResidual": -1.24322
+            "n": 351,
+            "hits": 134,
+            "hitRate": 0.381766,
+            "meanValue": 0.286186,
+            "meanResidual": -1.354986
           },
           {
             "label": "mid",
@@ -483,31 +483,31 @@
           },
           {
             "label": "high",
-            "n": 361,
-            "hits": 147,
-            "hitRate": 0.407202,
-            "meanValue": 4.753954,
-            "meanResidual": -0.835346
+            "n": 357,
+            "hits": 145,
+            "hitRate": 0.406162,
+            "meanValue": 4.762402,
+            "meanResidual": -0.840924
           }
         ],
         "touchdown": {
-          "n": 274,
+          "n": 272,
           "hits": 51,
-          "hitRate": 0.186131,
-          "baselineHitRate": 0.186131,
-          "lift": 0.141304,
-          "brier": 0.1481,
-          "logLoss": 0.469353,
-          "baselineBrier": 0.151486,
-          "baselineLogLoss": 0.480565,
+          "hitRate": 0.1875,
+          "baselineHitRate": 0.1875,
+          "lift": 0.142857,
+          "brier": 0.148883,
+          "logLoss": 0.471215,
+          "baselineBrier": 0.152344,
+          "baselineLogLoss": 0.482578,
           "buckets": [
             {
               "label": "low",
-              "n": 92,
+              "n": 91,
               "hits": 11,
-              "hitRate": 0.119565,
-              "meanValue": 0.284227,
-              "meanResidual": -0.123913
+              "hitRate": 0.120879,
+              "meanValue": 0.284619,
+              "meanResidual": -0.120879
             },
             {
               "label": "mid",
@@ -519,28 +519,28 @@
             },
             {
               "label": "high",
-              "n": 92,
+              "n": 91,
               "hits": 24,
-              "hitRate": 0.26087,
-              "meanValue": 4.748584,
-              "meanResidual": 0.016739
+              "hitRate": 0.263736,
+              "meanValue": 4.756811,
+              "meanResidual": 0.017473
             }
           ],
           "missing": 2
         }
       },
       "trendUsage": {
-        "n": 1068,
+        "n": 1061,
         "missing": 6,
-        "mean": -0.076779,
-        "hitRate": 0.386704,
-        "baselineHitRate": 0.386704,
-        "lift": 0.01264,
-        "residualLift": -0.771328,
-        "brier": 0.237124,
-        "logLoss": 0.667167,
-        "baselineBrier": 0.237164,
-        "baselineLogLoss": 0.667251,
+        "mean": -0.083883,
+        "hitRate": 0.386428,
+        "baselineHitRate": 0.386428,
+        "lift": 0.012135,
+        "residualLift": -0.865217,
+        "brier": 0.237065,
+        "logLoss": 0.667046,
+        "baselineBrier": 0.237101,
+        "baselineLogLoss": 0.667123,
         "buckets": [
           {
             "label": "down",
@@ -552,23 +552,23 @@
           },
           {
             "label": "up",
-            "n": 493,
-            "hits": 194,
-            "hitRate": 0.393509,
+            "n": 486,
+            "hits": 191,
+            "hitRate": 0.393004,
             "meanValue": 1.0,
-            "meanResidual": -1.640041
+            "meanResidual": -1.73393
           }
         ],
         "touchdown": {
-          "n": 274,
+          "n": 272,
           "hits": 51,
-          "hitRate": 0.186131,
-          "baselineHitRate": 0.186131,
-          "lift": 0.06401,
-          "brier": 0.150468,
-          "logLoss": 0.47721,
-          "baselineBrier": 0.151486,
-          "baselineLogLoss": 0.480565,
+          "hitRate": 0.1875,
+          "baselineHitRate": 0.1875,
+          "lift": 0.067537,
+          "brier": 0.151211,
+          "logLoss": 0.478871,
+          "baselineBrier": 0.152344,
+          "baselineLogLoss": 0.482578,
           "buckets": [
             {
               "label": "down",
@@ -580,28 +580,28 @@
             },
             {
               "label": "up",
-              "n": 127,
+              "n": 125,
               "hits": 28,
-              "hitRate": 0.220472,
+              "hitRate": 0.224,
               "meanValue": 1.0,
-              "meanResidual": -0.034961
+              "meanResidual": -0.03192
             }
           ],
           "missing": 2
         }
       },
       "trendOutput": {
-        "n": 1068,
+        "n": 1061,
         "missing": 6,
-        "mean": 0.020599,
-        "hitRate": 0.386704,
-        "baselineHitRate": 0.386704,
-        "lift": 0.030898,
-        "residualLift": 0.145071,
-        "brier": 0.236925,
-        "logLoss": 0.666748,
-        "baselineBrier": 0.237164,
-        "baselineLogLoss": 0.667251,
+        "mean": 0.014138,
+        "hitRate": 0.386428,
+        "baselineHitRate": 0.386428,
+        "lift": 0.03055,
+        "residualLift": 0.066584,
+        "brier": 0.236868,
+        "logLoss": 0.666631,
+        "baselineBrier": 0.237101,
+        "baselineLogLoss": 0.667123,
         "buckets": [
           {
             "label": "down",
@@ -613,23 +613,23 @@
           },
           {
             "label": "up",
-            "n": 545,
-            "hits": 219,
-            "hitRate": 0.401835,
+            "n": 538,
+            "hits": 216,
+            "hitRate": 0.401487,
             "meanValue": 1.0,
-            "meanResidual": -1.153725
+            "meanResidual": -1.232212
           }
         ],
         "touchdown": {
-          "n": 274,
+          "n": 272,
           "hits": 51,
-          "hitRate": 0.186131,
-          "baselineHitRate": 0.186131,
-          "lift": 0.042964,
-          "brier": 0.151025,
-          "logLoss": 0.479037,
-          "baselineBrier": 0.151486,
-          "baselineLogLoss": 0.480565,
+          "hitRate": 0.1875,
+          "baselineHitRate": 0.1875,
+          "lift": 0.045966,
+          "brier": 0.151816,
+          "logLoss": 0.480839,
+          "baselineBrier": 0.152344,
+          "baselineLogLoss": 0.482578,
           "buckets": [
             {
               "label": "down",
@@ -641,44 +641,44 @@
             },
             {
               "label": "up",
-              "n": 140,
+              "n": 138,
               "hits": 29,
-              "hitRate": 0.207143,
+              "hitRate": 0.210145,
               "meanValue": 1.0,
-              "meanResidual": -0.032714
+              "meanResidual": -0.029928
             }
           ],
           "missing": 2
         }
       },
       "momentum": {
-        "n": 1068,
+        "n": 1061,
         "missing": 6,
-        "mean": 0.001227,
-        "hitRate": 0.386704,
-        "baselineHitRate": 0.386704,
-        "lift": 0.011485,
-        "residualLift": -0.677607,
-        "brier": 0.236514,
-        "logLoss": 0.665882,
-        "baselineBrier": 0.237164,
-        "baselineLogLoss": 0.667251,
+        "mean": 0.001282,
+        "hitRate": 0.386428,
+        "baselineHitRate": 0.386428,
+        "lift": 0.01348,
+        "residualLift": -0.674521,
+        "brier": 0.236408,
+        "logLoss": 0.665663,
+        "baselineBrier": 0.237101,
+        "baselineLogLoss": 0.667123,
         "buckets": [
           {
             "label": "low",
-            "n": 287,
-            "hits": 103,
-            "hitRate": 0.358885,
-            "meanValue": -0.021916,
-            "meanResidual": -0.555819
+            "n": 283,
+            "hits": 101,
+            "hitRate": 0.35689,
+            "meanValue": -0.021943,
+            "meanResidual": -0.558905
           },
           {
             "label": "mid",
-            "n": 457,
-            "hits": 190,
-            "hitRate": 0.415755,
-            "meanValue": 0.000547,
-            "meanResidual": -1.638731
+            "n": 454,
+            "hits": 189,
+            "hitRate": 0.4163,
+            "meanValue": 0.000485,
+            "meanResidual": -1.727753
           },
           {
             "label": "high",
@@ -690,31 +690,31 @@
           }
         ],
         "touchdown": {
-          "n": 274,
+          "n": 272,
           "hits": 51,
-          "hitRate": 0.186131,
-          "baselineHitRate": 0.186131,
-          "lift": 0.122118,
-          "brier": 0.149199,
-          "logLoss": 0.472431,
-          "baselineBrier": 0.151486,
-          "baselineLogLoss": 0.480565,
+          "hitRate": 0.1875,
+          "baselineHitRate": 0.1875,
+          "lift": 0.120596,
+          "brier": 0.1501,
+          "logLoss": 0.474643,
+          "baselineBrier": 0.152344,
+          "baselineLogLoss": 0.482578,
           "buckets": [
             {
               "label": "low",
-              "n": 73,
+              "n": 72,
               "hits": 8,
-              "hitRate": 0.109589,
-              "meanValue": -0.021918,
-              "meanResidual": -0.124932
+              "hitRate": 0.111111,
+              "meanValue": -0.021944,
+              "meanResidual": -0.125972
             },
             {
               "label": "mid",
-              "n": 119,
+              "n": 118,
               "hits": 24,
-              "hitRate": 0.201681,
-              "meanValue": 0.000588,
-              "meanResidual": -0.040336
+              "hitRate": 0.20339,
+              "meanValue": 0.000508,
+              "meanResidual": -0.037288
             },
             {
               "label": "high",
@@ -729,17 +729,17 @@
         }
       },
       "stocks": {
-        "n": 1030,
+        "n": 1023,
         "missing": 44,
-        "mean": 0.046592,
-        "hitRate": 0.387379,
-        "baselineHitRate": 0.387379,
+        "mean": 0.04699,
+        "hitRate": 0.387097,
+        "baselineHitRate": 0.387097,
         "lift": 0.005418,
         "residualLift": 3.148647,
-        "brier": 0.23665,
-        "logLoss": 0.666164,
-        "baselineBrier": 0.237316,
-        "baselineLogLoss": 0.667561,
+        "brier": 0.236569,
+        "logLoss": 0.665999,
+        "baselineBrier": 0.237253,
+        "baselineLogLoss": 0.667432,
         "buckets": [
           {
             "label": "low",
@@ -751,11 +751,11 @@
           },
           {
             "label": "mid",
-            "n": 693,
-            "hits": 256,
-            "hitRate": 0.369408,
-            "meanValue": 0.038569,
-            "meanResidual": -1.800433
+            "n": 686,
+            "hits": 253,
+            "hitRate": 0.368805,
+            "meanValue": 0.03908,
+            "meanResidual": -1.868586
           },
           {
             "label": "high",
@@ -767,15 +767,15 @@
           }
         ],
         "touchdown": {
-          "n": 264,
+          "n": 262,
           "hits": 51,
-          "hitRate": 0.193182,
-          "baselineHitRate": 0.193182,
+          "hitRate": 0.194656,
+          "baselineHitRate": 0.194656,
           "lift": -0.029967,
-          "brier": 0.152432,
-          "logLoss": 0.480275,
-          "baselineBrier": 0.155863,
-          "baselineLogLoss": 0.490804,
+          "brier": 0.153416,
+          "logLoss": 0.48267,
+          "baselineBrier": 0.156765,
+          "baselineLogLoss": 0.492905,
           "buckets": [
             {
               "label": "low",
@@ -787,11 +787,11 @@
             },
             {
               "label": "mid",
-              "n": 177,
+              "n": 175,
               "hits": 27,
-              "hitRate": 0.152542,
-              "meanValue": 0.037633,
-              "meanResidual": -0.074576
+              "hitRate": 0.154286,
+              "meanValue": 0.038217,
+              "meanResidual": -0.072857
             },
             {
               "label": "high",
@@ -807,7 +807,7 @@
       },
       "breakout": {
         "n": 228,
-        "missing": 846,
+        "missing": 839,
         "mean": 2.77193,
         "hitRate": 0.372807,
         "baselineHitRate": 0.372807,
@@ -879,49 +879,49 @@
               "meanResidual": -0.106364
             }
           ],
-          "missing": 219
+          "missing": 217
         }
       },
       "boost": {
-        "n": 1068,
+        "n": 1061,
         "missing": 6,
         "mean": 1.0,
-        "hitRate": 0.386704,
-        "baselineHitRate": 0.386704,
+        "hitRate": 0.386428,
+        "baselineHitRate": 0.386428,
         "lift": null,
         "residualLift": null,
-        "brier": 0.237164,
-        "logLoss": 0.667251,
-        "baselineBrier": 0.237164,
-        "baselineLogLoss": 0.667251,
+        "brier": 0.237101,
+        "logLoss": 0.667123,
+        "baselineBrier": 0.237101,
+        "baselineLogLoss": 0.667123,
         "buckets": [
           {
             "label": "mid",
-            "n": 1068,
-            "hits": 413,
-            "hitRate": 0.386704,
+            "n": 1061,
+            "hits": 410,
+            "hitRate": 0.386428,
             "meanValue": 1.0,
-            "meanResidual": -1.224766
+            "meanResidual": -1.265033
           }
         ],
         "touchdown": {
-          "n": 274,
+          "n": 272,
           "hits": 51,
-          "hitRate": 0.186131,
-          "baselineHitRate": 0.186131,
+          "hitRate": 0.1875,
+          "baselineHitRate": 0.1875,
           "lift": null,
-          "brier": 0.151486,
-          "logLoss": 0.480565,
-          "baselineBrier": 0.151486,
-          "baselineLogLoss": 0.480565,
+          "brier": 0.152344,
+          "logLoss": 0.482578,
+          "baselineBrier": 0.152344,
+          "baselineLogLoss": 0.482578,
           "buckets": [
             {
               "label": "mid",
-              "n": 274,
+              "n": 272,
               "hits": 51,
-              "hitRate": 0.186131,
+              "hitRate": 0.1875,
               "meanValue": 1.0,
-              "meanResidual": -0.059672
+              "meanResidual": -0.058456
             }
           ],
           "missing": 2
@@ -929,7 +929,7 @@
       },
       "rbNegative.underdogBy3": {
         "n": 228,
-        "missing": 846,
+        "missing": 839,
         "mean": 0.966316,
         "hitRate": 0.372807,
         "baselineHitRate": 0.372807,
@@ -985,12 +985,12 @@
               "meanResidual": 0.00625
             }
           ],
-          "missing": 219
+          "missing": 217
         }
       },
       "rbNegative.priorSpike": {
         "n": 228,
-        "missing": 846,
+        "missing": 839,
         "mean": 0.980526,
         "hitRate": 0.372807,
         "baselineHitRate": 0.372807,
@@ -1046,12 +1046,12 @@
               "meanResidual": 0.34
             }
           ],
-          "missing": 219
+          "missing": 217
         }
       },
       "rbNegative.qbChange": {
         "n": 228,
-        "missing": 846,
+        "missing": 839,
         "mean": 0.927368,
         "hitRate": 0.372807,
         "baselineHitRate": 0.372807,
@@ -1107,52 +1107,52 @@
               "meanResidual": 0.086957
             }
           ],
-          "missing": 219
+          "missing": 217
         }
       },
       "receiverFlags": {
-        "n": 604,
-        "missing": 470,
-        "mean": 1.629139,
-        "hitRate": 0.418874,
-        "baselineHitRate": 0.418874,
+        "n": 600,
+        "missing": 467,
+        "mean": 1.626667,
+        "hitRate": 0.418333,
+        "baselineHitRate": 0.418333,
         "lift": null,
         "residualLift": null,
-        "brier": 0.243419,
-        "logLoss": 0.679926,
-        "baselineBrier": 0.243419,
-        "baselineLogLoss": 0.679926,
+        "brier": 0.243331,
+        "logLoss": 0.679748,
+        "baselineBrier": 0.243331,
+        "baselineLogLoss": 0.679748,
         "buckets": [
           {
             "label": "on",
-            "n": 604,
-            "hits": 253,
-            "hitRate": 0.418874,
-            "meanValue": 1.629139,
-            "meanResidual": -0.334238
+            "n": 600,
+            "hits": 251,
+            "hitRate": 0.418333,
+            "meanValue": 1.626667,
+            "meanResidual": -0.334217
           }
         ],
         "touchdown": {
-          "n": 151,
+          "n": 150,
           "hits": 23,
-          "hitRate": 0.152318,
-          "baselineHitRate": 0.152318,
+          "hitRate": 0.153333,
+          "baselineHitRate": 0.153333,
           "lift": null,
-          "brier": 0.129117,
-          "logLoss": 0.426709,
-          "baselineBrier": 0.129117,
-          "baselineLogLoss": 0.426709,
+          "brier": 0.129822,
+          "logLoss": 0.428448,
+          "baselineBrier": 0.129822,
+          "baselineLogLoss": 0.428448,
           "buckets": [
             {
               "label": "on",
-              "n": 151,
+              "n": 150,
               "hits": 23,
-              "hitRate": 0.152318,
-              "meanValue": 1.629139,
-              "meanResidual": -0.066093
+              "hitRate": 0.153333,
+              "meanValue": 1.626667,
+              "meanResidual": -0.0662
             }
           ],
-          "missing": 125
+          "missing": 124
         }
       }
     },
@@ -23433,102 +23433,6 @@
         "season": 2026,
         "week": 16,
         "game": "LAC-MIA",
-        "name": "Malik Willis",
-        "team": "MIA",
-        "pos": "QB",
-        "stat": "passYds",
-        "pred": 172.2,
-        "actual": 233.0,
-        "hit": 1,
-        "tdHit": null,
-        "residual": 60.80000000000001,
-        "attached": true,
-        "signal_score": 0.24858270715787523,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 1.01,
-        "stocks": -0.027,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": null,
-        "scores": {
-          "signal": 0.24858270715787523,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": 0.010000000000000009,
-          "stocks": -0.027,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "LAC-MIA",
-        "name": "Malik Willis",
-        "team": "MIA",
-        "pos": "QB",
-        "stat": "rushYds",
-        "pred": 24.9,
-        "actual": 0.0,
-        "hit": 0,
-        "tdHit": null,
-        "residual": -24.9,
-        "attached": true,
-        "signal_score": 0.24858270715787523,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 1.01,
-        "stocks": -0.027,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": null,
-        "scores": {
-          "signal": 0.24858270715787523,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": 0.010000000000000009,
-          "stocks": -0.027,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "LAC-MIA",
-        "name": "Malik Willis",
-        "team": "MIA",
-        "pos": "QB",
-        "stat": "td",
-        "pred": 0.4,
-        "actual": 0.0,
-        "hit": 0,
-        "tdHit": 0,
-        "residual": -0.4,
-        "attached": true,
-        "signal_score": 0.24858270715787523,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 1.01,
-        "stocks": -0.027,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": null,
-        "scores": {
-          "signal": 0.24858270715787523,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": 0.010000000000000009,
-          "stocks": -0.027,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "LAC-MIA",
         "name": "Keaton Mitchell",
         "team": "LAC",
         "pos": "RB",
@@ -35826,146 +35730,6 @@
           "trendOutput": -1.0,
           "momentum": 0.020000000000000018,
           "stocks": 0.223,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "JAX-DAL",
-        "name": "Luke Schoonmaker",
-        "team": "DAL",
-        "pos": "TE",
-        "stat": "rushYds",
-        "pred": 0.0,
-        "actual": 0.0,
-        "hit": 1,
-        "tdHit": null,
-        "residual": 0.0,
-        "attached": true,
-        "signal_score": 4.0,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 0.98,
-        "stocks": -0.0,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": [
-          "low baseline",
-          "game total"
-        ],
-        "scores": {
-          "signal": 4.0,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": -0.020000000000000018,
-          "stocks": -0.0,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "JAX-DAL",
-        "name": "Luke Schoonmaker",
-        "team": "DAL",
-        "pos": "TE",
-        "stat": "rec",
-        "pred": 0.8,
-        "actual": 2.0,
-        "hit": 1,
-        "tdHit": null,
-        "residual": 1.2,
-        "attached": true,
-        "signal_score": 4.0,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 0.98,
-        "stocks": -0.0,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": [
-          "low baseline",
-          "game total"
-        ],
-        "scores": {
-          "signal": 4.0,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": -0.020000000000000018,
-          "stocks": -0.0,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "JAX-DAL",
-        "name": "Luke Schoonmaker",
-        "team": "DAL",
-        "pos": "TE",
-        "stat": "recYds",
-        "pred": 8.5,
-        "actual": 6.0,
-        "hit": 0,
-        "tdHit": null,
-        "residual": -2.5,
-        "attached": true,
-        "signal_score": 4.0,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 0.98,
-        "stocks": -0.0,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": [
-          "low baseline",
-          "game total"
-        ],
-        "scores": {
-          "signal": 4.0,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": -0.020000000000000018,
-          "stocks": -0.0,
-          "breakout": null
-        }
-      },
-      {
-        "season": 2026,
-        "week": 16,
-        "game": "JAX-DAL",
-        "name": "Luke Schoonmaker",
-        "team": "DAL",
-        "pos": "TE",
-        "stat": "td",
-        "pred": 0.05,
-        "actual": 0.0,
-        "hit": 0,
-        "tdHit": 0,
-        "residual": -0.05,
-        "attached": true,
-        "signal_score": 4.0,
-        "trendUsage": "up",
-        "trendOutput": "up",
-        "momentum": 0.98,
-        "stocks": -0.0,
-        "breakout": null,
-        "boost": 1.0,
-        "rbNegative": null,
-        "receiverFlags": [
-          "low baseline",
-          "game total"
-        ],
-        "scores": {
-          "signal": 4.0,
-          "trendUsage": 1.0,
-          "trendOutput": 1.0,
-          "momentum": -0.020000000000000018,
-          "stocks": -0.0,
           "breakout": null
         }
       },
