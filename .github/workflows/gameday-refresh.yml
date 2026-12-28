@@ -322,9 +322,19 @@ jobs:
               git worktree add --force --detach "$RUNNER_TEMP/sync" HEAD
             fi
             mkdir -p "$RUNNER_TEMP/sync/pipeline/state" "$RUNNER_TEMP/sync/dashboard/src/data"
-            for path in pipeline/state/last_refresh_slot.json pipeline/state/odds_api_usage.json dashboard/src/data/picks-2026.json; do
+            for path in pipeline/state/last_refresh_slot.json pipeline/state/odds_api_usage.json; do
               if [ -f "$path" ]; then cp "$path" "$RUNNER_TEMP/sync/$path"; fi
             done
+            if [ -f dashboard/src/data/picks-2026.json ]; then
+              if [ -f "$RUNNER_TEMP/sync/dashboard/src/data/picks-2026.json" ]; then
+                node dashboard/scripts/merge-data-sync-picks.mjs \
+                  "$RUNNER_TEMP/sync/dashboard/src/data/picks-2026.json" \
+                  dashboard/src/data/picks-2026.json \
+                  "$RUNNER_TEMP/sync/dashboard/src/data/picks-2026.json"
+              else
+                cp dashboard/src/data/picks-2026.json "$RUNNER_TEMP/sync/dashboard/src/data/picks-2026.json"
+              fi
+            fi
             (
               cd "$RUNNER_TEMP/sync"
               git add pipeline/state dashboard/src/data/picks-2026.json

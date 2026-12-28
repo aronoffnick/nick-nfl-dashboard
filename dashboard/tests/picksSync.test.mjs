@@ -41,10 +41,12 @@ test('stored tracker rows become the file the pipeline reads', () => {
       week: 15,
       away: { abbr: 'NE', points: 23 },
       home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
+      final: { away: { points: 23 }, home: { points: 20 } },
     }, {
       id: '401873139',
       away: { abbr: 'NE', points: 23 },
       home: { abbr: 'KC', points: 20, playerBox: { players: [{ name: 'Test Back', rushYds: 61 }] } },
+      final: { away: { points: 23 }, home: { points: 20 } },
     }],
   })
   assert.equal(fromHistory.board[0].result, 'L')
@@ -54,6 +56,43 @@ test('stored tracker rows become the file the pipeline reads', () => {
   assert.equal(clean.moneylines[0].team, 'MIA')
   assert.equal(clean.moneylines[0].home, 'BUF')
   assert.equal(sanitizePicks({ props: [{ id: 'x', player: 'A', team: 'NOPE', position: 'RB', stat: 'rushYds', side: 'Over', line: 1, week: 12 }] }).props.length, 0)
+})
+
+test('an unfinished game with prior-game points stays ungraded', () => {
+  const pending = normalizePicks({
+    board: { '401873155': { week: 16, away: 'NYG', home: 'DET', winnerAbbr: 'DET', margin: 6.8 } },
+    props: {},
+    moneylines: { '401873155': { week: 16, team: 'DET', away: 'NYG', home: 'DET', matchup: 'NYG @ DET', result: 'Pending' } },
+  }, {
+    season: 2026,
+    week: 16,
+    games: [{
+      id: '401873155',
+      started: false,
+      status: 'Scheduled',
+      away: { abbr: 'NYG', points: 21 },
+      home: { abbr: 'DET', points: 27 },
+    }],
+  })
+  assert.equal(pending.board[0].result, null)
+  assert.equal(pending.moneylines[0].result, 'Pending')
+  const live = normalizePicks({
+    board: { '401873155': { week: 16, away: 'NYG', home: 'DET', winnerAbbr: 'DET', margin: 6.8 } },
+    props: {},
+    moneylines: { '401873155': { week: 16, team: 'DET', result: 'Pending' } },
+  }, {
+    season: 2026,
+    week: 16,
+    games: [{
+      id: '401873155',
+      started: true,
+      status: 'In Progress',
+      away: { abbr: 'NYG', points: 21 },
+      home: { abbr: 'DET', points: 27 },
+    }],
+  })
+  assert.equal(live.board[0].result, null)
+  assert.equal(live.moneylines[0].result, 'Pending')
 })
 
 test('a later sync keeps picks from the other browser and skips an unchanged file', () => {
@@ -90,6 +129,34 @@ test('two browsers that disagree stop overwriting each other', async () => {
   assert.equal(samePicks(current, mergePicks(current, fromOther)), true)
   const later = sanitizePicks({ season: 2026, board: [{ ...newer, week: 12 }] })
   assert.equal(mergePicks(current, later).board[0].tie, true)
+})
+
+test('data-sync merge keeps a concurrent pick and applies the run grade', () => {
+  const dataSync = {
+    season: 2026,
+    props: [],
+    board: [
+      { id: '401873155', season: 2026, week: 16, away: 'NYG', home: 'DET', winnerAbbr: 'DET', margin: 6.8, savedAt: '2026-12-28T14:27:58.824Z', kickoff: '2026-12-29T01:15:00.000Z' },
+      { id: 'concurrent', season: 2026, week: 16, away: 'NYG', home: 'DET', winnerAbbr: 'NYG', margin: 3, savedAt: '2026-12-28T21:50:00.000Z', kickoff: '2026-12-29T01:15:00.000Z' },
+    ],
+    moneylines: [
+      { id: '401873144', season: 2026, week: 16, away: 'CAR', home: 'PIT', team: 'PIT', result: 'Pending', kickoff: '2026-12-27T18:00:00.000Z' },
+    ],
+  }
+  const run = {
+    season: 2026,
+    props: [],
+    board: [
+      { id: '401873155', season: 2026, week: 16, away: 'NYG', home: 'DET', winnerAbbr: 'DET', margin: 6.8, savedAt: '2026-12-28T14:27:58.824Z', kickoff: '2026-12-29T01:15:00.000Z' },
+    ],
+    moneylines: [
+      { id: '401873144', season: 2026, week: 16, away: 'CAR', home: 'PIT', team: 'PIT', result: 'Loss', kickoff: '2026-12-27T18:00:00.000Z' },
+    ],
+  }
+  const merged = mergePicks(dataSync, run, { now: Date.parse('2026-12-28T22:00:00Z') })
+  assert.equal(merged.board.some(row => row.id === 'concurrent' && row.winnerAbbr === 'NYG'), true)
+  assert.equal(merged.board.find(row => row.id === '401873155')?.result ?? null, null)
+  assert.equal(merged.moneylines.find(row => row.id === '401873144')?.result, 'Loss')
 })
 
 test('a browser posts each set of picks once, at most every ten minutes', async () => {

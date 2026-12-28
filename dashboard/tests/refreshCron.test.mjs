@@ -279,6 +279,8 @@ test('github workflow schedules the refresh and keeps both dispatch triggers', (
   assert.equal(yml.includes('default: ""'), false)
   assert.match(yml, /default: "auto"/)
   assert.match(yml, /python pipeline\/refresh_slot\.py/)
+  assert.match(yml, /node dashboard\/scripts\/merge-data-sync-picks\.mjs/)
+  assert.equal(yml.includes('pipeline/state/odds_api_usage.json dashboard/src/data/picks-2026.json; do\n              if [ -f "$path" ]; then cp "$path" "$RUNNER_TEMP/sync/$path"; fi'), false)
   assert.match(yml, /pipeline\/state\/last_refresh_slot\.json/)
   assert.match(yml, /github\.event\.client_payload\.slot/)
   assert.match(yml, /steps\.slot\.outputs\.skip != 'true'/)

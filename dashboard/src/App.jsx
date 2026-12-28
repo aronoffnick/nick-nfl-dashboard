@@ -575,18 +575,25 @@ export default function App() {
   }, [result, data, snapshots, boardFile])
   useEffect(() => {
     if (!data) return
-    const historyGames = (data.games || []).map(game => ({
-      ...game,
-      result: card.marks[game.id] || null,
-    }))
-    const liveGames = (result?.matchups || []).map(game => ({
-      ...game,
-      away: game.away,
-      home: game.home,
-      result: card.marks[game.id] || null,
-    }))
+    const completedHistory = (data.games || []).flatMap(game => {
+      const away = Number(game?.away?.points)
+      const home = Number(game?.home?.points)
+      if (!Number.isFinite(away) || !Number.isFinite(home)) return []
+      return [{
+        ...game,
+        final: { away: { points: away }, home: { points: home } },
+        result: card.marks[game.id] || null,
+      }]
+    })
+    const completedLive = (result?.matchups || []).flatMap(game => {
+      if (!game?.final) return []
+      return [{
+        ...game,
+        result: card.marks[game.id] || null,
+      }]
+    })
     const byId = new Map()
-    for (const game of [...historyGames, ...liveGames]) byId.set(String(game.id), game)
+    for (const game of [...completedHistory, ...completedLive]) byId.set(String(game.id), game)
     schedulePicksSync({
       season: data.year,
       week: data.week,

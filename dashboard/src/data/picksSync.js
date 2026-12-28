@@ -13,9 +13,9 @@ function storageEntries(value) {
 }
 
 function scorePair(game) {
-  if (!game) return null
-  const away = Number(game.final?.away?.points ?? game.away?.points ?? game.awayScore)
-  const home = Number(game.final?.home?.points ?? game.home?.points ?? game.homeScore)
+  if (!game?.final) return null
+  const away = Number(game.final.away?.points)
+  const home = Number(game.final.home?.points)
   if (!Number.isFinite(away) || !Number.isFinite(home)) return null
   return [away, home]
 }
