@@ -157,6 +157,34 @@ class OutFilterTest(unittest.TestCase):
         rebuilt = next(card for card in updated["safe_overlap_cards"] if card["label"] == "DROP")
         self.assertEqual(rebuilt["legs"], [beta["id"], gamma["id"]])
 
+    def test_an_inactive_player_rebuilds_or_drops_only_the_cards_that_cite_him(self):
+        nabers = _leg("Malik Nabers", "NYG", "Receptions", 0.57)
+        gibbs = _leg("Jahmyr Gibbs", "DET", "Receptions", 0.44)
+        teslaa = _leg("Isaac TeSlaa", "DET", "Receptions", 0.51)
+        williams = _leg("Jameson Williams", "DET", "Receptions", 0.42)
+        keep_three = {"label": "3-LEG PARLAY 2", "legs": [nabers["id"], gibbs["id"], williams["id"]], "combined": 0.21, "score": 63}
+        keep_two = {"label": "2-LEG PARLAY 1", "legs": [nabers["id"], gibbs["id"]], "combined": 0.32, "score": 60}
+        rebuild = {"label": "3-LEG PARLAY 1", "legs": [nabers["id"], gibbs["id"], teslaa["id"]], "combined": 0.20, "score": 64}
+        drop = {"label": "2-LEG PARLAY 2", "legs": [nabers["id"], teslaa["id"]], "combined": 0.29, "score": 58}
+        unavailable = {"DET": {"isaac teslaa": "Inactive", "5123663": "Inactive"}}
+        teslaa["espnId"] = "5123663"
+        updated, changed = filter_parlay_game({
+            "game": "NYG-DET",
+            "legs": [nabers, gibbs, teslaa, williams],
+            "safe_overlap_cards": [rebuild, keep_three, keep_two, drop],
+            "dropped": [],
+            "corr": {},
+            "gaps": [],
+        }, unavailable)
+        self.assertTrue(changed)
+        self.assertNotIn("Isaac TeSlaa", [leg["player"] for leg in updated["legs"]])
+        labels = [card["label"] for card in updated["safe_overlap_cards"]]
+        self.assertEqual(labels, ["3-LEG PARLAY 1", "3-LEG PARLAY 2", "2-LEG PARLAY 1"])
+        self.assertEqual(updated["safe_overlap_cards"][1], keep_three)
+        self.assertEqual(updated["safe_overlap_cards"][2], keep_two)
+        self.assertEqual(updated["safe_overlap_cards"][0]["legs"], [nabers["id"], gibbs["id"]])
+        self.assertIn(("Isaac TeSlaa", "Inactive"), {(row["player"], row["reason"]) for row in updated["dropped"]})
+
     def test_a_card_with_one_leg_left_is_removed(self):
         alpha = _leg("Alpha Back", "BUF")
         beta = _leg("Beta Wide", "BUF", "Rec yds")

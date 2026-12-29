@@ -112669,7 +112669,7 @@
       },
       "resolved": [],
       "gaps": [
-        "11 legs had no book price"
+        "8 legs had no book price"
       ],
       "dropped": [
         {
@@ -112743,6 +112743,16 @@
           "team": "NYG",
           "reason": "not on the active roster",
           "label": "Gregory Desrosiers"
+        },
+        {
+          "player": "Isaac TeSlaa",
+          "team": "DET",
+          "reason": "Inactive"
+        },
+        {
+          "player": "Thomas Fidone II",
+          "team": "NYG",
+          "reason": "Inactive"
         }
       ],
       "legs": [
@@ -112946,105 +112956,6 @@
           "priceSource": "nearest-line",
           "source": "nearest-line",
           "market_p": 0.4511
-        },
-        {
-          "id": "prop:isaac teslaa:Receptions:Under:1.5",
-          "kind": "prop",
-          "player": "Isaac TeSlaa",
-          "team": "DET",
-          "pos": "WR",
-          "market": "Receptions",
-          "side": "Under",
-          "line": 1.5,
-          "label": "Isaac TeSlaa under 1.5 Receptions",
-          "card_label": "Isaac TeSlaa \u00b7 under 1.5 Receptions",
-          "p": 0.631,
-          "modelP": 0.631,
-          "normalP": 0.604,
-          "mu": 0.9933,
-          "sigma": 1.52,
-          "sigmaSource": "player",
-          "sigmaN": 13,
-          "modelLine": 1.5,
-          "pLine": 1.5,
-          "center": 1.1,
-          "center_kind": "mean",
-          "season": "Under in 9 of 13",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "under",
-          "rating": 63,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": -26.7,
-          "defense": "NYG",
-          "espnId": "5123663",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 2.2051158208522876,
-            "signalParts": {
-              "rising": false,
-              "outputRising": true,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.2051158208522874
-            },
-            "trend": {
-              "usage": "down",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.99,
-              "offense": 1.0,
-              "defense": 0.99,
-              "primary": "recYds"
-            },
-            "stocks": {
-              "meanExcess": 0.31,
-              "volatility": 5.076,
-              "sharpe": 0.061,
-              "upsideCapture": -0.267,
-              "downsideCapture": -0.121,
-              "beta": -0.079,
-              "skew": 0.526,
-              "tailRate": 0.321,
-              "qbCorrelation": 0.081
-            },
-            "breakout": {
-              "ranked": false,
-              "metadataOnly": true,
-              "position": "WR",
-              "flags": [
-                "implied total",
-                "favorite",
-                "home",
-                "low baseline"
-              ],
-              "points": 4,
-              "opponent": "NYG"
-            },
-            "scores": {
-              "signal": 2.2051158208522876,
-              "trendUsage": -1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.010000000000000009,
-              "stocks": 0.061
-            }
-          },
-          "boost": 1.0
         },
         {
           "id": "prop:jameson williams:Receptions:Over:3.5",
@@ -113628,105 +113539,6 @@
           "priceSource": "nearest-line",
           "source": "nearest-line",
           "market_p": 0.502
-        },
-        {
-          "id": "prop:isaac teslaa:Rec yds:Under:20.5",
-          "kind": "prop",
-          "player": "Isaac TeSlaa",
-          "team": "DET",
-          "pos": "WR",
-          "market": "Rec yds",
-          "side": "Under",
-          "line": 20.5,
-          "label": "Isaac TeSlaa under 20.5 Rec yds",
-          "card_label": "Isaac TeSlaa \u00b7 under 20.5 receiving yards",
-          "p": 0.593,
-          "modelP": 0.593,
-          "normalP": 0.505,
-          "mu": 13.3105,
-          "sigma": 30.55,
-          "sigmaSource": "player",
-          "sigmaN": 13,
-          "modelLine": 20.5,
-          "pLine": 20.5,
-          "center": 20.1,
-          "center_kind": "mean",
-          "season": "Under in 9 of 13",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "under",
-          "rating": 59,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": -2.0,
-          "defense": "NYG",
-          "espnId": "5123663",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 2.2051158208522876,
-            "signalParts": {
-              "rising": false,
-              "outputRising": true,
-              "bounce": false,
-              "favorable": false,
-              "tdRate": 0.2051158208522874
-            },
-            "trend": {
-              "usage": "down",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 0.99,
-              "offense": 1.0,
-              "defense": 0.99,
-              "primary": "recYds"
-            },
-            "stocks": {
-              "meanExcess": 0.31,
-              "volatility": 5.076,
-              "sharpe": 0.061,
-              "upsideCapture": -0.267,
-              "downsideCapture": -0.121,
-              "beta": -0.079,
-              "skew": 0.526,
-              "tailRate": 0.321,
-              "qbCorrelation": 0.081
-            },
-            "breakout": {
-              "ranked": false,
-              "metadataOnly": true,
-              "position": "WR",
-              "flags": [
-                "implied total",
-                "favorite",
-                "home",
-                "low baseline"
-              ],
-              "points": 4,
-              "opponent": "NYG"
-            },
-            "scores": {
-              "signal": 2.2051158208522876,
-              "trendUsage": -1.0,
-              "trendOutput": 1.0,
-              "momentum": -0.010000000000000009,
-              "stocks": 0.061
-            }
-          },
-          "boost": 1.0
         },
         {
           "id": "prop:devin singletary:Receptions:Under:1.5",
@@ -115050,93 +114862,6 @@
           "boost": 1.0
         },
         {
-          "id": "prop:thomas fidone:Rec yds:Over:11.5",
-          "kind": "prop",
-          "player": "Thomas Fidone II",
-          "team": "NYG",
-          "pos": "TE",
-          "market": "Rec yds",
-          "side": "Over",
-          "line": 11.5,
-          "label": "Thomas Fidone II over 11.5 Rec yds",
-          "card_label": "Thomas Fidone II \u00b7 over 11.5 receiving yards",
-          "p": 0.461,
-          "modelP": 0.461,
-          "normalP": 0.504,
-          "mu": 9.5895,
-          "sigma": 19.54,
-          "sigmaSource": "shrunk",
-          "sigmaN": 4,
-          "modelLine": 11.5,
-          "pLine": 11.5,
-          "center": 11.7,
-          "center_kind": "mean",
-          "season": "Over in 1 of 4",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "over",
-          "rating": 46,
-          "flags": "",
-          "confidence": "thin sample",
-          "model_edge_pct": 1.7,
-          "defense": "DET",
-          "espnId": "4590292",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 2.0,
-            "signalParts": {
-              "rising": false,
-              "outputRising": false,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.0
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.02,
-              "offense": 1.0,
-              "defense": 1.02,
-              "primary": "recYds"
-            },
-            "stocks": null,
-            "breakout": {
-              "ranked": false,
-              "metadataOnly": true,
-              "position": "TE",
-              "flags": [
-                "low baseline",
-                "game total"
-              ],
-              "points": 3,
-              "opponent": "DET"
-            },
-            "scores": {
-              "signal": 2.0,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.020000000000000018,
-              "stocks": 0.0
-            }
-          },
-          "boost": 1.0
-        },
-        {
           "id": "prop:cam skattebo:Rush yds:Under:54.5",
           "kind": "prop",
           "player": "Cam Skattebo",
@@ -115530,11 +115255,10 @@
           "score": 64,
           "legs": [
             "prop:malik nabers:Receptions:Under:7.5",
-            "prop:jahmyr gibbs:Receptions:Over:3.5",
-            "prop:isaac teslaa:Receptions:Under:1.5"
+            "prop:jahmyr gibbs:Receptions:Over:3.5"
           ],
-          "combined": 0.2039,
-          "independent": 0.1934,
+          "combined": 0.2654,
+          "independent": 0.2481,
           "all_priced": false,
           "payout": null,
           "implied": null,
@@ -115545,20 +115269,6 @@
               "r": 0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Malik Nabers under 7.5 Receptions",
-              "b": "Isaac TeSlaa under 1.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Jahmyr Gibbs over 3.5 Receptions",
-              "b": "Isaac TeSlaa under 1.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
             }
           ]
         },
@@ -115622,38 +115332,15 @@
           ]
         },
         {
-          "label": "2-LEG PARLAY 2",
-          "score": 64,
-          "legs": [
-            "prop:malik nabers:Receptions:Under:7.5",
-            "prop:isaac teslaa:Receptions:Under:1.5"
-          ],
-          "combined": 0.4261,
-          "independent": 0.4436,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Malik Nabers under 7.5 Receptions",
-              "b": "Isaac TeSlaa under 1.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            }
-          ]
-        },
-        {
           "label": "4-LEG PARLAY",
           "score": 63,
           "legs": [
             "prop:malik nabers:Receptions:Under:7.5",
             "prop:jahmyr gibbs:Receptions:Over:3.5",
-            "prop:isaac teslaa:Receptions:Under:1.5",
             "prop:jameson williams:Receptions:Over:3.5"
           ],
-          "combined": 0.1265,
-          "independent": 0.1201,
+          "combined": 0.1242,
+          "independent": 0.103,
           "all_priced": false,
           "payout": null,
           "implied": null,
@@ -115667,13 +115354,6 @@
             },
             {
               "a": "Malik Nabers under 7.5 Receptions",
-              "b": "Isaac TeSlaa under 1.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Malik Nabers under 7.5 Receptions",
               "b": "Jameson Williams over 3.5 Receptions",
               "r": 0.12,
               "n": "structural",
@@ -115681,31 +115361,16 @@
             },
             {
               "a": "Jahmyr Gibbs over 3.5 Receptions",
-              "b": "Isaac TeSlaa under 1.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            },
-            {
-              "a": "Jahmyr Gibbs over 3.5 Receptions",
               "b": "Jameson Williams over 3.5 Receptions",
               "r": 0.0,
               "n": "no paired rule",
               "rule": null
-            },
-            {
-              "a": "Isaac TeSlaa under 1.5 Receptions",
-              "b": "Jameson Williams over 3.5 Receptions",
-              "r": -0.0249,
-              "n": 13,
-              "rule": "wr_wr_receptions"
             }
           ]
         }
       ],
       "corr": {
         "prop:jahmyr gibbs:Receptions:Over:3.5|prop:malik nabers:Receptions:Under:7.5": 0.12,
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:malik nabers:Receptions:Under:7.5": -0.12,
         "prop:jameson williams:Receptions:Over:3.5|prop:malik nabers:Receptions:Under:7.5": 0.12,
         "prop:brock wright:Receptions:Under:1.5|prop:malik nabers:Receptions:Under:7.5": -0.12,
         "prop:malik nabers:Receptions:Under:7.5|prop:sam laporta:Receptions:Under:4.5": -0.12,
@@ -115720,15 +115385,6 @@
         "prop:jahmyr gibbs:Receptions:Over:3.5|prop:jahmyr gibbs:Rush yds:Over:116.5": 0.0942,
         "prop:isaiah likely:Receptions:Over:6.5|prop:jahmyr gibbs:Receptions:Over:3.5": -0.12,
         "prop:jahmyr gibbs:Receptions:Over:3.5|prop:malachi fields:Receptions:Over:2.5": -0.12,
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jameson williams:Receptions:Over:3.5": -0.0249,
-        "prop:brock wright:Receptions:Under:1.5|prop:isaac teslaa:Receptions:Under:1.5": 0.0376,
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:sam laporta:Receptions:Under:4.5": 0.132,
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jared goff:Pass yds:Over:249.5": -0.423,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:isaac teslaa:Receptions:Under:1.5": 0.75,
-        "prop:devin singletary:Receptions:Under:1.5|prop:isaac teslaa:Receptions:Under:1.5": -0.12,
-        "prop:cam skattebo:Receptions:Over:1.5|prop:isaac teslaa:Receptions:Under:1.5": 0.12,
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:isaiah likely:Receptions:Over:6.5": 0.12,
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:malachi fields:Receptions:Over:2.5": 0.12,
         "prop:brock wright:Receptions:Under:1.5|prop:jameson williams:Receptions:Over:3.5": 0.0402,
         "prop:jameson williams:Receptions:Over:3.5|prop:sam laporta:Receptions:Under:4.5": 0.017,
         "prop:jameson williams:Receptions:Over:3.5|prop:jared goff:Pass yds:Over:249.5": 0.2695,
@@ -115749,7 +115405,6 @@
         "prop:isaiah likely:Receptions:Over:6.5|prop:sam laporta:Receptions:Under:4.5": 0.12,
         "prop:malachi fields:Receptions:Over:2.5|prop:sam laporta:Receptions:Under:4.5": 0.12,
         "prop:isaiah likely:Rec yds:Under:70.5|prop:malachi fields:Rec yds:Under:40.5": -0.133,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:isaiah likely:Rec yds:Under:70.5": -0.18,
         "prop:isaiah likely:Rec yds:Under:70.5|prop:jahmyr gibbs:Rec yds:Under:36.5": -0.18,
         "prop:isaiah likely:Rec yds:Under:70.5|prop:sam laporta:Rec yds:Under:41.5": -0.18,
         "prop:isaiah likely:Rec yds:Under:70.5|prop:jj mccarthy:Pass yds:Under:205.5": 0.1431,
@@ -115757,17 +115412,14 @@
         "prop:isaiah likely:Rec yds:Under:70.5|prop:malik nabers:Rec yds:Over:74.5": -0.1378,
         "prop:isaiah likely:Rec yds:Under:70.5|prop:isaiah likely:Receptions:Over:6.5": -0.7195,
         "ml:NYG|prop:isaiah likely:Rec yds:Under:70.5": 0.0819,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:malachi fields:Rec yds:Under:40.5": -0.18,
         "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:malachi fields:Rec yds:Under:40.5": -0.18,
         "prop:malachi fields:Rec yds:Under:40.5|prop:sam laporta:Rec yds:Under:41.5": -0.18,
         "prop:jj mccarthy:Pass yds:Under:205.5|prop:malachi fields:Rec yds:Under:40.5": 0.4708,
         "prop:jameson williams:Rec yds:Over:62.5|prop:malachi fields:Rec yds:Under:40.5": 0.18,
         "prop:malachi fields:Rec yds:Under:40.5|prop:malik nabers:Rec yds:Over:74.5": 0.0198,
-        "prop:malachi fields:Rec yds:Under:40.5|prop:thomas fidone:Rec yds:Over:11.5": 0.1,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:malachi fields:Rec yds:Under:40.5": 0.0617,
         "prop:malachi fields:Rec yds:Under:40.5|prop:malachi fields:Receptions:Over:2.5": -0.7252,
         "ml:NYG|prop:malachi fields:Rec yds:Under:40.5": -0.2442,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jared goff:Pass yds:Over:249.5": -0.4863,
         "prop:jared goff:Pass yds:Over:249.5|prop:sione vaki:Rush yds:Under:21.5": 0.3237,
         "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:jared goff:Pass yds:Over:249.5": -0.3017,
         "prop:jared goff:Pass yds:Over:249.5|prop:sam laporta:Rec yds:Under:41.5": -0.4071,
@@ -115775,13 +115427,6 @@
         "prop:jameson williams:Rec yds:Over:62.5|prop:jared goff:Pass yds:Over:249.5": 0.3444,
         "prop:jahmyr gibbs:Rush yds:Over:116.5|prop:jared goff:Pass yds:Over:249.5": -0.2064,
         "ml:DET|prop:jared goff:Pass yds:Over:249.5": -0.0905,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jahmyr gibbs:Rec yds:Under:36.5": 0.104,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:sam laporta:Rec yds:Under:41.5": 0.1377,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jameson williams:Rec yds:Over:62.5": 0.0562,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:malik nabers:Rec yds:Over:74.5": 0.18,
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:thomas fidone:Rec yds:Over:11.5": 0.18,
-        "prop:cam skattebo:Rec yds:Over:16.5|prop:isaac teslaa:Rec yds:Under:20.5": 0.18,
-        "ml:DET|prop:isaac teslaa:Rec yds:Under:20.5": 0.1369,
         "prop:devin singletary:Receptions:Under:1.5|prop:jj mccarthy:Pass yds:Under:205.5": 0.0558,
         "prop:devin singletary:Receptions:Under:1.5|prop:devin singletary:Rush yds:Under:13.5": 0.3475,
         "ml:NYG|prop:sione vaki:Rush yds:Under:21.5": 0.22,
@@ -115795,35 +115440,29 @@
         "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:jameson williams:Rec yds:Over:62.5": 0.3056,
         "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:jahmyr gibbs:Rush yds:Over:116.5": 0.0038,
         "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:malik nabers:Rec yds:Over:74.5": 0.18,
-        "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:thomas fidone:Rec yds:Over:11.5": 0.18,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:jahmyr gibbs:Rec yds:Under:36.5": 0.18,
         "prop:jj mccarthy:Pass yds:Under:205.5|prop:jj mccarthy:Rush yds:Under:19.5": 0.0693,
         "prop:jameson williams:Rec yds:Over:62.5|prop:sam laporta:Rec yds:Under:41.5": 0.0181,
         "prop:malik nabers:Rec yds:Over:74.5|prop:sam laporta:Rec yds:Under:41.5": 0.18,
-        "prop:sam laporta:Rec yds:Under:41.5|prop:thomas fidone:Rec yds:Over:11.5": 0.18,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:sam laporta:Rec yds:Under:41.5": 0.18,
         "ml:DET|prop:sam laporta:Rec yds:Under:41.5": 0.0084,
         "prop:devin singletary:Rush yds:Under:13.5|prop:jj mccarthy:Pass yds:Under:205.5": 0.0449,
         "prop:jj mccarthy:Pass yds:Under:205.5|prop:malik nabers:Rec yds:Over:74.5": -0.0865,
         "prop:isaiah likely:Receptions:Over:6.5|prop:jj mccarthy:Pass yds:Under:205.5": 0.0879,
-        "prop:jj mccarthy:Pass yds:Under:205.5|prop:thomas fidone:Rec yds:Over:11.5": -0.32,
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jj mccarthy:Pass yds:Under:205.5": 0.015,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:jj mccarthy:Pass yds:Under:205.5": -0.2167,
         "prop:jj mccarthy:Pass yds:Under:205.5|prop:malachi fields:Receptions:Over:2.5": -0.3547,
         "ml:NYG|prop:jj mccarthy:Pass yds:Under:205.5": -0.017,
         "prop:jameson williams:Rec yds:Over:62.5|prop:malik nabers:Rec yds:Over:74.5": -0.18,
-        "prop:jameson williams:Rec yds:Over:62.5|prop:thomas fidone:Rec yds:Over:11.5": -0.18,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:jameson williams:Rec yds:Over:62.5": -0.18,
         "ml:DET|prop:jameson williams:Rec yds:Over:62.5": -0.0602,
         "ml:NYG|prop:jahmyr gibbs:Rush yds:Over:116.5": -0.22,
         "ml:DET|prop:jahmyr gibbs:Rush yds:Over:116.5": 0.2581,
         "ml:NYG|prop:devin singletary:Rush yds:Under:13.5": -0.259,
         "ml:DET|prop:devin singletary:Rush yds:Under:13.5": 0.22,
-        "prop:malik nabers:Rec yds:Over:74.5|prop:thomas fidone:Rec yds:Over:11.5": -0.1,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:malik nabers:Rec yds:Over:74.5": -0.3918,
         "ml:NYG|prop:malik nabers:Rec yds:Over:74.5": 0.2236,
         "prop:isaiah likely:Receptions:Over:6.5|prop:malachi fields:Receptions:Over:2.5": -0.2136,
-        "ml:NYG|prop:thomas fidone:Rec yds:Over:11.5": 0.1,
         "prop:cam skattebo:Rec yds:Over:16.5|prop:cam skattebo:Rush yds:Under:54.5": 0.1216,
         "ml:NYG|prop:cam skattebo:Rush yds:Under:54.5": -0.3824,
         "ml:DET|prop:cam skattebo:Rush yds:Under:54.5": 0.22,
@@ -115832,12 +115471,6 @@
       "corrDetail": {
         "prop:jahmyr gibbs:Receptions:Over:3.5|prop:malik nabers:Receptions:Under:7.5": {
           "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:malik nabers:Receptions:Under:7.5": {
-          "r": -0.12,
           "rule": "opposing_pass_catcher_receptions",
           "n": "structural",
           "scope": "opposing"
@@ -115873,12 +115506,6 @@
           "scope": "same-team"
         },
         "prop:jared goff:Pass yds:Over:249.5|prop:malik nabers:Receptions:Under:7.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:malik nabers:Receptions:Under:7.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
@@ -115965,12 +115592,6 @@
           "scope": "same-team",
           "empirical": 0.2464
         },
-        "prop:malik nabers:Receptions:Under:7.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:malik nabers:Receptions:Under:7.5": {
           "r": 0.0,
           "rule": null,
@@ -116001,12 +115622,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jahmyr gibbs:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:jahmyr gibbs:Receptions:Over:3.5|prop:jameson williams:Receptions:Over:3.5": {
           "r": 0.0,
@@ -116044,12 +115659,6 @@
           "n": 13,
           "scope": "same-team",
           "empirical": 0.5587
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jahmyr gibbs:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:jahmyr gibbs:Receptions:Over:3.5": {
           "r": 0.12,
@@ -116131,12 +115740,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Receptions:Over:3.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jahmyr gibbs:Receptions:Over:3.5": {
           "r": 0.0,
           "rule": null,
@@ -116162,167 +115765,6 @@
           "scope": "opposing"
         },
         "ml:DET|prop:jahmyr gibbs:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jameson williams:Receptions:Over:3.5": {
-          "r": -0.0249,
-          "rule": "wr_wr_receptions",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": 0.1509
-        },
-        "prop:brock wright:Receptions:Under:1.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.0376,
-          "rule": "te_wr_receptions",
-          "n": 9,
-          "scope": "same-team",
-          "empirical": 0.1777
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:sam laporta:Receptions:Under:4.5": {
-          "r": 0.132,
-          "rule": "te_wr_receptions",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": 0.287
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:isaiah likely:Rec yds:Under:70.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:malachi fields:Rec yds:Under:40.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jared goff:Pass yds:Over:249.5": {
-          "r": -0.423,
-          "rule": "qb_pass_wr_receptions",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": 0.5233
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.75,
-          "rule": "same_player_rec_yards_receptions",
-          "n": 13,
-          "scope": "same-player",
-          "empirical": 0.9154
-        },
-        "prop:devin singletary:Receptions:Under:1.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": -0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:sione vaki:Rush yds:Under:21.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:cam skattebo:Receptions:Over:1.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:tyrone tracy:Rush yds:Under:10.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jahmyr gibbs:Rec yds:Under:36.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jj mccarthy:Rush yds:Under:19.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:sam laporta:Rec yds:Under:41.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jj mccarthy:Pass yds:Under:205.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jameson williams:Rec yds:Over:62.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:jahmyr gibbs:Rush yds:Over:116.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:devin singletary:Rush yds:Under:13.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:malik nabers:Rec yds:Over:74.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:isaiah likely:Receptions:Over:6.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:cam skattebo:Rush yds:Under:54.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:cam skattebo:Rec yds:Over:16.5|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Receptions:Under:1.5|prop:malachi fields:Receptions:Over:2.5": {
-          "r": 0.12,
-          "rule": "opposing_pass_catcher_receptions",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "ml:NYG|prop:isaac teslaa:Receptions:Under:1.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:DET|prop:isaac teslaa:Receptions:Under:1.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -116360,12 +115802,6 @@
           "n": 14,
           "scope": "same-team",
           "empirical": 0.2749
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jameson williams:Receptions:Over:3.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:jameson williams:Receptions:Over:3.5": {
           "r": 0.12,
@@ -116446,12 +115882,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:jameson williams:Receptions:Over:3.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jameson williams:Receptions:Over:3.5": {
           "r": 0.0,
           "rule": null,
@@ -116506,12 +115936,6 @@
           "n": 9,
           "scope": "same-team",
           "empirical": -0.2309
-        },
-        "prop:brock wright:Receptions:Under:1.5|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:brock wright:Receptions:Under:1.5|prop:devin singletary:Receptions:Under:1.5": {
           "r": -0.12,
@@ -116591,12 +116015,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:brock wright:Receptions:Under:1.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:brock wright:Receptions:Under:1.5|prop:cam skattebo:Rush yds:Under:54.5": {
           "r": 0.0,
           "rule": null,
@@ -116645,12 +116063,6 @@
           "n": 14,
           "scope": "same-team",
           "empirical": 0.2354
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:sam laporta:Receptions:Under:4.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:sam laporta:Receptions:Under:4.5": {
           "r": -0.12,
@@ -116731,12 +116143,6 @@
           "n": "structural",
           "scope": "opposing"
         },
-        "prop:sam laporta:Receptions:Under:4.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:sam laporta:Receptions:Under:4.5": {
           "r": 0.0,
           "rule": null,
@@ -116778,12 +116184,6 @@
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:isaiah likely:Rec yds:Under:70.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
           "scope": "opposing"
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:isaiah likely:Rec yds:Under:70.5": {
@@ -116867,12 +116267,6 @@
           "scope": "same-player",
           "empirical": 0.845
         },
-        "prop:isaiah likely:Rec yds:Under:70.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:isaiah likely:Rec yds:Under:70.5": {
           "r": 0.0,
           "rule": null,
@@ -116908,12 +116302,6 @@
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:malachi fields:Rec yds:Under:40.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
           "scope": "opposing"
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:malachi fields:Rec yds:Under:40.5": {
@@ -116996,12 +116384,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:malachi fields:Rec yds:Under:40.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.1,
-          "rule": "te_wr_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:malachi fields:Rec yds:Under:40.5": {
           "r": 0.0,
           "rule": null,
@@ -117034,13 +116416,6 @@
           "rule": null,
           "n": "cross-team, set to 0",
           "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jared goff:Pass yds:Over:249.5": {
-          "r": -0.4863,
-          "rule": "qb_pass_wr_rec_yards",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": 0.5395
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:jared goff:Pass yds:Over:249.5": {
           "r": 0.0,
@@ -117125,12 +116500,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jared goff:Pass yds:Over:249.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jared goff:Pass yds:Over:249.5": {
           "r": 0.0,
           "rule": null,
@@ -117161,124 +116530,6 @@
           "n": 14,
           "scope": "same-team",
           "empirical": -0.2336
-        },
-        "prop:devin singletary:Receptions:Under:1.5|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:sione vaki:Rush yds:Under:21.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:cam skattebo:Receptions:Over:1.5|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:tyrone tracy:Rush yds:Under:10.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jahmyr gibbs:Rec yds:Under:36.5": {
-          "r": 0.104,
-          "rule": "rb_wr_rec_yards",
-          "n": 12,
-          "scope": "same-team",
-          "empirical": 0.2267
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jj mccarthy:Rush yds:Under:19.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:sam laporta:Rec yds:Under:41.5": {
-          "r": 0.1377,
-          "rule": "te_wr_rec_yards",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": 0.284
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jj mccarthy:Pass yds:Under:205.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jameson williams:Rec yds:Over:62.5": {
-          "r": 0.0562,
-          "rule": "wr_wr_rec_yards",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": 0.0076
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:jahmyr gibbs:Rush yds:Over:116.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:devin singletary:Rush yds:Under:13.5|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:malik nabers:Rec yds:Over:74.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:isaiah likely:Receptions:Over:6.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:cam skattebo:Rush yds:Under:54.5|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:cam skattebo:Rec yds:Over:16.5|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
-        "prop:isaac teslaa:Rec yds:Under:20.5|prop:malachi fields:Receptions:Over:2.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:NYG|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "ml:DET|prop:isaac teslaa:Rec yds:Under:20.5": {
-          "r": 0.1369,
-          "rule": "wr_rec_team_margin",
-          "n": 13,
-          "scope": "same-team",
-          "empirical": -0.2949
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:sione vaki:Rush yds:Under:21.5": {
           "r": 0.0,
@@ -117349,12 +116600,6 @@
           "scope": "same-team"
         },
         "prop:devin singletary:Receptions:Under:1.5|prop:isaiah likely:Receptions:Over:6.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:devin singletary:Receptions:Under:1.5|prop:thomas fidone:Rec yds:Over:11.5": {
           "r": 0.0,
           "rule": null,
           "n": "no paired rule",
@@ -117456,12 +116701,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:sione vaki:Rush yds:Under:21.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:sione vaki:Rush yds:Under:21.5": {
           "r": 0.0,
           "rule": null,
@@ -117554,12 +116793,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:cam skattebo:Receptions:Over:1.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Receptions:Over:1.5|prop:cam skattebo:Rush yds:Under:54.5": {
           "r": 0.2352,
           "rule": "same_player_rush_receptions",
@@ -117646,12 +116879,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:thomas fidone:Rec yds:Over:11.5|prop:tyrone tracy:Rush yds:Under:10.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:tyrone tracy:Rush yds:Under:10.5": {
           "r": 0.0,
           "rule": null,
@@ -117733,12 +116960,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Rec yds:Under:36.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jahmyr gibbs:Rec yds:Under:36.5": {
           "r": 0.0,
           "rule": null,
@@ -117812,12 +117033,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:jj mccarthy:Rush yds:Under:19.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jj mccarthy:Rush yds:Under:19.5": {
           "r": 0.0,
           "rule": null,
@@ -117885,12 +117100,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:sam laporta:Rec yds:Under:41.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:sam laporta:Rec yds:Under:41.5": {
           "r": 0.0,
           "rule": null,
@@ -117955,12 +117164,6 @@
           "scope": "same-team",
           "empirical": -0.3181
         },
-        "prop:jj mccarthy:Pass yds:Under:205.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": -0.32,
-          "rule": "qb_pass_te_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jj mccarthy:Pass yds:Under:205.5": {
           "r": 0.015,
           "rule": "rb_rush_qb_pass",
@@ -118019,12 +117222,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jameson williams:Rec yds:Over:62.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": -0.18,
-          "rule": "opposing_pass_catcher_yards",
-          "n": "structural",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jameson williams:Rec yds:Over:62.5": {
           "r": 0.0,
           "rule": null,
@@ -118074,12 +117271,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:jahmyr gibbs:Rush yds:Over:116.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:jahmyr gibbs:Rush yds:Over:116.5": {
           "r": 0.0,
           "rule": null,
@@ -118123,12 +117314,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:devin singletary:Rush yds:Under:13.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:devin singletary:Rush yds:Under:13.5": {
           "r": 0.0,
           "rule": null,
@@ -118166,12 +117351,6 @@
           "n": "no paired rule",
           "scope": "same-team"
         },
-        "prop:malik nabers:Rec yds:Over:74.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": -0.1,
-          "rule": "te_wr_rec_yards",
-          "n": "structural",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:malik nabers:Rec yds:Over:74.5": {
           "r": 0.0,
           "rule": null,
@@ -118204,12 +117383,6 @@
           "n": "cross-team, set to 0",
           "scope": "opposing"
         },
-        "prop:isaiah likely:Receptions:Over:6.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
         "prop:cam skattebo:Rush yds:Under:54.5|prop:isaiah likely:Receptions:Over:6.5": {
           "r": 0.0,
           "rule": null,
@@ -118236,36 +117409,6 @@
           "scope": "same-team"
         },
         "ml:DET|prop:isaiah likely:Receptions:Over:6.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "cross-team, set to 0",
-          "scope": "opposing"
-        },
-        "prop:cam skattebo:Rush yds:Under:54.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:cam skattebo:Rec yds:Over:16.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "prop:malachi fields:Receptions:Over:2.5|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.0,
-          "rule": null,
-          "n": "no paired rule",
-          "scope": "same-team"
-        },
-        "ml:NYG|prop:thomas fidone:Rec yds:Over:11.5": {
-          "r": 0.1,
-          "rule": "te_rec_team_margin",
-          "n": "structural",
-          "scope": "same-team"
-        },
-        "ml:DET|prop:thomas fidone:Rec yds:Over:11.5": {
           "r": 0.0,
           "rule": null,
           "n": "cross-team, set to 0",
