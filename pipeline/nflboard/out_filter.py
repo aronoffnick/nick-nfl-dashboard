@@ -6,8 +6,9 @@ turns into each team's ``out`` list. Questionable is not in the map, so those
 players stay. Team-winner picks in ``board-wkN.json`` are not player props.
 
 Parlay and touchdown games record the removal on the ``dropped`` list they
-already have. A safe-overlap card that cited a removed leg is rebuilt from the
-legs that remain, or removed when fewer than two props are left.
+already have. A safe-overlap card that cited a removed leg is dropped whole.
+Cards that did not cite a removed player stay as they were saved. Legs are
+not trimmed off a saved card.
 """
 from __future__ import annotations
 
@@ -144,8 +145,22 @@ def filter_parlay_game(game, unavailable):
     props = [leg for leg in (_card_leg(leg) for leg in kept) if leg]
     corr = updated.get("corr") if isinstance(updated.get("corr"), dict) else {}
     detail = updated.get("corrDetail") if isinstance(updated.get("corrDetail"), dict) else {}
-    updated["safe_overlap_cards"] = _cards(props, corr, detail)
-    rescore_parlay(updated)
+    existing_cards = [card for card in (game.get("safe_overlap_cards") or []) if isinstance(card, dict)]
+    next_cards = []
+    affected = False
+    for card in existing_cards:
+        ids = list(card.get("legs") or [])
+        if removed_ids.isdisjoint(ids):
+            next_cards.append(card)
+            continue
+        # A card that cited a removed player is dropped whole. Legs are not trimmed.
+        affected = True
+    if not existing_cards or (affected and not next_cards):
+        # No saved cards, or every saved card cited the removed player.
+        updated["safe_overlap_cards"] = _cards(props, corr, detail)
+        rescore_parlay(updated)
+    else:
+        updated["safe_overlap_cards"] = next_cards
     recompute_gaps(updated)
     return updated, True
 

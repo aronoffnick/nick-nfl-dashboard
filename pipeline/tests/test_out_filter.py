@@ -112,6 +112,75 @@ class OutFilterTest(unittest.TestCase):
         self.assertFalse(again_changed)
         self.assertEqual(again["dropped"], updated["dropped"])
 
+    def test_a_removed_player_on_no_card_leaves_the_cards_unchanged(self):
+        alpha = _leg("Alpha Back", "BUF", prob=0.7)
+        beta = _leg("Beta Wide", "BUF", "Rec yds", 0.55)
+        gamma = _leg("Gamma Back", "MIA", "Rush yds", 0.5)
+        cards = [
+            {"label": "2-LEG PARLAY", "legs": [beta["id"], gamma["id"]], "combined": 0.31, "independent": 0.28, "score": 61},
+        ]
+        game = {
+            "game": "BUF-MIA",
+            "legs": [alpha, beta, gamma],
+            "safe_overlap_cards": json.loads(json.dumps(cards)),
+            "dropped": [],
+            "corr": {f"{beta['id']}|{gamma['id']}": 0.1},
+            "gaps": [],
+        }
+        updated, changed = filter_parlay_game(game, OUT)
+        self.assertTrue(changed)
+        self.assertNotIn("Alpha Back", [leg["player"] for leg in updated["legs"]])
+        self.assertEqual(updated["safe_overlap_cards"], cards)
+
+    def test_a_removed_player_on_a_card_rebuilds_or_drops_only_that_card(self):
+        alpha = _leg("Alpha Back", "BUF", prob=0.7)
+        beta = _leg("Beta Wide", "BUF", "Rec yds", 0.55)
+        gamma = _leg("Gamma Back", "MIA", "Rush yds", 0.5)
+        untouched = {"label": "KEEP", "legs": [beta["id"], gamma["id"]], "combined": 0.31, "independent": 0.28, "score": 61}
+        affected = {"label": "DROP", "legs": [alpha["id"], beta["id"], gamma["id"]], "combined": 0.2, "independent": 0.19}
+        game = {
+            "game": "BUF-MIA",
+            "legs": [alpha, beta, gamma],
+            "safe_overlap_cards": [untouched, affected],
+            "dropped": [],
+            "corr": {},
+            "gaps": [],
+        }
+        updated, changed = filter_parlay_game(game, OUT)
+        self.assertTrue(changed)
+        labels = [card["label"] for card in updated["safe_overlap_cards"]]
+        self.assertIn("KEEP", labels)
+        kept = next(card for card in updated["safe_overlap_cards"] if card["label"] == "KEEP")
+        self.assertEqual(kept, untouched)
+        cited = [leg_id for card in updated["safe_overlap_cards"] for leg_id in card["legs"]]
+        self.assertNotIn(alpha["id"], cited)
+        self.assertNotIn("DROP", labels)
+        self.assertEqual(updated["safe_overlap_cards"], [untouched])
+
+    def test_an_inactive_player_rebuilds_or_drops_only_the_cards_that_cite_him(self):
+        nabers = _leg("Malik Nabers", "NYG", "Receptions", 0.57)
+        gibbs = _leg("Jahmyr Gibbs", "DET", "Receptions", 0.44)
+        teslaa = _leg("Isaac TeSlaa", "DET", "Receptions", 0.51)
+        williams = _leg("Jameson Williams", "DET", "Receptions", 0.42)
+        keep_three = {"label": "3-LEG PARLAY 2", "legs": [nabers["id"], gibbs["id"], williams["id"]], "combined": 0.21, "score": 63}
+        keep_two = {"label": "2-LEG PARLAY 1", "legs": [nabers["id"], gibbs["id"]], "combined": 0.32, "score": 60}
+        rebuild = {"label": "3-LEG PARLAY 1", "legs": [nabers["id"], gibbs["id"], teslaa["id"]], "combined": 0.20, "score": 64}
+        drop = {"label": "2-LEG PARLAY 2", "legs": [nabers["id"], teslaa["id"]], "combined": 0.29, "score": 58}
+        unavailable = {"DET": {"isaac teslaa": "Inactive", "5123663": "Inactive"}}
+        teslaa["espnId"] = "5123663"
+        updated, changed = filter_parlay_game({
+            "game": "NYG-DET",
+            "legs": [nabers, gibbs, teslaa, williams],
+            "safe_overlap_cards": [rebuild, keep_three, keep_two, drop],
+            "dropped": [],
+            "corr": {},
+            "gaps": [],
+        }, unavailable)
+        self.assertTrue(changed)
+        self.assertNotIn("Isaac TeSlaa", [leg["player"] for leg in updated["legs"]])
+        self.assertEqual(updated["safe_overlap_cards"], [keep_three, keep_two])
+        self.assertIn(("Isaac TeSlaa", "Inactive"), {(row["player"], row["reason"]) for row in updated["dropped"]})
+
     def test_a_card_with_one_leg_left_is_removed(self):
         alpha = _leg("Alpha Back", "BUF")
         beta = _leg("Beta Wide", "BUF", "Rec yds")
@@ -123,6 +192,68 @@ class OutFilterTest(unittest.TestCase):
         self.assertTrue(changed)
         self.assertEqual(updated["safe_overlap_cards"], [])
         self.assertEqual([leg["player"] for leg in updated["legs"]], ["Beta Wide"])
+
+    def test_questionable_players_stay_on_touchdowns_scatter_breakout_and_prop_zones(self):
+        import pandas as pd
+        import prop_zones as pz
+
+        questionable = {
+            "DET": {},
+        }
+        td, td_changed = filter_td_game({
+            "key": "NYG@DET",
+            "sides": [{"offense": "DET", "rows": [{
+                "confident": {"player": "Amon-Ra St. Brown", "team": "DET", "prop": "Anytime TD", "status": "Questionable"},
+                "relativelySafe": {"player": "Isiah Pacheco", "team": "DET", "prop": "Anytime TD", "status": "Questionable"},
+                "upside": [],
+            }]}],
+            "dropped": [],
+        }, questionable)
+        self.assertFalse(td_changed)
+        row = td["sides"][0]["rows"][0]
+        self.assertEqual(row["confident"]["status"], "Questionable")
+        self.assertEqual(row["relativelySafe"]["status"], "Questionable")
+
+        scatter, scatter_changed = filter_scatter({
+            "games": {"NYG-DET": {"players": [
+                {"n": "Amon-Ra St. Brown", "t": "DET", "e": "4374302"},
+                {"n": "Isiah Pacheco", "t": "DET", "e": "4361529"},
+            ]}},
+        }, questionable)
+        self.assertFalse(scatter_changed)
+        self.assertEqual(
+            [row["n"] for row in scatter["games"]["NYG-DET"]["players"]],
+            ["Amon-Ra St. Brown", "Isiah Pacheco"],
+        )
+
+        breakout, breakout_changed = filter_breakout({
+            "candidates": [],
+            "players": [],
+            "unvalidated": [
+                {"name": "Amon-Ra St. Brown", "team": "DET"},
+                {"name": "Isiah Pacheco", "team": "DET"},
+            ],
+        }, questionable)
+        self.assertFalse(breakout_changed)
+        self.assertEqual(
+            [row["name"] for row in breakout["unvalidated"]],
+            ["Amon-Ra St. Brown", "Isiah Pacheco"],
+        )
+
+        status = {"teams": {"DET": {"abbr": "DET", "out": [
+            {"name": "Amon-Ra St. Brown", "id": "4374302", "status": "Questionable"},
+            {"name": "Isiah Pacheco", "id": "4361529", "status": "Questionable"},
+            {"name": "Ruled Out", "id": "1", "status": "Out"},
+        ], "active": []}}}
+        roster = pd.DataFrame([
+            {"week": 16, "team": "DET", "full_name": "Amon-Ra St. Brown", "espn_id": 4374302, "status": "ACT"},
+            {"week": 16, "team": "DET", "full_name": "Isiah Pacheco", "espn_id": 4361529, "status": "ACT"},
+        ])
+        index = pz.availability_index(status, roster)
+        self.assertFalse(pz.player_is_out(index, "DET", "Amon-Ra St. Brown", "4374302"))
+        self.assertFalse(pz.player_is_out(index, "DET", "Isiah Pacheco", "4361529"))
+        self.assertTrue(pz.player_is_out(index, "DET", "Ruled Out", "1"))
+        self.assertFalse(pz.status_is_out("Questionable"))
 
     def test_touchdowns_scatter_breakout_anytime_and_the_homepage_board(self):
         td, changed = filter_td_game({
