@@ -154,8 +154,8 @@ class OutFilterTest(unittest.TestCase):
         self.assertEqual(kept, untouched)
         cited = [leg_id for card in updated["safe_overlap_cards"] for leg_id in card["legs"]]
         self.assertNotIn(alpha["id"], cited)
-        rebuilt = next(card for card in updated["safe_overlap_cards"] if card["label"] == "DROP")
-        self.assertEqual(rebuilt["legs"], [beta["id"], gamma["id"]])
+        self.assertNotIn("DROP", labels)
+        self.assertEqual(updated["safe_overlap_cards"], [untouched])
 
     def test_an_inactive_player_rebuilds_or_drops_only_the_cards_that_cite_him(self):
         nabers = _leg("Malik Nabers", "NYG", "Receptions", 0.57)
@@ -178,11 +178,7 @@ class OutFilterTest(unittest.TestCase):
         }, unavailable)
         self.assertTrue(changed)
         self.assertNotIn("Isaac TeSlaa", [leg["player"] for leg in updated["legs"]])
-        labels = [card["label"] for card in updated["safe_overlap_cards"]]
-        self.assertEqual(labels, ["3-LEG PARLAY 1", "3-LEG PARLAY 2", "2-LEG PARLAY 1"])
-        self.assertEqual(updated["safe_overlap_cards"][1], keep_three)
-        self.assertEqual(updated["safe_overlap_cards"][2], keep_two)
-        self.assertEqual(updated["safe_overlap_cards"][0]["legs"], [nabers["id"], gibbs["id"]])
+        self.assertEqual(updated["safe_overlap_cards"], [keep_three, keep_two])
         self.assertIn(("Isaac TeSlaa", "Inactive"), {(row["player"], row["reason"]) for row in updated["dropped"]})
 
     def test_a_card_with_one_leg_left_is_removed(self):

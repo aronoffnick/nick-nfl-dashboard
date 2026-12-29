@@ -6,9 +6,9 @@ turns into each team's ``out`` list. Questionable is not in the map, so those
 players stay. Team-winner picks in ``board-wkN.json`` are not player props.
 
 Parlay and touchdown games record the removal on the ``dropped`` list they
-already have. A safe-overlap card that cited a removed leg is rebuilt from the
-legs that remain, or removed when fewer than two props are left. Cards that
-did not cite a removed player stay as they were saved.
+already have. A safe-overlap card that cited a removed leg is dropped whole.
+Cards that did not cite a removed player stay as they were saved. Legs are
+not trimmed off a saved card.
 """
 from __future__ import annotations
 
@@ -147,32 +147,19 @@ def filter_parlay_game(game, unavailable):
     detail = updated.get("corrDetail") if isinstance(updated.get("corrDetail"), dict) else {}
     existing_cards = [card for card in (game.get("safe_overlap_cards") or []) if isinstance(card, dict)]
     next_cards = []
-    rebuilt_cards = []
     affected = False
     for card in existing_cards:
         ids = list(card.get("legs") or [])
         if removed_ids.isdisjoint(ids):
             next_cards.append(card)
             continue
+        # A card that cited a removed player is dropped whole. Legs are not trimmed.
         affected = True
-        remaining = [leg_id for leg_id in ids if leg_id not in removed_ids]
-        if len(remaining) >= 2:
-            rebuilt = dict(card)
-            rebuilt["legs"] = remaining
-            next_cards.append(rebuilt)
-            rebuilt_cards.append(rebuilt)
     if not existing_cards or (affected and not next_cards):
         # No saved cards, or every saved card cited the removed player.
         updated["safe_overlap_cards"] = _cards(props, corr, detail)
         rescore_parlay(updated)
     else:
-        if rebuilt_cards:
-            rescore_parlay({
-                "legs": kept,
-                "safe_overlap_cards": rebuilt_cards,
-                "corr": corr,
-                "corrDetail": detail,
-            })
         updated["safe_overlap_cards"] = next_cards
     recompute_gaps(updated)
     return updated, True

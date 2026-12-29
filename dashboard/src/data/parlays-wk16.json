@@ -115251,28 +115251,6 @@
       ],
       "safe_overlap_cards": [
         {
-          "label": "3-LEG PARLAY 1",
-          "score": 64,
-          "legs": [
-            "prop:malik nabers:Receptions:Under:7.5",
-            "prop:jahmyr gibbs:Receptions:Over:3.5"
-          ],
-          "combined": 0.2654,
-          "independent": 0.2481,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Malik Nabers under 7.5 Receptions",
-              "b": "Jahmyr Gibbs over 3.5 Receptions",
-              "r": 0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            }
-          ]
-        },
-        {
           "label": "3-LEG PARLAY 2",
           "score": 63,
           "legs": [
@@ -115328,43 +115306,6 @@
               "r": 0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
-            }
-          ]
-        },
-        {
-          "label": "4-LEG PARLAY",
-          "score": 63,
-          "legs": [
-            "prop:malik nabers:Receptions:Under:7.5",
-            "prop:jahmyr gibbs:Receptions:Over:3.5",
-            "prop:jameson williams:Receptions:Over:3.5"
-          ],
-          "combined": 0.1242,
-          "independent": 0.103,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Malik Nabers under 7.5 Receptions",
-              "b": "Jahmyr Gibbs over 3.5 Receptions",
-              "r": 0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Malik Nabers under 7.5 Receptions",
-              "b": "Jameson Williams over 3.5 Receptions",
-              "r": 0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Jahmyr Gibbs over 3.5 Receptions",
-              "b": "Jameson Williams over 3.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
             }
           ]
         }
