@@ -402,6 +402,17 @@
         "sample2026Attempts": 351,
         "detail": "Career 2592 attempts, 16556 yards, 77 TD, 60 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2799 attempts) with a 200-attempt prior. 2026 alone is 351 attempts and 1974 yards. Efficiency is points per attempt versus Andy Dalton's 2026 (119 attempts, 6.82 yards per attempt). Week 16 pass yards use the TB pass-defense factor already on the Andy Dalton scatter projection (1.02). ESPN's Falcons depth chart lists Daniel Jones first. Andy Dalton is QB2. Michael Penix Jr. remains on injured reserve. Jones is still filed on the practice squad, so the Week 14 Andy Dalton override is replaced rather than cleared: a null entry would leave Dalton as the available volume starter."
       }
+    },
+    "17": {
+      "PIT": {
+        "season": 2026,
+        "team": "PIT",
+        "qb": "Drew Allar",
+        "out": "Aaron Rodgers",
+        "note": "QB override: Allar starting (Rodgers out)",
+        "efficiency": 1.0,
+        "detail": "Week 17 starter is Drew Allar. This entry names the starter only and does not reuse a pass-yard fit. ESPN reported on Dec 27, 2026 that Mike McCarthy said Pittsburgh will start Drew Allar against the Titans (https://www.espn.com/nfl/story/_/id/50896428/steelers-stick-drew-allar-qb1-week-17). Efficiency stays at 1.0 because Allar has only 7 attempts, so Pittsburgh's team score is not scaled."
+      }
     }
   }
 }
