@@ -422,6 +422,43 @@
         "sample2026Attempts": 171,
         "detail": "Career 3349 attempts, 25279 yards, 162 TD, 117 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (3100 attempts) with a 200-attempt prior. 2026 alone is 171 attempts and 1054 yards. Efficiency is points per attempt versus J.J. McCarthy's 2026 (275 attempts, 7.55 yards per attempt). Week 17 pass yards use the DAL pass-defense factor already on the J.J. McCarthy scatter projection (1.02). McCarthy (fractured right thumb, Giants.com Dec 30 / NFL.com Dec 29) is on injured reserve. Winston starts Week 17 at Dallas. The formula gives 1.0845 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
         "uncappedEfficiency": 1.0845
+      },
+      "PIT": {
+        "season": 2026,
+        "team": "PIT",
+        "qb": "Drew Allar",
+        "out": "Will Howard",
+        "note": "QB override: Allar starting (Howard not starting)",
+        "careerAttempts": 7,
+        "attemptsPerGame": 34.33,
+        "yardsPerAttempt": 6.746,
+        "defenseFactor": 1.12,
+        "passYdsBeforeDefense": 231.6,
+        "passYds": 259.4,
+        "efficiency": 0.0,
+        "outYardsPerAttempt": 4.462,
+        "backupYardsPerAttempt": 6.672,
+        "sample2026Attempts": 7,
+        "detail": "Career 7 attempts, 62 yards, 0 TD, 1 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (3100 attempts) with a 200-attempt prior. 2026 alone is 7 attempts and 62 yards. Efficiency is points per attempt versus Will Howard's 2026 (26 attempts, 4.46 yards per attempt). Week 17 pass yards use the TEN pass-defense factor already on the Will Howard scatter projection (1.12). NFL.com: Steelers to start Drew Allar in Week 17 vs Titans. Allar sample is tiny; small-sample projection issue is queued separately for Thursday and is not fixed here. The formula gives -2.7272 because the 7-attempt sample includes an interception and no touchdowns; efficiency is floored at 0.0 so it is never negative, and it stays capped at 1.0.",
+        "uncappedEfficiency": -2.7272
+      },
+      "PHI": {
+        "season": 2026,
+        "team": "PHI",
+        "qb": "Tanner McKee",
+        "out": "Joe Milton III",
+        "note": "QB override: McKee starting (Milton on IR, ankle)",
+        "careerAttempts": 199,
+        "attemptsPerGame": 31.0,
+        "yardsPerAttempt": 6.217,
+        "defenseFactor": 1.02,
+        "passYdsBeforeDefense": 192.7,
+        "passYds": 196.6,
+        "efficiency": 0.8883,
+        "outYardsPerAttempt": 7.051,
+        "backupYardsPerAttempt": 6.672,
+        "sample2026Attempts": 154,
+        "detail": "Career 199 attempts, 1146 yards, 6 TD, 3 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (3100 attempts) with a 200-attempt prior. 2026 alone is 154 attempts and 823 yards. Efficiency is points per attempt versus Joe Milton III's 2026 (156 attempts, 7.05 yards per attempt). Week 17 pass yards use the SF pass-defense factor already on the Tanner McKee scatter projection (1.02). Joe Milton III is on injured reserve (ESPN/NBC Sports Dec 23). Nick Sirianni named Tanner McKee the Week 17 starter vs San Francisco (NBC Sports Philadelphia Dec 28). This Week 17 entry replaces the carried Week 13 Joe Milton override."
       }
     }
   }
