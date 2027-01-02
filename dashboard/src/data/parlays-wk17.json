@@ -83917,260 +83917,23 @@
           "oppositePrice": -272,
           "source": "ESPN scoreboard odds",
           "market_p": 0.2975
-        },
-        {
-          "id": "prop:ian thomas:Receptions:Under:2.5",
-          "kind": "prop",
-          "player": "Ian Thomas",
-          "team": "LV",
-          "pos": "TE",
-          "market": "Receptions",
-          "side": "Under",
-          "line": 2.5,
-          "label": "Ian Thomas under 2.5 Receptions",
-          "card_label": "Ian Thomas \u00b7 under 2.5 Receptions",
-          "p": 0.661,
-          "modelP": 0.661,
-          "normalP": 0.573,
-          "mu": 1.5925,
-          "sigma": 2.18,
-          "sigmaSource": "player",
-          "sigmaN": 8,
-          "modelLine": 2.5,
-          "pLine": 2.5,
-          "center": 2.1,
-          "center_kind": "mean",
-          "season": "Under in 7 of 8",
-          "price": null,
-          "book": null,
-          "price_str": "No price in the snapshot",
-          "asof": null,
-          "priced": false,
-          "direction": "under",
-          "rating": 66,
-          "flags": "",
-          "confidence": "",
-          "model_edge_pct": -16.0,
-          "defense": "ARI",
-          "espnId": "4045305",
-          "value": {
-            "implied": null,
-            "devig": null,
-            "edge": null,
-            "ev": null,
-            "vigRemoved": false,
-            "value": null,
-            "mismatch": null,
-            "tag": null,
-            "gap": null
-          },
-          "features": {
-            "signal": 6.2154697531530605,
-            "signalParts": {
-              "rising": true,
-              "outputRising": true,
-              "bounce": false,
-              "favorable": true,
-              "tdRate": 0.21546975315306086
-            },
-            "trend": {
-              "usage": "up",
-              "output": "up"
-            },
-            "momentum": {
-              "net": 1.03,
-              "offense": 1.01,
-              "defense": 1.02,
-              "primary": "recYds"
-            },
-            "stocks": {
-              "meanExcess": 1.013,
-              "volatility": 4.377,
-              "sharpe": 0.231,
-              "upsideCapture": null,
-              "downsideCapture": -0.118,
-              "beta": 0.31,
-              "skew": 0.668,
-              "tailRate": 0.25,
-              "qbCorrelation": 0.284
-            },
-            "breakout": {
-              "ranked": false,
-              "metadataOnly": true,
-              "position": "TE",
-              "flags": [
-                "low baseline",
-                "game total"
-              ],
-              "points": 3,
-              "opponent": "ARI"
-            },
-            "scores": {
-              "signal": 6.2154697531530605,
-              "trendUsage": 1.0,
-              "trendOutput": 1.0,
-              "momentum": 0.030000000000000027,
-              "stocks": 0.231
-            }
-          },
-          "boost": 1.0
         }
       ],
       "safe_overlap_cards": [
         {
           "label": "3-LEG PARLAY 1",
-          "score": 65,
-          "legs": [
-            "prop:ian thomas:Receptions:Under:2.5",
-            "prop:tyler allgeier:Rec yds:Under:10.5",
-            "prop:ashton jeanty:Receptions:Over:3.5"
-          ],
-          "combined": 0.2823,
-          "independent": 0.2823,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Tyler Allgeier under 10.5 Rec yds",
-              "r": 0.0,
-              "n": "cross-team, set to 0",
-              "rule": null
-            },
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Ashton Jeanty over 3.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            },
-            {
-              "a": "Tyler Allgeier under 10.5 Rec yds",
-              "b": "Ashton Jeanty over 3.5 Receptions",
-              "r": 0.0,
-              "n": "cross-team, set to 0",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "3-LEG PARLAY 2",
           "score": 64,
           "legs": [
-            "prop:ian thomas:Receptions:Under:2.5",
-            "prop:tyler allgeier:Rec yds:Under:10.5",
-            "prop:reggie virgil:Receptions:Under:2.5"
-          ],
-          "combined": 0.273,
-          "independent": 0.281,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Tyler Allgeier under 10.5 Rec yds",
-              "r": 0.0,
-              "n": "cross-team, set to 0",
-              "rule": null
-            },
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Reggie Virgil under 2.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
-            {
-              "a": "Tyler Allgeier under 10.5 Rec yds",
-              "b": "Reggie Virgil under 2.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "2-LEG PARLAY 1",
-          "score": 66,
-          "legs": [
-            "prop:ian thomas:Receptions:Under:2.5",
-            "prop:tyler allgeier:Rec yds:Under:10.5"
-          ],
-          "combined": 0.4356,
-          "independent": 0.4356,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Tyler Allgeier under 10.5 Rec yds",
-              "r": 0.0,
-              "n": "cross-team, set to 0",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "2-LEG PARLAY 2",
-          "score": 65,
-          "legs": [
-            "prop:ian thomas:Receptions:Under:2.5",
-            "prop:ashton jeanty:Receptions:Over:3.5"
-          ],
-          "combined": 0.4283,
-          "independent": 0.4283,
-          "all_priced": false,
-          "payout": null,
-          "implied": null,
-          "correlations": [
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Ashton Jeanty over 3.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            }
-          ]
-        },
-        {
-          "label": "4-LEG PARLAY",
-          "score": 64,
-          "legs": [
-            "prop:ian thomas:Receptions:Under:2.5",
             "prop:tyler allgeier:Rec yds:Under:10.5",
             "prop:ashton jeanty:Receptions:Over:3.5",
             "prop:reggie virgil:Receptions:Under:2.5"
           ],
-          "combined": 0.1845,
-          "independent": 0.1821,
+          "combined": 0.2899,
+          "independent": 0.2754,
           "all_priced": false,
           "payout": null,
           "implied": null,
           "correlations": [
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Tyler Allgeier under 10.5 Rec yds",
-              "r": 0.0,
-              "n": "cross-team, set to 0",
-              "rule": null
-            },
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Ashton Jeanty over 3.5 Receptions",
-              "r": 0.0,
-              "n": "no paired rule",
-              "rule": null
-            },
-            {
-              "a": "Ian Thomas under 2.5 Receptions",
-              "b": "Reggie Virgil under 2.5 Receptions",
-              "r": -0.12,
-              "n": "structural",
-              "rule": "opposing_pass_catcher_receptions"
-            },
             {
               "a": "Tyler Allgeier under 10.5 Rec yds",
               "b": "Ashton Jeanty over 3.5 Receptions",
@@ -84191,6 +83954,146 @@
               "r": 0.12,
               "n": "structural",
               "rule": "opposing_pass_catcher_receptions"
+            }
+          ]
+        },
+        {
+          "label": "3-LEG PARLAY 2",
+          "score": 62,
+          "legs": [
+            "prop:tyler allgeier:Rec yds:Under:10.5",
+            "prop:ashton jeanty:Receptions:Over:3.5",
+            "prop:fernando mendoza:Rush yds:Under:22.5"
+          ],
+          "combined": 0.2605,
+          "independent": 0.2605,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Ashton Jeanty over 3.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Fernando Mendoza under 22.5 Rush yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Ashton Jeanty over 3.5 Receptions",
+              "b": "Fernando Mendoza under 22.5 Rush yds",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "2-LEG PARLAY 1",
+          "score": 65,
+          "legs": [
+            "prop:tyler allgeier:Rec yds:Under:10.5",
+            "prop:ashton jeanty:Receptions:Over:3.5"
+          ],
+          "combined": 0.427,
+          "independent": 0.427,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Ashton Jeanty over 3.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "2-LEG PARLAY 2",
+          "score": 64,
+          "legs": [
+            "prop:tyler allgeier:Rec yds:Under:10.5",
+            "prop:reggie virgil:Receptions:Under:2.5"
+          ],
+          "combined": 0.4251,
+          "independent": 0.4251,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Reggie Virgil under 2.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            }
+          ]
+        },
+        {
+          "label": "4-LEG PARLAY",
+          "score": 62,
+          "legs": [
+            "prop:tyler allgeier:Rec yds:Under:10.5",
+            "prop:ashton jeanty:Receptions:Over:3.5",
+            "prop:reggie virgil:Receptions:Under:2.5",
+            "prop:fernando mendoza:Rush yds:Under:22.5"
+          ],
+          "combined": 0.1771,
+          "independent": 0.168,
+          "all_priced": false,
+          "payout": null,
+          "implied": null,
+          "correlations": [
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Ashton Jeanty over 3.5 Receptions",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Reggie Virgil under 2.5 Receptions",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "Tyler Allgeier under 10.5 Rec yds",
+              "b": "Fernando Mendoza under 22.5 Rush yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
+            },
+            {
+              "a": "Ashton Jeanty over 3.5 Receptions",
+              "b": "Reggie Virgil under 2.5 Receptions",
+              "r": 0.12,
+              "n": "structural",
+              "rule": "opposing_pass_catcher_receptions"
+            },
+            {
+              "a": "Ashton Jeanty over 3.5 Receptions",
+              "b": "Fernando Mendoza under 22.5 Rush yds",
+              "r": 0.0,
+              "n": "no paired rule",
+              "rule": null
+            },
+            {
+              "a": "Reggie Virgil under 2.5 Receptions",
+              "b": "Fernando Mendoza under 22.5 Rush yds",
+              "r": 0.0,
+              "n": "cross-team, set to 0",
+              "rule": null
             }
           ]
         }
