@@ -402,6 +402,27 @@
         "sample2026Attempts": 351,
         "detail": "Career 2592 attempts, 16556 yards, 77 TD, 60 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (2799 attempts) with a 200-attempt prior. 2026 alone is 351 attempts and 1974 yards. Efficiency is points per attempt versus Andy Dalton's 2026 (119 attempts, 6.82 yards per attempt). Week 16 pass yards use the TB pass-defense factor already on the Andy Dalton scatter projection (1.02). ESPN's Falcons depth chart lists Daniel Jones first. Andy Dalton is QB2. Michael Penix Jr. remains on injured reserve. Jones is still filed on the practice squad, so the Week 14 Andy Dalton override is replaced rather than cleared: a null entry would leave Dalton as the available volume starter."
       }
+    },
+    "17": {
+      "NYG": {
+        "season": 2026,
+        "team": "NYG",
+        "qb": "Jameis Winston",
+        "out": "J.J. McCarthy",
+        "note": "QB override: Winston starting (McCarthy on IR, thumb)",
+        "careerAttempts": 3349,
+        "attemptsPerGame": 32.0,
+        "yardsPerAttempt": 7.499,
+        "defenseFactor": 1.02,
+        "passYdsBeforeDefense": 240.0,
+        "passYds": 244.8,
+        "efficiency": 1.0,
+        "outYardsPerAttempt": 7.545,
+        "backupYardsPerAttempt": 6.672,
+        "sample2026Attempts": 171,
+        "detail": "Career 3349 attempts, 25279 yards, 162 TD, 117 INT (nflverse player_stats_season plus stats_player_week_2026), regressed toward the 2026 non-starter pool (3100 attempts) with a 200-attempt prior. 2026 alone is 171 attempts and 1054 yards. Efficiency is points per attempt versus J.J. McCarthy's 2026 (275 attempts, 7.55 yards per attempt). Week 17 pass yards use the DAL pass-defense factor already on the J.J. McCarthy scatter projection (1.02). McCarthy (fractured right thumb, Giants.com Dec 30 / NFL.com Dec 29) is on injured reserve. Winston starts Week 17 at Dallas. The formula gives 1.0845 because the starter's 2026 points per attempt is low; efficiency is capped at 1.0 so the backup is not treated as an upgrade (no team-score boost).",
+        "uncappedEfficiency": 1.0845
+      }
     }
   }
 }

@@ -352,12 +352,14 @@ class ParserTests(unittest.TestCase):
         self.assertNotEqual(thornton["name"], "Deommodore Lenoir")
 
     def test_payload_has_zero_out_ir_doubtful_primary_corners(self):
-        if not DATA.exists():
-            self.skipTest("prop-zones-wk16.json has not been generated")
-        payload = json.loads(DATA.read_text())
+        path = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk17.json"
+        if not path.exists():
+            self.skipTest("prop-zones-wk17.json has not been generated")
+        payload = json.loads(path.read_text())
         status = None
-        if STATUS.exists():
-            status = json.loads(STATUS.read_text())
+        status_path = ROOT / "pipeline" / ".cache" / "status-wk17.json"
+        if status_path.exists():
+            status = json.loads(status_path.read_text())
         else:
             try:
                 status = pz.load_status()

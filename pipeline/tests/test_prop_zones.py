@@ -257,9 +257,14 @@ class PayloadTests(unittest.TestCase):
         self.assertNotIn("Infinity", text)
 
     def test_zero_out_ir_doubtful_bleed(self):
+        path = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk17.json"
+        if not path.exists():
+            self.skipTest("prop-zones-wk17.json has not been generated")
+        payload = json.loads(path.read_text())
         status = None
-        if STATUS.exists():
-            status = json.loads(STATUS.read_text())
+        status_path = ROOT / "pipeline" / ".cache" / "status-wk17.json"
+        if status_path.exists():
+            status = json.loads(status_path.read_text())
         else:
             try:
                 status = pz.load_status()
@@ -267,11 +272,11 @@ class PayloadTests(unittest.TestCase):
                 self.skipTest(f"status feed unavailable: {exc}")
         index = pz.availability_index(status, pd.DataFrame())
         bleed = []
-        for metric in self.payload["playerMatchups"]["metrics"].values():
+        for metric in payload["playerMatchups"]["metrics"].values():
             for player in metric["players"]:
                 if pz.player_is_out(index, player["team"], player["name"], player["espnId"]):
                     bleed.append(("player", player["name"], player["team"]))
-        for game in self.payload["fieldZoneHeatMaps"]["games"].values():
+        for game in payload["fieldZoneHeatMaps"]["games"].values():
             for side_name in ("awayOffense", "homeOffense"):
                 team = game[side_name]["offense"]
                 for zone in game[side_name]["zones"].values():
@@ -404,9 +409,14 @@ class PayloadTests(unittest.TestCase):
         self.assertGreater(chase["rzSplits"]["rzTargets"], 0)
 
     def test_v2_zero_out_ir_doubtful_bleed_includes_backups(self):
+        path = ROOT / "dashboard" / "src" / "data" / "prop-zones-wk17.json"
+        if not path.exists():
+            self.skipTest("prop-zones-wk17.json has not been generated")
+        payload = json.loads(path.read_text())
         status = None
-        if STATUS.exists():
-            status = json.loads(STATUS.read_text())
+        status_path = ROOT / "pipeline" / ".cache" / "status-wk17.json"
+        if status_path.exists():
+            status = json.loads(status_path.read_text())
         else:
             try:
                 status = pz.load_status()
@@ -418,7 +428,7 @@ class PayloadTests(unittest.TestCase):
             roster = pd.read_csv(roster_path)
         index = pz.availability_index(status, roster)
         bleed = []
-        for game in self.payload["matchupLab"]["games"].values():
+        for game in payload["matchupLab"]["games"].values():
             for side_name in ("awayOffense", "homeOffense"):
                 team = game[side_name]["offense"]
                 for card in game[side_name]["players"].values():
